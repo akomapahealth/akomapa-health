@@ -259,7 +259,7 @@ export default function TeamMemberDialog({
                               <Link
                                 href={`mailto:${email}`}
                                 aria-label={`Email ${member.name}`}
-                                className="inline-flex min-h-11 items-center gap-2 rounded-md border border-night/20 px-4 py-2 text-sm font-semibold hover:border-teal hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold dark:border-paper/25 dark:hover:border-teal-light dark:hover:text-teal-light"
+                                className="inline-flex min-h-11 items-center gap-2 rounded-md border border-night/20 px-4 py-2 text-sm font-semibold hover:border-teal hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus dark:border-paper/25 dark:hover:border-teal-light dark:hover:text-teal-light"
                               >
                                 <Mail className="h-4 w-4" aria-hidden="true" />
                                 Email
@@ -271,7 +271,7 @@ export default function TeamMemberDialog({
                                 target="_blank"
                                 rel="noreferrer"
                                 aria-label={`View ${member.name} on LinkedIn`}
-                                className="inline-flex min-h-11 items-center gap-2 rounded-md border border-night/20 px-4 py-2 text-sm font-semibold hover:border-teal hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold dark:border-paper/25 dark:hover:border-teal-light dark:hover:text-teal-light"
+                                className="inline-flex min-h-11 items-center gap-2 rounded-md border border-night/20 px-4 py-2 text-sm font-semibold hover:border-teal hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus dark:border-paper/25 dark:hover:border-teal-light dark:hover:text-teal-light"
                               >
                                 <Linkedin className="h-4 w-4" aria-hidden="true" />
                                 LinkedIn

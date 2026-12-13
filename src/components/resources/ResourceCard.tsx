@@ -51,7 +51,7 @@ export default function ResourceCard({ resource }: { resource: Resource }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`View resource ${resource.title} (opens in a new tab)`}
-              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-md border border-teal/35 px-5 py-3 text-sm font-semibold text-teal transition-colors hover:border-teal hover:bg-teal/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 dark:border-teal-light/40 dark:text-teal-light"
+              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-md border border-teal/35 px-5 py-3 text-sm font-semibold text-teal transition-colors hover:border-teal hover:bg-teal/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 dark:border-teal-light/40 dark:text-teal-light"
             >
               View Resource
               <EditorialArrow />
@@ -60,7 +60,7 @@ export default function ResourceCard({ resource }: { resource: Resource }) {
             <Link
               href={`/resources/${resource.id}`}
               aria-label={`View details for ${resource.title}`}
-              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-md border border-teal/35 px-5 py-3 text-sm font-semibold text-teal transition-colors hover:border-teal hover:bg-teal/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 dark:border-teal-light/40 dark:text-teal-light"
+              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-md border border-teal/35 px-5 py-3 text-sm font-semibold text-teal transition-colors hover:border-teal hover:bg-teal/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 dark:border-teal-light/40 dark:text-teal-light"
             >
               View Details
               <EditorialArrow />
@@ -72,7 +72,7 @@ export default function ResourceCard({ resource }: { resource: Resource }) {
               href={resource.downloadUrl}
               download
               aria-label={`Download ${resource.title}`}
-              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-md border border-night/20 px-5 py-3 text-sm font-semibold text-night transition-colors hover:border-teal hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 dark:border-paper/25 dark:text-paper dark:hover:border-teal-light dark:hover:text-teal-light"
+              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-md border border-night/20 px-5 py-3 text-sm font-semibold text-night transition-colors hover:border-teal hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 dark:border-paper/25 dark:text-paper dark:hover:border-teal-light dark:hover:text-teal-light"
             >
               Download
             </a>

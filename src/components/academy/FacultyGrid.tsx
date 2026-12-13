@@ -62,7 +62,7 @@ function FacultyCard({ faculty }: { faculty: FacultyMember }) {
                 href={faculty.socialLinks.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-night/15 text-night transition-colors hover:border-teal hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 dark:border-paper/25 dark:text-paper dark:hover:border-teal-light dark:hover:text-teal-light"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-night/15 text-night transition-colors hover:border-teal hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 dark:border-paper/25 dark:text-paper dark:hover:border-teal-light dark:hover:text-teal-light"
                 aria-label={`${faculty.name} on LinkedIn`}
               >
                 <Linkedin className="h-4 w-4" aria-hidden="true" />
@@ -71,7 +71,7 @@ function FacultyCard({ faculty }: { faculty: FacultyMember }) {
             {faculty.socialLinks?.email ? (
               <a
                 href={`mailto:${faculty.socialLinks.email}`}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-night/15 text-night transition-colors hover:border-teal hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 dark:border-paper/25 dark:text-paper dark:hover:border-teal-light dark:hover:text-teal-light"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-night/15 text-night transition-colors hover:border-teal hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 dark:border-paper/25 dark:text-paper dark:hover:border-teal-light dark:hover:text-teal-light"
                 aria-label={`Email ${faculty.name}`}
               >
                 <Mail className="h-4 w-4" aria-hidden="true" />

@@ -72,7 +72,7 @@ export const getInvolvedPathways: Pathway[] = [
     audience: "Researchers, academics, and students interested in global health research",
     ctaLabel: "View Research",
     ctaHref: "/research",
-    accent: "#66C4DC",
+    accent: "#8DC1CF",
   },
   {
     id: "partnerships",

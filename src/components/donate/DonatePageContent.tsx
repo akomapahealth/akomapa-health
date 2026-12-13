@@ -108,7 +108,7 @@ function GiftOption({
       aria-current={active ? "page" : undefined}
       className={cn(
         "group flex min-h-16 flex-col justify-center rounded-2xl border px-5 py-3 transition-colors duration-[var(--duration-micro)] ease-[var(--ease-ui)]",
-        "focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-gold",
+        "focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-focus",
         active
           ? "border-paper bg-paper text-teal-deep"
           : "border-paper/35 text-paper hover:border-paper/70 hover:bg-paper/8",

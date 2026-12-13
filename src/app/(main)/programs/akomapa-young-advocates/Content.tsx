@@ -274,7 +274,7 @@ export default function Content() {
             >
               <span
                 aria-hidden="true"
-                className="font-heading text-3xl font-medium tracking-[-0.06em] text-teal/55 dark:text-teal-light/65"
+                className="font-heading text-3xl font-medium tracking-[-0.06em] text-teal dark:text-teal-soft"
               >
                 {String(index + 1).padStart(2, "0")}
               </span>
@@ -341,7 +341,7 @@ export default function Content() {
                 >
                   <span
                     aria-hidden="true"
-                    className="font-heading text-3xl font-medium tracking-[-0.06em] text-paper/45"
+                    className="font-heading text-3xl font-medium tracking-[-0.06em] text-teal-soft"
                   >
                     {String(index + 1).padStart(2, "0")}
                   </span>

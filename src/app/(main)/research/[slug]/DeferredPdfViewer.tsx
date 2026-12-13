@@ -81,7 +81,7 @@ export default function DeferredPdfViewer({ pdfUrl }: { pdfUrl: string }) {
           </p>
           <button
             type="button"
-            className="mt-6 inline-flex min-h-11 items-center justify-center rounded-md bg-teal px-5 py-2.5 text-sm font-semibold text-paper transition-colors hover:bg-gold hover:text-night focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+            className="mt-6 inline-flex min-h-11 items-center justify-center rounded-md bg-teal px-5 py-2.5 text-sm font-semibold text-paper transition-colors hover:bg-gold hover:text-night focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
             onClick={() => setShouldLoad(true)}
           >
             Load PDF viewer

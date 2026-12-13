@@ -43,7 +43,7 @@ export default function PartnersSection() {
   }, [controls, shouldReduceMotion]);
 
   return (
-    <HomeBand tone="white" aria-labelledby={headingId}>
+    <HomeBand tone="aqua" aria-labelledby={headingId}>
       <div className="mx-auto max-w-2xl text-center">
         <HomeHeading id={headingId}>
           Designed with evidence. Driven by collaboration.
@@ -55,7 +55,7 @@ export default function PartnersSection() {
         </p>
       </div>
 
-      <p className="mt-12 text-center font-subheading text-sm font-semibold tracking-normal text-gold-deep dark:text-gold-light">
+      <p className="mt-12 text-center font-body text-sm text-fg-muted">
         In collaboration with
       </p>
 

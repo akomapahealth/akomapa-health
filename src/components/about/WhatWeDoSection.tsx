@@ -37,7 +37,7 @@ export default function WhatWeDoSection() {
             >
               <span
                 aria-hidden="true"
-                className="font-heading text-4xl font-medium tracking-[-0.06em] text-teal/55 dark:text-teal-light/65"
+                className="font-heading text-4xl font-medium tracking-[-0.06em] text-teal dark:text-teal-soft"
               >
                 {String(index + 1).padStart(2, "0")}
               </span>

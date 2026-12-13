@@ -6,7 +6,7 @@ export const editorialFieldClassName = cn(
   "placeholder:text-ink/45",
   "transition-[border-color,box-shadow,background-color] duration-200 ease-out",
   "hover:border-teal/75 hover:bg-white",
-  "focus-visible:border-gold focus-visible:bg-white focus-visible:ring-2 focus-visible:ring-gold/45 focus-visible:ring-offset-2",
+  "focus-visible:border-gold focus-visible:bg-white focus-visible:ring-2 focus-visible:ring-focus/45 focus-visible:ring-offset-2",
   "disabled:cursor-not-allowed disabled:opacity-60",
   "dark:border-teal-light/45 dark:bg-night-deep dark:text-paper dark:placeholder:text-mist/45",
   "dark:hover:border-teal-light/75 dark:hover:bg-night",
@@ -31,7 +31,7 @@ export const editorialSelectTriggerClassName = cn(
 export const editorialPrimaryButtonClassName = cn(
   "h-12 min-h-12 w-full rounded-md bg-teal px-6 py-3 font-subheading text-sm font-semibold text-paper shadow-none",
   "hover:bg-gold hover:text-night",
-  "focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
+  "focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2",
   "disabled:cursor-not-allowed disabled:opacity-55",
   "sm:w-auto md:text-base",
 );
@@ -39,7 +39,7 @@ export const editorialPrimaryButtonClassName = cn(
 export const editorialAmberButtonClassName = cn(
   "h-12 min-h-12 w-full rounded-md bg-gold px-6 py-3 font-subheading text-sm font-semibold text-night shadow-none",
   "hover:bg-night hover:text-paper",
-  "focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
+  "focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2",
   "disabled:cursor-not-allowed disabled:opacity-55",
   "sm:w-auto md:text-base",
 );

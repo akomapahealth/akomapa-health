@@ -120,7 +120,7 @@ export function SurfaceCard({
     <div
       className={cn(
         "rounded-[var(--radius-card)] border border-hairline bg-surface",
-        interactive && "homepage-hover-card [--homepage-hover-border-color:rgba(0,151,178,0.24)] dark:[--homepage-hover-border-color:rgba(102,196,220,0.28)]",
+        interactive && "homepage-hover-card [--homepage-hover-border-color:rgba(6,29,35,0.14)] dark:[--homepage-hover-border-color:rgba(102,196,220,0.28)]",
         className,
       )}
       style={

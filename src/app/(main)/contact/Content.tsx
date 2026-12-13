@@ -89,7 +89,7 @@ export default function Content() {
                       href={office.phone.href}
                       className={cn(
                         editorialContactLinkClassName,
-                        "mt-2 flex h-11 w-fit shrink-0 whitespace-nowrap text-teal transition-colors hover:text-teal-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 dark:text-teal-light dark:hover:text-gold-light",
+                        "mt-2 flex h-11 w-fit shrink-0 whitespace-nowrap text-teal transition-colors hover:text-teal-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 dark:text-teal-light dark:hover:text-gold-light",
                       )}
                     >
                       {office.phone.display}
@@ -110,7 +110,7 @@ export default function Content() {
                     href={CONTACT.email.href}
                     className={cn(
                       editorialContactLinkClassName,
-                      "break-all text-teal transition-colors hover:text-teal-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 dark:text-teal-light dark:hover:text-gold-light",
+                      "break-all text-teal transition-colors hover:text-teal-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 dark:text-teal-light dark:hover:text-gold-light",
                     )}
                   >
                     {CONTACT.email.display}

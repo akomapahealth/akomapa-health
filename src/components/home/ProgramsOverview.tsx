@@ -29,7 +29,7 @@ function PillarCard({ pillar }: { pillar: Pillar }) {
         data-testid="program-pillar-card"
         data-pillar-id={pillar.id}
         data-accent-color={pillar.color}
-        className="homepage-hover-card group flex h-full flex-col overflow-hidden rounded-lg border border-paper-line bg-white shadow-[0_18px_44px_rgba(28,31,30,0.08)] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 focus-visible:ring-offset-paper dark:border-ink dark:bg-night dark:shadow-[0_18px_44px_rgba(0,0,0,0.22)] dark:focus-visible:ring-teal-light dark:focus-visible:ring-offset-night-deep"
+        className="homepage-hover-card group flex h-full flex-col overflow-hidden rounded-lg border border-paper-line bg-white shadow-[0_18px_44px_rgba(6,29,35,0.08)] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 focus-visible:ring-offset-paper dark:border-ink dark:bg-night dark:shadow-[0_18px_44px_rgba(6,29,35,0.22)] dark:focus-visible:ring-teal-light dark:focus-visible:ring-offset-night-deep"
         style={cardStyle}
       >
         <div className="relative aspect-[4/3] overflow-hidden bg-night">

@@ -13,7 +13,7 @@ export const consentChoiceButtonClassName = cn(
   "bg-teal-deep text-paper transition-[background-color,color,transform] duration-200 ease-out",
   "hover:-translate-y-px hover:bg-gold hover:text-night active:translate-y-0",
   "motion-reduce:transition-colors motion-reduce:hover:translate-y-0",
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-paper",
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-paper",
   "dark:bg-teal-light dark:text-night-deep dark:hover:bg-gold-light dark:hover:text-night-deep dark:focus-visible:ring-gold-light dark:focus-visible:ring-offset-night",
 );
 
@@ -21,7 +21,7 @@ export const consentChoiceButtonClassName = cn(
 export const consentTextButtonClassName = cn(
   "inline-flex min-h-11 items-center rounded-sm font-subheading text-sm font-semibold text-teal-deep underline decoration-teal/40 underline-offset-4 transition-colors",
   "hover:text-teal hover:decoration-teal",
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-paper",
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-paper",
   "dark:text-teal-light dark:decoration-teal-light/40 dark:hover:text-gold-light dark:hover:decoration-gold-light dark:focus-visible:ring-gold-light dark:focus-visible:ring-offset-night",
 );
 

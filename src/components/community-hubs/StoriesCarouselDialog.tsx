@@ -24,7 +24,7 @@ type StoriesCarouselDialogProps = {
 const toneClasses = {
   amber: {
     eyebrow: "text-teal-deep dark:text-teal-light",
-    ring: "focus-visible:ring-gold",
+    ring: "focus-visible:ring-focus",
   },
   teal: {
     eyebrow: "text-teal dark:text-teal-light",
@@ -147,7 +147,7 @@ export default function StoriesCarouselDialog({
                       {story.author}
                     </p>
                     <p
-                      className="mt-1 text-xs font-medium text-ink/55 dark:text-mist/55"
+                      className="mt-1 text-xs font-medium text-fg-muted"
                       aria-live="polite"
                     >
                       Story {activeIndex + 1} of {stories.length}

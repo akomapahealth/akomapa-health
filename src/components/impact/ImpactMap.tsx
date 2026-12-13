@@ -93,7 +93,7 @@ export default function ImpactMap() {
         >
           <ImpactMapCanvas />
         </div>
-        <p className="mx-auto mt-2 max-w-5xl text-right text-[11px] leading-snug text-ink/55 dark:text-mist/55">
+        <p className="mx-auto mt-2 max-w-5xl text-right text-[11px] leading-snug text-fg-muted">
           Map tiles © Esri
         </p>
       </FadeIn>
@@ -159,7 +159,7 @@ export default function ImpactMap() {
                     {location.href ? (
                       <Link
                         href={location.href}
-                        className="inline-flex min-h-11 items-center transition-colors hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 dark:hover:text-teal-light"
+                        className="inline-flex min-h-11 items-center transition-colors hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 dark:hover:text-teal-light"
                       >
                         {location.name}
                       </Link>

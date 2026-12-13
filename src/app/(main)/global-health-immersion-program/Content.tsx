@@ -291,7 +291,7 @@ export default function Content() {
                   style={{ objectPosition: images.overview.position }}
                 />
               </div>
-              <figcaption className="mt-3 text-sm font-semibold tracking-normal text-ink/58 dark:text-paper/58">
+              <figcaption className="mt-3 text-sm font-semibold tracking-normal text-fg-muted">
                 Learning grounded in place and partnership
               </figcaption>
             </figure>
@@ -319,7 +319,7 @@ export default function Content() {
             {experiences.map((experience, index) => (
               <li
                 key={experience.title}
-                className="group overflow-hidden border border-paper/18 bg-paper text-night shadow-[0_20px_50px_rgba(7,25,29,0.18)]"
+                className="group overflow-hidden border border-paper/18 bg-paper text-night shadow-[0_20px_50px_rgba(6,29,35,0.18)]"
               >
                 <div className="relative aspect-[4/3] overflow-hidden bg-mist dark:bg-ink">
                   <Image

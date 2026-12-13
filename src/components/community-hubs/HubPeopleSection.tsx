@@ -32,7 +32,7 @@ function LeaderContactLinks({ leader }: { leader: HubLeader }) {
       {email ? (
         <Link
           href={`mailto:${email}`}
-          className="min-h-11 content-center text-teal underline decoration-transparent underline-offset-4 transition-colors hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold dark:text-teal-light"
+          className="min-h-11 content-center text-teal underline decoration-transparent underline-offset-4 transition-colors hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus dark:text-teal-light"
         >
           Email {leader.name}
         </Link>
@@ -42,7 +42,7 @@ function LeaderContactLinks({ leader }: { leader: HubLeader }) {
           href={linkedin}
           target="_blank"
           rel="noreferrer"
-          className="min-h-11 content-center text-teal underline decoration-transparent underline-offset-4 transition-colors hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold dark:text-teal-light"
+          className="min-h-11 content-center text-teal underline decoration-transparent underline-offset-4 transition-colors hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus dark:text-teal-light"
         >
           LinkedIn
         </Link>

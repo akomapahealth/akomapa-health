@@ -12,34 +12,52 @@
  * Layer 2: semantic roles (canvas, fg, brand…) that flip between light and dark.
  */
 @theme {
-  /* Paper & ink (light ground) */
-  --color-paper: #fcfaef;
-  --color-paper-2: #f4efe0;
-  --color-paper-line: #d8d6c8;
+  /* ── Brand palette (2026-12 colour system; see DESIGN.md › Colour) ──
+     Teal-deep anchors, ivory dominates, gold punctuates, coastal aqua
+     supports. teal-soft and teal-midnight are golden-ratio derivations. */
+  --color-teal-deep: #0f4c5c;     /* foundation: headings, anchor surfaces, solid buttons */
+  --color-teal: #00758c;          /* working teal: links, controls (5.08:1 on ivory) */
+  --color-teal-strong: #00657a;   /* teal hover/active */
+  --color-teal-bright: #0097b2;   /* heritage logo teal: logos, decoration, large text on dark only */
+  --color-teal-soft: #8dc1cf;     /* coastal aqua: graphics, secondary accents, text on teal-deep */
+  --color-teal-midnight: #061d23; /* darkest brand shade: dark canvas, footer, editorial night */
+  --color-gold: #eeba2b;          /* official accent: top-priority actions, deliberate emphasis */
+  --color-gold-light: #f5c94d;    /* gold on dark grounds, gold hover */
+  --color-gold-deep: #8a6408;     /* gold as text/marks on light grounds (5.1:1 on ivory) */
+  --color-gold-ink: #8a6100;
+  /* Supporting neutrals */
+  --color-ivory: #faf9f4;         /* dominant light canvas */
+  --color-sand: #f0eee7;          /* alternate editorial sections */
+  --color-aqua-mist: #e4f1f2;     /* subtle teal-tinted surfaces */
+  --color-slate-muted: #526669;   /* secondary text on light grounds (5.2:1 on sand) */
+  --color-ink: #2f3332;           /* body text (12:1 on ivory) */
+  --color-ink-soft: #3f4f52;
+  /* Status (light / on-dark pairs, all ≥4.5:1 on their ground) */
+  --color-error: #b42318;
+  --color-error-soft: #f4a39b;
+  --color-success: #1f7a4d;
+  --color-success-soft: #7fd1a4;
+  --color-warning: #8a6408;
+  --color-warning-soft: #f5c94d;
+  --color-info: #00758c;
+  --color-info-soft: #8dc1cf;
+
+  /* Established names, retuned onto the palette above so every existing
+     utility follows it. Prefer the brand names in new code. */
+  --color-paper: var(--color-ivory);
+  --color-paper-2: var(--color-sand);
+  --color-paper-line: #d9d6cb;
   --color-paper-dim: #b8b5a8;
-  --color-ink: #2f3332;
-  --color-ink-soft: #4f5554;
-  --color-ink-muted: #5c625f;
-  /* Night (dark ground) */
-  --color-night: #1c1f1e;
-  --color-night-deep: #121514;
-  --color-night-raised: #202423;
+  --color-ink-muted: var(--color-slate-muted);
+  --color-night: #0b252c;         /* dark-mode surface (teal-tinted, not neutral) */
+  --color-night-deep: var(--color-teal-midnight);
+  --color-night-raised: #102f37;
   --color-mist: #e6e7e7;
   --color-mist-dim: #c1c3c3;
-  /* Teal — deepened from #0097b2 so text and ivory-on-teal labels pass WCAG AA */
-  --color-teal: #00758c;
-  --color-teal-strong: #00657a;
-  --color-teal-bright: #0097b2;
-  --color-teal-deep: #0f4c5c;
-  --color-teal-night: #07191d;
-  --color-teal-light: #66c4dc;
-  --color-teal-pale: #8dd4e6;
-  --color-teal-wash: #eaf4f6;
-  /* Gold */
-  --color-gold: #eeba2b;
-  --color-gold-light: #f5c94d;
-  --color-gold-deep: #8a6408;
-  --color-gold-ink: #8a6100;
+  --color-teal-night: var(--color-teal-midnight);
+  --color-teal-light: var(--color-teal-soft);
+  --color-teal-pale: #b9d9e1;
+  --color-teal-wash: var(--color-aqua-mist);
 
   /* Legacy names from the retired v3 tailwind.config.ts (never loaded under v4,
      so these classes rendered nothing). Aliased so old markup resolves. */
@@ -91,6 +109,7 @@
   --color-surface: var(--surface);
   --color-surface-alt: var(--surface-alt);
   --color-surface-inverse: var(--surface-inverse);
+  --color-surface-tint: var(--surface-tint);
   --color-fg: var(--fg);
   --color-fg-muted: var(--fg-muted);
   --color-fg-inverse: var(--fg-inverse);
@@ -117,7 +136,11 @@
   --color-muted-foreground: var(--fg-muted);
   --color-accent: var(--color-gold);
   --color-accent-foreground: var(--color-night);
-  --color-destructive: #b42318;
+  --color-destructive: var(--status-error);
+  --color-status-error: var(--status-error);
+  --color-status-success: var(--status-success);
+  --color-status-warning: var(--status-warning);
+  --color-status-info: var(--status-info);
   --color-border: var(--hairline);
   --color-input: var(--hairline-strong);
   --color-ring: var(--focus);
@@ -134,6 +157,7 @@
   --surface: #ffffff;
   --surface-alt: var(--color-paper-2);
   --surface-inverse: var(--color-teal-deep);
+  --surface-tint: var(--color-aqua-mist);
   --fg: var(--color-ink);
   --fg-muted: var(--color-ink-muted);
   --fg-inverse: var(--color-paper);
@@ -141,9 +165,15 @@
   --brand-strong: var(--color-teal-deep);
   --brand-on: var(--color-paper);
   --accent-on: var(--color-night);
-  --hairline: rgb(47 51 50 / 0.14);
-  --hairline-strong: rgb(47 51 50 / 0.28);
-  --focus: var(--color-gold);
+  --hairline: rgb(6 29 35 / 0.13);
+  --hairline-strong: rgb(6 29 35 / 0.28);
+  /* Gold fails non-text contrast on ivory (1.6:1); teal-deep is 8–9.5:1 on
+     every light ground. Dark grounds switch to gold-light below. */
+  --focus: var(--color-teal-deep);
+  --status-error: var(--color-error);
+  --status-success: var(--color-success);
+  --status-warning: var(--color-warning);
+  --status-info: var(--color-info);
 }
 
 .dark {
@@ -151,16 +181,21 @@
   --surface: var(--color-night);
   --surface-alt: var(--color-night-raised);
   --surface-inverse: var(--color-teal-night);
+  --surface-tint: #0c2c34;
   --fg: var(--color-mist);
-  --fg-muted: #a9b0ae;
+  --fg-muted: #a9bdc1;
   --fg-inverse: var(--color-paper);
   --brand: var(--color-teal-light);
   --brand-strong: var(--color-teal-pale);
   --brand-on: var(--color-night-deep);
   --accent-on: var(--color-night);
-  --hairline: rgb(230 231 231 / 0.14);
-  --hairline-strong: rgb(230 231 231 / 0.28);
+  --hairline: rgb(228 241 242 / 0.14);
+  --hairline-strong: rgb(228 241 242 / 0.28);
   --focus: var(--color-gold-light);
+  --status-error: var(--color-error-soft);
+  --status-success: var(--color-success-soft);
+  --status-warning: var(--color-warning-soft);
+  --status-info: var(--color-info-soft);
 }
 
 /* Type: lighter, tighter display voice replaces the heavy rounded headings */
@@ -206,19 +241,19 @@ p, li, dd, blockquote {
 /* Browser surfaces carry the palette too */
 ::selection {
   background: rgb(238 186 43 / 0.45);
-  color: var(--color-night);
+  color: var(--color-teal-midnight);
 }
 
 :root {
   accent-color: var(--color-teal);
   caret-color: var(--color-teal);
-  scrollbar-color: rgb(47 51 50 / 0.35) transparent;
+  scrollbar-color: rgb(6 29 35 / 0.3) transparent;
 }
 
 .dark {
   accent-color: var(--color-teal-light);
   caret-color: var(--color-gold-light);
-  scrollbar-color: rgb(230 231 231 / 0.3) transparent;
+  scrollbar-color: rgb(228 241 242 / 0.28) transparent;
 }
 
 a {
@@ -236,6 +271,14 @@ a:hover {
 :focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 3px;
+}
+
+/* Dark grounds inside the light theme: gold-light ring (≥3.4:1 on teal,
+   6:1 on teal-deep, 11:1 on midnight). Custom properties inherit, so every
+   control inside the band picks it up. */
+:where(.bg-teal-deep, .bg-teal, .bg-teal-night, .bg-teal-midnight, .bg-night,
+  .bg-night-deep, .bg-surface-inverse, [data-ground="dark"]) {
+  --focus: var(--color-gold-light);
 }
 
 @layer base {
@@ -321,12 +364,12 @@ html.dark {
 
 .homepage-hover-card {
   --homepage-hover-transform: translateY(-4px);
-  --homepage-hover-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+  --homepage-hover-shadow: 0 12px 24px rgb(6 29 35 / 0.1);
 }
 
 .homepage-hover-panel {
   --homepage-hover-transform: translateY(-2px);
-  --homepage-hover-shadow: 0 28px 80px rgba(15, 76, 92, 0.22);
+  --homepage-hover-shadow: 0 20px 48px rgb(6 29 35 / 0.14);
 }
 
 @media (hover: hover) and (pointer: fine) {

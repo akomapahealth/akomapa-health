@@ -189,7 +189,7 @@ export default function GivebutterCheckout({
   return (
     <section
       aria-labelledby={`givebutter-checkout-${entryPoint.id}`}
-      className="rounded-[var(--radius-card)] border border-hairline bg-surface px-4 py-6 shadow-[0_24px_48px_-32px_rgb(15_76_92/0.35)] sm:px-6 sm:py-8"
+      className="rounded-[var(--radius-card)] border border-hairline bg-surface px-4 py-6 shadow-[0_24px_48px_-32px_rgb(6_29_35/0.28)] sm:px-6 sm:py-8"
       data-testid={`givebutter-checkout-${entryPoint.id}`}
     >
       {/* Wide bordered frame; content stays in a shared 560px column. */}
@@ -274,7 +274,7 @@ export default function GivebutterCheckout({
             target="_blank"
             rel="noopener noreferrer"
             className={cn(
-              "inline-flex min-h-11 cursor-pointer items-center gap-2 px-1 font-semibold text-teal-strong underline decoration-teal-strong/35 underline-offset-4 transition-colors hover:text-teal-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 dark:text-teal-light dark:hover:text-teal-pale",
+              "inline-flex min-h-11 cursor-pointer items-center gap-2 px-1 font-semibold text-teal-strong underline decoration-teal-strong/35 underline-offset-4 transition-colors hover:text-teal-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-4 dark:text-teal-light dark:hover:text-teal-pale",
             )}
             onClick={() =>
               trackEvent({

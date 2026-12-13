@@ -34,7 +34,7 @@ const navLinkClass = (isActive: boolean) =>
   }`;
 
 const dropdownPanelClass =
-  "min-w-64 rounded-2xl border border-hairline bg-surface p-2 shadow-[0_18px_40px_-12px_rgba(15,76,92,0.22)] dark:bg-night-raised";
+  "min-w-64 rounded-2xl border border-hairline bg-surface p-2 shadow-[0_18px_40px_-12px_rgba(6,29,35,0.22)] dark:bg-night-raised";
 
 const dropdownItemClass = (isActive: boolean) =>
   `flex min-h-11 items-center rounded-xl px-3.5 py-2.5 text-[0.9375rem] font-body cursor-pointer outline-none transition-colors ${

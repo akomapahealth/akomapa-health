@@ -39,7 +39,7 @@ export default function WhyNCDsMatter() {
           <EditorialHeading id="why-ncds-heading">
             {whyNCDsMatterContent.heading}
           </EditorialHeading>
-          <p className="mt-2 font-subheading text-sm font-semibold tracking-normal text-teal-deep/70 dark:text-teal-light/80">
+          <p className="mt-2 font-subheading text-sm font-semibold tracking-normal text-fg-muted">
             External evidence
           </p>
           <EditorialLead className="mt-5">
@@ -144,7 +144,7 @@ export default function WhyNCDsMatter() {
             href={whyNCDsMatterContent.source.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center font-semibold text-teal underline underline-offset-2 transition-colors hover:text-teal-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 dark:text-teal-light dark:hover:text-gold-light"
+            className="inline-flex min-h-11 items-center font-semibold text-teal underline underline-offset-2 transition-colors hover:text-teal-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 dark:text-teal-light dark:hover:text-gold-light"
           >
             {whyNCDsMatterContent.source.label}
           </a>

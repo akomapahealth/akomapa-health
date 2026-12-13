@@ -211,8 +211,7 @@ function ContactFormContent() {
   return (
     <div className={editorialFormShellClassName}>
       <div className="mb-8">
-        <p className={editorialLabelClassName}>General inquiry</p>
-        <h3 className="mb-2 mt-3 font-heading text-2xl font-medium sm:text-3xl">
+        <h3 className="mb-2 font-heading text-2xl font-medium sm:text-3xl">
           Get in touch
         </h3>
         <p className="max-w-xl leading-7 text-ink/80 dark:text-mist/80">

@@ -16,7 +16,7 @@ export const recoveryLinks = [
 ] as const;
 
 const recoveryActionClassName =
-  "group inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-teal px-6 py-3 text-sm font-semibold text-paper transition-colors hover:bg-gold hover:text-night focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 md:text-base";
+  "group inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-teal px-6 py-3 text-sm font-semibold text-paper transition-colors hover:bg-gold hover:text-night focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 md:text-base";
 
 function RouteRecoveryNav({ className }: { className?: string }) {
   return (
@@ -25,10 +25,7 @@ function RouteRecoveryNav({ className }: { className?: string }) {
       aria-label="Helpful links"
       data-route-recovery-nav
     >
-      <p className="font-subheading text-sm font-semibold tracking-normal text-gold-deep dark:text-gold-light">
-        Helpful destinations
-      </p>
-      <p className="mt-2 text-sm font-medium text-night dark:text-paper">
+      <p className="text-sm font-medium text-fg">
         Try one of these instead
       </p>
       <ul className="mt-5 grid gap-2 sm:grid-cols-2">
@@ -36,7 +33,7 @@ function RouteRecoveryNav({ className }: { className?: string }) {
           <li key={href}>
             <Link
               href={href}
-              className="group inline-flex min-h-11 w-full items-center justify-between gap-3 border border-night/10 bg-white/70 px-4 py-3 text-sm font-medium text-teal transition-colors hover:border-teal/40 hover:text-teal-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 dark:border-paper/15 dark:bg-night/50 dark:text-teal-light dark:hover:border-teal-light/40 dark:hover:text-gold-light"
+              className="group inline-flex min-h-11 w-full items-center justify-between gap-3 border border-night/10 bg-white/70 px-4 py-3 text-sm font-medium text-teal transition-colors hover:border-teal/40 hover:text-teal-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 dark:border-paper/15 dark:bg-night/50 dark:text-teal-light dark:hover:border-teal-light/40 dark:hover:text-gold-light"
             >
               <span>{label}</span>
               <EditorialArrow className="opacity-70 transition-transform group-hover:translate-x-0.5" />

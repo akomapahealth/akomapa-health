@@ -49,7 +49,7 @@ export default function GetInvolvedFAQ() {
                   onClick={() =>
                     setOpenId((current) => (current === faq.id ? null : faq.id))
                   }
-                  className="flex min-h-14 w-full items-center justify-between gap-4 px-5 py-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold sm:px-6 sm:py-5"
+                  className="flex min-h-14 w-full items-center justify-between gap-4 px-5 py-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus sm:px-6 sm:py-5"
                   aria-expanded={isOpen}
                   aria-controls={panelId}
                 >

@@ -247,7 +247,7 @@ export default function Content() {
             >
               <span
                 aria-hidden="true"
-                className="font-heading text-3xl font-medium tracking-[-0.06em] text-teal/55 dark:text-teal-light/65"
+                className="font-heading text-3xl font-medium tracking-[-0.06em] text-teal dark:text-teal-soft"
               >
                 {String(index + 1).padStart(2, "0")}
               </span>
@@ -290,7 +290,7 @@ export default function Content() {
                 <li className="flex h-full flex-col border-b border-paper/25 px-1 py-7 md:px-6 lg:border-r lg:[&:nth-child(3n)]:border-r-0">
                   <span
                     aria-hidden="true"
-                    className="font-heading text-3xl font-medium tracking-[-0.06em] text-paper/45"
+                    className="font-heading text-3xl font-medium tracking-[-0.06em] text-teal-soft"
                   >
                     {String(index + 1).padStart(2, "0")}
                   </span>
@@ -370,7 +370,7 @@ export default function Content() {
                   href={clinic.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group mt-6 inline-flex min-h-11 w-fit items-center gap-2 text-sm font-semibold text-teal transition-colors hover:text-teal-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 dark:text-teal-light dark:hover:text-gold-light"
+                  className="group mt-6 inline-flex min-h-11 w-fit items-center gap-2 text-sm font-semibold text-teal transition-colors hover:text-teal-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 dark:text-teal-light dark:hover:text-gold-light"
                 >
                   Visit Page
                   <EditorialArrow className="transition-transform group-hover:translate-x-0.5" />

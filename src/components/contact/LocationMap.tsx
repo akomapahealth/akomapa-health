@@ -64,7 +64,7 @@ export default function LocationMap() {
                   href={CONTACT.map.openUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-teal transition-colors hover:text-teal-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 dark:text-teal-light dark:hover:text-gold-light"
+                  className="group inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-teal transition-colors hover:text-teal-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 dark:text-teal-light dark:hover:text-gold-light"
                 >
                   Open in Google Maps{" "}
                   <span className="sr-only">(opens in a new tab)</span>

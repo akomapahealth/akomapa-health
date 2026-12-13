@@ -59,7 +59,7 @@ export function NewsDetailContent({ item, relatedItems }: Props) {
         >
           {item.title}
         </EditorialHeading>
-        <p className="mt-4 text-sm font-medium text-gold-light">
+        <p className="mt-4 text-sm font-medium text-teal-soft">
           {item.category}
         </p>
 
@@ -120,7 +120,7 @@ export function NewsDetailContent({ item, relatedItems }: Props) {
                     <button
                       type="button"
                       onClick={() => setVideoPlaying(true)}
-                      className="absolute inset-0 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+                      className="absolute inset-0 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
                       aria-label="Play video"
                     >
                       <span className="inline-flex h-16 w-16 items-center justify-center rounded-full border border-paper/40 bg-teal-deep/90 text-paper sm:h-20 sm:w-20">

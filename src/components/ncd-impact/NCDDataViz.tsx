@@ -107,7 +107,7 @@ function ComparisonRow({
               className="h-full bg-gold"
               style={{
                 backgroundImage:
-                  "repeating-linear-gradient(135deg, transparent, transparent 3px, rgba(28,31,30,0.18) 3px, rgba(28,31,30,0.18) 5px)",
+                  "repeating-linear-gradient(135deg, transparent, transparent 3px, rgba(6,29,35,0.18) 3px, rgba(6,29,35,0.18) 5px)",
               }}
               initial={false}
               animate={{ width: showFinal ? globalWidth : "0%" }}
@@ -141,7 +141,7 @@ export default function NCDDataViz() {
           <EditorialHeading id="ncd-data-heading">
             {ncdDataVizContent.heading}
           </EditorialHeading>
-          <p className="mt-2 font-subheading text-sm font-semibold tracking-normal text-teal-deep/70 dark:text-teal-light/80">
+          <p className="mt-2 font-subheading text-sm font-semibold tracking-normal text-fg-muted">
             External evidence
           </p>
           <EditorialLead className="mt-5">
@@ -197,7 +197,7 @@ export default function NCDDataViz() {
               href={ncdDataVizContent.source.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center font-semibold text-teal underline underline-offset-2 transition-colors hover:text-teal-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 dark:text-teal-light"
+              className="inline-flex min-h-11 items-center font-semibold text-teal underline underline-offset-2 transition-colors hover:text-teal-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 dark:text-teal-light"
             >
               {ncdDataVizContent.source.label}
             </a>

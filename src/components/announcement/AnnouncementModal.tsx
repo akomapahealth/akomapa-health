@@ -22,7 +22,7 @@ const STORAGE_KEY = ANNOUNCEMENTS_DISMISSED_STORAGE_KEY;
 const AUTO_ADVANCE_MS = 6000;
 
 const mediaControlClassName =
-  "inline-flex h-11 w-11 items-center justify-center rounded-md bg-paper text-night shadow-sm transition-colors hover:bg-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 dark:bg-night dark:text-paper dark:hover:bg-teal-deep dark:focus-visible:ring-gold-light";
+  "inline-flex h-11 w-11 items-center justify-center rounded-md bg-paper text-night shadow-sm transition-colors hover:bg-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 dark:bg-night dark:text-paper dark:hover:bg-teal-deep dark:focus-visible:ring-gold-light";
 
 const slideCtaClassName =
   "min-w-0 flex-1 justify-center px-3 py-2.5 text-center leading-tight sm:flex-none sm:px-6 sm:py-3";
@@ -525,7 +525,7 @@ export default function AnnouncementModal({
                 <button
                   type="button"
                   onClick={close}
-                  className="inline-flex min-h-11 items-center rounded-md px-3 text-sm text-ink/55 transition-colors hover:text-night focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 dark:text-paper/45 dark:hover:text-paper"
+                  className="inline-flex min-h-11 items-center rounded-md px-3 text-sm text-ink/55 transition-colors hover:text-night focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 dark:text-paper/45 dark:hover:text-paper"
                 >
                   Dismiss
                 </button>
@@ -549,7 +549,7 @@ export default function AnnouncementModal({
                         aria-selected={index === currentIndex}
                         aria-label={`Go to announcement ${index + 1}: ${slide.title}`}
                         className={cn(
-                          "h-1.5 rounded-sm transition-[width,background-color] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
+                          "h-1.5 rounded-sm transition-[width,background-color] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2",
                           index === currentIndex
                             ? "w-6 bg-teal dark:bg-teal-light"
                             : "w-2 bg-night/15 hover:bg-night/30 dark:bg-paper/15 dark:hover:bg-paper/30",

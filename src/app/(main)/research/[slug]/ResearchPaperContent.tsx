@@ -45,7 +45,7 @@ export default function ResearchPaperContent({
         >
           {paper.title}
         </EditorialHeading>
-        <p className="mt-4 text-sm font-medium text-gold-light">
+        <p className="mt-4 text-sm font-medium text-teal-soft">
           {paper.journal ?? "Research Paper"}
         </p>
         <PublicationMeta

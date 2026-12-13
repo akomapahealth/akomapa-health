@@ -82,7 +82,7 @@ export default function ResourceFilter({
           <button
             type="button"
             onClick={resetFilters}
-            className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-teal-deep transition-colors hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 dark:text-teal-light"
+            className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-teal-deep transition-colors hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 dark:text-teal-light"
           >
             <FilterX size={16} aria-hidden="true" />
             Reset
@@ -108,7 +108,7 @@ export default function ResourceFilter({
           />
           <button
             type="submit"
-            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-md bg-teal px-5 py-3 text-sm font-semibold text-paper transition-colors hover:bg-gold hover:text-night focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-md bg-teal px-5 py-3 text-sm font-semibold text-paper transition-colors hover:bg-gold hover:text-night focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
           >
             <Search size={16} aria-hidden="true" />
             Search

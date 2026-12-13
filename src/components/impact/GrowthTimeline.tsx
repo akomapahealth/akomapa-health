@@ -32,7 +32,7 @@ export default function GrowthTimeline() {
         data-growth-timeline
         className="mt-14 space-y-0 border-t border-night/15 dark:border-paper/20"
       >
-        {timeline.map((event, index) => (
+        {timeline.map((event) => (
           <li
             key={event.id}
             data-timeline-event={event.id}
@@ -44,12 +44,6 @@ export default function GrowthTimeline() {
                   <p className="font-heading text-sm font-medium tracking-normal text-teal dark:text-teal-light">
                     {event.year}
                   </p>
-                  <span
-                    aria-hidden="true"
-                    className="mt-2 block font-subheading text-xs font-bold tracking-[0.2em] text-teal/45 dark:text-teal-light/50"
-                  >
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
                 </div>
                 <div>
                   <h3 className="font-heading text-lg font-medium text-night dark:text-paper md:text-xl">

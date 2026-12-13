@@ -93,7 +93,7 @@ function PartnerCard({
           target="_blank"
           rel="noopener noreferrer"
           className={cn(
-            "mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
+            "mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2",
             onTeal
               ? "text-gold-light hover:text-paper focus-visible:ring-offset-teal-deep"
               : "text-teal hover:text-teal-deep dark:text-teal-light dark:hover:text-gold-light",
@@ -177,7 +177,7 @@ function SinglePartnerLayout({
                 target="_blank"
                 rel="noopener noreferrer"
                 className={cn(
-                  "mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
+                  "mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2",
                   onTeal
                     ? "text-gold-light hover:text-paper focus-visible:ring-offset-teal-deep"
                     : "text-teal hover:text-teal-deep dark:text-teal-light dark:hover:text-gold-light",

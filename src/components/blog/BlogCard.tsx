@@ -109,13 +109,13 @@ export function BlogCard({ post }: BlogCardProps) {
               <p className="truncate text-sm font-semibold text-night dark:text-paper">
                 {post.author}
               </p>
-              <p className="truncate text-xs text-ink/60 dark:text-mist/50">
+              <p className="truncate text-xs text-fg-muted">
                 {post.authorRole}
               </p>
             </div>
             <time
               dateTime={post.date}
-              className="shrink-0 text-xs text-ink/60 dark:text-mist/50"
+              className="shrink-0 text-xs text-fg-muted"
             >
               {formatDate(post.date)}
             </time>

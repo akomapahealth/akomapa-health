@@ -13,7 +13,7 @@ export function IntakeFallbackLink({
   onClick: () => void;
 }) {
   const className =
-    "inline-flex min-h-11 items-center justify-center rounded-md border border-teal-deep/30 px-4 py-2 text-sm font-semibold text-teal-deep underline decoration-gold decoration-2 underline-offset-4 transition-colors hover:bg-teal-deep hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 dark:border-teal-light/35 dark:text-teal-light dark:hover:bg-teal-light dark:hover:text-night-deep motion-reduce:transition-none";
+    "inline-flex min-h-11 items-center justify-center rounded-md border border-teal-deep/30 px-4 py-2 text-sm font-semibold text-teal-deep underline decoration-gold decoration-2 underline-offset-4 transition-colors hover:bg-teal-deep hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 dark:border-teal-light/35 dark:text-teal-light dark:hover:bg-teal-light dark:hover:text-night-deep motion-reduce:transition-none";
   const external = href.startsWith("https://");
 
   if (external) {

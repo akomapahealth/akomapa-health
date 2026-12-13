@@ -26,7 +26,7 @@ export function ThemeToggle() {
           <span className="sr-only">Toggle theme</span>
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-48 rounded-2xl border border-hairline bg-surface p-1.5 shadow-[0_18px_40px_-12px_rgba(15,76,92,0.22)] dark:bg-night-raised">
+      <DropdownMenuContent align="end" className="w-48 rounded-2xl border border-hairline bg-surface p-1.5 shadow-[0_18px_40px_-12px_rgba(6,29,35,0.22)] dark:bg-night-raised">
         <DropdownMenuItem 
           onClick={() => setTheme("light")}
           className={`px-4 py-2 text-sm font-body ${

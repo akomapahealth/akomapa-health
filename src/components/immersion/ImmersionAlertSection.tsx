@@ -28,10 +28,10 @@ export default function ImmersionAlertSection() {
                 <ImmersionGoogleFormButton
                   form="application"
                   variant="solid"
-                  className="min-h-12 w-full justify-center !text-night sm:w-auto sm:min-w-48"
+                  className="min-h-12 w-full justify-center sm:w-auto sm:min-w-48"
                 />
               </div>
-              <p className="mt-4 text-sm leading-6 text-ink/65 dark:text-mist/65">
+              <p className="mt-4 text-sm leading-6 text-fg-muted">
                 {IMMERSION_INTEREST_COPY.section.reassurance}
               </p>
             </div>

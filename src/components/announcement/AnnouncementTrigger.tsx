@@ -74,7 +74,7 @@ export default function AnnouncementTrigger() {
               <button
                 type="button"
                 onClick={openAnnouncements}
-                className="flex w-full items-start gap-3 rounded-md text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+                className="flex w-full items-start gap-3 rounded-md text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
               >
                 <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-teal/30 bg-white text-teal dark:border-teal-light/40 dark:bg-night-deep dark:text-teal-light">
                   <Sparkles className="h-4 w-4" aria-hidden="true" />
@@ -94,7 +94,7 @@ export default function AnnouncementTrigger() {
               <button
                 type="button"
                 onClick={dismissTipForSession}
-                className="absolute right-1.5 top-1.5 inline-flex h-8 w-8 items-center justify-center rounded-md text-ink/50 transition-colors hover:bg-gold/25 hover:text-night focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold dark:text-mist/60 dark:hover:bg-teal-deep dark:hover:text-paper"
+                className="absolute right-1.5 top-1.5 inline-flex h-8 w-8 items-center justify-center rounded-md text-ink/50 transition-colors hover:bg-gold/25 hover:text-night focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus dark:text-mist/60 dark:hover:bg-teal-deep dark:hover:text-paper"
                 aria-label="Dismiss update tip"
               >
                 <X className="h-3.5 w-3.5" aria-hidden="true" />
@@ -113,7 +113,7 @@ export default function AnnouncementTrigger() {
           "relative flex h-14 w-14 items-center justify-center rounded-full",
           "bg-teal text-paper shadow-sm",
           "transition-colors duration-200 hover:bg-gold hover:text-night",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
+          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2",
         )}
       >
         <Bell className="h-6 w-6 shrink-0" aria-hidden="true" />

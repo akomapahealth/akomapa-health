@@ -60,7 +60,7 @@ export default function HubDetailHero({ hub }: HubDetailHeroProps) {
               >
                 {hub.name}
               </EditorialHeading>
-              <p className="mt-4 text-sm font-medium text-gold-light">
+              <p className="mt-4 text-sm font-medium text-teal-soft">
                 {statusLabel}
               </p>
               <p className="mt-4 text-base font-medium text-paper/85 sm:text-lg">
@@ -105,7 +105,7 @@ export default function HubDetailHero({ hub }: HubDetailHeroProps) {
           >
             {hub.name}
           </EditorialHeading>
-          <p className="mt-4 text-sm font-medium text-gold-light">
+          <p className="mt-4 text-sm font-medium text-teal-soft">
             {statusLabel}
           </p>
           <p className="mt-4 text-base font-medium text-paper/85 sm:text-lg">

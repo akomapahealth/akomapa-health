@@ -111,7 +111,7 @@ export default function StoriesSection({
                     className={`inline-flex min-h-11 items-center rounded-md border px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${
                       isTeal
                         ? "border-paper text-paper hover:bg-paper hover:text-teal-deep focus-visible:ring-gold-light"
-                        : "border-teal-deep text-teal-deep hover:bg-teal-deep hover:text-paper focus-visible:ring-gold dark:border-teal-light dark:text-teal-light dark:hover:bg-teal-light dark:hover:text-night"
+                        : "border-teal-deep text-teal-deep hover:bg-teal-deep hover:text-paper focus-visible:ring-focus dark:border-teal-light dark:text-teal-light dark:hover:bg-teal-light dark:hover:text-night"
                     }`}
                   >
                     Read more

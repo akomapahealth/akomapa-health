@@ -70,7 +70,7 @@ function MobileNavigationNodes({
             className={`flex min-h-11 items-center rounded-md px-3 py-2 font-body text-sm leading-snug transition-colors ${
               isNavigationPathActive(pathname, item.href)
                 ? "bg-teal/10 font-medium text-teal-strong dark:bg-teal-light/12 dark:text-teal-light"
-                : "text-[#252828] hover:bg-gold/10 hover:text-gold-ink dark:text-paper dark:hover:bg-gold/12 dark:hover:text-gold-light"
+                : "text-ink hover:bg-gold/10 hover:text-gold-ink dark:text-paper dark:hover:bg-gold/12 dark:hover:text-gold-light"
             }`}
           >
             {item.name}
@@ -118,7 +118,7 @@ function MobileNavContent({ isOpen, onClose, navigation }: MobileNavProps) {
             leaveTo="translate-x-full opacity-0"
           >
             <DialogPanel 
-              className="relative ml-auto flex h-full w-full max-w-[22rem] flex-col overflow-hidden border-l border-hairline bg-canvas shadow-[-16px_0_40px_rgba(15,76,92,0.14)]"
+              className="relative ml-auto flex h-full w-full max-w-[22rem] flex-col overflow-hidden border-l border-hairline bg-canvas shadow-[-16px_0_40px_rgba(6,29,35,0.14)]"
             >
               <div className="flex shrink-0 items-center justify-between border-b border-hairline bg-canvas px-5 py-4">
                 <Link href="/" onClick={onClose} className="flex items-center">
@@ -149,7 +149,7 @@ function MobileNavContent({ isOpen, onClose, navigation }: MobileNavProps) {
                         className={`flex min-h-11 items-center rounded-md px-3 py-2.5 font-subheading text-[15px] font-medium leading-none ${
                           isNavigationItemActive(pathname, item)
                             ? "bg-teal/10 text-teal-strong dark:bg-teal-light/12 dark:text-teal-light"
-                            : "text-[#252828] hover:bg-gold/10 hover:text-gold-ink dark:text-paper dark:hover:bg-gold/12 dark:hover:text-gold-light"
+                            : "text-ink hover:bg-gold/10 hover:text-gold-ink dark:text-paper dark:hover:bg-gold/12 dark:hover:text-gold-light"
                         }`}
                       >
                         {item.name}

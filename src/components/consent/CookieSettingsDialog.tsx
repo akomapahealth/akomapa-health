@@ -70,7 +70,7 @@ export default function CookieSettingsDialog({
             </div>
             <Dialog.Close
               aria-label="Close cookie settings"
-              className="-mr-2 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-ink transition-colors hover:bg-teal-deep/10 hover:text-teal-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold dark:text-mist dark:hover:bg-paper/10 dark:hover:text-gold-light dark:focus-visible:ring-gold-light"
+              className="-mr-2 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-ink transition-colors hover:bg-teal-deep/10 hover:text-teal-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus dark:text-mist dark:hover:bg-paper/10 dark:hover:text-gold-light dark:focus-visible:ring-gold-light"
             >
               <X aria-hidden="true" className="h-5 w-5" />
             </Dialog.Close>
@@ -110,7 +110,7 @@ export default function CookieSettingsDialog({
                   checked={analyticsDraft}
                   onCheckedChange={(checked) => setAnalyticsDraft(checked === true)}
                   aria-describedby={analyticsDescriptionId}
-                  className="mt-0.5 size-5 border-teal-deep/60 data-[state=checked]:border-teal-deep data-[state=checked]:bg-teal-deep data-[state=checked]:text-paper focus-visible:ring-gold/60 dark:border-teal-light/70 dark:data-[state=checked]:border-teal-light dark:data-[state=checked]:bg-teal-light dark:data-[state=checked]:text-night-deep"
+                  className="mt-0.5 size-5 border-teal-deep/60 data-[state=checked]:border-teal-deep data-[state=checked]:bg-teal-deep data-[state=checked]:text-paper focus-visible:ring-focus/60 dark:border-teal-light/70 dark:data-[state=checked]:border-teal-light dark:data-[state=checked]:bg-teal-light dark:data-[state=checked]:text-night-deep"
                 />
                 <div className="space-y-1">
                   <label

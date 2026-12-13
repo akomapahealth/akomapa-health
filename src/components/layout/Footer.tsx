@@ -18,7 +18,9 @@ export default function Footer() {
   return (
     <footer
       data-site-footer
-      className="relative overflow-hidden border-t border-teal/20 bg-paper text-night dark:border-teal-light/20 dark:bg-night-deep dark:text-paper"
+      // Always the night ground: the page closes on teal-midnight in both
+      // themes. The class scopes the dark tokens and dark: variants here.
+      className="dark relative overflow-hidden border-t border-paper/10 bg-teal-midnight text-paper"
     >
 
       <div className="site-container mx-auto px-4 pt-14 pb-[max(3.5rem,calc(5rem+env(safe-area-inset-bottom)))] md:pt-16 md:pb-[max(4rem,calc(5.5rem+env(safe-area-inset-bottom)))] lg:pt-20">

@@ -73,15 +73,15 @@ export default function HubPortrait({
       data-hub-portrait-fallback
       className={cn(
         "relative flex aspect-[4/5] items-center justify-center overflow-hidden rounded-md",
-        "bg-[color-mix(in_srgb,var(--hub-people-accent,#0097b2)_14%,#E6E7E7)]",
-        "dark:bg-[color-mix(in_srgb,var(--hub-people-accent,#0097b2)_22%,#2F3332)]",
+        "bg-[color-mix(in_srgb,var(--hub-people-accent,#0097b2)_14%,#E4F1F2)]",
+        "dark:bg-[color-mix(in_srgb,var(--hub-people-accent,#0097b2)_22%,#0B252C)]",
         "ring-1 ring-inset ring-[color-mix(in_srgb,var(--hub-people-accent,#0097b2)_35%,transparent)]",
         className,
       )}
     >
       <span
         aria-hidden="true"
-        className="font-heading text-3xl font-medium tracking-wide text-[color-mix(in_srgb,var(--hub-people-accent,#0097b2)_72%,#1C1F1E)] dark:text-[color-mix(in_srgb,var(--hub-people-accent,#F5C94D)_55%,#FCFAEF)] sm:text-4xl"
+        className="font-heading text-3xl font-medium tracking-wide text-[color-mix(in_srgb,var(--hub-people-accent,#0097b2)_72%,#061D23)] dark:text-[color-mix(in_srgb,var(--hub-people-accent,#F5C94D)_55%,#FCFAEF)] sm:text-4xl"
       >
         {label}
       </span>

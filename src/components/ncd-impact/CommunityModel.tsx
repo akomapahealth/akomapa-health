@@ -41,7 +41,7 @@ export default function CommunityModel() {
               <div className="grid gap-4 sm:grid-cols-[5rem_1fr] sm:gap-8">
                 <span
                   aria-hidden="true"
-                  className="font-heading text-3xl font-medium tracking-tight text-teal/55 dark:text-teal-light/65"
+                  className="font-heading text-3xl font-medium tracking-tight text-teal dark:text-teal-soft"
                 >
                   {String(index + 1).padStart(2, "0")}
                 </span>

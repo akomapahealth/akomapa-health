@@ -26,7 +26,7 @@ export function PublicationFilterChip({
       onClick={onClick}
       className={cn(
         "inline-flex min-h-11 items-center justify-center border px-4 py-2 text-sm font-semibold transition-colors",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2",
         selected
           ? "border-teal-deep bg-teal-deep font-bold text-paper dark:border-teal-light dark:bg-teal-light dark:text-night-deep"
           : "border-night/20 bg-transparent font-medium text-night hover:border-teal hover:text-teal dark:border-paper/25 dark:text-paper dark:hover:border-teal-light dark:hover:text-teal-light",

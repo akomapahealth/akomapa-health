@@ -43,7 +43,7 @@ function ModuleAccordion({ modules }: { modules: AcademyModule[] }) {
               id={buttonId}
               type="button"
               onClick={() => setOpenId(isOpen ? null : module.id)}
-              className="flex min-h-11 w-full items-start justify-between gap-4 py-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-teal-deep sm:items-center sm:py-6"
+              className="flex min-h-11 w-full items-start justify-between gap-4 py-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-teal-deep sm:items-center sm:py-6"
               aria-expanded={isOpen}
               aria-controls={panelId}
             >
@@ -110,14 +110,14 @@ function ModuleAccordion({ modules }: { modules: AcademyModule[] }) {
                     <dl className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-paper/80">
                       {module.duration ? (
                         <div>
-                          <dt className="font-subheading text-sm font-semibold tracking-normal text-paper/60">
+                          <dt className="font-subheading text-sm font-semibold tracking-normal text-teal-soft">
                             Duration
                           </dt>
                           <dd className="mt-1">{module.duration}</dd>
                         </div>
                       ) : null}
                       <div>
-                        <dt className="font-subheading text-sm font-semibold tracking-normal text-paper/60">
+                        <dt className="font-subheading text-sm font-semibold tracking-normal text-teal-soft">
                           Faculty
                         </dt>
                         <dd className="mt-1">

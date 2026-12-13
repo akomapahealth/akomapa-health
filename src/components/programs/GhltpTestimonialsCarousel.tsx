@@ -121,7 +121,7 @@ export default function GhltpTestimonialsCarousel() {
               role="tab"
               aria-selected={index === currentIndex}
               onClick={() => setCurrentIndex(index)}
-              className={`inline-flex h-11 min-w-11 items-center justify-center rounded-md px-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-teal-deep ${
+              className={`inline-flex h-11 min-w-11 items-center justify-center rounded-md px-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-teal-deep ${
                 index === currentIndex ? "text-gold-light" : "text-paper/40"
               }`}
               aria-label={`Show testimonial ${index + 1} from ${item.name}`}
@@ -141,7 +141,7 @@ export default function GhltpTestimonialsCarousel() {
             <button
               type="button"
               onClick={handlePrevious}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-paper/40 text-paper transition-colors hover:border-gold hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-teal-deep"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-paper/40 text-paper transition-colors hover:border-gold hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-teal-deep"
               aria-label="Previous testimonial"
             >
               <ChevronLeft className="h-5 w-5" aria-hidden="true" />
@@ -149,7 +149,7 @@ export default function GhltpTestimonialsCarousel() {
             <button
               type="button"
               onClick={handleNext}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-paper/40 text-paper transition-colors hover:border-gold hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-teal-deep"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-paper/40 text-paper transition-colors hover:border-gold hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-teal-deep"
               aria-label="Next testimonial"
             >
               <ChevronRight className="h-5 w-5" aria-hidden="true" />

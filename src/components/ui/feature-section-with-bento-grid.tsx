@@ -53,7 +53,7 @@ const toneStyles: Record<
     iconWrap: "bg-teal-light/10 text-teal-light border-teal-light/20",
     highlight: "from-teal-light/14 via-teal-light/8 to-transparent",
     itemGlow: "before:bg-teal-light/12",
-    border: "#66C4DC",
+    border: "#8DC1CF",
     hoverBorder: "rgba(102, 196, 220, 0.32)",
     eyebrow: "text-teal-light"
   },
@@ -105,7 +105,7 @@ function FeatureSectionWithBentoGrid({
     return (
       <article
         className={cn(
-          "homepage-hover-panel relative h-full overflow-hidden rounded-xl border border-paper/10 bg-teal-deep/55 p-4 shadow-[0_24px_70px_rgba(15,76,92,0.18)] backdrop-blur-sm sm:p-5 md:p-6",
+          "homepage-hover-panel relative h-full overflow-hidden rounded-xl border border-paper/10 bg-teal-deep/55 p-4 shadow-[0_24px_70px_rgba(6,29,35,0.18)] backdrop-blur-sm sm:p-5 md:p-6",
           className
         )}
         style={hoverBorderStyle("rgba(252, 250, 239, 0.18)")}
@@ -227,7 +227,7 @@ function FeatureSectionWithBentoGrid({
   return (
     <article
       className={cn(
-        "relative overflow-hidden rounded-xl border border-paper/10 bg-teal-deep/50 shadow-[0_24px_70px_rgba(15,76,92,0.18)] backdrop-blur-sm",
+        "relative overflow-hidden rounded-xl border border-paper/10 bg-teal-deep/50 shadow-[0_24px_70px_rgba(6,29,35,0.18)] backdrop-blur-sm",
         compact ? "p-5 md:p-6" : "p-6 md:p-8",
         className
       )}
@@ -362,7 +362,7 @@ function BentoMetricsGroup({
   return (
     <article
       className={cn(
-        "relative overflow-hidden rounded-xl border border-mist bg-white/80 p-5 shadow-[0_24px_60px_rgba(28,31,30,0.08)] backdrop-blur-sm md:p-8 lg:p-10 dark:border-ink dark:bg-night/80",
+        "relative overflow-hidden rounded-xl border border-mist bg-white/80 p-5 shadow-[0_24px_60px_rgba(6,29,35,0.08)] backdrop-blur-sm md:p-8 lg:p-10 dark:border-ink dark:bg-night/80",
         className
       )}
     >

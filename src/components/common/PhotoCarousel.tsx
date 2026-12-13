@@ -60,7 +60,7 @@ export default function PhotoCarousel({
       <div className={`bg-white dark:bg-ink rounded-2xl p-6 shadow-lg text-center ${className}`}>
         <h3 className="text-xl font-bold text-night dark:text-paper mb-2">{title}</h3>
         <p className="text-ink dark:text-mist mb-4">{description}</p>
-        <p className="text-sm text-ink/60 dark:text-mist/60">No photos available</p>
+        <p className="text-sm text-fg-muted">No photos available</p>
       </div>
     );
   }
@@ -142,7 +142,7 @@ export default function PhotoCarousel({
 
       {/* Photo Counter */}
       <div className="mt-4 text-center">
-        <span className="text-sm text-ink/60 dark:text-mist/60">
+        <span className="text-sm text-fg-muted">
           {currentIndex + 1} of {photos.length}
         </span>
       </div>

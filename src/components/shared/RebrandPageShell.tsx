@@ -100,7 +100,7 @@ export default function RebrandPageShell({
             <p className="mt-6 max-w-3xl font-body text-lg leading-8 text-ink/80 dark:text-paper/75 sm:text-xl">
               {description}
             </p>
-            <p className="mt-4 max-w-3xl font-body text-sm leading-6 text-ink/65 dark:text-paper/60">
+            <p className="mt-4 max-w-3xl font-body text-sm leading-6 text-fg-muted">
               {BRAND.taglineSecondary}
             </p>
             <div className="mt-8">
@@ -153,7 +153,7 @@ export default function RebrandPageShell({
           ))}
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-6 rounded-xl bg-teal p-6 text-floralwhite shadow-[0_18px_45px_rgba(0,151,178,0.22)] sm:p-8 md:flex-row md:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-6 rounded-xl bg-teal p-6 text-floralwhite shadow-[0_18px_45px_rgba(6,29,35,0.14)] sm:p-8 md:flex-row md:items-center">
           <div>
             <h2 className="font-heading text-2xl font-medium">
               Help shape what comes next

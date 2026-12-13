@@ -51,7 +51,7 @@ export default function GetInvolvedCTA() {
           Or email us directly at{" "}
           <a
             href={CONTACT.email.href}
-            className="inline-flex min-h-11 items-center font-semibold text-gold-light underline-offset-4 transition-colors hover:text-paper hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-teal-deep"
+            className="inline-flex min-h-11 items-center font-semibold text-gold-light underline-offset-4 transition-colors hover:text-paper hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-teal-deep"
           >
             {CONTACT.email.display}
           </a>

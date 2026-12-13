@@ -51,7 +51,7 @@ export default function ProgramDetailHero({
       <FadeIn>
         <Link
           href={backHref}
-          className="mb-8 inline-flex min-h-11 w-fit items-center gap-2 text-sm font-semibold text-paper/85 transition-colors hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-teal-deep"
+          className="mb-8 inline-flex min-h-11 w-fit items-center gap-2 text-sm font-semibold text-paper/85 transition-colors hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-teal-deep"
         >
           <EditorialChevron className="h-4 w-4" />
           {backLabel}

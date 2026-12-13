@@ -25,10 +25,10 @@ export function AnnouncementCard({ item, source = "feed" }: AnnouncementCardProp
         "group relative flex flex-col overflow-hidden rounded-2xl",
         "bg-white dark:bg-ink",
         "border border-black/[0.04] dark:border-white/[0.06]",
-        "shadow-[0_1px_3px_rgba(0,0,0,0.04)]",
+        "shadow-[0_1px_3px_rgba(6,29,35,0.04)]",
         "transition-all duration-300 ease-out",
-        "hover:-translate-y-1.5 hover:shadow-[0_12px_32px_rgba(0,0,0,0.08)]",
-        "dark:hover:shadow-[0_12px_32px_rgba(0,0,0,0.3)]",
+        "hover:-translate-y-1.5 hover:shadow-[0_12px_32px_rgba(6,29,35,0.08)]",
+        "dark:hover:shadow-[0_12px_32px_rgba(6,29,35,0.3)]",
         "h-full"
       )}
     >

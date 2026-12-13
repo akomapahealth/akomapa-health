@@ -202,7 +202,7 @@ export default function Content() {
             >
               <span
                 aria-hidden="true"
-                className="font-heading text-3xl font-medium tracking-[-0.06em] text-teal/55 dark:text-teal-light/65"
+                className="font-heading text-3xl font-medium tracking-[-0.06em] text-teal dark:text-teal-soft"
               >
                 {String(index + 1).padStart(2, "0")}
               </span>
@@ -296,7 +296,7 @@ export default function Content() {
             >
               <span
                 aria-hidden="true"
-                className="font-heading text-3xl font-medium tracking-[-0.06em] text-paper/45"
+                className="font-heading text-3xl font-medium tracking-[-0.06em] text-teal-soft"
               >
                 {String(index + 1).padStart(2, "0")}
               </span>
@@ -330,7 +330,7 @@ export default function Content() {
         </FadeIn>
 
         <div
-          className="mt-10 w-full overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+          className="mt-10 w-full overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
           tabIndex={0}
           role="region"
           aria-label="Partner logos"

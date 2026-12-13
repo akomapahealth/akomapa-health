@@ -84,7 +84,7 @@ export function BlogFeaturedPost({ post }: BlogFeaturedPostProps) {
             </span>
             <time
               dateTime={post.date}
-              className="text-xs text-ink/60 dark:text-mist/50"
+              className="text-xs text-fg-muted"
             >
               {formatDate(post.date)}
             </time>
@@ -94,7 +94,7 @@ export function BlogFeaturedPost({ post }: BlogFeaturedPostProps) {
             >
               •
             </span>
-            <span className="text-xs text-ink/60 dark:text-mist/50">
+            <span className="text-xs text-fg-muted">
               {readingTime(post.content)}
             </span>
           </div>
@@ -113,7 +113,7 @@ export function BlogFeaturedPost({ post }: BlogFeaturedPostProps) {
               <p className="truncate text-sm font-semibold text-night dark:text-paper">
                 {post.author}
               </p>
-              <p className="truncate text-xs text-ink/60 dark:text-mist/50">
+              <p className="truncate text-xs text-fg-muted">
                 {post.authorRole}
                 {post.authorInstitution ? ` · ${post.authorInstitution}` : ""}
               </p>

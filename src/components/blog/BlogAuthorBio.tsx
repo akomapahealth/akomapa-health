@@ -41,7 +41,7 @@ export function BlogAuthorBio({ post, hasMorePosts }: BlogAuthorBioProps) {
           {hasMorePosts ? (
             <Link
               href={`/blog?author=${encodeURIComponent(post.author)}`}
-              className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-teal transition-colors hover:text-teal-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 dark:text-teal-light dark:hover:text-gold"
+              className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-teal transition-colors hover:text-teal-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 dark:text-teal-light dark:hover:text-gold"
             >
               More from {post.author.split(" ")[0]}
               <EditorialArrow />

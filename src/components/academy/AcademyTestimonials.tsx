@@ -126,7 +126,7 @@ export default function AcademyTestimonials() {
                 role="tab"
                 aria-selected={index === currentIndex}
                 onClick={() => setCurrentIndex(index)}
-                className={`inline-flex h-11 min-w-11 items-center justify-center rounded-md px-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 ${
+                className={`inline-flex h-11 min-w-11 items-center justify-center rounded-md px-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 ${
                   index === currentIndex
                     ? "text-teal dark:text-teal-light"
                     : "text-teal/40 dark:text-teal-light/40"
@@ -149,7 +149,7 @@ export default function AcademyTestimonials() {
             <button
               type="button"
               onClick={handlePrevious}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-night/15 text-teal transition-colors hover:border-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 dark:border-paper/25 dark:text-teal-light"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-night/15 text-teal transition-colors hover:border-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 dark:border-paper/25 dark:text-teal-light"
               aria-label="Previous testimonial"
             >
               <ChevronLeft className="h-5 w-5" aria-hidden="true" />
@@ -157,7 +157,7 @@ export default function AcademyTestimonials() {
             <button
               type="button"
               onClick={handleNext}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-night/15 text-teal transition-colors hover:border-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 dark:border-paper/25 dark:text-teal-light"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-night/15 text-teal transition-colors hover:border-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 dark:border-paper/25 dark:text-teal-light"
               aria-label="Next testimonial"
             >
               <ChevronRight className="h-5 w-5" aria-hidden="true" />

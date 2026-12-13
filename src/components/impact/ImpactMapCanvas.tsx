@@ -57,7 +57,7 @@ function createMarkerIcon(type: MapLocation["type"]) {
 
   return divIcon({
     className: "impact-map-marker",
-    html: `<span style="display:block;width:14px;height:14px;${shape}background:${fill};border:2px solid ${border};box-shadow:0 1px 3px rgba(15,76,92,0.25);"></span>`,
+    html: `<span style="display:block;width:14px;height:14px;${shape}background:${fill};border:2px solid ${border};box-shadow:0 1px 3px rgba(6,29,35,0.25);"></span>`,
     iconSize: [18, 18],
     iconAnchor: [9, 9],
     popupAnchor: [0, -10],

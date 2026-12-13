@@ -61,11 +61,13 @@ export function EditorialPlay({ className }: { className?: string }) {
   );
 }
 
-export type EditorialBandTone = "cream" | "white" | "teal" | "onyx";
+export type EditorialBandTone = "cream" | "white" | "aqua" | "teal" | "onyx";
 
 const bandToneClasses: Record<EditorialBandTone, string> = {
   cream: "bg-canvas text-fg",
   white: "bg-surface-alt text-fg",
+  /** Aqua mist: the one teal-tinted light ground. Use sparingly (evidence, partners). */
+  aqua: "bg-surface-tint text-fg",
   teal: "bg-teal-deep text-paper",
   onyx: "bg-night-deep text-paper",
 };

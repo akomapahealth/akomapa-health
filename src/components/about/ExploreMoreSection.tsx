@@ -36,7 +36,7 @@ export default function ExploreMoreSection() {
           >
             <Link
               href={card.href}
-              className="group flex h-full min-h-11 flex-col px-1 py-7 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold sm:px-6"
+              className="group flex h-full min-h-11 flex-col px-1 py-7 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus sm:px-6"
             >
               <span
                 aria-hidden="true"

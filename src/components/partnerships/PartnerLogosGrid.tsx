@@ -58,7 +58,7 @@ export default function PartnerLogosGrid() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Visit ${partner.name}`}
-                  className="block min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+                  className="block min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
                 >
                   {inner}
                 </Link>

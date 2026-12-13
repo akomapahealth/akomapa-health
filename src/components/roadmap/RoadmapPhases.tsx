@@ -32,9 +32,9 @@ export default function RoadmapPhases() {
             <li key={phase.id}>
               <a
                 href={`#phase-${phase.id}`}
-                className="inline-flex min-h-11 items-center rounded-md border border-night/15 px-4 py-2 text-sm font-semibold text-teal-deep transition-colors hover:border-teal hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 dark:border-paper/25 dark:text-teal-light dark:hover:border-teal-light"
+                className="inline-flex min-h-11 items-center rounded-md border border-night/15 px-4 py-2 text-sm font-semibold text-teal-deep transition-colors hover:border-teal hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 dark:border-paper/25 dark:text-teal-light dark:hover:border-teal-light"
               >
-                <span className="mr-2 font-subheading text-sm tracking-normal opacity-70">
+                <span className="mr-2 font-subheading text-sm tracking-normal opacity-85">
                   Phase {phase.id}
                 </span>
                 {phase.title.split(": ")[1] ?? phase.title}
@@ -56,7 +56,7 @@ export default function RoadmapPhases() {
                 <div className="lg:col-span-4">
                   <span
                     aria-hidden="true"
-                    className="font-heading text-4xl font-medium tracking-[-0.06em] text-teal/55 dark:text-teal-light/65"
+                    className="font-heading text-4xl font-medium tracking-[-0.06em] text-teal dark:text-teal-soft"
                   >
                     {String(phase.id).padStart(2, "0")}
                   </span>

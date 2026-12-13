@@ -76,7 +76,7 @@ export default function PartnershipPhilosophy() {
           <p className="font-heading text-xl font-medium italic text-night dark:text-paper sm:text-2xl">
             &ldquo;{partnershipPhilosophyContent.quote.text}&rdquo;
           </p>
-          <cite className="mt-3 block text-sm font-medium not-italic text-ink/65 dark:text-mist/65">
+          <cite className="mt-3 block text-sm font-medium not-italic text-fg-muted">
             &mdash; {partnershipPhilosophyContent.quote.attribution}
           </cite>
         </blockquote>

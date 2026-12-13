@@ -39,7 +39,7 @@ export default function WhyHubsMatter() {
           >
             <span
               aria-hidden="true"
-              className="font-heading text-4xl font-medium tracking-[-0.06em] text-paper/45"
+              className="font-heading text-4xl font-medium tracking-[-0.06em] text-teal-soft"
             >
               {String(index + 1).padStart(2, "0")}
             </span>

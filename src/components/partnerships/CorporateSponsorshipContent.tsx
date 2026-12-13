@@ -144,7 +144,7 @@ export default function CorporateSponsorshipContent() {
         <FadeIn>
           <Link
             href="/partnerships"
-            className="mb-8 inline-flex min-h-11 w-fit items-center gap-2 text-sm font-semibold text-paper/85 transition-colors hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-teal-deep"
+            className="mb-8 inline-flex min-h-11 w-fit items-center gap-2 text-sm font-semibold text-paper/85 transition-colors hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-teal-deep"
           >
             <EditorialChevron className="h-4 w-4" />
             Back to Partnerships
@@ -360,7 +360,7 @@ export default function CorporateSponsorshipContent() {
               To discuss corporate sponsorship opportunities, write to{" "}
               <a
                 href={CONTACT.email.href}
-                className="inline-flex min-h-11 items-center font-semibold text-gold-light underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-teal-deep"
+                className="inline-flex min-h-11 items-center font-semibold text-gold-light underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-teal-deep"
               >
                 {CONTACT.email.display}
               </a>

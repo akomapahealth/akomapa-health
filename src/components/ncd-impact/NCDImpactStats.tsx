@@ -39,7 +39,7 @@ export default function NCDImpactStats() {
           <EditorialHeading id="ncd-impact-stats-heading">
             Our Impact So Far
           </EditorialHeading>
-          <p className="mt-2 font-subheading text-sm font-semibold tracking-normal text-teal-deep/70 dark:text-teal-light/80">
+          <p className="mt-2 font-subheading text-sm font-semibold tracking-normal text-fg-muted">
             Akomapa current results
           </p>
           <EditorialLead className="mt-5">

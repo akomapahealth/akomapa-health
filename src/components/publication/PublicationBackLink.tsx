@@ -31,7 +31,7 @@ export function PublicationBackLink({
       data-publication-back-link
       className={cn(
         "mb-8 inline-flex min-h-11 w-fit items-center gap-2 text-sm font-semibold transition-colors",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2",
         toneClasses,
         className,
       )}

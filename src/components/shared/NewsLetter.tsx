@@ -159,7 +159,7 @@ export default function Newsletter() {
                           placeholder="Enter your email address"
                           {...field}
                           disabled={isLoading}
-                          className="h-12 border-paper/30 bg-paper text-ink placeholder:text-ink/60 focus-visible:border-gold focus-visible:ring-gold/40 dark:border-paper/30 dark:bg-paper dark:text-ink dark:placeholder:text-ink/60"
+                          className="h-12 border-paper/30 bg-paper text-ink placeholder:text-ink/60 focus-visible:border-gold focus-visible:ring-focus/40 dark:border-paper/30 dark:bg-paper dark:text-ink dark:placeholder:text-ink/60"
                         />
                       </FormControl>
                       <FormMessage
