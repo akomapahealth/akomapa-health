@@ -41,7 +41,7 @@ export default function StoriesSection({
       tone={isTeal ? "onyx" : "cream"}
       id={sectionId}
       aria-labelledby={headingId}
-      className={isTeal ? "bg-[#0F4C5C]" : undefined}
+      className={isTeal ? "bg-teal-deep" : undefined}
     >
       <FadeIn>
         <EditorialHeading id={headingId}>{title}</EditorialHeading>
@@ -51,8 +51,8 @@ export default function StoriesSection({
         <FadeInStagger
           className={`mt-12 grid gap-0 border-t md:grid-cols-2 lg:grid-cols-3 ${
             isTeal
-              ? "border-[#FCFAEF]/20"
-              : "border-[#1C1F1E]/15 dark:border-[#FCFAEF]/20"
+              ? "border-paper/20"
+              : "border-night/15 dark:border-paper/20"
           }`}
         >
           {stories.map((story, index) => (
@@ -61,24 +61,24 @@ export default function StoriesSection({
                 data-story-id={story.id}
                 className={`flex h-full flex-col border-b px-1 py-7 md:border-r md:px-6 md:last:border-r-0 ${
                   isTeal
-                    ? "border-[#FCFAEF]/20"
-                    : "border-[#1C1F1E]/15 dark:border-[#FCFAEF]/20"
+                    ? "border-paper/20"
+                    : "border-night/15 dark:border-paper/20"
                 }`}
               >
                 <p
-                  className={`font-subheading text-xs font-bold uppercase tracking-[0.2em] ${
+                  className={`font-subheading text-sm font-semibold tracking-normal ${
                     isTeal
-                      ? "text-[#F5C94D]"
-                      : "text-[#0097b2] dark:text-[#66C4DC]"
+                      ? "text-gold-light"
+                      : "text-teal dark:text-teal-light"
                   }`}
                 >
                   {story.role}
                 </p>
                 <h3
-                  className={`mt-3 font-heading text-xl font-semibold ${
+                  className={`mt-3 font-heading text-xl font-medium ${
                     isTeal
-                      ? "text-[#FCFAEF]"
-                      : "text-[#1C1F1E] dark:text-[#FCFAEF]"
+                      ? "text-paper"
+                      : "text-night dark:text-paper"
                   }`}
                 >
                   {story.title}
@@ -86,8 +86,8 @@ export default function StoriesSection({
                 <p
                   className={`mt-3 flex-1 text-sm leading-relaxed ${
                     isTeal
-                      ? "text-[#FCFAEF]/80"
-                      : "text-[#2F3332]/80 dark:text-[#E6E7E7]/80"
+                      ? "text-paper/80"
+                      : "text-ink/80 dark:text-mist/80"
                   }`}
                 >
                   {story.excerpt}
@@ -96,8 +96,8 @@ export default function StoriesSection({
                   <p
                     className={`text-sm font-medium ${
                       isTeal
-                        ? "text-[#FCFAEF]"
-                        : "text-[#2F3332] dark:text-[#E6E7E7]"
+                        ? "text-paper"
+                        : "text-ink dark:text-mist"
                     }`}
                   >
                     — {story.author}
@@ -110,8 +110,8 @@ export default function StoriesSection({
                     aria-haspopup="dialog"
                     className={`inline-flex min-h-11 items-center rounded-md border px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${
                       isTeal
-                        ? "border-[#FCFAEF] text-[#FCFAEF] hover:bg-[#FCFAEF] hover:text-[#0F4C5C] focus-visible:ring-[#F5C94D]"
-                        : "border-[#0F4C5C] text-[#0F4C5C] hover:bg-[#0F4C5C] hover:text-[#FCFAEF] focus-visible:ring-[#eeba2b] dark:border-[#66C4DC] dark:text-[#66C4DC] dark:hover:bg-[#66C4DC] dark:hover:text-[#1C1F1E]"
+                        ? "border-paper text-paper hover:bg-paper hover:text-teal-deep focus-visible:ring-gold-light"
+                        : "border-teal-deep text-teal-deep hover:bg-teal-deep hover:text-paper focus-visible:ring-gold dark:border-teal-light dark:text-teal-light dark:hover:bg-teal-light dark:hover:text-night"
                     }`}
                   >
                     Read more

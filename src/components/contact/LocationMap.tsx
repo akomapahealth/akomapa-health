@@ -29,8 +29,8 @@ export default function LocationMap() {
   }, [status]);
 
   return (
-    <figure className="flex h-full flex-col bg-white dark:bg-[#1C1F1E]">
-      <figcaption className="border-b border-[#1C1F1E]/10 px-4 py-3 font-heading text-sm font-semibold text-[#1C1F1E] dark:border-[#FCFAEF]/15 dark:text-[#FCFAEF] sm:px-5 sm:text-base">
+    <figure className="flex h-full flex-col bg-white dark:bg-night">
+      <figcaption className="border-b border-night/10 px-4 py-3 font-heading text-sm font-medium text-night dark:border-paper/15 dark:text-paper sm:px-5 sm:text-base">
         {CONTACT.map.label}
       </figcaption>
 
@@ -40,14 +40,14 @@ export default function LocationMap() {
             <MapGrid />
             <div className="relative flex min-h-full flex-col items-center justify-center gap-3 px-4 py-4 text-center sm:gap-4 sm:px-8 sm:py-6">
               <div className="flex items-center gap-3">
-                <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-[#0097b2]/10 text-[#0F4C5C] ring-1 ring-[#0097b2]/25 dark:bg-[#66C4DC]/10 dark:text-[#66C4DC] dark:ring-[#66C4DC]/30">
+                <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-teal/10 text-teal-deep ring-1 ring-teal/25 dark:bg-teal-light/10 dark:text-teal-light dark:ring-teal-light/30">
                   <MapPin aria-hidden="true" className="size-4" strokeWidth={1.75} />
                 </span>
-                <p className="font-heading text-base font-semibold text-[#1C1F1E] dark:text-[#FCFAEF]">
+                <p className="font-heading text-base font-medium text-night dark:text-paper">
                   {office.label}
                 </p>
               </div>
-              <address className="max-w-sm text-pretty text-sm not-italic leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7]/80">
+              <address className="max-w-sm text-pretty text-sm not-italic leading-relaxed text-ink/80 dark:text-mist/80">
                 {office.addressLines.join(", ")}
               </address>
 
@@ -64,7 +64,7 @@ export default function LocationMap() {
                   href={CONTACT.map.openUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#0097b2] transition-colors hover:text-[#0F4C5C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] focus-visible:ring-offset-2 dark:text-[#66C4DC] dark:hover:text-[#F5C94D]"
+                  className="group inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-teal transition-colors hover:text-teal-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 dark:text-teal-light dark:hover:text-gold-light"
                 >
                   Open in Google Maps{" "}
                   <span className="sr-only">(opens in a new tab)</span>
@@ -74,7 +74,7 @@ export default function LocationMap() {
 
               <p
                 id={noteId}
-                className="max-w-sm text-pretty text-xs leading-relaxed text-[#2F3332]/75 dark:text-[#E6E7E7]/75"
+                className="max-w-sm text-pretty text-xs leading-relaxed text-ink/75 dark:text-mist/75"
               >
                 {CONTACT.map.consentNote}
               </p>
@@ -102,7 +102,7 @@ export default function LocationMap() {
                   initial={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: motionDurations.enter, ease: [...MOTION_EASE] }}
-                  className="pointer-events-none absolute inset-0 flex items-center justify-center gap-2 text-sm font-medium text-[#2F3332]/80 dark:text-[#E6E7E7]/80"
+                  className="pointer-events-none absolute inset-0 flex items-center justify-center gap-2 text-sm font-medium text-ink/80 dark:text-mist/80"
                 >
                   <Loader2
                     aria-hidden="true"
@@ -126,7 +126,7 @@ function MapGrid() {
   return (
     <svg
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 h-full w-full text-[#0097b2]/10 dark:text-[#66C4DC]/10"
+      className="pointer-events-none absolute inset-0 h-full w-full text-teal/10 dark:text-teal-light/10"
     >
       <defs>
         <pattern id={patternId} width="32" height="32" patternUnits="userSpaceOnUse">

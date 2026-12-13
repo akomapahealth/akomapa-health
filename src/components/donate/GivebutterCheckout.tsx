@@ -169,17 +169,17 @@ export default function GivebutterCheckout({
     return (
       <div
         role="status"
-        className="border border-[#1C1F1E]/12 bg-[#FCFAEF] px-5 py-6 text-center dark:border-[#FCFAEF]/15 dark:bg-[#121514] sm:px-8 sm:py-8"
+        className="border border-night/12 bg-paper px-5 py-6 text-center dark:border-paper/15 dark:bg-night-deep sm:px-8 sm:py-8"
         data-testid="donation-provider-unavailable"
       >
         <ShieldCheck
           aria-hidden="true"
-          className="mx-auto h-7 w-7 text-[#0097b2] dark:text-[#66C4DC]"
+          className="mx-auto h-7 w-7 text-teal dark:text-teal-light"
         />
-        <h4 className="mt-4 font-heading text-xl font-semibold text-[#1C1F1E] dark:text-[#FCFAEF]">
+        <h4 className="mt-4 font-heading text-xl font-medium text-night dark:text-paper">
           Secure online giving is being finalized
         </h4>
-        <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-[#2F3332]/80 dark:text-[#E6E7E7]/80 sm:text-base">
+        <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-ink/80 dark:text-mist/80 sm:text-base">
           {provider.unavailableMessage}
         </p>
       </div>
@@ -189,7 +189,7 @@ export default function GivebutterCheckout({
   return (
     <section
       aria-labelledby={`givebutter-checkout-${entryPoint.id}`}
-      className="border border-[#0097b2]/25 bg-[#FCFAEF] px-4 py-6 dark:border-[#66C4DC]/30 dark:bg-[#121514] sm:px-6 sm:py-8 lg:px-10 lg:py-10"
+      className="border border-teal/25 bg-paper px-4 py-6 dark:border-teal-light/30 dark:bg-night-deep sm:px-6 sm:py-8 lg:px-10 lg:py-10"
       data-testid={`givebutter-checkout-${entryPoint.id}`}
     >
       {/* Wide bordered frame; content stays in a shared 560px column. */}
@@ -197,15 +197,15 @@ export default function GivebutterCheckout({
         <div className="w-full text-center">
           <ShieldCheck
             aria-hidden="true"
-            className="mx-auto h-7 w-7 text-[#0097b2] dark:text-[#66C4DC]"
+            className="mx-auto h-7 w-7 text-teal dark:text-teal-light"
           />
           <h4
             id={`givebutter-checkout-${entryPoint.id}`}
-            className="mt-3 font-heading text-xl font-semibold text-[#1C1F1E] dark:text-[#FCFAEF] sm:text-2xl"
+            className="mt-3 font-heading text-xl font-medium text-night dark:text-paper sm:text-2xl"
           >
             Complete your gift securely
           </h4>
-          <p className="mt-2 text-sm leading-6 text-[#2F3332]/80 dark:text-[#E6E7E7]/80">
+          <p className="mt-2 text-sm leading-6 text-ink/80 dark:text-mist/80">
             Givebutter processes your payment and sends your receipt and thank-you
             email after a confirmed donation. Review the final amount and
             frequency in the secure form before submitting.
@@ -220,7 +220,7 @@ export default function GivebutterCheckout({
             <div
               role="status"
               aria-live="polite"
-              className="flex min-h-44 w-full flex-col items-center justify-center gap-3 text-sm text-[#2F3332]/75 dark:text-[#E6E7E7]/75"
+              className="flex min-h-44 w-full flex-col items-center justify-center gap-3 text-sm text-ink/75 dark:text-mist/75"
             >
               <Loader2 aria-hidden="true" className="h-6 w-6 animate-spin" />
               Loading secure donation form…
@@ -247,15 +247,15 @@ export default function GivebutterCheckout({
           {loadState === "error" ? (
             <div
               role="alert"
-              className="w-full border border-[#C9920F]/35 bg-[#F5C94D]/10 px-4 py-5 text-center"
+              className="w-full border border-gold-deep/35 bg-gold-light/10 px-4 py-5 text-center"
             >
-              <p className="text-sm leading-6 text-[#2F3332] dark:text-[#FCFAEF]">
+              <p className="text-sm leading-6 text-ink dark:text-paper">
                 {provider.configurationErrorMessage}
               </p>
               <Button
                 type="button"
                 variant="outline"
-                className="mt-4 cursor-pointer border-[#1C1F1E]/30 dark:border-[#FCFAEF]/30"
+                className="mt-4 cursor-pointer border-night/30 dark:border-paper/30"
                 onClick={() => {
                   resetGivebutterWidgetLibraryForRetry();
                   setAttempt((current) => current + 1);
@@ -268,13 +268,13 @@ export default function GivebutterCheckout({
           ) : null}
         </div>
 
-        <div className="mt-6 w-full border-t border-[#1C1F1E]/10 pt-5 text-center dark:border-[#FCFAEF]/15">
+        <div className="mt-6 w-full border-t border-night/10 pt-5 text-center dark:border-paper/15">
           <a
             href={provider.campaignUrl}
             target="_blank"
             rel="noopener noreferrer"
             className={cn(
-              "inline-flex min-h-11 cursor-pointer items-center gap-2 px-1 font-semibold text-[#007f96] underline decoration-[#007f96]/35 underline-offset-4 transition-colors hover:text-[#005f70] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] focus-visible:ring-offset-4 dark:text-[#66C4DC] dark:hover:text-[#9ADCEB]",
+              "inline-flex min-h-11 cursor-pointer items-center gap-2 px-1 font-semibold text-teal-strong underline decoration-teal-strong/35 underline-offset-4 transition-colors hover:text-[#005f70] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 dark:text-teal-light dark:hover:text-[#9ADCEB]",
             )}
             onClick={() =>
               trackEvent({
@@ -287,7 +287,7 @@ export default function GivebutterCheckout({
             <ExternalLink aria-hidden="true" className="h-4 w-4" />
             <span className="sr-only">(opens in a new tab)</span>
           </a>
-          <p className="mt-3 text-xs leading-5 text-[#2F3332]/70 dark:text-[#E6E7E7]/70">
+          <p className="mt-3 text-xs leading-5 text-ink/70 dark:text-mist/70">
             By donating, you also agree to Givebutter&apos;s checkout terms. Read
             Akomapa&apos;s{" "}
             <Link

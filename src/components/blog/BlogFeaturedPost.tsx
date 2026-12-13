@@ -27,12 +27,12 @@ export function BlogFeaturedPost({ post }: BlogFeaturedPostProps) {
   return (
     <Link
       href={`/blog/${post.slug}`}
-      className="group block focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0097b2] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FCFAEF] dark:focus-visible:ring-offset-[#121514]"
+      className="group block focus:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 focus-visible:ring-offset-paper dark:focus-visible:ring-offset-night-deep"
     >
       <article
         className={cn(
-          "grid overflow-hidden border-y border-[#B8B5A8] lg:grid-cols-12 dark:border-[#3E555A]",
-          "bg-transparent transition-colors duration-200 group-hover:bg-white/65 dark:group-hover:bg-[#1C1F1E]",
+          "grid overflow-hidden border-y border-paper-dim lg:grid-cols-12 dark:border-[#3E555A]",
+          "bg-transparent transition-colors duration-200 group-hover:bg-white/65 dark:group-hover:bg-night",
         )}
       >
         {/* Media */}
@@ -49,12 +49,12 @@ export function BlogFeaturedPost({ post }: BlogFeaturedPostProps) {
             {playableVideo && (
               <span className="absolute inset-0 flex items-center justify-center">
                 <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/90 shadow-xl transition-transform duration-300 group-hover:scale-110">
-                  <Play className="ml-0.5 h-7 w-7 text-[#0097b2]" fill="currentColor" />
+                  <Play className="ml-0.5 h-7 w-7 text-teal" fill="currentColor" />
                 </span>
               </span>
             )}
 
-            <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 bg-[#eeba2b] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#1C1F1E]">
+            <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 bg-gold px-3 py-1 text-xs font-semibold tracking-normal text-night">
               <Star className="h-3 w-3" fill="currentColor" />
               Featured
             </span>
@@ -62,11 +62,11 @@ export function BlogFeaturedPost({ post }: BlogFeaturedPostProps) {
         )}
 
         {/* Content */}
-        <div className="flex min-w-0 flex-col justify-center p-6 sm:p-8 lg:col-span-5 lg:border-l lg:border-[#B8B5A8] lg:p-10 dark:lg:border-[#3E555A]">
+        <div className="flex min-w-0 flex-col justify-center p-6 sm:p-8 lg:col-span-5 lg:border-l lg:border-paper-dim lg:p-10 dark:lg:border-[#3E555A]">
           <div className="mb-4 flex flex-wrap items-center gap-3">
             <span
               className={cn(
-                "inline-block rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider",
+                "inline-block rounded-full px-3 py-1 text-xs font-semibold tracking-normal",
                 getCategoryBadgeClass(post.category),
               )}
             >
@@ -74,40 +74,40 @@ export function BlogFeaturedPost({ post }: BlogFeaturedPostProps) {
             </span>
             <time
               dateTime={post.date}
-              className="text-xs text-[#2F3332]/60 dark:text-[#E6E7E7]/50"
+              className="text-xs text-ink/60 dark:text-mist/50"
             >
               {formatDate(post.date)}
             </time>
-            <span aria-hidden="true" className="text-xs text-[#2F3332]/40 dark:text-[#E6E7E7]/30">
+            <span aria-hidden="true" className="text-xs text-ink/40 dark:text-mist/30">
               •
             </span>
-            <span className="text-xs text-[#2F3332]/60 dark:text-[#E6E7E7]/50">
+            <span className="text-xs text-ink/60 dark:text-mist/50">
               {readingTime(post.content)}
             </span>
           </div>
 
-          <h2 className="mb-4 font-heading text-2xl font-bold leading-tight text-[#1C1F1E] sm:text-3xl md:text-4xl dark:text-[#FCFAEF]">
+          <h2 className="mb-4 font-heading text-2xl font-medium leading-tight text-night sm:text-3xl md:text-4xl dark:text-paper">
             {post.title}
           </h2>
 
-          <p className="mb-6 text-base leading-relaxed text-[#2F3332]/75 sm:text-lg dark:text-[#E6E7E7]/70">
+          <p className="mb-6 text-base leading-relaxed text-ink/75 sm:text-lg dark:text-mist/70">
             {post.excerpt}
           </p>
 
           <div className="flex min-w-0 items-center gap-3">
             <AuthorAvatar name={post.author} image={post.authorImage} />
             <div className="min-w-0">
-              <p className="truncate text-sm font-semibold text-[#1C1F1E] dark:text-[#FCFAEF]">
+              <p className="truncate text-sm font-semibold text-night dark:text-paper">
                 {post.author}
               </p>
-              <p className="truncate text-xs text-[#2F3332]/60 dark:text-[#E6E7E7]/50">
+              <p className="truncate text-xs text-ink/60 dark:text-mist/50">
                 {post.authorRole}
                 {post.authorInstitution ? ` · ${post.authorInstitution}` : ""}
               </p>
             </div>
           </div>
 
-          <span className="mt-7 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#0097b2] transition-colors duration-200 group-hover:text-[#005A55] dark:text-[#66C4DC] dark:group-hover:text-[#eeba2b]">
+          <span className="mt-7 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-teal transition-colors duration-200 group-hover:text-[#005A55] dark:text-teal-light dark:group-hover:text-gold">
             Step inside this story
             <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
           </span>

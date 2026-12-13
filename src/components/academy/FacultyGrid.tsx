@@ -15,9 +15,9 @@ function FacultyCard({ faculty }: { faculty: FacultyMember }) {
   const specialties = faculty.specialties ?? [];
 
   return (
-    <article className="flex h-full flex-col border-t border-[#1C1F1E]/15 pt-6 dark:border-[#FCFAEF]/20">
+    <article className="flex h-full flex-col border-t border-night/15 pt-6 dark:border-paper/20">
       {faculty.image ? (
-        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-md border border-[#1C1F1E]/10 bg-[#E6E7E7] dark:border-[#FCFAEF]/15 dark:bg-[#2F3332]">
+        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-md border border-night/10 bg-mist dark:border-paper/15 dark:bg-ink">
           <Image
             src={faculty.image}
             alt={`${faculty.name}${faculty.title ? `, ${faculty.title}` : ""}`}
@@ -30,15 +30,15 @@ function FacultyCard({ faculty }: { faculty: FacultyMember }) {
 
       <div className="flex flex-1 flex-col gap-2 pt-5">
         {faculty.institution ? (
-          <p className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#0097b2] dark:text-[#66C4DC]">
+          <p className="font-subheading text-sm font-semibold tracking-normal text-teal dark:text-teal-light">
             {faculty.institution}
           </p>
         ) : null}
-        <h3 className="font-heading text-xl font-semibold leading-snug text-[#1C1F1E] dark:text-[#FCFAEF]">
+        <h3 className="font-heading text-xl font-medium leading-snug text-night dark:text-paper">
           {faculty.name}
         </h3>
         {faculty.title ? (
-          <p className="text-sm leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7]/80">
+          <p className="text-sm leading-relaxed text-ink/80 dark:text-mist/80">
             {faculty.title}
           </p>
         ) : null}
@@ -48,7 +48,7 @@ function FacultyCard({ faculty }: { faculty: FacultyMember }) {
             {specialties.map((specialty) => (
               <li
                 key={specialty}
-                className="text-xs leading-relaxed text-[#2F3332]/70 dark:text-[#E6E7E7]/70"
+                className="text-xs leading-relaxed text-ink/70 dark:text-mist/70"
               >
                 {specialty}
               </li>
@@ -63,7 +63,7 @@ function FacultyCard({ faculty }: { faculty: FacultyMember }) {
                 href={faculty.socialLinks.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-[#1C1F1E]/15 text-[#1C1F1E] transition-colors hover:border-[#0097b2] hover:text-[#0097b2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] focus-visible:ring-offset-2 dark:border-[#FCFAEF]/25 dark:text-[#FCFAEF] dark:hover:border-[#66C4DC] dark:hover:text-[#66C4DC]"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-night/15 text-night transition-colors hover:border-teal hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 dark:border-paper/25 dark:text-paper dark:hover:border-teal-light dark:hover:text-teal-light"
                 aria-label={`${faculty.name} on LinkedIn`}
               >
                 <Linkedin className="h-4 w-4" aria-hidden="true" />
@@ -72,7 +72,7 @@ function FacultyCard({ faculty }: { faculty: FacultyMember }) {
             {faculty.socialLinks?.email ? (
               <a
                 href={`mailto:${faculty.socialLinks.email}`}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-[#1C1F1E]/15 text-[#1C1F1E] transition-colors hover:border-[#0097b2] hover:text-[#0097b2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] focus-visible:ring-offset-2 dark:border-[#FCFAEF]/25 dark:text-[#FCFAEF] dark:hover:border-[#66C4DC] dark:hover:text-[#66C4DC]"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-night/15 text-night transition-colors hover:border-teal hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 dark:border-paper/25 dark:text-paper dark:hover:border-teal-light dark:hover:text-teal-light"
                 aria-label={`Email ${faculty.name}`}
               >
                 <Mail className="h-4 w-4" aria-hidden="true" />
@@ -95,7 +95,7 @@ export default function FacultyGrid() {
     >
       <FadeIn>
         <div className="max-w-3xl">
-          <EditorialEyebrow className="text-[#0F4C5C] dark:text-[#66C4DC]">
+          <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
             Faculty
           </EditorialEyebrow>
           <EditorialHeading id="faculty-heading" className="mt-4">

@@ -30,30 +30,30 @@ const typeMeta: Record<MapLocation["type"], LocationTypeMeta> = {
   "active-hub": {
     label: "Active hub",
     shape: "circle-filled",
-    shapeClass: "rounded-full bg-[#0097b2] border-2 border-[#0097b2]",
+    shapeClass: "rounded-full bg-teal border-2 border-teal",
     badge:
-      "border border-[#0097b2]/40 text-[#0097b2] dark:border-[#66C4DC]/50 dark:text-[#66C4DC]",
+      "border border-teal/40 text-teal dark:border-teal-light/50 dark:text-teal-light",
   },
   "planned-hub": {
     label: "Planned hub",
     shape: "square-filled",
-    shapeClass: "rounded-sm bg-[#eeba2b] border-2 border-[#eeba2b]",
+    shapeClass: "rounded-sm bg-gold border-2 border-gold",
     badge:
-      "border border-[#C9920F]/40 text-[#8a6b12] dark:border-[#F5C94D]/50 dark:text-[#F5C94D]",
+      "border border-gold-deep/40 text-[#8a6b12] dark:border-gold-light/50 dark:text-gold-light",
   },
   partner: {
     label: "Partner",
     shape: "circle-outline",
-    shapeClass: "rounded-full bg-transparent border-2 border-[#0F4C5C] dark:border-[#FCFAEF]",
+    shapeClass: "rounded-full bg-transparent border-2 border-teal-deep dark:border-paper",
     badge:
-      "border border-[#0F4C5C]/35 text-[#0F4C5C] dark:border-[#FCFAEF]/40 dark:text-[#FCFAEF]",
+      "border border-teal-deep/35 text-teal-deep dark:border-paper/40 dark:text-paper",
   },
 };
 
 function MapCanvasPlaceholder() {
   return (
     <div
-      className="flex h-full w-full items-center justify-center bg-[#EAF4F6] text-sm text-[#0F4C5C]/70 dark:bg-[#1C1F1E] dark:text-[#E6E7E7]/70"
+      className="flex h-full w-full items-center justify-center bg-teal-wash text-sm text-teal-deep/70 dark:bg-night dark:text-mist/70"
       aria-hidden="true"
     >
       Loading map…
@@ -91,11 +91,11 @@ export default function ImpactMap() {
       <FadeIn direction="up" delay={0.05}>
         <div
           data-testid="impact-map-panel"
-          className="relative mx-auto mt-12 aspect-[1000/386] w-full max-w-5xl overflow-hidden rounded-md border border-[#1C1F1E]/15 bg-[#EAF4F6] dark:border-[#FCFAEF]/20 dark:bg-[#1C1F1E] max-sm:aspect-[4/3] max-sm:min-h-[16rem]"
+          className="relative mx-auto mt-12 aspect-[1000/386] w-full max-w-5xl overflow-hidden rounded-md border border-night/15 bg-teal-wash dark:border-paper/20 dark:bg-night max-sm:aspect-[4/3] max-sm:min-h-[16rem]"
         >
           <ImpactMapCanvas />
         </div>
-        <p className="mx-auto mt-2 max-w-5xl text-right text-[11px] leading-snug text-[#2F3332]/55 dark:text-[#E6E7E7]/55">
+        <p className="mx-auto mt-2 max-w-5xl text-right text-[11px] leading-snug text-ink/55 dark:text-mist/55">
           Map tiles © Esri
         </p>
       </FadeIn>
@@ -110,7 +110,7 @@ export default function ImpactMap() {
           ).map(([type, meta]) => (
             <li
               key={type}
-              className="flex items-center gap-2 text-sm text-[#2F3332]/80 dark:text-[#E6E7E7]/80"
+              className="flex items-center gap-2 text-sm text-ink/80 dark:text-mist/80"
             >
               <span
                 aria-hidden="true"
@@ -124,7 +124,7 @@ export default function ImpactMap() {
       </FadeIn>
 
       <FadeInStagger
-        className="mx-auto mt-12 grid max-w-5xl grid-cols-1 gap-0 border-y border-[#1C1F1E]/15 sm:grid-cols-2 lg:grid-cols-3 dark:border-[#FCFAEF]/20"
+        className="mx-auto mt-12 grid max-w-5xl grid-cols-1 gap-0 border-y border-night/15 sm:grid-cols-2 lg:grid-cols-3 dark:border-paper/20"
         staggerDelay={0.08}
       >
         {mapLocations.map((location, index) => {
@@ -143,12 +143,12 @@ export default function ImpactMap() {
               <article
                 data-impact-map-location={location.id}
                 className={cn(
-                  "flex h-full flex-col justify-between border-[#1C1F1E]/15 px-1 py-7 sm:px-6 dark:border-[#FCFAEF]/20",
+                  "flex h-full flex-col justify-between border-night/15 px-1 py-7 sm:px-6 dark:border-paper/20",
                   divider,
                 )}
               >
                 <div>
-                  <p className="inline-flex items-center gap-2 font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#2F3332]/70 dark:text-[#E6E7E7]/70">
+                  <p className="inline-flex items-center gap-2 font-subheading text-sm font-semibold tracking-normal text-ink/70 dark:text-mist/70">
                     <span
                       aria-hidden="true"
                       className={cn("inline-flex h-3 w-3", meta.shapeClass)}
@@ -157,11 +157,11 @@ export default function ImpactMap() {
                       {meta.label}
                     </span>
                   </p>
-                  <h3 className="mt-3 font-heading text-lg font-semibold text-[#1C1F1E] dark:text-[#FCFAEF]">
+                  <h3 className="mt-3 font-heading text-lg font-medium text-night dark:text-paper">
                     {location.href ? (
                       <Link
                         href={location.href}
-                        className="inline-flex min-h-11 items-center transition-colors hover:text-[#0097b2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] focus-visible:ring-offset-2 dark:hover:text-[#66C4DC]"
+                        className="inline-flex min-h-11 items-center transition-colors hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 dark:hover:text-teal-light"
                       >
                         {location.name}
                       </Link>
@@ -169,7 +169,7 @@ export default function ImpactMap() {
                       location.name
                     )}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#2F3332]/75 dark:text-[#E6E7E7]/75">
+                  <p className="mt-2 text-sm leading-relaxed text-ink/75 dark:text-mist/75">
                     {location.description}
                   </p>
                 </div>

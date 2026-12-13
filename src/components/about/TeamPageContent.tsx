@@ -37,7 +37,7 @@ export default function TeamPageContent() {
       <EditorialBand
         tone="teal"
         aria-labelledby="team-hero-heading"
-        className="border-b border-[#FCFAEF]/20 bg-[#0F4C5C]"
+        className="border-b border-paper/20 bg-teal-deep"
       >
         <div
           data-team-hero
@@ -50,32 +50,32 @@ export default function TeamPageContent() {
             <EditorialHeading
               as="h1"
               id="team-hero-heading"
-              className="mt-5 max-w-3xl text-[2.25rem] text-[#FCFAEF] sm:text-[2.75rem] md:text-[3.1rem] lg:text-[2.5rem] xl:text-[2.75rem] 2xl:text-[3.1rem]"
+              className="mt-5 max-w-3xl text-[2.25rem] text-paper sm:text-[2.75rem] md:text-[3.1rem] lg:text-[2.5rem] xl:text-[2.75rem] 2xl:text-[3.1rem]"
             >
               We are a youth-powered team reimagining healthcare with heart,
               science, and shared purpose.
             </EditorialHeading>
-            <EditorialLead className="mt-6 max-w-2xl text-[0.95rem] text-[#FCFAEF]/85 dark:text-[#FCFAEF]/85 md:text-base xl:text-[1.05rem]">
+            <EditorialLead className="mt-6 max-w-2xl text-[0.95rem] text-paper/85 dark:text-paper/85 md:text-base xl:text-[1.05rem]">
               From Cape Coast to Yale and UCLA, Akomapa leaders blend academic
               rigor, community roots, and relentless hope to build a
               student-powered model of care that is ethical, joyful, and
               unstoppable.
             </EditorialLead>
 
-            <dl className="mt-8 grid border-y border-[#FCFAEF]/25 sm:grid-cols-3">
+            <dl className="mt-8 grid border-y border-paper/25 sm:grid-cols-3">
               {heroStats.map((stat, index) => (
                 <div
                   key={stat.label}
                   className={`py-5 sm:px-5 ${
                     index > 0
-                      ? "border-t border-[#FCFAEF]/25 sm:border-l sm:border-t-0"
+                      ? "border-t border-paper/25 sm:border-l sm:border-t-0"
                       : ""
                   }`}
                 >
-                  <dd className="font-heading text-2xl font-semibold text-[#FCFAEF] sm:text-3xl">
+                  <dd className="font-heading text-2xl font-medium text-paper sm:text-3xl">
                     {stat.value}
                   </dd>
-                  <dt className="mt-2 font-subheading text-xs font-bold uppercase tracking-[0.16em] text-[#FCFAEF]/70">
+                  <dt className="mt-2 font-subheading text-sm font-semibold tracking-normal text-paper/70">
                     {stat.label}
                   </dt>
                 </div>
@@ -86,14 +86,14 @@ export default function TeamPageContent() {
               <EditorialButton
                 href="/contact"
                 variant="light"
-                className="text-[#0F4C5C] focus-visible:ring-[#F5C94D] sm:min-w-40"
+                className="text-teal-deep focus-visible:ring-gold-light sm:min-w-40"
               >
                 Meet with Us
               </EditorialButton>
               <EditorialButton
                 href="/get-involved"
                 variant="amber"
-                className="focus-visible:ring-[#F5C94D] sm:min-w-40"
+                className="focus-visible:ring-gold-light sm:min-w-40"
               >
                 Join the Movement
               </EditorialButton>
@@ -112,7 +112,7 @@ export default function TeamPageContent() {
       >
         <FadeIn className="grid gap-8 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
-            <EditorialEyebrow className="text-[#0F4C5C] dark:text-[#66C4DC]">
+            <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
               Executive Leadership
             </EditorialEyebrow>
             <EditorialHeading id="executive-team-heading" className="mt-4">
@@ -141,11 +141,11 @@ export default function TeamPageContent() {
         marker="03"
         data-team-section="international"
         aria-labelledby="international-team-heading"
-        className="border-y border-[#0F4C5C]/15 dark:border-[#66C4DC]/20"
+        className="border-y border-teal-deep/15 dark:border-teal-light/20"
       >
         <FadeIn className="grid gap-8 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
-            <EditorialEyebrow className="text-[#0F4C5C] dark:text-[#66C4DC]">
+            <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
               International
             </EditorialEyebrow>
             <EditorialHeading id="international-team-heading" className="mt-4">
@@ -176,7 +176,7 @@ export default function TeamPageContent() {
       >
         <FadeIn className="grid gap-8 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
-            <EditorialEyebrow className="text-[#0F4C5C] dark:text-[#66C4DC]">
+            <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
               Our Departments
             </EditorialEyebrow>
             <EditorialHeading id="team-members-heading" className="mt-4">
@@ -196,13 +196,13 @@ export default function TeamPageContent() {
               key={department.id}
               data-team-department={department.id}
               aria-labelledby={`department-${department.id}`}
-              className="border-t border-[#0F4C5C]/20 pt-7 dark:border-[#66C4DC]/25"
+              className="border-t border-teal-deep/20 pt-7 dark:border-teal-light/25"
             >
               <div className="flex items-baseline gap-4">
-                <span className="font-subheading text-xs font-bold tabular-nums tracking-[0.16em] text-[#0097b2] dark:text-[#66C4DC]" aria-hidden="true">
+                <span className="font-subheading text-xs font-bold tabular-nums tracking-[0.16em] text-teal dark:text-teal-light" aria-hidden="true">
                   {String(departmentIndex + 1).padStart(2, "0")}
                 </span>
-                <h3 id={`department-${department.id}`} className="font-heading text-2xl font-semibold text-[#1C1F1E] dark:text-[#FCFAEF] sm:text-3xl">
+                <h3 id={`department-${department.id}`} className="font-heading text-2xl font-medium text-night dark:text-paper sm:text-3xl">
                   {department.name}
                 </h3>
               </div>
@@ -223,18 +223,18 @@ export default function TeamPageContent() {
         marker="05"
         data-team-section="advisor"
         aria-labelledby="advisory-board-heading"
-        className="border-y border-[#66C4DC]/35"
+        className="border-y border-teal-light/35"
       >
         <FadeIn className="grid gap-8 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
-            <EditorialEyebrow tone="gold" className="text-[#F5C94D]">
+            <EditorialEyebrow tone="gold" className="text-gold-light">
               Advisory Board
             </EditorialEyebrow>
             <EditorialHeading id="advisory-board-heading" className="mt-4">
               Global experts guiding our ethics, science, and scale
             </EditorialHeading>
           </div>
-          <EditorialLead className="max-w-3xl text-[#FCFAEF]/78 dark:text-[#FCFAEF]/78 lg:col-span-7 lg:pt-8">
+          <EditorialLead className="max-w-3xl text-paper/78 dark:text-paper/78 lg:col-span-7 lg:pt-8">
             Learning from global leaders sits at the heart of our model. Faculty
             and advisors from partner institutions worldwide keep Akomapa
             clinically sound, academically rigorous, and deeply community-rooted
@@ -271,14 +271,14 @@ export default function TeamPageContent() {
           <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
             <EditorialButton
               href="/partnerships"
-              className="bg-[#0F4C5C] focus-visible:ring-[#0F4C5C] dark:focus-visible:ring-[#F5C94D]"
+              className="bg-teal-deep focus-visible:ring-teal-deep dark:focus-visible:ring-gold-light"
             >
               Partner with Akomapa
             </EditorialButton>
             <EditorialButton
               href="/get-involved"
               variant="amber"
-              className="focus-visible:ring-[#0F4C5C] dark:focus-visible:ring-[#F5C94D]"
+              className="focus-visible:ring-teal-deep dark:focus-visible:ring-gold-light"
             >
               Apply to Serve
             </EditorialButton>

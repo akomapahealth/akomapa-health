@@ -48,13 +48,13 @@ export default function ProgramDetailHero({
     <EditorialBand
       tone="teal"
       aria-labelledby={titleId}
-      className="border-b border-[#FCFAEF]/20 bg-[#0F4C5C]"
+      className="border-b border-paper/20 bg-teal-deep"
       containerClassName="py-14 sm:py-16 md:py-20 lg:py-24"
     >
       <FadeIn>
         <Link
           href={backHref}
-          className="mb-8 inline-flex min-h-11 w-fit items-center gap-2 text-sm font-semibold text-[#FCFAEF]/85 transition-colors hover:text-[#eeba2b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F4C5C]"
+          className="mb-8 inline-flex min-h-11 w-fit items-center gap-2 text-sm font-semibold text-paper/85 transition-colors hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-teal-deep"
         >
           <EditorialChevron className="h-4 w-4" />
           {backLabel}
@@ -63,17 +63,17 @@ export default function ProgramDetailHero({
 
       <div className="grid gap-12 lg:grid-cols-12 lg:items-end lg:gap-16">
         <FadeIn className="lg:col-span-7 lg:pb-4">
-          <EditorialEyebrow tone="gold" className="text-[#F5C94D]">
+          <EditorialEyebrow tone="gold" className="text-gold-light">
             {eyebrow}
           </EditorialEyebrow>
           <EditorialHeading
             as="h1"
             id={titleId}
-            className="mt-5 max-w-4xl text-[2.1rem] text-[#FCFAEF] sm:text-[2.75rem] md:text-[3.4rem] lg:text-[3.9rem]"
+            className="mt-5 max-w-4xl text-[2.1rem] text-paper sm:text-[2.75rem] md:text-[3.4rem] lg:text-[3.9rem]"
           >
             {title}
           </EditorialHeading>
-          <EditorialLead className="mt-6 max-w-3xl text-[#FCFAEF]/88 dark:text-[#FCFAEF]/88">
+          <EditorialLead className="mt-6 max-w-3xl text-paper/88 dark:text-paper/88">
             {lead}
           </EditorialLead>
           {ctas.length > 0 ? (
@@ -94,11 +94,7 @@ export default function ProgramDetailHero({
         </FadeIn>
 
         <FadeIn direction="left" delay={0.15} className="relative lg:col-span-5">
-          <span
-            aria-hidden="true"
-            className="absolute -top-3 left-0 z-10 h-1 w-24 bg-[#eeba2b] md:w-36"
-          />
-          <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-[#FCFAEF]/25 bg-[#0F4C5C] lg:aspect-[4/5]">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-paper/25 bg-teal-deep lg:aspect-[4/5]">
             <Image
               src={image}
               alt={imageAlt}

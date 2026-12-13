@@ -36,7 +36,7 @@ export default function WhyEthicalLeadership() {
     >
       <FadeIn>
         <div className="max-w-3xl">
-          <EditorialEyebrow className="text-[#0F4C5C] dark:text-[#66C4DC]">
+          <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
             Why It Matters
           </EditorialEyebrow>
           <EditorialHeading id="why-ethical-leadership-heading" className="mt-4">
@@ -50,11 +50,7 @@ export default function WhyEthicalLeadership() {
 
       <div className="mt-12 grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
         <FadeIn direction="up" delay={0.1} className="relative lg:col-span-5">
-          <span
-            aria-hidden="true"
-            className="absolute -top-3 left-0 z-10 h-1 w-24 bg-[#eeba2b] md:w-36"
-          />
-          <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-[#1C1F1E]/15 bg-[#FCFAEF] dark:border-[#FCFAEF]/20 dark:bg-[#121514]">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-night/15 bg-paper dark:border-paper/20 dark:bg-night-deep">
             <Image
               src="/highlights/Akomapa-61.jpg"
               alt="Students and faculty engaged in collaborative learning"
@@ -66,23 +62,23 @@ export default function WhyEthicalLeadership() {
         </FadeIn>
 
         <FadeIn delay={0.15} className="lg:col-span-7">
-          <ol className="border-t border-[#1C1F1E]/15 dark:border-[#FCFAEF]/20">
+          <ol className="border-t border-night/15 dark:border-paper/20">
             {reasons.map((reason, index) => (
               <li
                 key={reason.title}
-                className="grid gap-4 border-b border-[#1C1F1E]/15 py-7 sm:grid-cols-[auto_1fr] sm:gap-8 dark:border-[#FCFAEF]/20"
+                className="grid gap-4 border-b border-night/15 py-7 sm:grid-cols-[auto_1fr] sm:gap-8 dark:border-paper/20"
               >
                 <span
                   aria-hidden="true"
-                  className="font-heading text-3xl font-semibold tracking-[-0.06em] text-[#0097b2]/55 dark:text-[#66C4DC]/65"
+                  className="font-heading text-3xl font-medium tracking-[-0.06em] text-teal/55 dark:text-teal-light/65"
                 >
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <div>
-                  <h3 className="font-heading text-xl font-semibold text-[#1C1F1E] dark:text-[#FCFAEF]">
+                  <h3 className="font-heading text-xl font-medium text-night dark:text-paper">
                     {reason.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7]/80 md:text-base">
+                  <p className="mt-3 text-sm leading-relaxed text-ink/80 dark:text-mist/80 md:text-base">
                     {reason.description}
                   </p>
                 </div>

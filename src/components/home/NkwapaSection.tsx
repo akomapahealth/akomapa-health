@@ -70,13 +70,13 @@ export default function NkwapaSection() {
           <div className="relative">
             <SurfaceCard className="relative overflow-hidden p-0">
               {/* Browser chrome */}
-              <div className="flex items-center gap-2 border-b border-[#E6E7E7]/90 bg-[#F8F7F2] px-4 py-3 dark:border-[#2F3332] dark:bg-[#1C1F1E]/90">
+              <div className="flex items-center gap-2 border-b border-mist/90 bg-[#F8F7F2] px-4 py-3 dark:border-ink dark:bg-night/90">
                 <div className="flex gap-1.5" aria-hidden="true">
                   <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F57]/90" />
                   <span className="h-2.5 w-2.5 rounded-full bg-[#FEBC2E]/90" />
                   <span className="h-2.5 w-2.5 rounded-full bg-[#28C840]/90" />
                 </div>
-                <div className="min-w-0 flex-1 rounded-md bg-[#E6E7E7]/60 px-3 py-1 text-center text-xs font-medium text-[#2F3332]/70 dark:bg-[#2F3332] dark:text-[#E6E7E7]/80">
+                <div className="min-w-0 flex-1 rounded-md bg-mist/60 px-3 py-1 text-center text-xs font-medium text-ink/70 dark:bg-ink dark:text-mist/80">
                   nkwapa.app
                 </div>
               </div>
@@ -90,7 +90,7 @@ export default function NkwapaSection() {
                   className="object-cover object-top"
                   data-testid="nkwapa-screenshot"
                 />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#FCFAEF]/90 to-transparent dark:from-[#1C1F1E]/90" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-paper/90 to-transparent dark:from-night/90" />
               </div>
             </SurfaceCard>
           </div>
@@ -107,18 +107,18 @@ export default function NkwapaSection() {
           <div className="flex max-w-3xl flex-col gap-6 md:gap-8">
             <SectionEyebrow>Responsible Health Innovation</SectionEyebrow>
 
-            <div className="inline-flex w-fit items-center rounded-full bg-[#0097b2]/10 px-3 py-1 text-sm font-semibold text-[#0097b2] dark:bg-[#66C4DC]/15 dark:text-[#66C4DC]">
+            <div className="inline-flex w-fit items-center rounded-full bg-teal/10 px-3 py-1 text-sm font-semibold text-teal dark:bg-teal-light/15 dark:text-teal-light">
               Akomapa-built · Now live
             </div>
 
             <h2
               id={headingId}
-              className="font-heading text-3xl font-bold leading-tight text-[#1C1F1E] dark:text-[#FCFAEF] md:text-4xl lg:text-[2.5rem]"
+              className="font-heading text-3xl font-medium leading-tight text-night dark:text-paper md:text-4xl lg:text-[2.5rem]"
             >
               Nkwapa connects care, learning, and evidence.
             </h2>
 
-            <p className="text-lg leading-relaxed text-[#2F3332]/85 dark:text-[#E6E7E7]/85">
+            <p className="text-lg leading-relaxed text-ink/85 dark:text-mist/85">
               Nkwapa is Akomapa&apos;s offline-first patient management system,
               built to help community health hubs deliver safer, more continuous
               care while strengthening student training. It supports screening,
@@ -139,10 +139,10 @@ export default function NkwapaSection() {
                         <Icon className="h-5 w-5" aria-hidden="true" />
                       </IconBadge>
                       <div className="min-w-0 space-y-1">
-                        <p className="font-semibold text-[#1C1F1E] dark:text-[#FCFAEF]">
+                        <p className="font-semibold text-night dark:text-paper">
                           {title}
                         </p>
-                        <p className="text-sm leading-snug text-[#2F3332]/80 dark:text-[#E6E7E7]/75">
+                        <p className="text-sm leading-snug text-ink/80 dark:text-mist/75">
                           {description}
                         </p>
                       </div>

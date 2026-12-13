@@ -40,17 +40,17 @@ export default function HubMetrics({ hub }: HubMetricsProps) {
       marker="01"
       id="hub-metrics"
       aria-labelledby="hub-metrics-heading"
-      className="bg-[#0F4C5C]"
+      className="bg-teal-deep"
     >
       <FadeIn>
         <div className="max-w-3xl">
-          <EditorialEyebrow tone="gold" className="text-[#F5C94D]">
+          <EditorialEyebrow tone="gold" className="text-gold-light">
             Impact at a Glance
           </EditorialEyebrow>
           <EditorialHeading id="hub-metrics-heading" className="mt-4">
             Hub Metrics
           </EditorialHeading>
-          <EditorialLead className="mt-5 text-[#FCFAEF]/80 dark:text-[#FCFAEF]/80">
+          <EditorialLead className="mt-5 text-paper/80 dark:text-paper/80">
             {description}
           </EditorialLead>
         </div>
@@ -58,18 +58,18 @@ export default function HubMetrics({ hub }: HubMetricsProps) {
 
       <dl
         data-hub-metrics
-        className="mt-12 grid border-y border-[#FCFAEF]/20 sm:grid-cols-2 lg:grid-cols-4"
+        className="mt-12 grid border-y border-paper/20 sm:grid-cols-2 lg:grid-cols-4"
       >
         {metricConfig.map(({ key, label }, index) => (
           <div
             key={key}
-            className={`flex min-h-36 flex-col justify-between border-[#FCFAEF]/20 px-1 py-7 sm:px-6 ${metricDividerClasses[index]}`}
+            className={`flex min-h-36 flex-col justify-between border-paper/20 px-1 py-7 sm:px-6 ${metricDividerClasses[index]}`}
           >
-            <dt className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#FCFAEF]/70">
+            <dt className="font-subheading text-sm font-semibold tracking-normal text-paper/70">
               {label}
             </dt>
             <dd
-              className="mt-6 font-heading text-4xl font-semibold tracking-tight text-[#F5C94D] md:text-5xl"
+              className="mt-6 font-heading text-4xl font-medium tracking-tight text-gold-light md:text-5xl"
             >
               <AnimatedMetric value={hub.metrics[key]} />
             </dd>

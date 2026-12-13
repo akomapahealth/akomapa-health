@@ -50,22 +50,22 @@ export default function PartnershipPhilosophy() {
           const Icon = iconMap[principle.icon];
           return (
             <FadeInStaggerItem key={principle.title} direction="up">
-              <article className="border-t border-[#0097b2]/25 pt-6 text-left">
+              <article className="border-t border-teal/25 pt-6 text-left">
                 <div className="flex items-start gap-4">
                   <span
                     aria-hidden="true"
-                    className="flex h-11 w-11 shrink-0 items-center justify-center border border-[#0097b2]/30 text-[#0097b2] dark:border-[#66C4DC]/35 dark:text-[#66C4DC]"
+                    className="flex h-11 w-11 shrink-0 items-center justify-center border border-teal/30 text-teal dark:border-teal-light/35 dark:text-teal-light"
                   >
                     {Icon ? <Icon className="h-5 w-5" /> : null}
                   </span>
                   <div>
-                    <p className="font-subheading text-xs font-bold uppercase tracking-[0.18em] text-[#C9920F] dark:text-[#F5C94D]">
+                    <p className="font-subheading text-sm font-semibold tracking-normal text-gold-deep dark:text-gold-light">
                       {String(index + 1).padStart(2, "0")}
                     </p>
-                    <h3 className="mt-2 font-heading text-lg font-semibold text-[#1C1F1E] dark:text-[#FCFAEF] md:text-xl">
+                    <h3 className="mt-2 font-heading text-lg font-medium text-night dark:text-paper md:text-xl">
                       {principle.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#2F3332]/75 dark:text-[#E6E7E7]/75 md:text-base">
+                    <p className="mt-2 text-sm leading-relaxed text-ink/75 dark:text-mist/75 md:text-base">
                       {principle.description}
                     </p>
                   </div>
@@ -77,11 +77,11 @@ export default function PartnershipPhilosophy() {
       </FadeInStagger>
 
       <FadeIn delay={0.15}>
-        <blockquote className="mx-auto mt-14 max-w-2xl border-l-2 border-[#eeba2b] py-2 pl-6">
-          <p className="font-heading text-xl font-semibold italic text-[#1C1F1E] dark:text-[#FCFAEF] sm:text-2xl">
+        <blockquote className="mx-auto mt-14 max-w-2xl border-l-2 border-gold py-2 pl-6">
+          <p className="font-heading text-xl font-medium italic text-night dark:text-paper sm:text-2xl">
             &ldquo;{partnershipPhilosophyContent.quote.text}&rdquo;
           </p>
-          <cite className="mt-3 block text-sm font-medium not-italic text-[#2F3332]/65 dark:text-[#E6E7E7]/65">
+          <cite className="mt-3 block text-sm font-medium not-italic text-ink/65 dark:text-mist/65">
             &mdash; {partnershipPhilosophyContent.quote.attribution}
           </cite>
         </blockquote>

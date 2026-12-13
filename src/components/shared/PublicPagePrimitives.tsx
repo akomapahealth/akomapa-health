@@ -8,16 +8,16 @@ type PublicSectionTone = "cream" | "dark" | "teal" | "white";
 type PublicSectionSpacing = "compact" | "normal" | "spacious";
 
 const sectionToneClasses: Record<PublicSectionTone, string> = {
-  cream: "bg-[#FCFAEF] text-[#1C1F1E] dark:bg-[#121514] dark:text-[#FCFAEF]",
-  dark: "bg-[#121514] text-[#FCFAEF]",
-  teal: "bg-gradient-to-r from-[#0097b2] to-[#0F4C5C] text-[#FCFAEF]",
-  white: "bg-white text-[#1C1F1E] dark:bg-[#1C1F1E] dark:text-[#FCFAEF]",
+  cream: "bg-canvas text-fg",
+  dark: "bg-night-deep text-paper",
+  teal: "bg-teal-deep text-paper",
+  white: "bg-surface-alt text-fg",
 };
 
 const sectionSpacingClasses: Record<PublicSectionSpacing, string> = {
-  compact: "py-12 md:py-16",
-  normal: "py-16 md:py-24",
-  spacious: "py-20 md:py-28",
+  compact: "py-14 md:py-20",
+  normal: "py-20 md:py-28",
+  spacious: "py-24 md:py-36",
 };
 
 export function PublicSection({
@@ -47,7 +47,7 @@ export function PublicSection({
       {withTexture ? (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(135deg,rgba(0,151,178,0.08),transparent_38%,rgba(238,186,43,0.08))] dark:bg-[linear-gradient(135deg,rgba(0,151,178,0.12),transparent_38%,rgba(238,186,43,0.08))]"
+          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-px bg-hairline"
         />
       ) : null}
       <div className={cn("site-container relative z-10 mx-auto px-4", containerClassName)}>
@@ -69,10 +69,10 @@ export function SectionEyebrow({
   return (
     <p
       className={cn(
-        "font-subheading text-sm font-bold uppercase tracking-[0.18em]",
-        tone === "teal" && "text-[#0097b2] dark:text-[#66C4DC]",
-        tone === "gold" && "text-[#F5C94D]",
-        tone === "light" && "text-[#FCFAEF]/80",
+        "inline-flex items-center gap-2.5 font-subheading text-sm font-medium tracking-normal before:h-px before:w-6 before:bg-current before:opacity-60",
+        tone === "teal" && "text-teal dark:text-teal-light",
+        tone === "gold" && "text-gold-deep dark:text-gold-light",
+        tone === "light" && "text-paper/80",
         className,
       )}
     >
@@ -121,7 +121,7 @@ export function PublicSectionHeader({
       <h2
         id={titleId}
         className={cn(
-          "mt-4 font-heading text-3xl font-bold leading-tight text-[#1C1F1E] dark:text-[#FCFAEF] md:text-5xl lg:text-6xl",
+          "mt-4 font-heading text-headline font-medium text-fg",
           titleClassName,
         )}
       >
@@ -130,7 +130,7 @@ export function PublicSectionHeader({
       {description ? (
         <p
           className={cn(
-            "mt-5 text-lg leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7]/80 md:text-xl",
+            "mt-5 max-w-[62ch] text-lg leading-relaxed text-fg-muted md:text-xl",
             alignment === "center" && "mx-auto max-w-3xl",
             descriptionClassName,
           )}
@@ -155,7 +155,7 @@ export function SurfaceCard({
   return (
     <div
       className={cn(
-        "rounded-xl border border-[#E6E7E7] bg-white/88 shadow-[0_12px_36px_rgba(28,31,30,0.08)] backdrop-blur-sm dark:border-[#2F3332] dark:bg-[#2F3332]/70",
+        "rounded-[var(--radius-card)] border border-hairline bg-surface",
         interactive && "homepage-hover-card [--homepage-hover-border-color:rgba(0,151,178,0.24)] dark:[--homepage-hover-border-color:rgba(102,196,220,0.28)]",
         className,
       )}
@@ -184,7 +184,7 @@ export function MediaFrame({
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-xl border border-[#0097b2]/15 shadow-[0_24px_70px_rgba(15,76,92,0.2)] dark:border-white/10",
+        "relative overflow-hidden rounded-[var(--radius-card)] bg-surface-alt",
         aspect === "portrait" && "aspect-[4/5]",
         aspect === "wide" && "aspect-[16/10]",
         aspect === "square" && "aspect-square",
@@ -205,7 +205,7 @@ export function IconBadge({
   return (
     <span
       className={cn(
-        "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#0097b2]/10 text-[#0097b2] dark:bg-[#66C4DC]/15 dark:text-[#66C4DC]",
+        "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-hairline text-teal dark:text-teal-light",
         className,
       )}
       {...props}
@@ -228,17 +228,17 @@ export function PublicCta({
   icon?: boolean;
 }) {
   const variantClassName = cn(
-    "h-auto rounded-md px-7 py-4 text-base font-semibold md:text-lg",
+    "h-auto min-h-12 rounded-full px-7 py-3.5 text-base font-semibold",
     variant === "teal" &&
-      "bg-[#0097b2] text-[#FCFAEF] hover:bg-[#eeba2b] hover:text-[#1C1F1E]",
+      "bg-teal-deep text-paper hover:bg-teal dark:bg-teal-light dark:text-night-deep dark:hover:bg-teal-pale",
     variant === "gold" &&
-      "bg-[#eeba2b] text-[#1C1F1E] hover:bg-[#FCFAEF] hover:text-[#1C1F1E]",
+      "bg-gold text-night hover:bg-gold-light",
     variant === "light" &&
-      "bg-[#FCFAEF] text-[#0097b2] hover:bg-[#F5C94D] hover:text-[#1C1F1E]",
+      "bg-paper text-teal-deep hover:bg-white",
     variant === "outline" &&
-      "border border-[#0097b2]/30 bg-transparent text-[#0097b2] hover:bg-[#0097b2] hover:text-[#FCFAEF] dark:border-[#66C4DC]/30 dark:text-[#66C4DC] dark:hover:bg-[#66C4DC] dark:hover:text-[#1C1F1E]",
+      "border border-fg/25 bg-transparent text-fg hover:border-fg hover:bg-fg/[0.04]",
     variant === "outline-light" &&
-      "border border-[#FCFAEF]/80 bg-transparent text-[#FCFAEF] hover:bg-[#FCFAEF] hover:text-[#1C1F1E]",
+      "border border-paper/50 bg-transparent text-paper hover:border-paper hover:bg-paper/10",
     className,
   );
 

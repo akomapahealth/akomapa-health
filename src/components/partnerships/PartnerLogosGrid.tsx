@@ -39,7 +39,7 @@ export default function PartnerLogosGrid() {
       >
         {allPartnerLogos.map((partner) => {
           const inner = (
-            <div className="flex h-24 items-center justify-center border border-[#1C1F1E]/10 bg-white p-4 transition-colors hover:border-[#0097b2]/40 dark:border-[#FCFAEF]/15 dark:bg-white sm:h-28">
+            <div className="flex h-24 items-center justify-center border border-night/10 bg-white p-4 transition-colors hover:border-teal/40 dark:border-paper/15 dark:bg-white sm:h-28">
               <div className="relative h-14 w-full sm:h-16">
                 <NextImage
                   src={partner.logo}
@@ -60,7 +60,7 @@ export default function PartnerLogosGrid() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Visit ${partner.name}`}
-                  className="block min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] focus-visible:ring-offset-2"
+                  className="block min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
                 >
                   {inner}
                 </Link>

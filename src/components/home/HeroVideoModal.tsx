@@ -34,7 +34,7 @@ export default function HeroVideoModal({ open, videoUrl, title, onOpenChange }: 
                   allowFullScreen
                 />
               ) : (
-                <div className="flex h-full w-full items-center justify-center text-[#FCFAEF]">
+                <div className="flex h-full w-full items-center justify-center text-paper">
                   Video unavailable
                 </div>
               )}

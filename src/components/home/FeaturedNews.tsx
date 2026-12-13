@@ -15,16 +15,16 @@ export default function FeaturedNews() {
     : news.slice(0, 3);
   
   return (
-    <section className="py-16 md:py-24 bg-white dark:bg-[#4F5554]">
+    <section className="py-16 md:py-24 bg-white dark:bg-ink-soft">
       <div className="site-container mx-auto px-4">
         <div className="flex flex-col md:flex-row justify-between items-center mb-12">
           <div>
-            <h2 className="text-3xl md:text-4xl font-bold mb-2 dark:text-[#FCFAEF]">Latest News</h2>
-            <p className="text-lg text-gray-600 dark:text-[#FCFAEF]">
+            <h2 className="text-3xl md:text-4xl font-bold mb-2 dark:text-paper">Latest News</h2>
+            <p className="text-lg text-gray-600 dark:text-paper">
               Stay updated with our recent activities and achievements
             </p>
           </div>
-          <Button asChild variant="outline" className="mt-4 md:mt-0 bg-[#0097b2] hover:bg-[#eeba2b] text-[#FCFAEF]">
+          <Button asChild variant="outline" className="mt-4 md:mt-0 bg-teal hover:bg-gold text-paper">
             <Link href="/news" className="flex items-center">
               View All News <ArrowRight size={16} className="ml-2" />
             </Link>
@@ -35,7 +35,7 @@ export default function FeaturedNews() {
           {featuredNews.map((item) => (
             <div 
               key={item.id}
-              className="bg-[#FCFAEF] dark:bg-[#4F5554] rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow border border-gray-100"
+              className="bg-paper dark:bg-ink-soft rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow border border-gray-100"
             >
               <div className="relative h-48">
                 <Image
@@ -64,7 +64,7 @@ export default function FeaturedNews() {
                       source: "featured",
                     })
                   }
-                  className="text-[#0097b2] font-medium hover:text-[#eeba2b] inline-flex items-center"
+                  className="text-teal font-medium hover:text-gold inline-flex items-center"
                 >
                   Discover the story <ArrowRight size={16} className="ml-1" />
                 </Link>

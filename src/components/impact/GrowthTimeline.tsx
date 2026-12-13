@@ -32,37 +32,37 @@ export default function GrowthTimeline() {
 
       <ol
         data-growth-timeline
-        className="mt-14 space-y-0 border-t border-[#1C1F1E]/15 dark:border-[#FCFAEF]/20"
+        className="mt-14 space-y-0 border-t border-night/15 dark:border-paper/20"
       >
         {timeline.map((event, index) => (
           <li
             key={event.id}
             data-timeline-event={event.id}
-            className="border-b border-[#1C1F1E]/15 py-8 dark:border-[#FCFAEF]/20 lg:py-10"
+            className="border-b border-night/15 py-8 dark:border-paper/20 lg:py-10"
           >
             <FadeIn>
               <div className="grid gap-4 sm:grid-cols-[7rem_1fr] sm:gap-8">
                 <div>
-                  <p className="font-heading text-sm font-bold uppercase tracking-[0.18em] text-[#0097b2] dark:text-[#66C4DC]">
+                  <p className="font-heading text-sm font-medium tracking-normal text-teal dark:text-teal-light">
                     {event.year}
                   </p>
                   <span
                     aria-hidden="true"
-                    className="mt-2 block font-subheading text-xs font-bold tracking-[0.2em] text-[#0097b2]/45 dark:text-[#66C4DC]/50"
+                    className="mt-2 block font-subheading text-xs font-bold tracking-[0.2em] text-teal/45 dark:text-teal-light/50"
                   >
                     {String(index + 1).padStart(2, "0")}
                   </span>
                 </div>
                 <div>
-                  <h3 className="font-heading text-lg font-semibold text-[#1C1F1E] dark:text-[#FCFAEF] md:text-xl">
+                  <h3 className="font-heading text-lg font-medium text-night dark:text-paper md:text-xl">
                     {event.title}
                   </h3>
                   {event.milestone ? (
-                    <p className="mt-1 font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#C9920F] dark:text-[#F5C94D]">
+                    <p className="mt-1 font-subheading text-sm font-semibold tracking-normal text-gold-deep dark:text-gold-light">
                       Milestone
                     </p>
                   ) : null}
-                  <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#2F3332]/75 dark:text-[#E6E7E7]/75 md:text-base">
+                  <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink/75 dark:text-mist/75 md:text-base">
                     {event.description}
                   </p>
                 </div>

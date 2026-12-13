@@ -287,8 +287,8 @@ export default function Gallery({ items }: GalleryProps = {}) {
               aria-pressed={selectedCategory === category.id}
               className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
                 selectedCategory === category.id
-                  ? "bg-[#0097b2] text-white"
-                  : "bg-[#E6E7E7]/50 text-[#2F3332] hover:bg-[#E6E7E7] dark:bg-[#2F3332] dark:text-[#E6E7E7] dark:hover:bg-[#37413F]"
+                  ? "bg-teal text-white"
+                  : "bg-mist/50 text-ink hover:bg-mist dark:bg-ink dark:text-mist dark:hover:bg-[#37413F]"
               }`}
             >
               {category.label}
@@ -315,7 +315,7 @@ export default function Gallery({ items }: GalleryProps = {}) {
                 aria-label={`View ${item.alt}`}
                 className={`${
                   item.featured ? "sm:col-span-2 sm:row-span-2" : ""
-                } cursor-pointer overflow-hidden rounded-xl border border-[#E6E7E7] bg-white shadow-md transition-shadow duration-300 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-[#0097b2] focus:ring-offset-2 dark:border-[#2F3332] dark:bg-[#2F3332] dark:focus:ring-[#66C4DC] dark:focus:ring-offset-[#121514]`}
+                } cursor-pointer overflow-hidden rounded-xl border border-mist bg-white shadow-md transition-shadow duration-300 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-teal focus:ring-offset-2 dark:border-ink dark:bg-ink dark:focus:ring-teal-light dark:focus:ring-offset-night-deep`}
                 onClick={() => openLightbox(item, index)}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
@@ -355,7 +355,7 @@ export default function Gallery({ items }: GalleryProps = {}) {
           <div className="text-center mt-8">
             <motion.button
               onClick={() => setIsExpanded(!isExpanded)}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#0097b2] px-6 py-3 font-medium text-white shadow-lg transition-colors duration-200 hover:bg-[#005A55] hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-[#66C4DC] focus:ring-offset-2 dark:focus:ring-offset-[#121514]"
+              className="inline-flex items-center gap-2 rounded-lg bg-teal px-6 py-3 font-medium text-white shadow-lg transition-colors duration-200 hover:bg-[#005A55] hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-teal-light focus:ring-offset-2 dark:focus:ring-offset-night-deep"
               whileHover={shouldReduceMotion ? undefined : { scale: 1.03 }}
               whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
             >
@@ -428,9 +428,9 @@ export default function Gallery({ items }: GalleryProps = {}) {
                     className="object-contain max-h-[80vh] rounded"
                   />
                 </div>
-                <div className="p-4 bg-[#1C1F1E] text-[#FCFAEF] rounded-b">
+                <div className="p-4 bg-night text-paper rounded-b">
                   <p>{selectedImage.alt}</p>
-                  <p className="text-sm text-[#eeba2b] mt-1 capitalize">Category: {selectedImage.category}</p>
+                  <p className="text-sm text-gold mt-1 capitalize">Category: {selectedImage.category}</p>
                 </div>
               </div>
             </motion.div>

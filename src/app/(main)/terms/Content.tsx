@@ -55,25 +55,25 @@ export default function Content() {
       <EditorialBand
         tone="teal"
         aria-labelledby="terms-of-service-title"
-        className="border-b border-[#FCFAEF]/20 bg-[#0F4C5C]"
+        className="border-b border-paper/20 bg-teal-deep"
         containerClassName="py-14 sm:py-16 md:py-20 lg:py-24"
       >
         <FadeIn>
-          <EditorialEyebrow tone="gold" className="text-[#F5C94D]">
+          <EditorialEyebrow tone="gold" className="text-gold-light">
             Legal
           </EditorialEyebrow>
           <EditorialHeading
             as="h1"
             id="terms-of-service-title"
-            className="mt-5 max-w-4xl text-[2.35rem] text-[#FCFAEF] sm:text-[3rem] md:text-[3.7rem] lg:text-[4.35rem]"
+            className="mt-5 max-w-4xl text-[2.35rem] text-paper sm:text-[3rem] md:text-[3.7rem] lg:text-[4.35rem]"
           >
             Terms of Service
           </EditorialHeading>
-          <EditorialLead className="mt-6 max-w-3xl text-[#FCFAEF]/88 dark:text-[#FCFAEF]/88">
+          <EditorialLead className="mt-6 max-w-3xl text-paper/88 dark:text-paper/88">
             These terms govern your use of our website, digital services,
             donations, and applications to participate in Akomapa programs.
           </EditorialLead>
-          <p className="mt-8 border-t border-[#FCFAEF]/20 pt-5 font-subheading text-xs font-bold uppercase tracking-[0.18em] text-[#F5C94D]/90">
+          <p className="mt-8 border-t border-paper/20 pt-5 font-subheading text-sm font-semibold tracking-normal text-gold-light/90">
             Last updated: {LAST_UPDATED}
           </p>
         </FadeIn>

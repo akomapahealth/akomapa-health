@@ -42,7 +42,7 @@ export default function GetInvolvedFAQ() {
           return (
             <div
               key={faq.id}
-              className="border border-[#1C1F1E]/12 bg-white dark:border-[#FCFAEF]/15 dark:bg-[#1C1F1E]"
+              className="border border-night/12 bg-white dark:border-paper/15 dark:bg-night"
             >
               <h3>
                 <button
@@ -51,16 +51,16 @@ export default function GetInvolvedFAQ() {
                   onClick={() =>
                     setOpenId((current) => (current === faq.id ? null : faq.id))
                   }
-                  className="flex min-h-14 w-full items-center justify-between gap-4 px-5 py-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#eeba2b] sm:px-6 sm:py-5"
+                  className="flex min-h-14 w-full items-center justify-between gap-4 px-5 py-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold sm:px-6 sm:py-5"
                   aria-expanded={isOpen}
                   aria-controls={panelId}
                 >
-                  <span className="font-heading text-base font-semibold text-[#1C1F1E] dark:text-[#FCFAEF] sm:text-lg">
+                  <span className="font-heading text-base font-medium text-night dark:text-paper sm:text-lg">
                     {faq.question}
                   </span>
                   <ChevronDown
                     className={cn(
-                      "h-5 w-5 shrink-0 text-[#0097b2] transition-transform duration-300 ease-out motion-reduce:transition-none dark:text-[#66C4DC]",
+                      "h-5 w-5 shrink-0 text-teal transition-transform duration-300 ease-out motion-reduce:transition-none dark:text-teal-light",
                       isOpen && "rotate-180",
                     )}
                     aria-hidden="true"
@@ -85,7 +85,7 @@ export default function GetInvolvedFAQ() {
                 <div className="min-h-0 overflow-hidden">
                   <p
                     className={cn(
-                      "border-t border-[#1C1F1E]/10 px-5 py-5 text-base leading-relaxed text-[#2F3332]/80 transition-opacity duration-300 ease-out motion-reduce:transition-none dark:border-[#FCFAEF]/12 dark:text-[#E6E7E7]/75 sm:px-6 sm:pb-6",
+                      "border-t border-night/10 px-5 py-5 text-base leading-relaxed text-ink/80 transition-opacity duration-300 ease-out motion-reduce:transition-none dark:border-paper/12 dark:text-mist/75 sm:px-6 sm:pb-6",
                       isOpen ? "opacity-100" : "opacity-0",
                     )}
                   >

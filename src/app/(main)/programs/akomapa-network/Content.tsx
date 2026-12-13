@@ -157,13 +157,13 @@ export default function Content() {
       >
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
           <FadeIn className="lg:col-span-7">
-            <EditorialEyebrow className="text-[#0F4C5C] dark:text-[#66C4DC]">
+            <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
               About
             </EditorialEyebrow>
             <EditorialHeading id="network-about-heading" className="mt-4">
               About the Network
             </EditorialHeading>
-            <div className="mt-6 space-y-5 text-base leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7]/80 md:text-lg">
+            <div className="mt-6 space-y-5 text-base leading-relaxed text-ink/80 dark:text-mist/80 md:text-lg">
               <p>
                 The Akomapa Network is a global community of student-powered
                 clinics, universities, and mentors working together to reimagine
@@ -174,7 +174,7 @@ export default function Content() {
                 Africa and the United States — uniting them through shared
                 learning, leadership training, and collaborative innovation.
               </p>
-              <p className="font-semibold text-[#1C1F1E] dark:text-[#FCFAEF]">
+              <p className="font-semibold text-night dark:text-paper">
                 Our goal is simple but bold: to make community-based,
                 preventative care accessible everywhere while training the next
                 generation of global health leaders.
@@ -182,11 +182,7 @@ export default function Content() {
             </div>
           </FadeIn>
           <FadeIn direction="left" delay={0.1} className="relative lg:col-span-5">
-            <span
-              aria-hidden="true"
-              className="absolute -top-3 left-0 z-10 h-1 w-24 bg-[#eeba2b]"
-            />
-            <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-[#1C1F1E]/10 bg-[#E6E7E7] dark:border-[#FCFAEF]/15 dark:bg-[#2F3332]">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-night/10 bg-mist dark:border-paper/15 dark:bg-ink">
               <Image
                 src="/highlights/Akomapa-66.jpg"
                 alt="Students collaborating across the network"
@@ -204,26 +200,26 @@ export default function Content() {
         marker="02"
         id="network-vision"
         aria-labelledby="network-vision-heading"
-        className="bg-[#0F4C5C]"
+        className="bg-teal-deep"
       >
         <FadeIn>
           <div className="max-w-4xl">
-            <EditorialEyebrow tone="gold" className="text-[#F5C94D]">
+            <EditorialEyebrow tone="gold" className="text-gold-light">
               Vision
             </EditorialEyebrow>
             <EditorialHeading
               id="network-vision-heading"
-              className="mt-4 text-[#FCFAEF]"
+              className="mt-4 text-paper"
             >
               Our Vision
             </EditorialHeading>
-            <EditorialLead className="mt-6 text-[#FCFAEF]/90 dark:text-[#FCFAEF]/90 md:text-xl">
+            <EditorialLead className="mt-6 text-paper/90 dark:text-paper/90 md:text-xl">
               To build a global learning ecosystem where student-powered clinics
               don&apos;t work in isolation but as part of a connected movement —
               sharing data, stories, and strategies that strengthen both care
               delivery and education.
             </EditorialLead>
-            <EditorialLead className="mt-5 text-[#FCFAEF]/85 dark:text-[#FCFAEF]/85">
+            <EditorialLead className="mt-5 text-paper/85 dark:text-paper/85">
               We envision a world where a student team in Ghana can learn from
               one in Chicago, where a New Haven community project can inspire a
               rural screening model, and where young leaders everywhere are
@@ -241,7 +237,7 @@ export default function Content() {
       >
         <FadeIn>
           <div className="max-w-3xl">
-            <EditorialEyebrow className="text-[#0F4C5C] dark:text-[#66C4DC]">
+            <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
               Functions
             </EditorialEyebrow>
             <EditorialHeading id="network-does-heading" className="mt-4">
@@ -254,22 +250,22 @@ export default function Content() {
           </div>
         </FadeIn>
 
-        <ol className="mt-12 grid border-t border-[#1C1F1E]/15 md:grid-cols-2 xl:grid-cols-3 dark:border-[#FCFAEF]/20">
+        <ol className="mt-12 grid border-t border-night/15 md:grid-cols-2 xl:grid-cols-3 dark:border-paper/20">
           {networkFeatures.map((feature, index) => (
             <li
               key={feature.id}
-              className="border-b border-[#1C1F1E]/15 px-1 py-7 md:border-r md:px-6 xl:[&:nth-child(3n)]:border-r-0 dark:border-[#FCFAEF]/20"
+              className="border-b border-night/15 px-1 py-7 md:border-r md:px-6 xl:[&:nth-child(3n)]:border-r-0 dark:border-paper/20"
             >
               <span
                 aria-hidden="true"
-                className="font-heading text-3xl font-semibold tracking-[-0.06em] text-[#0097b2]/55 dark:text-[#66C4DC]/65"
+                className="font-heading text-3xl font-medium tracking-[-0.06em] text-teal/55 dark:text-teal-light/65"
               >
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <h3 className="mt-4 font-heading text-xl font-semibold text-[#1C1F1E] dark:text-[#FCFAEF]">
+              <h3 className="mt-4 font-heading text-xl font-medium text-night dark:text-paper">
                 {feature.title}
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7]/80">
+              <p className="mt-3 text-sm leading-relaxed text-ink/80 dark:text-mist/80">
                 {feature.description}
               </p>
             </li>
@@ -282,33 +278,33 @@ export default function Content() {
         marker="04"
         id="network-goals"
         aria-labelledby="network-goals-heading"
-        className="bg-[#0F4C5C]"
+        className="bg-teal-deep"
       >
         <FadeIn>
           <div className="max-w-3xl">
-            <EditorialEyebrow tone="gold" className="text-[#F5C94D]">
+            <EditorialEyebrow tone="gold" className="text-gold-light">
               Goals
             </EditorialEyebrow>
             <EditorialHeading
               id="network-goals-heading"
-              className="mt-4 text-[#FCFAEF]"
+              className="mt-4 text-paper"
             >
               What We Hope to Accomplish
             </EditorialHeading>
-            <EditorialLead className="mt-5 text-[#FCFAEF]/85 dark:text-[#FCFAEF]/85">
+            <EditorialLead className="mt-5 text-paper/85 dark:text-paper/85">
               Bold goals that drive our collective mission forward.
             </EditorialLead>
           </div>
         </FadeIn>
 
         <FadeInStagger className="mt-12">
-          <ol className="grid border-t border-[#FCFAEF]/25 md:grid-cols-2 lg:grid-cols-3">
+          <ol className="grid border-t border-paper/25 md:grid-cols-2 lg:grid-cols-3">
             {goals.map((goal, index) => (
               <FadeInStaggerItem key={goal.id} direction="up">
-                <li className="flex h-full flex-col border-b border-[#FCFAEF]/25 px-1 py-7 md:px-6 lg:border-r lg:[&:nth-child(3n)]:border-r-0">
+                <li className="flex h-full flex-col border-b border-paper/25 px-1 py-7 md:px-6 lg:border-r lg:[&:nth-child(3n)]:border-r-0">
                   <span
                     aria-hidden="true"
-                    className="font-heading text-3xl font-semibold tracking-[-0.06em] text-[#FCFAEF]/45"
+                    className="font-heading text-3xl font-medium tracking-[-0.06em] text-paper/45"
                   >
                     {String(index + 1).padStart(2, "0")}
                   </span>
@@ -317,19 +313,19 @@ export default function Content() {
                       <AnimatedMetric
                         value={goal.value}
                         suffix={goal.suffix ?? ""}
-                        className="font-heading text-4xl font-semibold tracking-tight text-[#eeba2b] md:text-5xl"
+                        className="font-heading text-4xl font-medium tracking-tight text-gold md:text-5xl"
                       />
                       {goal.label ? (
-                        <p className="mt-2 font-subheading text-xs font-semibold uppercase tracking-[0.2em] text-[#FCFAEF]/65">
+                        <p className="mt-2 font-subheading text-sm font-semibold tracking-normal text-paper/65">
                           {goal.label}
                         </p>
                       ) : null}
                     </div>
                   ) : null}
-                  <h3 className="mt-4 font-heading text-lg font-semibold text-[#FCFAEF] md:text-xl">
+                  <h3 className="mt-4 font-heading text-lg font-medium text-paper md:text-xl">
                     {goal.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#FCFAEF]/85 md:text-base">
+                  <p className="mt-3 text-sm leading-relaxed text-paper/85 md:text-base">
                     {goal.description}
                   </p>
                 </li>
@@ -347,7 +343,7 @@ export default function Content() {
       >
         <FadeIn>
           <div className="max-w-3xl">
-            <EditorialEyebrow className="text-[#0F4C5C] dark:text-[#66C4DC]">
+            <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
               Partners
             </EditorialEyebrow>
             <EditorialHeading id="network-partners-heading" className="mt-4">
@@ -360,11 +356,11 @@ export default function Content() {
           </div>
         </FadeIn>
 
-        <ul className="mt-12 grid border-t border-[#1C1F1E]/15 md:grid-cols-3 dark:border-[#FCFAEF]/20">
+        <ul className="mt-12 grid border-t border-night/15 md:grid-cols-3 dark:border-paper/20">
           {partnerClinics.map((clinic) => (
             <li
               key={clinic.name}
-              className="border-b border-[#1C1F1E]/15 px-1 py-8 md:border-r md:px-6 md:[&:nth-child(3n)]:border-r-0 dark:border-[#FCFAEF]/20"
+              className="border-b border-night/15 px-1 py-8 md:border-r md:px-6 md:[&:nth-child(3n)]:border-r-0 dark:border-paper/20"
             >
               <div className="relative mb-6 flex h-20 items-center justify-center sm:h-24">
                 <div className="relative h-full w-full max-w-[12rem]">
@@ -377,13 +373,13 @@ export default function Content() {
                   />
                 </div>
               </div>
-              <h3 className="font-heading text-xl font-semibold text-[#1C1F1E] dark:text-[#FCFAEF]">
+              <h3 className="font-heading text-xl font-medium text-night dark:text-paper">
                 {clinic.name}
               </h3>
-              <p className="mt-2 text-sm font-medium text-[#0097b2] dark:text-[#66C4DC]">
+              <p className="mt-2 text-sm font-medium text-teal dark:text-teal-light">
                 {clinic.location}
               </p>
-              <p className="mt-4 text-sm leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7]/80 md:text-base">
+              <p className="mt-4 text-sm leading-relaxed text-ink/80 dark:text-mist/80 md:text-base">
                 {clinic.description}
               </p>
               {clinic.external ? (
@@ -391,7 +387,7 @@ export default function Content() {
                   href={clinic.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group mt-6 inline-flex min-h-11 w-fit items-center gap-2 text-sm font-semibold text-[#0097b2] transition-colors hover:text-[#0F4C5C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] focus-visible:ring-offset-2 dark:text-[#66C4DC] dark:hover:text-[#F5C94D]"
+                  className="group mt-6 inline-flex min-h-11 w-fit items-center gap-2 text-sm font-semibold text-teal transition-colors hover:text-teal-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 dark:text-teal-light dark:hover:text-gold-light"
                 >
                   Visit Page
                   <EditorialArrow className="transition-transform group-hover:translate-x-0.5" />
@@ -411,20 +407,20 @@ export default function Content() {
         marker="06"
         id="network-matters"
         aria-labelledby="network-matters-heading"
-        className="bg-[#0F4C5C]"
+        className="bg-teal-deep"
       >
         <FadeIn>
           <div className="max-w-4xl">
-            <EditorialEyebrow tone="gold" className="text-[#F5C94D]">
+            <EditorialEyebrow tone="gold" className="text-gold-light">
               Purpose
             </EditorialEyebrow>
             <EditorialHeading
               id="network-matters-heading"
-              className="mt-4 text-[#FCFAEF]"
+              className="mt-4 text-paper"
             >
               Why It Matters
             </EditorialHeading>
-            <div className="mt-6 space-y-5 text-base leading-relaxed text-[#FCFAEF]/90 md:text-lg">
+            <div className="mt-6 space-y-5 text-base leading-relaxed text-paper/90 md:text-lg">
               <p>
                 The Akomapa Network is more than a collaboration — it&apos;s a
                 global classroom without walls.
@@ -434,7 +430,7 @@ export default function Content() {
                 where students grow as clinicians, leaders, and changemakers
                 while improving the health of their communities.
               </p>
-              <p className="font-semibold text-[#FCFAEF]">
+              <p className="font-semibold text-paper">
                 By linking student-powered clinics into one connected system,
                 we&apos;re making community care smarter, stronger, and
                 sustainable — driven by evidence, compassion, and shared purpose.
@@ -452,7 +448,7 @@ export default function Content() {
       >
         <FadeIn>
           <div className="mx-auto max-w-3xl text-center">
-            <EditorialEyebrow className="text-[#0F4C5C] dark:text-[#66C4DC]">
+            <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
               Get Involved
             </EditorialEyebrow>
             <EditorialHeading id="network-cta-heading" className="mt-4">
@@ -481,7 +477,7 @@ export default function Content() {
         tone="teal"
         marker="08"
         id="network-quote"
-        className="bg-[#0F4C5C]"
+        className="bg-teal-deep"
         quote="The Akomapa Network is building a future where a clinic is not just a place of care but a platform for transformation. Together, we're proving that student leadership can move systems, and that collaboration across borders can save lives."
         attribution="Sedem Dankwa"
         role="Global Partnerships Team Lead"

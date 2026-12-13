@@ -84,11 +84,11 @@ export function BlogPost({ post, related, hasMoreByAuthor }: BlogPostProps) {
         aria-label="Breadcrumb"
         className="site-container mx-auto px-4 py-4 sm:px-6"
       >
-        <ol className="flex flex-wrap items-center text-sm text-[#2F3332]/70 dark:text-[#FCFAEF]/70">
+        <ol className="flex flex-wrap items-center text-sm text-ink/70 dark:text-paper/70">
           <li className="flex items-center">
             <Link
               href="/"
-              className="flex min-h-11 min-w-11 items-center transition-colors hover:text-[#eeba2b] dark:hover:text-[#F5C94D]"
+              className="flex min-h-11 min-w-11 items-center transition-colors hover:text-gold dark:hover:text-gold-light"
             >
               <Home className="h-4 w-4" />
               <span className="sr-only">Home</span>
@@ -96,22 +96,22 @@ export function BlogPost({ post, related, hasMoreByAuthor }: BlogPostProps) {
           </li>
           <li className="flex items-center">
             <ChevronRight
-              className="mx-2 h-4 w-4 text-[#2F3332]/50 dark:text-[#FCFAEF]/50"
+              className="mx-2 h-4 w-4 text-ink/50 dark:text-paper/50"
               aria-hidden="true"
             />
             <Link
               href="/blog"
-              className="inline-flex min-h-11 items-center transition-colors hover:text-[#eeba2b] dark:hover:text-[#F5C94D]"
+              className="inline-flex min-h-11 items-center transition-colors hover:text-gold dark:hover:text-gold-light"
             >
               Thought Leadership
             </Link>
           </li>
           <li className="flex min-w-0 items-center">
             <ChevronRight
-              className="mx-2 h-4 w-4 shrink-0 text-[#2F3332]/50 dark:text-[#FCFAEF]/50"
+              className="mx-2 h-4 w-4 shrink-0 text-ink/50 dark:text-paper/50"
               aria-hidden="true"
             />
-            <span className="truncate font-medium text-[#2F3332] dark:text-[#FCFAEF]">
+            <span className="truncate font-medium text-ink dark:text-paper">
               {post.title}
             </span>
           </li>
@@ -122,20 +122,20 @@ export function BlogPost({ post, related, hasMoreByAuthor }: BlogPostProps) {
         <EditorialBand
           tone="teal"
           aria-labelledby="blog-post-heading"
-          className="border-b border-[#FCFAEF]/20 bg-[#0F4C5C]"
+          className="border-b border-paper/20 bg-teal-deep"
           containerClassName="py-14 sm:py-16 md:py-20 lg:py-24"
         >
           <PublicationBackLink href="/blog" tone="light">
             Back to Thought Leadership
           </PublicationBackLink>
 
-          <EditorialEyebrow tone="gold" className="text-[#F5C94D]">
+          <EditorialEyebrow tone="gold" className="text-gold-light">
             {getCategoryLabel(post.category)}
           </EditorialEyebrow>
           <EditorialHeading
             as="h1"
             id="blog-post-heading"
-            className="mt-5 max-w-4xl text-[1.85rem] text-[#FCFAEF] sm:text-[2.35rem] md:text-[2.85rem] lg:text-[3.25rem]"
+            className="mt-5 max-w-4xl text-[1.85rem] text-paper sm:text-[2.35rem] md:text-[2.85rem] lg:text-[3.25rem]"
           >
             {post.title}
           </EditorialHeading>
@@ -144,10 +144,10 @@ export function BlogPost({ post, related, hasMoreByAuthor }: BlogPostProps) {
             <div className="flex items-center gap-3">
               <AuthorAvatar name={post.author} image={post.authorImage} />
               <div>
-                <p className="text-sm font-semibold text-[#FCFAEF]">
+                <p className="text-sm font-semibold text-paper">
                   {post.author}
                 </p>
-                <p className="text-xs text-[#FCFAEF]/75">
+                <p className="text-xs text-paper/75">
                   {post.authorRole}
                   {post.authorInstitution
                     ? ` · ${post.authorInstitution}`
@@ -156,7 +156,7 @@ export function BlogPost({ post, related, hasMoreByAuthor }: BlogPostProps) {
               </div>
             </div>
             <PublicationMeta
-              className="text-[#FCFAEF]/85 [&_dd]:text-[#FCFAEF]"
+              className="text-paper/85 [&_dd]:text-paper"
               items={[
                 {
                   label: "Published",
@@ -179,7 +179,7 @@ export function BlogPost({ post, related, hasMoreByAuthor }: BlogPostProps) {
             containerClassName="py-10 md:py-12"
           >
             <FadeIn className="mx-auto max-w-4xl">
-              <div className="relative aspect-[16/9] overflow-hidden rounded-md border border-[#1C1F1E]/10 dark:border-[#FCFAEF]/15">
+              <div className="relative aspect-[16/9] overflow-hidden rounded-md border border-night/10 dark:border-paper/15">
                 {playableVideo && videoPlaying && post.videoUrl ? (
                   <iframe
                     src={parseVideoUrl(post.videoUrl)?.embedUrl}
@@ -201,7 +201,7 @@ export function BlogPost({ post, related, hasMoreByAuthor }: BlogPostProps) {
                       />
                     ) : (
                       <div
-                        className="absolute inset-0 bg-[#0F4C5C]"
+                        className="absolute inset-0 bg-teal-deep"
                         aria-hidden="true"
                       />
                     )}
@@ -212,17 +212,17 @@ export function BlogPost({ post, related, hasMoreByAuthor }: BlogPostProps) {
                         className="absolute inset-0 flex items-end sm:items-center sm:justify-center"
                       >
                         <div
-                          className="pointer-events-none absolute inset-0 hidden bg-[#0F4C5C]/70 sm:block"
+                          className="pointer-events-none absolute inset-0 hidden bg-teal-deep/70 sm:block"
                           aria-hidden="true"
                         />
-                        <div className="relative w-full bg-[#0F4C5C]/90 px-4 py-4 sm:bg-transparent sm:px-8 sm:py-8 sm:text-center">
-                          <p className="font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-[#F5C94D]">
+                        <div className="relative w-full bg-teal-deep/90 px-4 py-4 sm:bg-transparent sm:px-8 sm:py-8 sm:text-center">
+                          <p className="font-subheading text-xs font-semibold tracking-normal text-gold-light">
                             Coming soon
                           </p>
-                          <p className="mt-1.5 font-heading text-lg font-semibold leading-tight text-balance text-[#FCFAEF] sm:text-2xl">
+                          <p className="mt-1.5 font-heading text-lg font-medium leading-tight text-balance text-paper sm:text-2xl">
                             Recording coming soon
                           </p>
-                          <p className="mt-1.5 hidden text-pretty text-sm leading-relaxed text-[#FCFAEF]/90 sm:block">
+                          <p className="mt-1.5 hidden text-pretty text-sm leading-relaxed text-paper/90 sm:block">
                             This conversation will be published here when the
                             recording is available.
                           </p>
@@ -232,10 +232,10 @@ export function BlogPost({ post, related, hasMoreByAuthor }: BlogPostProps) {
                       <button
                         type="button"
                         onClick={() => setVideoPlaying(true)}
-                        className="absolute inset-0 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] focus-visible:ring-offset-2"
+                        className="absolute inset-0 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
                         aria-label="Play video"
                       >
-                        <span className="inline-flex h-16 w-16 items-center justify-center rounded-full border border-[#FCFAEF]/40 bg-[#0F4C5C]/90 text-[#FCFAEF] sm:h-20 sm:w-20">
+                        <span className="inline-flex h-16 w-16 items-center justify-center rounded-full border border-paper/40 bg-teal-deep/90 text-paper sm:h-20 sm:w-20">
                           <EditorialPlay className="h-5 w-5 sm:h-6 sm:w-6" />
                         </span>
                       </button>
@@ -244,7 +244,7 @@ export function BlogPost({ post, related, hasMoreByAuthor }: BlogPostProps) {
                 )}
               </div>
               {pendingVideo ? (
-                <p className="mt-3 text-sm leading-relaxed text-pretty text-[#2F3332]/80 sm:hidden dark:text-[#E6E7E7]/80">
+                <p className="mt-3 text-sm leading-relaxed text-pretty text-ink/80 sm:hidden dark:text-mist/80">
                   This conversation will be published here when the recording is
                   available.
                 </p>
@@ -264,17 +264,17 @@ export function BlogPost({ post, related, hasMoreByAuthor }: BlogPostProps) {
           <PublicationArticleMeasure className="max-w-3xl">
             <FadeIn duration={motionDurations.enter}>
               <div
-                className="prose prose-lg max-w-none prose-headings:font-heading prose-headings:text-[#1C1F1E] prose-p:text-[#2F3332] prose-a:text-[#0097b2] prose-blockquote:border-[#eeba2b] prose-blockquote:text-[#1C1F1E] prose-strong:text-[#1C1F1E] dark:prose-invert dark:prose-p:text-[#E6E7E7]/90 dark:prose-a:text-[#66C4DC] dark:prose-blockquote:border-[#eeba2b] dark:prose-headings:text-[#FCFAEF] dark:prose-strong:text-[#FCFAEF]"
+                className="prose prose-lg max-w-none prose-headings:font-heading prose-headings:text-night prose-p:text-ink prose-a:text-teal prose-blockquote:border-gold prose-blockquote:text-night prose-strong:text-night dark:prose-invert dark:prose-p:text-mist/90 dark:prose-a:text-teal-light dark:prose-blockquote:border-gold dark:prose-headings:text-paper dark:prose-strong:text-paper"
                 // Content is static, first-party authored HTML — no user input.
                 dangerouslySetInnerHTML={{ __html: post.content }}
               />
 
               {post.tags.length > 0 ? (
-                <ul className="mt-10 flex list-none flex-wrap gap-2 border-t border-[#1C1F1E]/10 p-0 pt-6 dark:border-[#FCFAEF]/15">
+                <ul className="mt-10 flex list-none flex-wrap gap-2 border-t border-night/10 p-0 pt-6 dark:border-paper/15">
                   {post.tags.map((tag) => (
                     <li
                       key={tag}
-                      className="border border-[#1C1F1E]/15 px-3 py-1 text-xs font-medium text-[#0F4C5C] dark:border-[#FCFAEF]/20 dark:text-[#66C4DC]"
+                      className="border border-night/15 px-3 py-1 text-xs font-medium text-teal-deep dark:border-paper/20 dark:text-teal-light"
                     >
                       #{tag}
                     </li>
@@ -283,7 +283,7 @@ export function BlogPost({ post, related, hasMoreByAuthor }: BlogPostProps) {
               ) : null}
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
-                <span className="text-sm font-semibold text-[#2F3332]/70 dark:text-[#E6E7E7]/60">
+                <span className="text-sm font-semibold text-ink/70 dark:text-mist/60">
                   Share:
                 </span>
                 <a
@@ -291,7 +291,7 @@ export function BlogPost({ post, related, hasMoreByAuthor }: BlogPostProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Share on X"
-                  className="inline-flex h-11 w-11 items-center justify-center border border-[#1C1F1E]/15 text-[#2F3332] transition-colors hover:border-[#0097b2] hover:text-[#0097b2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] dark:border-[#FCFAEF]/20 dark:text-[#E6E7E7]"
+                  className="inline-flex h-11 w-11 items-center justify-center border border-night/15 text-ink transition-colors hover:border-teal hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold dark:border-paper/20 dark:text-mist"
                 >
                   <svg
                     className="h-4 w-4"
@@ -307,14 +307,14 @@ export function BlogPost({ post, related, hasMoreByAuthor }: BlogPostProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Share on LinkedIn"
-                  className="inline-flex h-11 w-11 items-center justify-center border border-[#1C1F1E]/15 text-[#2F3332] transition-colors hover:border-[#0097b2] hover:text-[#0097b2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] dark:border-[#FCFAEF]/20 dark:text-[#E6E7E7]"
+                  className="inline-flex h-11 w-11 items-center justify-center border border-night/15 text-ink transition-colors hover:border-teal hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold dark:border-paper/20 dark:text-mist"
                 >
                   <Linkedin className="h-4 w-4" />
                 </a>
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="inline-flex min-h-11 items-center gap-1.5 border border-[#1C1F1E]/15 px-3 text-xs font-medium text-[#2F3332] transition-colors hover:border-[#0097b2] hover:text-[#0097b2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] dark:border-[#FCFAEF]/20 dark:text-[#E6E7E7]"
+                  className="inline-flex min-h-11 items-center gap-1.5 border border-night/15 px-3 text-xs font-medium text-ink transition-colors hover:border-teal hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold dark:border-paper/20 dark:text-mist"
                 >
                   {copied ? (
                     <>
@@ -338,13 +338,13 @@ export function BlogPost({ post, related, hasMoreByAuthor }: BlogPostProps) {
         <EditorialBand
           tone="onyx"
           aria-labelledby="blog-join-heading"
-          className="border-t border-[#FCFAEF]/10"
+          className="border-t border-paper/10"
         >
           <FadeIn className="max-w-3xl">
-            <EditorialHeading id="blog-join-heading" className="text-[#FCFAEF]">
+            <EditorialHeading id="blog-join-heading" className="text-paper">
               Join the conversation
             </EditorialHeading>
-            <EditorialLead className="mt-5 text-[#FCFAEF]/85 dark:text-[#FCFAEF]/85">
+            <EditorialLead className="mt-5 text-paper/85 dark:text-paper/85">
               Become part of a movement of students, faculty, and communities
               building a more ethical future for global health.
             </EditorialLead>

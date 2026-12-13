@@ -80,9 +80,9 @@ function BreadcrumbContent() {
 
   return (
     <nav className="py-4">
-      <ol className="flex flex-wrap items-center text-sm text-[#2F3332]/70 dark:text-[#FCFAEF]/70">
+      <ol className="flex flex-wrap items-center text-sm text-ink/70 dark:text-paper/70">
         <li className="flex items-center">
-          <Link href="/" className="flex items-center hover:text-[#eeba2b] dark:hover:text-[#F5C94D] transition-colors">
+          <Link href="/" className="flex items-center hover:text-gold dark:hover:text-gold-light transition-colors">
             <Home className="h-4 w-4" />
             <span className="sr-only">Home</span>
           </Link>
@@ -90,13 +90,13 @@ function BreadcrumbContent() {
         
         {breadcrumbs.map((crumb, index) => (
           <li key={crumb.href} className="flex items-center">
-            <ChevronRight className="h-4 w-4 mx-2 text-[#2F3332]/50 dark:text-[#FCFAEF]/50" />
+            <ChevronRight className="h-4 w-4 mx-2 text-ink/50 dark:text-paper/50" />
             {index === breadcrumbs.length - 1 ? (
-              <span className="font-medium text-[#2F3332] dark:text-[#FCFAEF]">{crumb.label}</span>
+              <span className="font-medium text-ink dark:text-paper">{crumb.label}</span>
             ) : (
               <Link 
                 href={crumb.href} 
-                className="hover:text-[#eeba2b] dark:hover:text-[#F5C94D] transition-colors"
+                className="hover:text-gold dark:hover:text-gold-light transition-colors"
               >
                 {crumb.label}
               </Link>
@@ -112,7 +112,7 @@ export default function Breadcrumb() {
   return (
     <Suspense fallback={
       <nav className="py-4">
-        <div className="flex items-center text-sm text-[#2F3332]/70 dark:text-[#FCFAEF]/70">
+        <div className="flex items-center text-sm text-ink/70 dark:text-paper/70">
           <div className="animate-pulse bg-gray-200 dark:bg-gray-700 h-4 w-32 rounded"></div>
         </div>
       </nav>

@@ -41,7 +41,7 @@ export default function NotFound() {
   const media =
     shouldReduceMotion === true ? (
       <div
-        className="mx-auto mb-8 aspect-[4/3] max-w-sm rounded-md border border-[#E6E7E7]/50 bg-white dark:border-[#4F5554]/50 dark:bg-[#1C1F1E]"
+        className="mx-auto mb-8 aspect-[4/3] max-w-sm rounded-md border border-mist/50 bg-white dark:border-ink-soft/50 dark:bg-night"
         aria-hidden="true"
       />
     ) : animationData !== null ? (
@@ -55,13 +55,13 @@ export default function NotFound() {
       </div>
     ) : (
       <div
-        className="mx-auto mb-8 aspect-[4/3] max-w-sm rounded-md bg-[#E6E7E7]/40 dark:bg-[#4F5554]/30"
+        className="mx-auto mb-8 aspect-[4/3] max-w-sm rounded-md bg-mist/40 dark:bg-ink-soft/30"
         aria-hidden="true"
       />
     );
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#FCFAEF] text-foreground dark:bg-[#121514]">
+    <div className="flex min-h-screen flex-col bg-paper text-foreground dark:bg-night-deep">
       <SkipToMainContent />
       <Header />
       <main

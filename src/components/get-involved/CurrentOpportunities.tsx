@@ -17,7 +17,7 @@ import {
 import { getInvolvedOpportunities } from "@/data/get-involved";
 
 const opportunityCtaClassName =
-  "group inline-flex min-h-11 items-center font-subheading text-sm font-bold uppercase tracking-[0.14em] text-[#0097b2] transition-colors hover:text-[#0F4C5C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] focus-visible:ring-offset-2 dark:text-[#66C4DC] dark:hover:text-[#F5C94D]";
+  "group inline-flex min-h-11 items-center font-subheading text-sm font-semibold tracking-normal text-teal transition-colors hover:text-teal-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 dark:text-teal-light dark:hover:text-gold-light";
 
 export default function CurrentOpportunities() {
   return (
@@ -43,17 +43,17 @@ export default function CurrentOpportunities() {
       >
         {getInvolvedOpportunities.map((opportunity) => (
           <FadeInStaggerItem key={opportunity.id} className="h-full">
-            <article className="flex h-full flex-col border-t-2 border-[#0097b2] pt-6 dark:border-[#66C4DC]">
-              <span className="inline-flex w-fit min-h-9 items-center gap-1.5 border border-[#0097b2]/30 px-3 py-1.5 font-subheading text-xs font-bold uppercase tracking-[0.14em] text-[#0097b2] dark:border-[#66C4DC]/40 dark:text-[#66C4DC]">
+            <article className="flex h-full flex-col border-t-2 border-teal pt-6 dark:border-teal-light">
+              <span className="inline-flex w-fit min-h-9 items-center gap-1.5 border border-teal/30 px-3 py-1.5 font-subheading text-sm font-semibold tracking-normal text-teal dark:border-teal-light/40 dark:text-teal-light">
                 <CalendarClock className="h-3.5 w-3.5" aria-hidden="true" />
                 {opportunity.status}
               </span>
 
-              <h3 className="mt-4 font-heading text-xl font-semibold text-[#1C1F1E] dark:text-[#FCFAEF]">
+              <h3 className="mt-4 font-heading text-xl font-medium text-night dark:text-paper">
                 {opportunity.title}
               </h3>
 
-              <p className="mt-3 text-base leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7]/75">
+              <p className="mt-3 text-base leading-relaxed text-ink/80 dark:text-mist/75">
                 {opportunity.description}
               </p>
 

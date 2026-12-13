@@ -38,34 +38,34 @@ function ComparisonRow({
   return (
     <div
       ref={ref}
-      className="border-b border-[#1C1F1E]/15 py-7 last:border-b-0 dark:border-[#FCFAEF]/20"
+      className="border-b border-night/15 py-7 last:border-b-0 dark:border-paper/20"
     >
-      <h3 className="font-heading text-base font-semibold text-[#1C1F1E] dark:text-[#FCFAEF] md:text-lg">
+      <h3 className="font-heading text-base font-medium text-night dark:text-paper md:text-lg">
         {label}
       </h3>
 
       <div className="mt-5 space-y-4">
         <div>
           <div className="mb-1.5 flex items-baseline justify-between gap-3 text-sm">
-            <span className="inline-flex items-center gap-2 font-medium text-[#0097b2] dark:text-[#66C4DC]">
+            <span className="inline-flex items-center gap-2 font-medium text-teal dark:text-teal-light">
               <span
                 aria-hidden="true"
-                className="inline-block h-2.5 w-2.5 rounded-full bg-[#0097b2] dark:bg-[#66C4DC]"
+                className="inline-block h-2.5 w-2.5 rounded-full bg-teal dark:bg-teal-light"
               />
               Ghana
             </span>
-            <span className="tabular-nums text-[#2F3332]/70 dark:text-[#E6E7E7]/70">
+            <span className="tabular-nums text-ink/70 dark:text-mist/70">
               {ghana}
               {unit}
             </span>
           </div>
           <div
-            className="h-2.5 w-full overflow-hidden border border-[#1C1F1E]/10 bg-[#E6E7E7]/40 dark:border-[#FCFAEF]/15 dark:bg-white/10"
+            className="h-2.5 w-full overflow-hidden border border-night/10 bg-mist/40 dark:border-paper/15 dark:bg-white/10"
             role="img"
             aria-label={`Ghana: ${ghana}${unit}`}
           >
             <motion.div
-              className="h-full bg-[#0097b2] dark:bg-[#66C4DC]"
+              className="h-full bg-teal dark:bg-teal-light"
               style={{
                 backgroundImage:
                   "repeating-linear-gradient(90deg, transparent, transparent 4px, rgba(255,255,255,0.22) 4px, rgba(255,255,255,0.22) 6px)",
@@ -87,25 +87,25 @@ function ComparisonRow({
 
         <div>
           <div className="mb-1.5 flex items-baseline justify-between gap-3 text-sm">
-            <span className="inline-flex items-center gap-2 font-medium text-[#C9920F] dark:text-[#F5C94D]">
+            <span className="inline-flex items-center gap-2 font-medium text-gold-deep dark:text-gold-light">
               <span
                 aria-hidden="true"
-                className="inline-block h-2.5 w-2.5 rounded-sm bg-[#eeba2b]"
+                className="inline-block h-2.5 w-2.5 rounded-sm bg-gold"
               />
               Global
             </span>
-            <span className="tabular-nums text-[#2F3332]/70 dark:text-[#E6E7E7]/70">
+            <span className="tabular-nums text-ink/70 dark:text-mist/70">
               {global}
               {unit}
             </span>
           </div>
           <div
-            className="h-2.5 w-full overflow-hidden border border-[#1C1F1E]/10 bg-[#E6E7E7]/40 dark:border-[#FCFAEF]/15 dark:bg-white/10"
+            className="h-2.5 w-full overflow-hidden border border-night/10 bg-mist/40 dark:border-paper/15 dark:bg-white/10"
             role="img"
             aria-label={`Global: ${global}${unit}`}
           >
             <motion.div
-              className="h-full bg-[#eeba2b]"
+              className="h-full bg-gold"
               style={{
                 backgroundImage:
                   "repeating-linear-gradient(135deg, transparent, transparent 3px, rgba(28,31,30,0.18) 3px, rgba(28,31,30,0.18) 5px)",
@@ -140,7 +140,7 @@ export default function NCDDataViz() {
       <FadeIn>
         <div className="max-w-3xl">
           <EditorialEyebrow>{ncdDataVizContent.eyebrow}</EditorialEyebrow>
-          <p className="mt-3 font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#0F4C5C]/70 dark:text-[#66C4DC]/80">
+          <p className="mt-3 font-subheading text-sm font-semibold tracking-normal text-teal-deep/70 dark:text-teal-light/80">
             External evidence
           </p>
           <EditorialHeading id="ncd-data-heading" className="mt-4">
@@ -154,7 +154,7 @@ export default function NCDDataViz() {
 
       <div
         data-ncd-comparison-viz
-        className="mt-12 border-t border-[#1C1F1E]/15 dark:border-[#FCFAEF]/20"
+        className="mt-12 border-t border-night/15 dark:border-paper/20"
       >
         {ncdDataVizContent.comparisons.map((comparison, index) => (
           <ComparisonRow
@@ -173,33 +173,33 @@ export default function NCDDataViz() {
         <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <ul
             data-ncd-comparison-legend
-            className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-[#2F3332]/75 dark:text-[#E6E7E7]/75"
+            className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-ink/75 dark:text-mist/75"
           >
             <li className="inline-flex items-center gap-2">
               <span
                 aria-hidden="true"
-                className="inline-block h-2.5 w-2.5 rounded-full bg-[#0097b2]"
+                className="inline-block h-2.5 w-2.5 rounded-full bg-teal"
               />
               Ghana (solid + horizontal hatch)
             </li>
             <li className="inline-flex items-center gap-2">
               <span
                 aria-hidden="true"
-                className="inline-block h-2.5 w-2.5 rounded-sm bg-[#eeba2b]"
+                className="inline-block h-2.5 w-2.5 rounded-sm bg-gold"
               />
               Global (square + diagonal hatch)
             </li>
           </ul>
           <p
             data-ncd-comparison-source
-            className="text-sm text-[#2F3332]/70 dark:text-[#E6E7E7]/70"
+            className="text-sm text-ink/70 dark:text-mist/70"
           >
             Source:{" "}
             <a
               href={ncdDataVizContent.source.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center font-semibold text-[#0097b2] underline underline-offset-2 transition-colors hover:text-[#0F4C5C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] focus-visible:ring-offset-2 dark:text-[#66C4DC]"
+              className="inline-flex min-h-11 items-center font-semibold text-teal underline underline-offset-2 transition-colors hover:text-teal-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 dark:text-teal-light"
             >
               {ncdDataVizContent.source.label}
             </a>

@@ -28,7 +28,7 @@ export default function HubDetailHero({ hub }: HubDetailHeroProps) {
         data-hub-id={hub.id}
         data-hub-status={hub.status}
         data-hub-hero-presentation="background"
-        className="relative isolate flex min-h-[620px] items-center overflow-hidden border-b border-[#FCFAEF]/20 bg-[#0F4C5C] text-[#FCFAEF] sm:min-h-[680px] lg:min-h-[720px]"
+        className="relative isolate flex min-h-[620px] items-center overflow-hidden border-b border-paper/20 bg-teal-deep text-paper sm:min-h-[680px] lg:min-h-[720px]"
       >
         <Image
           src={hub.image}
@@ -41,33 +41,33 @@ export default function HubDetailHero({ hub }: HubDetailHeroProps) {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-[#07191d]/50"
+          className="absolute inset-0 -z-10 bg-teal-night/50"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-gradient-to-r from-[#07191d]/45 via-transparent to-[#07191d]/20"
+          className="absolute inset-0 -z-10 bg-gradient-to-r from-teal-night/45 via-transparent to-teal-night/20"
         />
 
         <div className="site-container mx-auto w-full px-4 py-16 md:py-20 lg:py-24">
           <FadeIn className="max-w-3xl">
             <div
               data-hub-hero-panel
-              className="border border-[#FCFAEF]/20 bg-[#07191d]/30 p-6 shadow-2xl shadow-black/20 backdrop-blur-sm sm:p-8 lg:p-10"
+              className="border border-paper/20 bg-teal-night/30 p-6 shadow-2xl shadow-black/20 backdrop-blur-sm sm:p-8 lg:p-10"
             >
-              <EditorialEyebrow tone="gold" className="text-[#F5C94D]">
+              <EditorialEyebrow tone="gold" className="text-gold-light">
                 {statusLabel}
               </EditorialEyebrow>
               <EditorialHeading
                 as="h1"
                 id="hub-detail-hero-heading"
-                className="mt-5 max-w-4xl text-[2.35rem] text-[#FCFAEF] sm:text-[3rem] md:text-[3.5rem] lg:text-[4rem]"
+                className="mt-5 max-w-4xl text-[2.35rem] text-paper sm:text-[3rem] md:text-[3.5rem] lg:text-[4rem]"
               >
                 {hub.name}
               </EditorialHeading>
-              <p className="mt-4 text-base font-medium text-[#FCFAEF]/85 sm:text-lg">
+              <p className="mt-4 text-base font-medium text-paper/85 sm:text-lg">
                 {hub.location}, {hub.country}
               </p>
-              <EditorialLead className="mt-6 max-w-2xl text-[#FCFAEF]/88 dark:text-[#FCFAEF]/88">
+              <EditorialLead className="mt-6 max-w-2xl text-paper/88 dark:text-paper/88">
                 {hub.description}
               </EditorialLead>
               {hub.cta ? (
@@ -91,7 +91,7 @@ export default function HubDetailHero({ hub }: HubDetailHeroProps) {
     <EditorialBand
       tone="teal"
       aria-labelledby="hub-detail-hero-heading"
-      className="border-b border-[#FCFAEF]/20 bg-[#0F4C5C]"
+      className="border-b border-paper/20 bg-teal-deep"
       containerClassName="py-14 sm:py-16 md:py-20 lg:py-24"
       data-hub-id={hub.id}
       data-hub-status={hub.status}
@@ -99,20 +99,20 @@ export default function HubDetailHero({ hub }: HubDetailHeroProps) {
     >
       <div className="grid gap-12 lg:grid-cols-12 lg:items-end lg:gap-16">
         <FadeIn className="lg:col-span-7 lg:pb-8">
-          <EditorialEyebrow tone="gold" className="text-[#F5C94D]">
+          <EditorialEyebrow tone="gold" className="text-gold-light">
             {statusLabel}
           </EditorialEyebrow>
           <EditorialHeading
             as="h1"
             id="hub-detail-hero-heading"
-            className="mt-5 max-w-4xl text-[2.35rem] text-[#FCFAEF] sm:text-[3rem] md:text-[3.5rem] lg:text-[4rem]"
+            className="mt-5 max-w-4xl text-[2.35rem] text-paper sm:text-[3rem] md:text-[3.5rem] lg:text-[4rem]"
           >
             {hub.name}
           </EditorialHeading>
-          <p className="mt-4 text-base font-medium text-[#FCFAEF]/85 sm:text-lg">
+          <p className="mt-4 text-base font-medium text-paper/85 sm:text-lg">
             {hub.location}, {hub.country}
           </p>
-          <EditorialLead className="mt-6 max-w-2xl text-[#FCFAEF]/88 dark:text-[#FCFAEF]/88">
+          <EditorialLead className="mt-6 max-w-2xl text-paper/88 dark:text-paper/88">
             {hub.description}
           </EditorialLead>
           {hub.cta ? (
@@ -133,7 +133,7 @@ export default function HubDetailHero({ hub }: HubDetailHeroProps) {
             className="absolute -top-3 left-0 z-10 h-1 w-24 md:w-36"
             style={{ backgroundColor: hub.color }}
           />
-          <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-[#FCFAEF]/25 bg-[#0F4C5C]">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-paper/25 bg-teal-deep">
             <Image
               src={hub.image}
               alt={`${hub.name} community health hub`}

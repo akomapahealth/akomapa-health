@@ -14,19 +14,19 @@ export default function GetInvolvedCTA() {
     <EditorialBand
       tone="teal"
       aria-labelledby="get-involved-cta-heading"
-      className="border-t border-[#FCFAEF]/15 bg-[#0F4C5C]"
+      className="border-t border-paper/15 bg-teal-deep"
     >
       <FadeIn className="mx-auto max-w-3xl text-center">
-        <EditorialEyebrow tone="gold" className="text-[#F5C94D]">
+        <EditorialEyebrow tone="gold" className="text-gold-light">
           Still deciding?
         </EditorialEyebrow>
         <EditorialHeading
           id="get-involved-cta-heading"
-          className="mt-4 text-[#FCFAEF]"
+          className="mt-4 text-paper"
         >
           Have questions? Reach out.
         </EditorialHeading>
-        <EditorialLead className="mx-auto mt-6 max-w-2xl text-[#FCFAEF]/85 dark:text-[#FCFAEF]/85">
+        <EditorialLead className="mx-auto mt-6 max-w-2xl text-paper/85 dark:text-paper/85">
           Not sure which pathway fits you best? We&apos;re happy to help you
           find the right way to get involved with Akomapa.
         </EditorialLead>
@@ -51,11 +51,11 @@ export default function GetInvolvedCTA() {
           </EditorialButton>
         </div>
 
-        <p className="mt-6 text-sm text-[#FCFAEF]/75">
+        <p className="mt-6 text-sm text-paper/75">
           Or email us directly at{" "}
           <a
             href={CONTACT.email.href}
-            className="inline-flex min-h-11 items-center font-semibold text-[#F5C94D] underline-offset-4 transition-colors hover:text-[#FCFAEF] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F4C5C]"
+            className="inline-flex min-h-11 items-center font-semibold text-gold-light underline-offset-4 transition-colors hover:text-paper hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-teal-deep"
           >
             {CONTACT.email.display}
           </a>

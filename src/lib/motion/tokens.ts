@@ -1,17 +1,17 @@
 import type { Variants } from "framer-motion";
 
-/** Primary ease curve — refined, fast deceleration */
-export const MOTION_EASE = [0.25, 0.4, 0.25, 1] as const;
+/** Primary ease curve — exponential ease-out (mirrors --ease-out-expo in globals.css) */
+export const MOTION_EASE = [0.16, 1, 0.3, 1] as const;
 
 export const motionDurations = {
-  enter: 0.4,
+  enter: 0.6,
   stagger: 0.08,
   staggerContainer: 0.1,
 } as const;
 
 export type FadeDirection = "up" | "down" | "left" | "right" | "none";
 
-const ENTER_OFFSET = 20;
+const ENTER_OFFSET = 16;
 
 export function getScrollRevealOffset(direction: FadeDirection) {
   switch (direction) {

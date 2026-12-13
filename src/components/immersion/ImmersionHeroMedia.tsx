@@ -139,12 +139,12 @@ export default function ImmersionHeroMedia({
       <div
         aria-hidden="true"
         data-immersion-hero-overlay="horizontal"
-        className="absolute inset-0 bg-gradient-to-r from-[#07191d]/55 via-[#07191d]/28 to-[#07191d]/12"
+        className="absolute inset-0 bg-gradient-to-r from-teal-night/55 via-teal-night/28 to-teal-night/12"
       />
       <div
         aria-hidden="true"
         data-immersion-hero-overlay="vertical"
-        className="absolute inset-0 bg-gradient-to-t from-[#07191d]/40 via-transparent to-[#07191d]/16"
+        className="absolute inset-0 bg-gradient-to-t from-teal-night/40 via-transparent to-teal-night/16"
       />
     </div>
   );

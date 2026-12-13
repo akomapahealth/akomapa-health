@@ -186,13 +186,13 @@ export default function Content() {
       >
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
           <FadeIn className="lg:col-span-7">
-            <EditorialEyebrow className="text-[#0F4C5C] dark:text-[#66C4DC]">
+            <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
               About
             </EditorialEyebrow>
             <EditorialHeading id="ya-about-heading" className="mt-4">
               About the Program
             </EditorialHeading>
-            <div className="mt-6 space-y-5 text-base leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7]/80 md:text-lg">
+            <div className="mt-6 space-y-5 text-base leading-relaxed text-ink/80 dark:text-mist/80 md:text-lg">
               <p>
                 The Young Advocates Program brings community health, mentorship,
                 and leadership development directly to high schools. University
@@ -206,7 +206,7 @@ export default function Content() {
                 lifestyle, stress, and emotional well-being shape long-term
                 health outcomes.
               </p>
-              <p className="font-semibold text-[#1C1F1E] dark:text-[#FCFAEF]">
+              <p className="font-semibold text-night dark:text-paper">
                 Every session bridges education and community care—nurturing
                 ethical, community-minded leaders who champion physical and
                 mental well-being in their schools and neighborhoods.
@@ -214,11 +214,7 @@ export default function Content() {
             </div>
           </FadeIn>
           <FadeIn direction="left" delay={0.1} className="relative lg:col-span-5">
-            <span
-              aria-hidden="true"
-              className="absolute -top-3 left-0 z-10 h-1 w-24 bg-[#eeba2b]"
-            />
-            <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-[#1C1F1E]/10 bg-[#E6E7E7] dark:border-[#FCFAEF]/15 dark:bg-[#2F3332]">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-night/10 bg-mist dark:border-paper/15 dark:bg-ink">
               <Image
                 src="/highlights/Akomapa-66.jpg"
                 alt="University mentors guiding high school students"
@@ -236,20 +232,20 @@ export default function Content() {
         marker="02"
         id="ya-mission"
         aria-labelledby="ya-mission-heading"
-        className="bg-[#0F4C5C]"
+        className="bg-teal-deep"
       >
         <FadeIn>
           <div className="max-w-3xl">
-            <EditorialEyebrow tone="gold" className="text-[#F5C94D]">
+            <EditorialEyebrow tone="gold" className="text-gold-light">
               Mission
             </EditorialEyebrow>
             <EditorialHeading
               id="ya-mission-heading"
-              className="mt-4 text-[#FCFAEF]"
+              className="mt-4 text-paper"
             >
               Our Mission
             </EditorialHeading>
-            <EditorialLead className="mt-6 text-[#FCFAEF]/90 dark:text-[#FCFAEF]/90 md:text-xl">
+            <EditorialLead className="mt-6 text-paper/90 dark:text-paper/90 md:text-xl">
               To cultivate youth leaders who understand their power to improve
               community health, advocate for well-being, and serve as role models
               of compassion and integrity.
@@ -266,7 +262,7 @@ export default function Content() {
       >
         <FadeIn>
           <div className="max-w-3xl">
-            <EditorialEyebrow className="text-[#0F4C5C] dark:text-[#66C4DC]">
+            <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
               Approach
             </EditorialEyebrow>
             <EditorialHeading id="ya-what-heading" className="mt-4">
@@ -281,22 +277,22 @@ export default function Content() {
           </div>
         </FadeIn>
 
-        <ol className="mt-12 grid border-t border-[#1C1F1E]/15 md:grid-cols-2 lg:grid-cols-3 dark:border-[#FCFAEF]/20">
+        <ol className="mt-12 grid border-t border-night/15 md:grid-cols-2 lg:grid-cols-3 dark:border-paper/20">
           {whatWeDo.map((item, index) => (
             <li
               key={item.id}
-              className="border-b border-[#1C1F1E]/15 px-1 py-7 md:border-r md:px-6 lg:[&:nth-child(3n)]:border-r-0 dark:border-[#FCFAEF]/20"
+              className="border-b border-night/15 px-1 py-7 md:border-r md:px-6 lg:[&:nth-child(3n)]:border-r-0 dark:border-paper/20"
             >
               <span
                 aria-hidden="true"
-                className="font-heading text-3xl font-semibold tracking-[-0.06em] text-[#0097b2]/55 dark:text-[#66C4DC]/65"
+                className="font-heading text-3xl font-medium tracking-[-0.06em] text-teal/55 dark:text-teal-light/65"
               >
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <h3 className="mt-4 font-heading text-xl font-semibold text-[#1C1F1E] dark:text-[#FCFAEF]">
+              <h3 className="mt-4 font-heading text-xl font-medium text-night dark:text-paper">
                 {item.title}
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7]/80">
+              <p className="mt-3 text-sm leading-relaxed text-ink/80 dark:text-mist/80">
                 {item.description}
               </p>
             </li>
@@ -309,39 +305,39 @@ export default function Content() {
         marker="04"
         id="ya-mentorship"
         aria-labelledby="ya-mentorship-heading"
-        className="bg-[#0F4C5C]"
+        className="bg-teal-deep"
       >
         <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
           <FadeIn className="lg:col-span-6">
-            <EditorialEyebrow tone="gold" className="text-[#F5C94D]">
+            <EditorialEyebrow tone="gold" className="text-gold-light">
               Beyond a single visit
             </EditorialEyebrow>
             <EditorialHeading
               id="ya-mentorship-heading"
-              className="mt-4 text-[#FCFAEF]"
+              className="mt-4 text-paper"
             >
               Ongoing Mentorship
             </EditorialHeading>
-            <EditorialLead className="mt-5 text-[#FCFAEF]/85 dark:text-[#FCFAEF]/85">
+            <EditorialLead className="mt-5 text-paper/85 dark:text-paper/85">
               Students who show enthusiasm join a long-term mentorship journey
               guided by university mentors from local Akomapa clinics—turning
               curiosity into consistent leadership, resilience, and peer support.
             </EditorialLead>
 
-            <dl className="mt-10 border-t border-[#FCFAEF]/25">
+            <dl className="mt-10 border-t border-paper/25">
               {mentorshipHighlights.map((highlight) => (
                 <div
                   key={highlight.title}
-                  className="border-b border-[#FCFAEF]/25 py-6"
+                  className="border-b border-paper/25 py-6"
                 >
-                  <dt className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#F5C94D]">
+                  <dt className="font-subheading text-sm font-semibold tracking-normal text-gold-light">
                     {highlight.label}
                   </dt>
                   <dd className="mt-2">
-                    <h3 className="font-heading text-lg font-semibold text-[#FCFAEF]">
+                    <h3 className="font-heading text-lg font-medium text-paper">
                       {highlight.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#FCFAEF]/80">
+                    <p className="mt-2 text-sm leading-relaxed text-paper/80">
                       {highlight.description}
                     </p>
                   </dd>
@@ -351,22 +347,22 @@ export default function Content() {
           </FadeIn>
 
           <FadeIn delay={0.1} className="lg:col-span-6">
-            <ol className="grid border-t border-[#FCFAEF]/25 sm:grid-cols-2">
+            <ol className="grid border-t border-paper/25 sm:grid-cols-2">
               {mentorshipBenefits.map((benefit, index) => (
                 <li
                   key={benefit.title}
-                  className="border-b border-[#FCFAEF]/25 px-1 py-7 sm:border-r sm:px-6 sm:odd:[&:nth-last-child(-n+1)]:border-r-0 sm:[&:nth-child(2n)]:border-r-0"
+                  className="border-b border-paper/25 px-1 py-7 sm:border-r sm:px-6 sm:odd:[&:nth-last-child(-n+1)]:border-r-0 sm:[&:nth-child(2n)]:border-r-0"
                 >
                   <span
                     aria-hidden="true"
-                    className="font-heading text-3xl font-semibold tracking-[-0.06em] text-[#FCFAEF]/45"
+                    className="font-heading text-3xl font-medium tracking-[-0.06em] text-paper/45"
                   >
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="mt-4 font-heading text-lg font-semibold text-[#FCFAEF]">
+                  <h3 className="mt-4 font-heading text-lg font-medium text-paper">
                     {benefit.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#FCFAEF]/85">
+                  <p className="mt-3 text-sm leading-relaxed text-paper/85">
                     {benefit.description}
                   </p>
                 </li>
@@ -384,7 +380,7 @@ export default function Content() {
       >
         <FadeIn>
           <div className="max-w-3xl">
-            <EditorialEyebrow className="text-[#0F4C5C] dark:text-[#66C4DC]">
+            <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
               Process
             </EditorialEyebrow>
             <EditorialHeading id="ya-how-heading" className="mt-4">
@@ -397,22 +393,22 @@ export default function Content() {
           </div>
         </FadeIn>
 
-        <ol className="mt-12 grid border-t border-[#1C1F1E]/15 md:grid-cols-2 dark:border-[#FCFAEF]/20">
+        <ol className="mt-12 grid border-t border-night/15 md:grid-cols-2 dark:border-paper/20">
           {howItWorks.map((step, index) => (
             <li
               key={step.title}
-              className="border-b border-[#1C1F1E]/15 px-1 py-7 md:border-r md:px-6 md:odd:[&:nth-last-child(-n+1)]:border-r-0 md:[&:nth-child(2n)]:border-r-0 dark:border-[#FCFAEF]/20"
+              className="border-b border-night/15 px-1 py-7 md:border-r md:px-6 md:odd:[&:nth-last-child(-n+1)]:border-r-0 md:[&:nth-child(2n)]:border-r-0 dark:border-paper/20"
             >
-              <p className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#0097b2] dark:text-[#66C4DC]">
+              <p className="font-subheading text-sm font-semibold tracking-normal text-teal dark:text-teal-light">
                 {step.eyebrow}
               </p>
               <span className="sr-only">
                 Step {String(index + 1).padStart(2, "0")}
               </span>
-              <h3 className="mt-4 font-heading text-xl font-semibold text-[#1C1F1E] dark:text-[#FCFAEF]">
+              <h3 className="mt-4 font-heading text-xl font-medium text-night dark:text-paper">
                 {step.title}
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7]/80 md:text-base">
+              <p className="mt-3 text-sm leading-relaxed text-ink/80 dark:text-mist/80 md:text-base">
                 {step.description}
               </p>
             </li>
@@ -426,20 +422,20 @@ export default function Content() {
         id="ya-impact"
         data-testid="young-advocates-impact-section"
         aria-labelledby="ya-impact-heading"
-        className="bg-[#0F4C5C]"
+        className="bg-teal-deep"
       >
         <FadeIn>
           <div className="max-w-3xl">
-            <EditorialEyebrow tone="gold" className="text-[#F5C94D]">
+            <EditorialEyebrow tone="gold" className="text-gold-light">
               Results
             </EditorialEyebrow>
             <EditorialHeading
               id="ya-impact-heading"
-              className="mt-4 text-[#FCFAEF]"
+              className="mt-4 text-paper"
             >
               Our Impact
             </EditorialHeading>
-            <EditorialLead className="mt-5 text-[#FCFAEF]/85 dark:text-[#FCFAEF]/85">
+            <EditorialLead className="mt-5 text-paper/85 dark:text-paper/85">
               Every classroom conversation is part of a larger movement to build
               a healthier, more compassionate generation.
             </EditorialLead>
@@ -455,22 +451,22 @@ export default function Content() {
               <FadeInStaggerItem key={metric.id} direction="up" className="h-full min-w-0">
                 <article
                   data-testid="young-advocates-impact-card"
-                  className="flex h-full min-w-0 flex-col border border-[#FCFAEF]/25 bg-[#FCFAEF] px-6 py-7 text-[#1C1F1E] sm:px-7 sm:py-8"
+                  className="flex h-full min-w-0 flex-col border border-paper/25 bg-paper px-6 py-7 text-night sm:px-7 sm:py-8"
                 >
-                  <p className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#0097b2]">
+                  <p className="font-subheading text-sm font-semibold tracking-normal text-teal">
                     {metric.eyebrow}
                   </p>
                   <div className="mt-4 space-y-3">
                     <AnimatedMetric
                       value={metric.value}
                       suffix={metric.suffix ?? ""}
-                      className="font-heading text-5xl font-semibold leading-none tracking-tight text-[#0097b2] md:text-6xl"
+                      className="font-heading text-5xl font-medium leading-none tracking-tight text-teal md:text-6xl"
                     />
-                    <h3 className="font-heading text-2xl font-semibold leading-tight text-[#1C1F1E] md:text-[1.75rem]">
+                    <h3 className="font-heading text-2xl font-medium leading-tight text-night md:text-[1.75rem]">
                       {metric.label}
                     </h3>
                   </div>
-                  <p className="mt-4 flex-1 text-base leading-relaxed text-[#2F3332]/85">
+                  <p className="mt-4 flex-1 text-base leading-relaxed text-ink/85">
                     {metric.description}
                   </p>
                 </article>
@@ -488,11 +484,7 @@ export default function Content() {
       >
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
           <FadeIn direction="left" className="relative order-1 lg:order-2 lg:col-span-5">
-            <span
-              aria-hidden="true"
-              className="absolute -top-3 left-0 z-10 h-1 w-24 bg-[#eeba2b]"
-            />
-            <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-[#1C1F1E]/10 bg-[#E6E7E7] dark:border-[#FCFAEF]/15 dark:bg-[#2F3332]">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-night/10 bg-mist dark:border-paper/15 dark:bg-ink">
               <Image
                 src="/highlights/Akomapa-19.jpg"
                 alt="Akomapa clinic mentors supporting youth"
@@ -503,13 +495,13 @@ export default function Content() {
             </div>
           </FadeIn>
           <FadeIn className="order-2 lg:order-1 lg:col-span-7">
-            <EditorialEyebrow className="text-[#0F4C5C] dark:text-[#66C4DC]">
+            <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
               Clinics
             </EditorialEyebrow>
             <EditorialHeading id="ya-clinics-heading" className="mt-4">
               Powered by Akomapa Clinics
             </EditorialHeading>
-            <div className="mt-6 space-y-5 text-base leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7]/80 md:text-lg">
+            <div className="mt-6 space-y-5 text-base leading-relaxed text-ink/80 dark:text-mist/80 md:text-lg">
               <p>
                 Each local Akomapa clinic leads the Young Advocates Program in
                 its region. The Akomapa UCC Clinic runs the initiative across
@@ -533,7 +525,7 @@ export default function Content() {
         tone="teal"
         marker="08"
         id="ya-quote"
-        className="bg-[#0F4C5C]"
+        className="bg-teal-deep"
         quote="The Akomapa Young Advocates Program believes that leadership begins with empathy. By empowering young people to care for their health and their communities, we are building a generation of changemakers with good hearts."
         attribution="Akomapa Executive Team"
         role="Founders of the Young Advocates Program"
@@ -549,7 +541,7 @@ export default function Content() {
       >
         <FadeIn>
           <div className="mx-auto max-w-3xl text-center">
-            <EditorialEyebrow className="text-[#0F4C5C] dark:text-[#66C4DC]">
+            <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
               Get Involved
             </EditorialEyebrow>
             <EditorialHeading id="ya-cta-heading" className="mt-4">

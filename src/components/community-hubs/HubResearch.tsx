@@ -30,11 +30,11 @@ export default function HubResearch({ items = [], emptyState }: HubResearchProps
       marker="03"
       id="hub-research"
       aria-labelledby="hub-research-heading"
-      className="bg-[#0F4C5C]"
+      className="bg-teal-deep"
     >
       <FadeIn>
         <div className="max-w-3xl">
-          <EditorialEyebrow tone="gold" className="text-[#F5C94D]">
+          <EditorialEyebrow tone="gold" className="text-gold-light">
             Research
           </EditorialEyebrow>
           <EditorialHeading id="hub-research-heading" className="mt-4">
@@ -44,17 +44,17 @@ export default function HubResearch({ items = [], emptyState }: HubResearchProps
       </FadeIn>
 
       {hasItems ? (
-        <FadeInStagger className="mt-12 grid gap-0 border-t border-[#FCFAEF]/20 md:grid-cols-2">
+        <FadeInStagger className="mt-12 grid gap-0 border-t border-paper/20 md:grid-cols-2">
           {items.map((item) => (
             <FadeInStaggerItem key={item.id} direction="up">
-              <article className="flex h-full flex-col border-b border-[#FCFAEF]/20 px-1 py-7 md:border-r md:px-6 md:odd:border-r">
-                <p className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#F5C94D]">
+              <article className="flex h-full flex-col border-b border-paper/20 px-1 py-7 md:border-r md:px-6 md:odd:border-r">
+                <p className="font-subheading text-sm font-semibold tracking-normal text-gold-light">
                   {item.status}
                 </p>
-                <h3 className="mt-3 font-heading text-xl font-semibold text-[#FCFAEF]">
+                <h3 className="mt-3 font-heading text-xl font-medium text-paper">
                   {item.title}
                 </h3>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-[#FCFAEF]/80">
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-paper/80">
                   {item.description}
                 </p>
                 {item.link ? (

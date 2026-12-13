@@ -5,43 +5,115 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/*
+ * Akomapa design tokens — single source of truth (see docs/redesign/DESIGN_SYSTEM.md).
+ * Layer 1: named palette primitives (theme-independent). Legacy hex classes were
+ *          codemodded onto these names, so retuning a value here re-themes every page.
+ * Layer 2: semantic roles (canvas, fg, brand…) that flip between light and dark.
+ */
+@theme {
+  /* Paper & ink (light ground) */
+  --color-paper: #fcfaef;
+  --color-paper-2: #f4efe0;
+  --color-paper-line: #d8d6c8;
+  --color-paper-dim: #b8b5a8;
+  --color-ink: #2f3332;
+  --color-ink-soft: #4f5554;
+  --color-ink-muted: #5c625f;
+  /* Night (dark ground) */
+  --color-night: #1c1f1e;
+  --color-night-deep: #121514;
+  --color-night-raised: #202423;
+  --color-mist: #e6e7e7;
+  --color-mist-dim: #c1c3c3;
+  /* Teal — deepened from #0097b2 so text and ivory-on-teal labels pass WCAG AA */
+  --color-teal: #00758c;
+  --color-teal-strong: #00657a;
+  --color-teal-bright: #0097b2;
+  --color-teal-deep: #0f4c5c;
+  --color-teal-night: #07191d;
+  --color-teal-light: #66c4dc;
+  --color-teal-pale: #8dd4e6;
+  --color-teal-wash: #eaf4f6;
+  /* Gold */
+  --color-gold: #eeba2b;
+  --color-gold-light: #f5c94d;
+  --color-gold-deep: #8a6408;
+  --color-gold-ink: #8a6100;
+
+  /* Legacy names from the retired v3 tailwind.config.ts (never loaded under v4,
+     so these classes rendered nothing). Aliased so old markup resolves. */
+  --color-floralwhite: var(--color-paper);
+  --color-lapis: var(--color-teal);
+  --color-skobeloff: var(--color-teal);
+  --color-amber: var(--color-gold);
+  --color-onyx: var(--color-ink);
+  --color-onyx-500: var(--color-ink-soft);
+  --color-onyx-600: var(--color-ink);
+
+  /* Fluid type scale (display steps only; UI sizes stay on Tailwind's scale) */
+  --text-display: clamp(2.75rem, 1.6rem + 4.6vw, 5.75rem);
+  --text-display--line-height: 1.02;
+  --text-headline: clamp(2rem, 1.35rem + 2.6vw, 3.75rem);
+  --text-headline--line-height: 1.06;
+  --text-title: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+  --text-title--line-height: 1.15;
+
+  /* Motion tokens (mirrored in src/lib/motion/tokens.ts) */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --duration-micro: 180ms;
+  --duration-enter: 600ms;
+
+  --radius-pill: 9999px;
+  --radius-card: 1.25rem;
+}
+
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-plus-jakarta-sans);
-  --font-heading: var(--font-chillax);
-  --font-subheading: var(--font-plus-jakarta-sans);
-  --font-accent: var(--font-chillax);
-  --font-body: var(--font-plus-jakarta-sans);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
+  /* Type families: inline because next/font defines its variables on <body>, not :root */
+  --font-sans: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-subheading: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-bricolage), var(--font-plus-jakarta-sans), ui-sans-serif, sans-serif;
+  --font-accent: var(--font-bricolage), var(--font-plus-jakarta-sans), ui-sans-serif, sans-serif;
+  --font-serif: var(--font-source-serif), Georgia, "Times New Roman", serif;
+
+  /* Semantic roles */
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-surface-inverse: var(--surface-inverse);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-inverse: var(--fg-inverse);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-on: var(--brand-on);
+  --color-accent-on: var(--accent-on);
+  --color-hairline: var(--hairline);
+  --color-focus: var(--focus);
+
+  /* shadcn compatibility (previously space-separated RGB triples, which Tailwind v4
+     emitted as invalid colors; now real colors mapped onto the semantic roles) */
+  --color-background: var(--canvas);
+  --color-foreground: var(--fg);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--fg);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--fg);
+  --color-primary: var(--brand);
+  --color-primary-foreground: var(--brand-on);
+  --color-secondary: var(--surface-alt);
+  --color-secondary-foreground: var(--fg);
+  --color-muted: var(--surface-alt);
+  --color-muted-foreground: var(--fg-muted);
+  --color-accent: var(--color-gold);
+  --color-accent-foreground: var(--color-night);
+  --color-destructive: #b42318;
+  --color-border: var(--hairline);
+  --color-input: var(--hairline-strong);
+  --color-ring: var(--focus);
+
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -49,112 +121,125 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: 252 250 239;
-  --foreground: 47 51 50;
-  --card: 252 250 239;
-  --card-foreground: 47 51 50;
-  --popover: 252 250 239;
-  --popover-foreground: 47 51 50;
-  --primary: 0 151 178;
-  --primary-foreground: 252 250 239;
-  --secondary: 0 151 178;
-  --secondary-foreground: 252 250 239;
-  --muted: 47 51 50;
-  --muted-foreground: 47 51 50;
-  --accent: 238 186 43;
-  --accent-foreground: 252 250 239;
-  --destructive: 238 186 43;
-  --destructive-foreground: 252 250 239;
-  --border: 47 51 50;
-  --input: 47 51 50;
-  --ring: 0 151 178;
-
-  /* Chart colors */
-  --chart-1: 0 151 178;
-  --chart-2: 0 151 178;
-  --chart-3: 238 186 43;
-  --chart-4: 47 51 50;
-  --chart-5: 252 250 239;
-
-  /* Sidebar colors */
-  --sidebar: 0 151 178;
-  --sidebar-foreground: 252 250 239;
-  --sidebar-primary: 0 151 178;
-  --sidebar-primary-foreground: 252 250 239;
-  --sidebar-accent: 238 186 43;
-  --sidebar-accent-foreground: 252 250 239;
-  --sidebar-border: 252 250 239;
-  --sidebar-ring: 252 250 239;
+  --radius: 0.75rem;
+  --canvas: var(--color-paper);
+  --surface: #ffffff;
+  --surface-alt: var(--color-paper-2);
+  --surface-inverse: var(--color-teal-deep);
+  --fg: var(--color-ink);
+  --fg-muted: var(--color-ink-muted);
+  --fg-inverse: var(--color-paper);
+  --brand: var(--color-teal);
+  --brand-strong: var(--color-teal-deep);
+  --brand-on: var(--color-paper);
+  --accent-on: var(--color-night);
+  --hairline: rgb(47 51 50 / 0.14);
+  --hairline-strong: rgb(47 51 50 / 0.28);
+  --focus: var(--color-gold);
 }
 
 .dark {
-  --background: 47 51 50;
-  --foreground: 252 250 239;
-  --card: 0 151 178;
-  --card-foreground: 252 250 239;
-  --popover: 0 151 178;
-  --popover-foreground: 252 250 239;
-  --primary: 0 151 178;
-  --primary-foreground: 252 250 239;
-  --secondary: 0 151 178;
-  --secondary-foreground: 252 250 239;
-  --muted: 252 250 239;
-  --muted-foreground: 252 250 239;
-  --accent: 238 186 43;
-  --accent-foreground: 252 250 239;
-  --destructive: 238 186 43;
-  --destructive-foreground: 252 250 239;
-  --border: 252 250 239;
-  --input: 252 250 239;
-  --ring: 252 250 239;
+  --canvas: var(--color-night-deep);
+  --surface: var(--color-night);
+  --surface-alt: var(--color-night-raised);
+  --surface-inverse: var(--color-teal-night);
+  --fg: var(--color-mist);
+  --fg-muted: #a9b0ae;
+  --fg-inverse: var(--color-paper);
+  --brand: var(--color-teal-light);
+  --brand-strong: var(--color-teal-pale);
+  --brand-on: var(--color-night-deep);
+  --accent-on: var(--color-night);
+  --hairline: rgb(230 231 231 / 0.14);
+  --hairline-strong: rgb(230 231 231 / 0.28);
+  --focus: var(--color-gold-light);
 }
 
-/* Base Font Styles */
-h1, h2, h3, h4 {
-  @apply font-heading font-bold;
+/* Type: lighter, tighter display voice replaces the heavy rounded headings */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-bricolage), var(--font-plus-jakarta-sans), ui-sans-serif, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+  font-optical-sizing: auto;
 }
 
-h5, h6 {
-  @apply font-heading font-semibold;
-}
+h1 { letter-spacing: -0.032em; }
 
 :is(h1, h2, h3, h4)[class*="font-light"] {
-  font-weight: 600;
+  font-weight: 400;
 }
 
 body {
-  @apply font-body font-normal;
+  font-family: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 400;
+}
+
+p, li, dd, blockquote {
+  text-wrap: pretty;
 }
 
 .accent-text {
-  @apply font-accent;
+  font-family: var(--font-bricolage), var(--font-plus-jakarta-sans), sans-serif;
+}
+
+/* Reduced motion: scroll reveals (FadeIn & co.) are present immediately.
+   CSS rather than a JS branch so server and client markup stay identical. */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Browser surfaces carry the palette too */
+::selection {
+  background: rgb(238 186 43 / 0.45);
+  color: var(--color-night);
+}
+
+:root {
+  accent-color: var(--color-teal);
+  caret-color: var(--color-teal);
+  scrollbar-color: rgb(47 51 50 / 0.35) transparent;
+}
+
+.dark {
+  accent-color: var(--color-teal-light);
+  caret-color: var(--color-gold-light);
+  scrollbar-color: rgb(230 231 231 / 0.3) transparent;
+}
+
+a {
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: from-font;
 }
 
 /* Button hover states */
-button:hover, 
+button:hover,
 a:hover {
-  @apply transition-colors duration-200;
+  transition-property: color, background-color, border-color, text-decoration-color;
+  transition-duration: var(--duration-micro);
 }
 
-/* Custom focus styles using standard CSS */
 :focus-visible {
-  outline: 2px solid #eeba2b;
-  outline-offset: 2px;
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
 }
 
 @layer base {
   * {
-    @apply border-border;
+    border-color: var(--hairline);
   }
   button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
   body {
-    @apply bg-background text-foreground font-body;
+    background-color: var(--canvas);
+    color: var(--fg);
   }
-  
+
   html {
     transition: background-color 0.3s ease;
   }

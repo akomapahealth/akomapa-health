@@ -53,41 +53,41 @@ export default function PathwayCard({
   const Icon = iconMap[icon];
 
   const ctaClassName =
-    "mt-6 inline-flex min-h-11 items-center font-subheading text-sm font-bold uppercase tracking-[0.14em] text-[#0097b2] transition-colors hover:text-[#0F4C5C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] focus-visible:ring-offset-2 dark:text-[#66C4DC] dark:hover:text-[#F5C94D]";
+    "mt-6 inline-flex min-h-11 items-center font-subheading text-sm font-semibold tracking-normal text-teal transition-colors hover:text-teal-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 dark:text-teal-light dark:hover:text-gold-light";
 
   return (
     <article
       className={cn(
         "group relative flex h-full flex-col border-t-2 pt-6",
         featured
-          ? "border-[#eeba2b] md:col-span-1"
-          : "border-[#0097b2]/40 dark:border-[#66C4DC]/40",
+          ? "border-gold md:col-span-1"
+          : "border-teal/40 dark:border-teal-light/40",
       )}
     >
       <div className="flex items-start justify-between gap-3">
         <span
           aria-hidden="true"
-          className="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-[#0097b2]/30 text-[#0097b2] dark:border-[#66C4DC]/35 dark:text-[#66C4DC]"
+          className="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-teal/30 text-teal dark:border-teal-light/35 dark:text-teal-light"
         >
           {Icon ? <Icon className="h-5 w-5" /> : null}
         </span>
         {featured ? (
-          <span className="inline-flex min-h-8 items-center border border-[#eeba2b]/50 px-3 py-1 font-subheading text-[11px] font-bold uppercase tracking-[0.14em] text-[#C9920F] dark:text-[#F5C94D]">
+          <span className="inline-flex min-h-8 items-center border border-gold/50 px-3 py-1 font-subheading text-xs font-semibold tracking-normal text-gold-deep dark:text-gold-light">
             Primary pathway
           </span>
         ) : null}
       </div>
 
-      <h3 className="mt-5 font-heading text-xl font-semibold text-[#1C1F1E] dark:text-[#FCFAEF]">
+      <h3 className="mt-5 font-heading text-xl font-medium text-night dark:text-paper">
         {title}
       </h3>
 
-      <p className="mt-3 text-base leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7]/75">
+      <p className="mt-3 text-base leading-relaxed text-ink/80 dark:text-mist/75">
         {description}
       </p>
 
-      <p className="mt-4 border-l-2 border-[#1C1F1E]/15 pl-3 text-sm leading-relaxed text-[#2F3332]/70 dark:border-[#FCFAEF]/20 dark:text-[#E6E7E7]/65">
-        <span className="font-semibold text-[#1C1F1E] dark:text-[#FCFAEF]">
+      <p className="mt-4 border-l-2 border-night/15 pl-3 text-sm leading-relaxed text-ink/70 dark:border-paper/20 dark:text-mist/65">
+        <span className="font-semibold text-night dark:text-paper">
           For:
         </span>{" "}
         {audience}

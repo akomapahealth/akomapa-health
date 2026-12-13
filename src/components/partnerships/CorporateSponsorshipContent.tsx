@@ -139,13 +139,13 @@ export default function CorporateSponsorshipContent() {
       <EditorialBand
         tone="teal"
         aria-labelledby="corporate-sponsorship-heading"
-        className="border-b border-[#FCFAEF]/20 bg-[#0F4C5C]"
+        className="border-b border-paper/20 bg-teal-deep"
         containerClassName="py-14 sm:py-16 md:py-20 lg:py-24"
       >
         <FadeIn>
           <Link
             href="/partnerships"
-            className="mb-8 inline-flex min-h-11 w-fit items-center gap-2 text-sm font-semibold text-[#FCFAEF]/85 transition-colors hover:text-[#eeba2b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F4C5C]"
+            className="mb-8 inline-flex min-h-11 w-fit items-center gap-2 text-sm font-semibold text-paper/85 transition-colors hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-teal-deep"
           >
             <EditorialChevron className="h-4 w-4" />
             Back to Partnerships
@@ -153,17 +153,17 @@ export default function CorporateSponsorshipContent() {
         </FadeIn>
 
         <FadeIn delay={0.08}>
-          <EditorialEyebrow tone="gold" className="text-[#F5C94D]">
+          <EditorialEyebrow tone="gold" className="text-gold-light">
             Support Our Work
           </EditorialEyebrow>
           <EditorialHeading
             as="h1"
             id="corporate-sponsorship-heading"
-            className="mt-5 max-w-4xl text-[2.1rem] text-[#FCFAEF] sm:text-[2.75rem] md:text-[3.4rem] lg:text-[3.9rem]"
+            className="mt-5 max-w-4xl text-[2.1rem] text-paper sm:text-[2.75rem] md:text-[3.4rem] lg:text-[3.9rem]"
           >
             Partner with Purpose. Build Health. Leave a Legacy.
           </EditorialHeading>
-          <EditorialLead className="mt-6 max-w-3xl text-[#FCFAEF]/88 dark:text-[#FCFAEF]/88">
+          <EditorialLead className="mt-6 max-w-3xl text-paper/88 dark:text-paper/88">
             At Akomapa, we believe in bold partnerships that change lives. Our
             mission—to deliver compassionate, community-rooted care to
             underserved Ghanaians—is too urgent, too vast, and too vital to do
@@ -171,7 +171,7 @@ export default function CorporateSponsorshipContent() {
             foundations, and institutions to stand with us as Corporate
             Sponsors.
           </EditorialLead>
-          <EditorialLead className="mt-4 max-w-3xl text-[#FCFAEF]/85 dark:text-[#FCFAEF]/85">
+          <EditorialLead className="mt-4 max-w-3xl text-paper/85 dark:text-paper/85">
             When you sponsor Akomapa, you&apos;re not just funding a clinic.
             You&apos;re fueling access, equity, and the future of healthcare in
             Africa.
@@ -218,14 +218,14 @@ export default function CorporateSponsorshipContent() {
         <ol className="mt-12 grid list-none gap-8 md:grid-cols-3 md:gap-10">
           {programPillars.map((pillar, index) => (
             <FadeIn key={pillar.title} delay={0.06 * index}>
-              <li className="border-t border-[#0097b2]/25 pt-6">
-                <p className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#C9920F] dark:text-[#F5C94D]">
+              <li className="border-t border-teal/25 pt-6">
+                <p className="font-subheading text-sm font-semibold tracking-normal text-gold-deep dark:text-gold-light">
                   {String(index + 1).padStart(2, "0")}
                 </p>
-                <h3 className="mt-3 font-heading text-xl font-semibold text-[#1C1F1E] dark:text-[#FCFAEF] md:text-2xl">
+                <h3 className="mt-3 font-heading text-xl font-medium text-night dark:text-paper md:text-2xl">
                   {pillar.title}
                 </h3>
-                <p className="mt-3 text-base leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7]/80">
+                <p className="mt-3 text-base leading-relaxed text-ink/80 dark:text-mist/80">
                   {pillar.description}
                 </p>
               </li>
@@ -257,30 +257,30 @@ export default function CorporateSponsorshipContent() {
             <FadeIn key={option.id} delay={0.05 * index}>
               <article
                 aria-labelledby={`sponsorship-option-${option.id}`}
-                className="border-t-2 border-[#0097b2] pt-6"
+                className="border-t-2 border-teal pt-6"
               >
                 <h3
                   id={`sponsorship-option-${option.id}`}
-                  className="font-heading text-xl font-semibold text-[#1C1F1E] dark:text-[#FCFAEF] md:text-2xl"
+                  className="font-heading text-xl font-medium text-night dark:text-paper md:text-2xl"
                 >
                   {option.title}
                 </h3>
-                <p className="mt-3 text-base leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7]/80">
+                <p className="mt-3 text-base leading-relaxed text-ink/80 dark:text-mist/80">
                   {option.description}
                 </p>
-                <div className="mt-6 border border-[#1C1F1E]/10 bg-[#FCFAEF] p-5 dark:border-[#FCFAEF]/15 dark:bg-[#121514] sm:p-6">
-                  <h4 className="font-subheading text-xs font-bold uppercase tracking-[0.18em] text-[#0097b2] dark:text-[#66C4DC]">
+                <div className="mt-6 border border-night/10 bg-paper p-5 dark:border-paper/15 dark:bg-night-deep sm:p-6">
+                  <h4 className="font-subheading text-sm font-semibold tracking-normal text-teal dark:text-teal-light">
                     Recognition Benefits
                   </h4>
                   <ul className="mt-4 space-y-3">
                     {option.recognition.map((item) => (
                       <li
                         key={item}
-                        className="flex gap-3 text-sm leading-relaxed text-[#2F3332]/85 dark:text-[#E6E7E7]/85 sm:text-base"
+                        className="flex gap-3 text-sm leading-relaxed text-ink/85 dark:text-mist/85 sm:text-base"
                       >
                         <span
                           aria-hidden="true"
-                          className="mt-2 h-1.5 w-1.5 shrink-0 bg-[#eeba2b]"
+                          className="mt-2 h-1.5 w-1.5 shrink-0 bg-gold"
                         />
                         <span>{item}</span>
                       </li>
@@ -313,11 +313,11 @@ export default function CorporateSponsorshipContent() {
         <div className="mt-12 grid gap-8 md:grid-cols-2">
           {recognitionBenefits.map((benefit, index) => (
             <FadeIn key={benefit.title} delay={0.05 * index}>
-              <article className="border-l-2 border-[#eeba2b] pl-5 sm:pl-6">
-                <h3 className="font-heading text-lg font-semibold text-[#1C1F1E] dark:text-[#FCFAEF] md:text-xl">
+              <article className="border-l-2 border-gold pl-5 sm:pl-6">
+                <h3 className="font-heading text-lg font-medium text-night dark:text-paper md:text-xl">
                   {benefit.title}
                 </h3>
-                <p className="mt-3 text-base leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7]/80">
+                <p className="mt-3 text-base leading-relaxed text-ink/80 dark:text-mist/80">
                   {benefit.description}
                 </p>
               </article>
@@ -328,18 +328,18 @@ export default function CorporateSponsorshipContent() {
         <FadeIn delay={0.12}>
           <aside
             aria-labelledby="major-sponsor-heading"
-            className="mt-12 border border-[#0097b2]/25 bg-white px-6 py-8 dark:border-[#66C4DC]/25 dark:bg-[#1C1F1E] sm:px-8 sm:py-10"
+            className="mt-12 border border-teal/25 bg-white px-6 py-8 dark:border-teal-light/25 dark:bg-night sm:px-8 sm:py-10"
           >
             <EditorialEyebrow tone="gold">Major Sponsors</EditorialEyebrow>
             <h3
               id="major-sponsor-heading"
-              className="mt-3 font-heading text-xl font-semibold text-[#1C1F1E] dark:text-[#FCFAEF] md:text-2xl"
+              className="mt-3 font-heading text-xl font-medium text-night dark:text-paper md:text-2xl"
             >
               Exclusive Major Sponsor Benefits
             </h3>
-            <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7]/80 md:text-lg">
+            <p className="mt-4 max-w-3xl text-base leading-relaxed text-ink/80 dark:text-mist/80 md:text-lg">
               Major sponsors may receive{" "}
-              <span className="font-semibold text-[#1C1F1E] dark:text-[#F5C94D]">
+              <span className="font-semibold text-night dark:text-gold-light">
                 naming rights
               </span>{" "}
               to clinic days, pharmacy spaces, or leadership training events,
@@ -354,29 +354,29 @@ export default function CorporateSponsorshipContent() {
         tone="teal"
         marker="04"
         aria-labelledby="sponsorship-cta-heading"
-        className="border-t border-[#FCFAEF]/15 bg-[#0F4C5C]"
+        className="border-t border-paper/15 bg-teal-deep"
       >
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(18rem,0.8fr)] lg:items-end lg:gap-16">
           <FadeIn>
-            <EditorialEyebrow tone="gold" className="text-[#F5C94D]">
+            <EditorialEyebrow tone="gold" className="text-gold-light">
               Let&apos;s Build a Healthier Future—Together
             </EditorialEyebrow>
             <EditorialHeading
               id="sponsorship-cta-heading"
-              className="mt-4 text-[#FCFAEF]"
+              className="mt-4 text-paper"
             >
               Your Company&apos;s Generosity Can Change Lives
             </EditorialHeading>
-            <EditorialLead className="mt-5 max-w-2xl text-[#FCFAEF]/85 dark:text-[#FCFAEF]/85">
+            <EditorialLead className="mt-5 max-w-2xl text-paper/85 dark:text-paper/85">
               Your company&apos;s generosity can change lives, uplift
               communities, and inspire a new standard of sustainable care in
               Ghana. Join us in rewriting what is possible.
             </EditorialLead>
-            <p className="mt-6 text-base text-[#FCFAEF]/85">
+            <p className="mt-6 text-base text-paper/85">
               To discuss corporate sponsorship opportunities, write to{" "}
               <a
                 href={CONTACT.email.href}
-                className="inline-flex min-h-11 items-center font-semibold text-[#F5C94D] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F4C5C]"
+                className="inline-flex min-h-11 items-center font-semibold text-gold-light underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-teal-deep"
               >
                 {CONTACT.email.display}
               </a>
@@ -385,8 +385,8 @@ export default function CorporateSponsorshipContent() {
           </FadeIn>
 
           <FadeIn delay={0.1}>
-            <div className="border-t border-[#66C4DC]/65 pt-7 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
-              <p className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#FCFAEF]/75">
+            <div className="border-t border-teal-light/65 pt-7 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+              <p className="font-subheading text-sm font-semibold tracking-normal text-paper/75">
                 How partnership starts
               </p>
               <ol className="mt-5 space-y-4">
@@ -394,15 +394,15 @@ export default function CorporateSponsorshipContent() {
                   <li key={item.step} className="flex gap-4">
                     <span
                       aria-hidden="true"
-                      className="font-subheading text-xs font-bold tracking-[0.16em] text-[#eeba2b]"
+                      className="font-subheading text-xs font-bold tracking-[0.16em] text-gold"
                     >
                       {item.step}
                     </span>
                     <div>
-                      <p className="font-semibold text-[#FCFAEF]">
+                      <p className="font-semibold text-paper">
                         {item.title}
                       </p>
-                      <p className="mt-1 text-sm text-[#FCFAEF]/75">
+                      <p className="mt-1 text-sm text-paper/75">
                         {item.description}
                       </p>
                     </div>

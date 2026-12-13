@@ -22,8 +22,8 @@ export function PublicationBackLink({
 }: PublicationBackLinkProps) {
   const toneClasses =
     tone === "light"
-      ? "text-[#FCFAEF]/85 hover:text-[#eeba2b] focus-visible:ring-offset-[#0F4C5C]"
-      : "text-[#0F4C5C] hover:text-[#0097b2] dark:text-[#66C4DC] dark:hover:text-[#eeba2b] focus-visible:ring-offset-[#FCFAEF] dark:focus-visible:ring-offset-[#121514]";
+      ? "text-paper/85 hover:text-gold focus-visible:ring-offset-teal-deep"
+      : "text-teal-deep hover:text-teal dark:text-teal-light dark:hover:text-gold focus-visible:ring-offset-paper dark:focus-visible:ring-offset-night-deep";
 
   return (
     <Link
@@ -31,7 +31,7 @@ export function PublicationBackLink({
       data-publication-back-link
       className={cn(
         "mb-8 inline-flex min-h-11 w-fit items-center gap-2 text-sm font-semibold transition-colors",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] focus-visible:ring-offset-2",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
         toneClasses,
         className,
       )}

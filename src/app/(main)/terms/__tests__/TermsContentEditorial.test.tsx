@@ -49,7 +49,7 @@ describe("Terms Content editorial contracts", () => {
 
     const hero = heading.closest("[data-editorial-band]");
     expect(hero).toHaveAttribute("data-editorial-tone", "teal");
-    expect(hero?.className).toContain("bg-[#0F4C5C]");
+    expect(hero?.className).toContain("bg-teal-deep");
     expect(hero?.className).not.toContain("gradient");
     expect(hero?.className).not.toContain("blur-3xl");
 

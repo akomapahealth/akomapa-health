@@ -24,7 +24,7 @@ export default function HeroSection({ height = "full" }: HeroSectionProps) {
       aria-label="Akomapa homepage hero"
       data-testid="hero-slider"
     >
-      <div className="h-full w-full bg-[#1C1F1E]">
+      <div className="h-full w-full bg-night">
         <HeroSlide
           content={{
             variant: "brand",

@@ -44,7 +44,7 @@ export default function ChallengeSection() {
     <HomeBand tone="cream" marker="01" aria-labelledby={headingId}>
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
         <FadeIn className="lg:col-span-7">
-          <HomeEyebrow className="text-[#0F4C5C] dark:text-[#66C4DC]">
+          <HomeEyebrow className="text-teal-deep dark:text-teal-light">
             The Care Gap
           </HomeEyebrow>
           <HomeHeading id={headingId} className="mt-4 max-w-2xl">
@@ -78,12 +78,12 @@ export default function ChallengeSection() {
               community-centred practice.
             </HomeLead>
           </div>
-          <p className="mt-7 max-w-2xl font-heading text-xl font-semibold leading-snug text-[#0097b2] dark:text-[#66C4DC] md:text-2xl">
+          <p className="mt-7 max-w-2xl font-heading text-xl font-medium leading-snug text-teal dark:text-teal-light md:text-2xl">
             That&apos;s the gap Akomapa was created to close.
           </p>
         </FadeIn>
 
-        <dl className="divide-y divide-[#D8D6C8] border-y border-[#D8D6C8] dark:divide-[#2F3332] dark:border-[#2F3332] lg:col-span-5">
+        <dl className="divide-y divide-paper-line border-y border-paper-line dark:divide-ink dark:border-ink lg:col-span-5">
           {careGapMetrics.map((metric, index) => (
             <FadeIn
               key={metric.value}
@@ -95,13 +95,13 @@ export default function ChallengeSection() {
               <dt
                 className={
                   metric.kind === "statement"
-                    ? "max-w-xl font-heading text-2xl font-semibold leading-tight text-[#0097b2] dark:text-[#66C4DC] md:text-3xl"
-                    : "font-heading text-5xl font-semibold tracking-tight text-[#0097b2] dark:text-[#66C4DC] md:text-6xl"
+                    ? "max-w-xl font-heading text-2xl font-medium leading-tight text-teal dark:text-teal-light md:text-3xl"
+                    : "font-heading text-5xl font-medium tracking-tight text-teal dark:text-teal-light md:text-6xl"
                 }
               >
                 {metric.value}
               </dt>
-              <dd className="mt-2 min-w-0 text-sm font-semibold leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7] md:text-base">
+              <dd className="mt-2 min-w-0 text-sm font-semibold leading-relaxed text-ink/80 dark:text-mist md:text-base">
                 {metric.label}
               </dd>
             </FadeIn>

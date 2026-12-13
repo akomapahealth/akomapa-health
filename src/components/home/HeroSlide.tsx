@@ -19,10 +19,10 @@ type Props = {
 };
 
 const ctaButtonClass =
-  "group bg-[#0097b2] hover:bg-[#0097b2]/80 text-[#FCFAEF] px-8 py-6 h-auto text-lg font-medium rounded-half transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl";
+  "group bg-teal hover:bg-teal/80 text-paper px-8 py-6 h-auto text-lg font-medium rounded-half transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl";
 
 const secondaryCtaClass =
-  "group bg-[#eeba2b] hover:bg-[#eeba2b]/80 text-[#FCFAEF] px-8 py-6 h-auto text-lg font-medium rounded-half transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl";
+  "group bg-gold hover:bg-gold/80 text-paper px-8 py-6 h-auto text-lg font-medium rounded-half transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl";
 
 function ScrimOverlay() {
   return (
@@ -51,15 +51,15 @@ export default function HeroSlide({ content, isPrimary = false }: Props) {
 
       <div className="relative z-10 mx-auto flex h-full max-w-[var(--container-max,80rem)] items-center px-4 sm:px-6 lg:px-8">
         <div className="hero-entrance max-w-4xl py-16 text-left md:py-24">
-          <h1 className="font-heading hero-heading-shadow mb-6 text-4xl font-semibold tracking-tight text-balance text-[#FCFAEF] md:text-5xl lg:text-6xl leading-[1.04]">
+          <h1 className="font-heading hero-heading-shadow mb-6 text-4xl font-medium tracking-tight text-balance text-paper md:text-5xl lg:text-6xl leading-[1.04]">
             Advancing{" "}
-            <span className="text-[#eeba2b]">Noncommunicable Disease</span>{" "}
-            <span className="text-[#8DD4E6] dark:text-[#B0E8F5]">
+            <span className="text-gold">Noncommunicable Disease</span>{" "}
+            <span className="text-teal-pale dark:text-[#B0E8F5]">
               Prevention & Care
             </span>
           </h1>
 
-          <p className="font-body hero-body-shadow mb-8 max-w-2xl text-lg font-medium leading-relaxed text-[#FCFAEF] md:text-xl">
+          <p className="font-body hero-body-shadow mb-8 max-w-2xl text-lg font-medium leading-relaxed text-paper md:text-xl">
             {BRAND.heroSubheadline}
           </p>
 

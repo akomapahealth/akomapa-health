@@ -52,14 +52,14 @@ export default function PartnersSection() {
         <HomeHeading id={headingId} className="mt-4">
           Designed with evidence. Driven by collaboration.
         </HomeHeading>
-        <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7]/80 md:text-lg">
+        <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-ink/80 dark:text-mist/80 md:text-lg">
           We work with leading universities, ministries of health, and
           student-powered clinics worldwide to generate the evidence that powers
           Akomapa&rsquo;s model.
         </p>
       </div>
 
-      <p className="mt-12 text-center font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#C9920F] dark:text-[#F5C94D]">
+      <p className="mt-12 text-center font-subheading text-sm font-semibold tracking-normal text-gold-deep dark:text-gold-light">
         In collaboration with
       </p>
 

@@ -57,33 +57,33 @@ export default function PhotoCarousel({
 
   if (photos.length === 0) {
     return (
-      <div className={`bg-white dark:bg-[#2F3332] rounded-2xl p-6 shadow-lg text-center ${className}`}>
-        <h3 className="text-xl font-bold text-[#1C1F1E] dark:text-[#FCFAEF] mb-2">{title}</h3>
-        <p className="text-[#2F3332] dark:text-[#E6E7E7] mb-4">{description}</p>
-        <p className="text-sm text-[#2F3332]/60 dark:text-[#E6E7E7]/60">No photos available</p>
+      <div className={`bg-white dark:bg-ink rounded-2xl p-6 shadow-lg text-center ${className}`}>
+        <h3 className="text-xl font-bold text-night dark:text-paper mb-2">{title}</h3>
+        <p className="text-ink dark:text-mist mb-4">{description}</p>
+        <p className="text-sm text-ink/60 dark:text-mist/60">No photos available</p>
       </div>
     );
   }
 
   return (
-    <div className={`bg-white dark:bg-[#2F3332] rounded-2xl p-6 shadow-lg ${className}`}>
+    <div className={`bg-white dark:bg-ink rounded-2xl p-6 shadow-lg ${className}`}>
       <div className="flex items-center justify-between mb-4">
         <div>
-          <h3 className="text-xl font-bold text-[#1C1F1E] dark:text-[#FCFAEF]">{title}</h3>
-          <p className="text-sm text-[#2F3332]/80 dark:text-[#E6E7E7]/80">{description}</p>
+          <h3 className="text-xl font-bold text-night dark:text-paper">{title}</h3>
+          <p className="text-sm text-ink/80 dark:text-mist/80">{description}</p>
         </div>
         <Button
           variant="outline"
           size="sm"
           onClick={togglePlayPause}
-          className="border-[#0097b2] text-[#0097b2] hover:bg-[#0097b2] hover:text-[#FCFAEF] dark:border-[#66C4DC] dark:text-[#66C4DC] dark:hover:bg-[#66C4DC]"
+          className="border-teal text-teal hover:bg-teal hover:text-paper dark:border-teal-light dark:text-teal-light dark:hover:bg-teal-light"
         >
           {isPlaying ? <Pause size={16} /> : <Play size={16} />}
         </Button>
       </div>
 
       {/* Carousel Container */}
-      <div className="relative overflow-hidden rounded-xl bg-[#FCFAEF]/20 dark:bg-[#1C1F1E]/20">
+      <div className="relative overflow-hidden rounded-xl bg-paper/20 dark:bg-night/20">
         <div className="relative h-64 md:h-80">
           {photos.map((photo, index) => (
             <div
@@ -111,7 +111,7 @@ export default function PhotoCarousel({
           variant="outline"
           size="sm"
           onClick={goToPrevious}
-          className="absolute left-2 top-1/2 -translate-y-1/2 bg-white/80 dark:bg-[#2F3332]/80 border-white/20 dark:border-[#4F5554]/20 hover:bg-white dark:hover:bg-[#2F3332]"
+          className="absolute left-2 top-1/2 -translate-y-1/2 bg-white/80 dark:bg-ink/80 border-white/20 dark:border-ink-soft/20 hover:bg-white dark:hover:bg-ink"
         >
           <ChevronLeft size={20} />
         </Button>
@@ -119,7 +119,7 @@ export default function PhotoCarousel({
           variant="outline"
           size="sm"
           onClick={goToNext}
-          className="absolute right-2 top-1/2 -translate-y-1/2 bg-white/80 dark:bg-[#2F3332]/80 border-white/20 dark:border-[#4F5554]/20 hover:bg-white dark:hover:bg-[#2F3332]"
+          className="absolute right-2 top-1/2 -translate-y-1/2 bg-white/80 dark:bg-ink/80 border-white/20 dark:border-ink-soft/20 hover:bg-white dark:hover:bg-ink"
         >
           <ChevronRight size={20} />
         </Button>
@@ -132,8 +132,8 @@ export default function PhotoCarousel({
               onClick={() => goToSlide(index)}
               className={`w-2 h-2 rounded-full transition-colors ${
                 index === currentIndex
-                  ? "bg-[#0097b2] dark:bg-[#66C4DC]"
-                  : "bg-white/50 dark:bg-[#E6E7E7]/50 hover:bg-white dark:hover:bg-[#E6E7E7]"
+                  ? "bg-teal dark:bg-teal-light"
+                  : "bg-white/50 dark:bg-mist/50 hover:bg-white dark:hover:bg-mist"
               }`}
             />
           ))}
@@ -142,7 +142,7 @@ export default function PhotoCarousel({
 
       {/* Photo Counter */}
       <div className="mt-4 text-center">
-        <span className="text-sm text-[#2F3332]/60 dark:text-[#E6E7E7]/60">
+        <span className="text-sm text-ink/60 dark:text-mist/60">
           {currentIndex + 1} of {photos.length}
         </span>
       </div>

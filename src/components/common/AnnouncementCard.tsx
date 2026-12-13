@@ -23,7 +23,7 @@ export function AnnouncementCard({ item, source = "feed" }: AnnouncementCardProp
     <article
       className={cn(
         "group relative flex flex-col overflow-hidden rounded-2xl",
-        "bg-white dark:bg-[#2F3332]",
+        "bg-white dark:bg-ink",
         "border border-black/[0.04] dark:border-white/[0.06]",
         "shadow-[0_1px_3px_rgba(0,0,0,0.04)]",
         "transition-all duration-300 ease-out",
@@ -50,7 +50,7 @@ export function AnnouncementCard({ item, source = "feed" }: AnnouncementCardProp
           {item.videoUrl && (
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
               <span className="flex items-center justify-center w-12 h-12 rounded-full bg-white/90 shadow-lg group-hover:scale-110 transition-transform duration-300">
-                <Play className="w-5 h-5 text-[#0097b2] ml-0.5" fill="currentColor" />
+                <Play className="w-5 h-5 text-teal ml-0.5" fill="currentColor" />
               </span>
             </div>
           )}
@@ -60,7 +60,7 @@ export function AnnouncementCard({ item, source = "feed" }: AnnouncementCardProp
             <span
               className={cn(
                 "absolute top-3 left-3 inline-block rounded-full px-3 py-1",
-                "text-[11px] font-bold uppercase tracking-wider",
+                "text-xs font-semibold tracking-normal",
                 "backdrop-blur-md shadow-sm",
                 TAG_COLORS[item.tagColor ?? "lapis"]
               )}
@@ -77,7 +77,7 @@ export function AnnouncementCard({ item, source = "feed" }: AnnouncementCardProp
           <span
             className={cn(
               "inline-block rounded-full px-3 py-1",
-              "text-[11px] font-bold uppercase tracking-wider",
+              "text-xs font-semibold tracking-normal",
               TAG_COLORS[item.tagColor ?? "lapis"]
             )}
           >
@@ -88,11 +88,11 @@ export function AnnouncementCard({ item, source = "feed" }: AnnouncementCardProp
 
       {/* Content */}
       <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <h4 className="font-heading text-lg font-bold leading-snug text-[#1C1F1E] dark:text-[#FCFAEF] line-clamp-2 mb-2">
+        <h4 className="font-heading text-lg font-medium leading-snug text-night dark:text-paper line-clamp-2 mb-2">
           {item.title}
         </h4>
 
-        <p className="text-sm leading-relaxed text-[#2F3332]/70 dark:text-[#E6E7E7]/60 line-clamp-3 mb-4 flex-1">
+        <p className="text-sm leading-relaxed text-ink/70 dark:text-mist/60 line-clamp-3 mb-4 flex-1">
           {item.description}
         </p>
 
@@ -101,9 +101,9 @@ export function AnnouncementCard({ item, source = "feed" }: AnnouncementCardProp
           <span
             className={cn(
               "inline-flex items-center gap-1.5 text-sm font-semibold",
-              "text-[#0097b2] dark:text-[#66C4DC]",
+              "text-teal dark:text-teal-light",
               "transition-colors duration-200",
-              "group-hover:text-[#005A55] dark:group-hover:text-[#eeba2b]"
+              "group-hover:text-[#005A55] dark:group-hover:text-gold"
             )}
           >
             {item.ctaText}

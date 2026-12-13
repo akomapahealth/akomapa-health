@@ -180,17 +180,17 @@ export default function ImpactMapCanvas() {
               >
                 {typeLabels[location.type]}
               </span>
-              <p className="text-sm font-semibold leading-snug text-[#1C1F1E]">
+              <p className="text-sm font-semibold leading-snug text-night">
                 {location.name}
               </p>
               {/* Full copy stays in the cards below; keep popups compact on small maps. */}
-              <p className="impact-map-popup-description text-xs leading-snug text-[#2F3332]/80">
+              <p className="impact-map-popup-description text-xs leading-snug text-ink/80">
                 {location.description}
               </p>
               {location.href ? (
                 <a
                   href={location.href}
-                  className="inline-block pt-1 text-xs font-semibold text-[#0097b2] underline-offset-2 hover:underline"
+                  className="inline-block pt-1 text-xs font-semibold text-teal underline-offset-2 hover:underline"
                 >
                   View hub
                 </a>

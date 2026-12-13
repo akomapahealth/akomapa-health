@@ -17,20 +17,20 @@ export default function ApplySection() {
       marker="06"
       id="apply"
       aria-labelledby="apply-heading"
-      className="border-t border-[#FCFAEF]/15 bg-[#0F4C5C]"
+      className="border-t border-paper/15 bg-teal-deep"
     >
       <FadeIn>
         <div className="mx-auto max-w-3xl text-center">
-          <EditorialEyebrow tone="gold" className="text-[#F5C94D]">
+          <EditorialEyebrow tone="gold" className="text-gold-light">
             Become a Scholar
           </EditorialEyebrow>
           <EditorialHeading
             id="apply-heading"
-            className="mt-4 text-[#FCFAEF] md:text-[2.6rem]"
+            className="mt-4 text-paper md:text-[2.6rem]"
           >
             Ready to Lead With Purpose?
           </EditorialHeading>
-          <EditorialLead className="mx-auto mt-6 max-w-2xl text-[#FCFAEF]/85 dark:text-[#FCFAEF]/85">
+          <EditorialLead className="mx-auto mt-6 max-w-2xl text-paper/85 dark:text-paper/85">
             The Akomapa Academy welcomes students and emerging health
             professionals who are committed to ethical leadership, community
             partnership, and creating lasting change in global health.

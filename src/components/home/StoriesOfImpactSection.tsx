@@ -49,7 +49,7 @@ export default function StoriesOfImpactSection() {
         {stories.map((story, index) => (
           <FadeIn key={story.kicker} delay={index * 0.08}>
             <article className="group flex h-full flex-col">
-              <div className="relative aspect-[3/2] overflow-hidden rounded-2xl border border-[#E6E7E7] dark:border-[#2F3332]">
+              <div className="relative aspect-[3/2] overflow-hidden rounded-2xl border border-mist dark:border-ink">
                 <Image
                   src={story.image}
                   alt={story.alt}
@@ -57,11 +57,11 @@ export default function StoriesOfImpactSection() {
                   sizes="(min-width: 768px) 32vw, 100vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
-                <span className="absolute left-4 top-4 rounded-full bg-[#FCFAEF] px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] text-[#0097b2] shadow-sm">
+                <span className="absolute left-4 top-4 rounded-full bg-paper px-3 py-1 text-sm font-semibold tracking-normal text-teal shadow-sm">
                   {story.kicker}
                 </span>
               </div>
-              <h3 className="mt-5 font-heading text-lg font-semibold leading-snug text-[#1C1F1E] dark:text-[#FCFAEF]">
+              <h3 className="mt-5 font-heading text-lg font-medium leading-snug text-night dark:text-paper">
                 {story.title}
               </h3>
               <HomeArrowLink href={story.href} className="mt-4">

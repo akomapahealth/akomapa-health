@@ -48,14 +48,14 @@ const joinWays = [
 
 export default function CallToAction() {
   return (
-    <section className="py-16 md:py-24 bg-gradient-to-r from-[#0097b2] to-[#0F4C5C] text-[#FCFAEF] relative overflow-hidden">
+    <section className="py-16 md:py-24 bg-gradient-to-r from-teal to-teal-deep text-paper relative overflow-hidden">
       <div className="relative site-container mx-auto px-4">
         <PublicSectionHeader
           eyebrow="Get Involved"
           eyebrowTone="gold"
           title="Build ethical health leaders with us."
           className="mb-12"
-          titleClassName="text-[#FCFAEF] dark:text-[#FCFAEF]"
+          titleClassName="text-paper dark:text-paper"
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:items-center">
@@ -67,7 +67,7 @@ export default function CallToAction() {
             className="lg:col-span-5 h-full flex flex-col justify-center"
           >
             <div className="flex flex-col items-center lg:items-start justify-center gap-8 px-2 sm:px-0">
-              <p className="text-lg sm:text-xl text-[#FCFAEF]/85 leading-relaxed max-w-2xl text-center lg:text-left">
+              <p className="text-lg sm:text-xl text-paper/85 leading-relaxed max-w-2xl text-center lg:text-left">
                 Akomapa grows when communities, students, clinicians, donors, and institutions move together. Your support helps expand community health hubs, leadership training, research, and equitable partnerships.
               </p>
               <motion.div
@@ -109,12 +109,12 @@ export default function CallToAction() {
                   transition={{ duration: 0.6, delay: index * 0.1 }}
                   viewport={{ once: true, margin: "-80px" }}
                 >
-                  <SurfaceCard className="group flex h-full flex-col bg-[#FCFAEF]/95 p-6 text-[#1C1F1E] md:p-8 dark:bg-[#FCFAEF]/95 dark:text-[#1C1F1E]">
+                  <SurfaceCard className="group flex h-full flex-col bg-paper/95 p-6 text-night md:p-8 dark:bg-paper/95 dark:text-night">
                     <IconBadge className="mb-4">
                       <way.icon className="h-6 w-6" aria-hidden="true" />
                     </IconBadge>
                     <h3 className="text-xl font-semibold mb-3">{way.title}</h3>
-                    <p className="text-sm md:text-base text-[#2F3332]/85 flex-1">
+                    <p className="text-sm md:text-base text-ink/85 flex-1">
                       {way.description}
                     </p>
                     <Link
@@ -127,7 +127,7 @@ export default function CallToAction() {
                           });
                         }
                       }}
-                      className="mt-6 w-fit px-0 text-[#0097b2] hover:text-[#0F4C5C] hover:bg-transparent font-semibold inline-flex items-center gap-2"
+                      className="mt-6 w-fit px-0 text-teal hover:text-teal-deep hover:bg-transparent font-semibold inline-flex items-center gap-2"
                     >
                       {way.ctaLabel}
                       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />

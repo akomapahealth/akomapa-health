@@ -11,7 +11,7 @@ describe("TransformationalImpactSection", () => {
     });
 
     expect(section).toHaveAttribute("data-transformational-impact");
-    expect(section).toHaveClass("bg-[#0097b2]");
+    expect(section).toHaveClass("bg-teal");
     expect(
       section.querySelector("[data-home-band-marker]"),
     ).toHaveTextContent("03");

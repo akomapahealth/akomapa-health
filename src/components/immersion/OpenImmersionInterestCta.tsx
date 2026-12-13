@@ -9,13 +9,13 @@ import {
 import { cn } from "@/lib/utils";
 
 const buttonVariantClasses: Record<EditorialButtonVariant, string> = {
-  solid: "bg-[#0097b2] text-[#FCFAEF] hover:bg-[#eeba2b] hover:text-[#1C1F1E]",
-  amber: "bg-[#eeba2b] text-[#1C1F1E] hover:bg-[#1C1F1E] hover:text-[#FCFAEF]",
+  solid: "bg-teal text-paper hover:bg-gold hover:text-night",
+  amber: "bg-gold text-night hover:bg-night hover:text-paper",
   outline:
-    "border border-[#1C1F1E]/20 text-[#1C1F1E] hover:border-[#0097b2] hover:text-[#0097b2] dark:border-[#FCFAEF]/25 dark:text-[#FCFAEF] dark:hover:border-[#66C4DC] dark:hover:text-[#66C4DC]",
-  light: "bg-[#FCFAEF] text-[#0097b2] hover:bg-[#eeba2b] hover:text-[#1C1F1E]",
+    "border border-night/20 text-night hover:border-teal hover:text-teal dark:border-paper/25 dark:text-paper dark:hover:border-teal-light dark:hover:text-teal-light",
+  light: "bg-paper text-teal hover:bg-gold hover:text-night",
   "outline-light":
-    "border border-[#FCFAEF]/60 text-[#FCFAEF] hover:bg-[#FCFAEF] hover:text-[#0097b2]",
+    "border border-paper/60 text-paper hover:bg-paper hover:text-teal",
 };
 
 type OpenImmersionInterestCtaProps = {
@@ -55,7 +55,7 @@ export default function OpenImmersionInterestCta({
         type="button"
         onClick={(event) => open(event.currentTarget)}
         className={cn(
-          "group inline-flex min-h-11 items-center font-subheading text-sm font-bold uppercase tracking-[0.14em] text-[#0097b2] transition-colors hover:text-[#0F4C5C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] focus-visible:ring-offset-2 dark:text-[#66C4DC] dark:hover:text-[#F5C94D]",
+          "group inline-flex min-h-11 items-center font-subheading text-sm font-semibold tracking-normal text-teal transition-colors hover:text-teal-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 dark:text-teal-light dark:hover:text-gold-light",
           className,
         )}
       >
@@ -70,7 +70,7 @@ export default function OpenImmersionInterestCta({
       type="button"
       onClick={(event) => open(event.currentTarget)}
       className={cn(
-        "group inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-6 py-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] focus-visible:ring-offset-2 md:text-base",
+        "group inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-6 py-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 md:text-base",
         buttonVariantClasses[variant],
         className,
       )}

@@ -3,16 +3,16 @@ import type { CookieInventoryItem } from "@/config/cookies";
 import { cn } from "@/lib/utils";
 
 const headerCellClassName =
-  "px-4 py-3 text-left font-subheading text-xs font-bold uppercase tracking-[0.12em] text-[#0F4C5C] dark:text-[#66C4DC]";
+  "px-4 py-3 text-left font-subheading text-sm font-semibold tracking-normal text-teal-deep dark:text-teal-light";
 
 const cellClassName =
-  "px-4 py-4 align-top text-sm leading-relaxed text-[#2F3332] dark:text-[#E6E7E7]";
+  "px-4 py-4 align-top text-sm leading-relaxed text-ink dark:text-mist";
 
 const nameClassName =
-  "break-words font-mono text-[0.8125rem] font-semibold text-[#1C1F1E] dark:text-[#FCFAEF]";
+  "break-words font-mono text-[0.8125rem] font-semibold text-night dark:text-paper";
 
 const termClassName =
-  "font-subheading text-[0.6875rem] font-bold uppercase tracking-[0.12em] text-[#0F4C5C] dark:text-[#66C4DC]";
+  "font-subheading text-[0.6875rem] font-semibold tracking-normal text-teal-deep dark:text-teal-light";
 
 /** Allows long keys to wrap after `-`, `:` or `_` instead of mid-word. */
 function CookieName({ name }: { name: string }) {
@@ -41,8 +41,8 @@ export default function CookieInventoryTable({
 }) {
   return (
     <div data-cookie-inventory>
-      <div className="hidden overflow-hidden rounded-lg border border-[#0F4C5C]/15 md:block dark:border-[#FCFAEF]/15">
-        <table className="w-full table-fixed border-collapse bg-white dark:bg-[#1C1F1E]">
+      <div className="hidden overflow-hidden rounded-lg border border-teal-deep/15 md:block dark:border-paper/15">
+        <table className="w-full table-fixed border-collapse bg-white dark:bg-night">
           <caption className="sr-only">{caption}</caption>
           <colgroup>
             <col className="w-[28%]" />
@@ -50,7 +50,7 @@ export default function CookieInventoryTable({
             <col />
             <col className="w-[19%]" />
           </colgroup>
-          <thead className="bg-[#0F4C5C]/[0.06] dark:bg-[#FCFAEF]/[0.06]">
+          <thead className="bg-teal-deep/[0.06] dark:bg-paper/[0.06]">
             <tr>
               <th scope="col" className={headerCellClassName}>
                 Name
@@ -70,11 +70,11 @@ export default function CookieInventoryTable({
             {items.map((item) => (
               <tr
                 key={item.name}
-                className="border-t border-[#0F4C5C]/10 dark:border-[#FCFAEF]/10"
+                className="border-t border-teal-deep/10 dark:border-paper/10"
               >
                 <th scope="row" className={cn(cellClassName, "text-left font-normal")}>
                   <CookieName name={item.name} />
-                  <span className="mt-1 block text-xs text-[#2F3332]/75 dark:text-[#E6E7E7]/75">
+                  <span className="mt-1 block text-xs text-ink/75 dark:text-mist/75">
                     {item.provider}
                   </span>
                 </th>
@@ -91,15 +91,15 @@ export default function CookieInventoryTable({
         {items.map((item) => (
           <li
             key={item.name}
-            className="rounded-lg border border-[#0F4C5C]/15 bg-white p-4 dark:border-[#FCFAEF]/15 dark:bg-[#1C1F1E]"
+            className="rounded-lg border border-teal-deep/15 bg-white p-4 dark:border-paper/15 dark:bg-night"
           >
             <p>
               <CookieName name={item.name} />
             </p>
-            <p className="mt-0.5 text-xs text-[#2F3332]/75 dark:text-[#E6E7E7]/75">
+            <p className="mt-0.5 text-xs text-ink/75 dark:text-mist/75">
               {item.provider}
             </p>
-            <dl className="mt-3 grid gap-2.5 text-sm leading-relaxed text-[#2F3332] dark:text-[#E6E7E7]">
+            <dl className="mt-3 grid gap-2.5 text-sm leading-relaxed text-ink dark:text-mist">
               <div>
                 <dt className={termClassName}>Purpose</dt>
                 <dd className="mt-0.5">{item.purpose}</dd>

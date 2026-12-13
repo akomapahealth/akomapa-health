@@ -91,7 +91,7 @@ export default function CookieBanner() {
         >
           <span
             aria-hidden="true"
-            className="absolute left-0 top-0 h-1 w-16 bg-[#eeba2b] sm:left-6 sm:w-20 sm:rounded-b-full dark:bg-[#F5C94D]"
+            className="absolute left-0 top-0 h-1 w-16 bg-gold sm:left-6 sm:w-20 sm:rounded-b-full dark:bg-gold-light"
           />
 
           {phase === "prompt" ? (
@@ -100,7 +100,7 @@ export default function CookieBanner() {
                 <p className={consentEyebrowClassName}>Cookie choices</p>
                 <h2
                   id={headingId}
-                  className="font-heading text-lg font-semibold leading-snug text-[#1C1F1E] dark:text-[#FCFAEF] sm:text-xl"
+                  className="font-heading text-lg font-medium leading-snug text-night dark:text-paper sm:text-xl"
                 >
                   Can we use optional analytics cookies?
                 </h2>
@@ -151,7 +151,7 @@ export default function CookieBanner() {
               <div className="space-y-2">
                 <h2
                   id={headingId}
-                  className="font-heading text-lg font-semibold leading-snug text-[#1C1F1E] dark:text-[#FCFAEF]"
+                  className="font-heading text-lg font-medium leading-snug text-night dark:text-paper"
                 >
                   {analytics
                     ? "You've accepted optional cookies."

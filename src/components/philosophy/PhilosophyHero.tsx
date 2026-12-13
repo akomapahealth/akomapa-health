@@ -20,42 +20,42 @@ export default function PhilosophyHero() {
     <EditorialBand
       tone="teal"
       aria-labelledby="philosophy-hero-heading"
-      className="border-b border-[#FCFAEF]/20 bg-[#0F4C5C]"
+      className="border-b border-paper/20 bg-teal-deep"
     >
       <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
         <div className="lg:col-span-7">
-          <EditorialEyebrow tone="gold" className="text-[#F5C94D]">
+          <EditorialEyebrow tone="gold" className="text-gold-light">
             Ethics, Partnership, Impact
           </EditorialEyebrow>
           <EditorialHeading
             as="h1"
             id="philosophy-hero-heading"
-            className="mt-5 text-[2.5rem] text-[#FCFAEF] sm:text-[3.25rem] lg:text-[4.5rem]"
+            className="mt-5 text-[2.5rem] text-paper sm:text-[3.25rem] lg:text-[4.5rem]"
           >
             Our Philosophy
           </EditorialHeading>
-          <EditorialLead className="mt-6 max-w-2xl text-[#FCFAEF]/85 dark:text-[#FCFAEF]/85">
+          <EditorialLead className="mt-6 max-w-2xl text-paper/85 dark:text-paper/85">
             Building a different future for global health &mdash; one rooted in
             ethics, partnership, and sustainable impact.
           </EditorialLead>
 
           <dl
             data-philosophy-metrics
-            className="mt-9 grid border-y border-[#FCFAEF]/30 sm:grid-cols-3"
+            className="mt-9 grid border-y border-paper/30 sm:grid-cols-3"
           >
             {philosophyStats.map((stat, index) => (
               <div
                 key={stat.label}
                 className={`py-5 sm:px-5 ${
                   index > 0
-                    ? "border-t border-[#FCFAEF]/30 sm:border-l sm:border-t-0"
+                    ? "border-t border-paper/30 sm:border-l sm:border-t-0"
                     : ""
                 }`}
               >
-                <dd className="font-heading text-2xl font-semibold text-[#FCFAEF] sm:text-3xl">
+                <dd className="font-heading text-2xl font-medium text-paper sm:text-3xl">
                   {stat.displayValue}
                 </dd>
-                <dt className="mt-2 text-sm leading-snug text-[#FCFAEF]/75">
+                <dt className="mt-2 text-sm leading-snug text-paper/75">
                   {stat.label}
                 </dt>
               </div>
@@ -66,14 +66,14 @@ export default function PhilosophyHero() {
             <EditorialButton
               href="/get-involved"
               variant="amber"
-              className="focus-visible:ring-[#F5C94D]"
+              className="focus-visible:ring-gold-light"
             >
               Join Us
             </EditorialButton>
             <EditorialButton
               href="/partnerships"
               variant="outline-light"
-              className="focus-visible:ring-[#F5C94D]"
+              className="focus-visible:ring-gold-light"
             >
               Partner With Us
             </EditorialButton>
@@ -81,7 +81,7 @@ export default function PhilosophyHero() {
         </div>
 
         <figure className="lg:col-span-5">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-md border border-[#FCFAEF]/25 bg-[#0F4C5C]">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-md border border-paper/25 bg-teal-deep">
             <Image
               src="/highlights/Akomapa-73.jpg"
               alt="Akomapa student leaders and community partners gathered together"

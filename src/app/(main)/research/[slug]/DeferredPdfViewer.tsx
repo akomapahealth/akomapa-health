@@ -7,12 +7,12 @@ const PdfViewer = dynamic(() => import("./PdfViewer"), {
   ssr: false,
   loading: () => (
     <div
-      className="flex min-h-80 items-center justify-center border border-[#1C1F1E]/12 bg-white dark:border-[#FCFAEF]/15 dark:bg-[#1C1F1E]"
+      className="flex min-h-80 items-center justify-center border border-night/12 bg-white dark:border-paper/15 dark:bg-night"
       role="status"
     >
       <div className="text-center">
-        <span className="mx-auto block h-10 w-10 animate-spin rounded-full border-2 border-[#0097b2]/20 border-b-[#0097b2] motion-reduce:animate-none" />
-        <span className="mt-4 block text-sm font-medium text-[#2F3332] dark:text-[#FCFAEF]">
+        <span className="mx-auto block h-10 w-10 animate-spin rounded-full border-2 border-teal/20 border-b-teal motion-reduce:animate-none" />
+        <span className="mt-4 block text-sm font-medium text-ink dark:text-paper">
           Preparing PDF viewer…
         </span>
       </div>
@@ -71,17 +71,17 @@ export default function DeferredPdfViewer({ pdfUrl }: { pdfUrl: string }) {
       {shouldLoad ? (
         <PdfViewer pdfUrl={pdfUrl} />
       ) : (
-        <div className="flex min-h-80 flex-col items-start justify-center border border-[#1C1F1E]/12 border-l-2 border-l-[#eeba2b] bg-white px-6 py-12 dark:border-[#FCFAEF]/15 dark:border-l-[#eeba2b] dark:bg-[#1C1F1E] sm:px-8">
-          <h3 className="font-heading text-xl font-semibold text-[#1C1F1E] dark:text-[#FCFAEF]">
+        <div className="flex min-h-80 flex-col items-start justify-center border border-night/12 border-l-2 border-l-gold bg-white px-6 py-12 dark:border-paper/15 dark:border-l-gold dark:bg-night sm:px-8">
+          <h3 className="font-heading text-xl font-medium text-night dark:text-paper">
             Read the full paper
           </h3>
-          <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7]/80 sm:text-base">
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink/80 dark:text-mist/80 sm:text-base">
             The interactive viewer loads only when you need it, keeping the
             paper summary fast and immediately readable.
           </p>
           <button
             type="button"
-            className="mt-6 inline-flex min-h-11 items-center justify-center rounded-md bg-[#0097b2] px-5 py-2.5 text-sm font-semibold text-[#FCFAEF] transition-colors hover:bg-[#eeba2b] hover:text-[#1C1F1E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] focus-visible:ring-offset-2"
+            className="mt-6 inline-flex min-h-11 items-center justify-center rounded-md bg-teal px-5 py-2.5 text-sm font-semibold text-paper transition-colors hover:bg-gold hover:text-night focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
             onClick={() => setShouldLoad(true)}
           >
             Load PDF viewer

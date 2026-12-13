@@ -17,7 +17,7 @@ export default function WhatWeDoSection() {
       aria-labelledby="what-we-do-heading"
     >
       <div className="max-w-3xl">
-        <EditorialEyebrow className="text-[#0F4C5C] dark:text-[#66C4DC]">
+        <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
           What We Do
         </EditorialEyebrow>
         <EditorialHeading id="what-we-do-heading" className="mt-4">
@@ -29,29 +29,29 @@ export default function WhatWeDoSection() {
         </EditorialLead>
       </div>
 
-      <ol className="mt-12 grid border-t border-[#1C1F1E]/15 md:grid-cols-2 xl:grid-cols-5 dark:border-[#FCFAEF]/20">
+      <ol className="mt-12 grid border-t border-night/15 md:grid-cols-2 xl:grid-cols-5 dark:border-paper/20">
         {whatWeDoCategories.map((category, index) => (
           <li
             key={category.id}
-            className="border-b border-[#1C1F1E]/15 md:odd:border-r xl:border-r xl:last:border-r-0 dark:border-[#FCFAEF]/20"
+            className="border-b border-night/15 md:odd:border-r xl:border-r xl:last:border-r-0 dark:border-paper/20"
           >
             <Link
               href={category.href}
-              className="group flex h-full min-h-11 flex-col px-1 py-7 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0F4C5C] md:px-6 xl:px-5 dark:focus-visible:ring-[#F5C94D]"
+              className="group flex h-full min-h-11 flex-col px-1 py-7 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-deep md:px-6 xl:px-5 dark:focus-visible:ring-gold-light"
             >
               <span
                 aria-hidden="true"
-                className="font-heading text-4xl font-semibold tracking-[-0.06em] text-[#0097b2]/55 dark:text-[#66C4DC]/65"
+                className="font-heading text-4xl font-medium tracking-[-0.06em] text-teal/55 dark:text-teal-light/65"
               >
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <h3 className="mt-5 font-heading text-xl font-semibold text-[#1C1F1E] dark:text-[#FCFAEF]">
+              <h3 className="mt-5 font-heading text-xl font-medium text-night dark:text-paper">
                 {category.title}
               </h3>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7]/80">
+              <p className="mt-3 flex-1 text-sm leading-relaxed text-ink/80 dark:text-mist/80">
                 {category.description}
               </p>
-              <span className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#0F4C5C] dark:text-[#66C4DC]">
+              <span className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-teal-deep dark:text-teal-light">
                 Learn more
                 <EditorialArrow className="transition-transform group-hover:translate-x-0.5" />
               </span>

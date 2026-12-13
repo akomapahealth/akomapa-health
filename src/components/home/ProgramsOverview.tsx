@@ -29,10 +29,10 @@ function PillarCard({ pillar }: { pillar: Pillar }) {
         data-testid="program-pillar-card"
         data-pillar-id={pillar.id}
         data-accent-color={pillar.color}
-        className="homepage-hover-card group flex h-full flex-col overflow-hidden rounded-lg border border-[#D8D6C8] bg-white shadow-[0_18px_44px_rgba(28,31,30,0.08)] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[#0097b2] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FCFAEF] dark:border-[#2F3332] dark:bg-[#1C1F1E] dark:shadow-[0_18px_44px_rgba(0,0,0,0.22)] dark:focus-visible:ring-[#66C4DC] dark:focus-visible:ring-offset-[#121514]"
+        className="homepage-hover-card group flex h-full flex-col overflow-hidden rounded-lg border border-paper-line bg-white shadow-[0_18px_44px_rgba(28,31,30,0.08)] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 focus-visible:ring-offset-paper dark:border-ink dark:bg-night dark:shadow-[0_18px_44px_rgba(0,0,0,0.22)] dark:focus-visible:ring-teal-light dark:focus-visible:ring-offset-night-deep"
         style={cardStyle}
       >
-        <div className="relative aspect-[4/3] overflow-hidden bg-[#1C1F1E]">
+        <div className="relative aspect-[4/3] overflow-hidden bg-night">
           <Image
             src={pillar.image.src}
             alt={pillar.image.alt}
@@ -48,13 +48,13 @@ function PillarCard({ pillar }: { pillar: Pillar }) {
         </div>
 
         <div className="flex flex-1 flex-col p-6">
-          <h3 className="font-heading text-2xl font-bold leading-tight text-[#1C1F1E] dark:text-[#FCFAEF]">
+          <h3 className="font-heading text-2xl font-medium leading-tight text-night dark:text-paper">
             {pillar.title}
           </h3>
-          <p className="mt-4 flex-1 text-base leading-relaxed text-[#2F3332]/82 dark:text-[#E6E7E7]/78">
+          <p className="mt-4 flex-1 text-base leading-relaxed text-ink/82 dark:text-mist/78">
             {pillar.description}
           </p>
-          <span className="mt-8 w-fit border-b border-[var(--pillar-accent)] pb-1 text-sm font-bold text-[#1C1F1E] transition-colors group-hover:text-[var(--pillar-accent)] dark:text-[#FCFAEF]">
+          <span className="mt-8 w-fit border-b border-[var(--pillar-accent)] pb-1 text-sm font-bold text-night transition-colors group-hover:text-[var(--pillar-accent)] dark:text-paper">
             {pillar.ctaLabel}
           </span>
         </div>

@@ -117,11 +117,7 @@ export default function Content() {
       >
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
           <FadeIn direction="left" className="relative order-2 lg:order-1 lg:col-span-5">
-            <span
-              aria-hidden="true"
-              className="absolute -top-3 left-0 z-10 h-1 w-24 bg-[#eeba2b]"
-            />
-            <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-[#1C1F1E]/10 bg-[#E6E7E7] dark:border-[#FCFAEF]/15 dark:bg-[#2F3332]">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-night/10 bg-mist dark:border-paper/15 dark:bg-ink">
               <Image
                 src="/highlights/Akomapa-61.jpg"
                 alt="Fresh produce harvested for the Akomapa Foods Initiative"
@@ -132,13 +128,13 @@ export default function Content() {
             </div>
           </FadeIn>
           <FadeIn className="order-1 lg:order-2 lg:col-span-7">
-            <EditorialEyebrow className="text-[#0F4C5C] dark:text-[#66C4DC]">
+            <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
               About
             </EditorialEyebrow>
             <EditorialHeading id="foods-about-heading" className="mt-4">
               About the Initiative
             </EditorialHeading>
-            <div className="mt-6 space-y-5 text-base leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7]/80 md:text-lg">
+            <div className="mt-6 space-y-5 text-base leading-relaxed text-ink/80 dark:text-mist/80 md:text-lg">
               <p>
                 The Akomapa Foods & Stores Initiative is the sustainability
                 engine of our health model, connecting food security, economic
@@ -164,20 +160,20 @@ export default function Content() {
         marker="02"
         id="foods-vision"
         aria-labelledby="foods-vision-heading"
-        className="bg-[#0F4C5C]"
+        className="bg-teal-deep"
       >
         <FadeIn>
           <div className="max-w-4xl">
-            <EditorialEyebrow tone="gold" className="text-[#F5C94D]">
+            <EditorialEyebrow tone="gold" className="text-gold-light">
               Vision
             </EditorialEyebrow>
             <EditorialHeading
               id="foods-vision-heading"
-              className="mt-4 text-[#FCFAEF]"
+              className="mt-4 text-paper"
             >
               Our Vision
             </EditorialHeading>
-            <EditorialLead className="mt-6 text-[#FCFAEF]/90 dark:text-[#FCFAEF]/90 md:text-xl">
+            <EditorialLead className="mt-6 text-paper/90 dark:text-paper/90 md:text-xl">
               We are building a network of community-run farms and food stores
               that make nutritious food accessible while generating revenue to
               fund free, student-led healthcare. Every clinic becomes part of a
@@ -196,7 +192,7 @@ export default function Content() {
       >
         <FadeIn>
           <div className="max-w-3xl">
-            <EditorialEyebrow className="text-[#0F4C5C] dark:text-[#66C4DC]">
+            <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
               Model
             </EditorialEyebrow>
             <EditorialHeading id="foods-what-heading" className="mt-4">
@@ -209,22 +205,22 @@ export default function Content() {
           </div>
         </FadeIn>
 
-        <ol className="mt-12 grid border-t border-[#1C1F1E]/15 md:grid-cols-2 xl:grid-cols-3 dark:border-[#FCFAEF]/20">
+        <ol className="mt-12 grid border-t border-night/15 md:grid-cols-2 xl:grid-cols-3 dark:border-paper/20">
           {whatWeDo.map((item, index) => (
             <li
               key={item.title}
-              className="border-b border-[#1C1F1E]/15 px-1 py-7 md:border-r md:px-6 xl:[&:nth-child(3n)]:border-r-0 dark:border-[#FCFAEF]/20"
+              className="border-b border-night/15 px-1 py-7 md:border-r md:px-6 xl:[&:nth-child(3n)]:border-r-0 dark:border-paper/20"
             >
               <span
                 aria-hidden="true"
-                className="font-heading text-3xl font-semibold tracking-[-0.06em] text-[#0097b2]/55 dark:text-[#66C4DC]/65"
+                className="font-heading text-3xl font-medium tracking-[-0.06em] text-teal/55 dark:text-teal-light/65"
               >
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <h3 className="mt-4 font-heading text-xl font-semibold text-[#1C1F1E] dark:text-[#FCFAEF]">
+              <h3 className="mt-4 font-heading text-xl font-medium text-night dark:text-paper">
                 {item.title}
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7]/80 md:text-base">
+              <p className="mt-3 text-sm leading-relaxed text-ink/80 dark:text-mist/80 md:text-base">
                 {item.description}
               </p>
             </li>
@@ -240,7 +236,7 @@ export default function Content() {
       >
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
           <FadeIn className="order-2 lg:order-1 lg:col-span-7">
-            <EditorialEyebrow className="text-[#0F4C5C] dark:text-[#66C4DC]">
+            <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
               Spotlight
             </EditorialEyebrow>
             <EditorialHeading id="foods-pilot-heading" className="mt-4">
@@ -252,30 +248,26 @@ export default function Content() {
               local families, power free clinic days, and document a model for
               replication.
             </EditorialLead>
-            <dl className="mt-8 border-y border-[#1C1F1E]/15 dark:border-[#FCFAEF]/20">
+            <dl className="mt-8 border-y border-night/15 dark:border-paper/20">
               <div className="py-6">
                 <dt className="sr-only">Expansion plans</dt>
-                <dd className="text-base leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7]/80 md:text-lg">
+                <dd className="text-base leading-relaxed text-ink/80 dark:text-mist/80 md:text-lg">
                   Expansion plans are already aligned with future Akomapa clinics
                   across Ghana, Africa, and the United States. Each new location
                   adapts to local crops, culture, and community priorities while
                   staying rooted in our shared standards.
                 </dd>
               </div>
-              <div className="border-t border-[#1C1F1E]/15 py-6 dark:border-[#FCFAEF]/20">
+              <div className="border-t border-night/15 py-6 dark:border-paper/20">
                 <dt className="sr-only">Launch timeline</dt>
-                <dd className="text-sm font-semibold text-[#0097b2] dark:text-[#66C4DC]">
+                <dd className="text-sm font-semibold text-teal dark:text-teal-light">
                   Launch Timeline · 2027
                 </dd>
               </div>
             </dl>
           </FadeIn>
           <FadeIn direction="left" delay={0.1} className="relative order-1 lg:order-2 lg:col-span-5">
-            <span
-              aria-hidden="true"
-              className="absolute -top-3 left-0 z-10 h-1 w-24 bg-[#eeba2b]"
-            />
-            <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-[#1C1F1E]/10 bg-[#E6E7E7] dark:border-[#FCFAEF]/15 dark:bg-[#2F3332]">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-night/10 bg-mist dark:border-paper/15 dark:bg-ink">
               <Image
                 src="/highlights/Akomapa-40.jpg"
                 alt="Community members preparing the pilot farm launch"
@@ -293,42 +285,42 @@ export default function Content() {
         marker="05"
         id="foods-goals"
         aria-labelledby="foods-goals-heading"
-        className="bg-[#0F4C5C]"
+        className="bg-teal-deep"
       >
         <FadeIn>
           <div className="max-w-3xl">
-            <EditorialEyebrow tone="gold" className="text-[#F5C94D]">
+            <EditorialEyebrow tone="gold" className="text-gold-light">
               Goals
             </EditorialEyebrow>
             <EditorialHeading
               id="foods-goals-heading"
-              className="mt-4 text-[#FCFAEF]"
+              className="mt-4 text-paper"
             >
               Long-Term Goals
             </EditorialHeading>
-            <EditorialLead className="mt-5 text-[#FCFAEF]/90 dark:text-[#FCFAEF]/90">
+            <EditorialLead className="mt-5 text-paper/90 dark:text-paper/90">
               Every goal ties nutrition to sustainable healthcare financing and
               community leadership.
             </EditorialLead>
           </div>
         </FadeIn>
 
-        <ol className="mt-12 grid border-t border-[#FCFAEF]/25 md:grid-cols-2">
+        <ol className="mt-12 grid border-t border-paper/25 md:grid-cols-2">
           {longTermGoals.map((goal, index) => (
             <li
               key={goal.title}
-              className="border-b border-[#FCFAEF]/25 px-1 py-7 md:border-r md:px-6 md:odd:[&:nth-last-child(-n+1)]:border-r-0 md:[&:nth-child(2n)]:border-r-0"
+              className="border-b border-paper/25 px-1 py-7 md:border-r md:px-6 md:odd:[&:nth-last-child(-n+1)]:border-r-0 md:[&:nth-child(2n)]:border-r-0"
             >
               <span
                 aria-hidden="true"
-                className="font-heading text-3xl font-semibold tracking-[-0.06em] text-[#FCFAEF]/45"
+                className="font-heading text-3xl font-medium tracking-[-0.06em] text-paper/45"
               >
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <h3 className="mt-4 font-heading text-lg font-semibold text-[#FCFAEF] md:text-xl">
+              <h3 className="mt-4 font-heading text-lg font-medium text-paper md:text-xl">
                 {goal.title}
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[#FCFAEF]/85 md:text-base">
+              <p className="mt-3 text-sm leading-relaxed text-paper/85 md:text-base">
                 {goal.detail}
               </p>
             </li>
@@ -344,7 +336,7 @@ export default function Content() {
       >
         <FadeIn>
           <div className="max-w-3xl">
-            <EditorialEyebrow className="text-[#0F4C5C] dark:text-[#66C4DC]">
+            <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
               Partners
             </EditorialEyebrow>
             <EditorialHeading id="foods-partners-heading" className="mt-4">
@@ -358,7 +350,7 @@ export default function Content() {
         </FadeIn>
 
         <div
-          className="mt-10 w-full overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] focus-visible:ring-offset-2"
+          className="mt-10 w-full overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
           tabIndex={0}
           role="region"
           aria-label="Partner logos"
@@ -367,7 +359,7 @@ export default function Content() {
             {partners.map((partner) => (
               <li
                 key={partner.name}
-                className="flex h-24 w-44 flex-shrink-0 flex-col items-center justify-center border border-[#1C1F1E]/15 bg-[#FCFAEF] px-4 dark:border-[#FCFAEF]/20 dark:bg-[#1C1F1E] sm:h-28 sm:w-56 lg:h-32 lg:w-64"
+                className="flex h-24 w-44 flex-shrink-0 flex-col items-center justify-center border border-night/15 bg-paper px-4 dark:border-paper/20 dark:bg-night sm:h-28 sm:w-56 lg:h-32 lg:w-64"
               >
                 <div className="relative h-10 w-28 sm:h-12 sm:w-36 md:h-14 md:w-44 lg:h-16 lg:w-48">
                   <Image
@@ -378,7 +370,7 @@ export default function Content() {
                     className="object-contain"
                   />
                 </div>
-                <p className="mt-3 px-2 text-center text-xs font-semibold text-[#1C1F1E] dark:text-[#FCFAEF]">
+                <p className="mt-3 px-2 text-center text-xs font-semibold text-night dark:text-paper">
                   {partner.name}
                 </p>
               </li>
@@ -391,7 +383,7 @@ export default function Content() {
         tone="teal"
         marker="07"
         id="foods-quote"
-        className="bg-[#0F4C5C]"
+        className="bg-teal-deep"
         quote="Our goal is to build communities that not only receive care but help sustain it. Akomapa Foods & Stores redefines healthcare by making every harvest an act of healing."
         attribution="Akomapa Executive Team"
       />
@@ -401,20 +393,20 @@ export default function Content() {
         marker="08"
         id="foods-cta"
         aria-labelledby="foods-cta-heading"
-        className="border-t border-[#FCFAEF]/15 bg-[#0F4C5C]"
+        className="border-t border-paper/15 bg-teal-deep"
       >
         <FadeIn>
           <div className="mx-auto max-w-3xl text-center">
-            <EditorialEyebrow tone="gold" className="text-[#F5C94D]">
+            <EditorialEyebrow tone="gold" className="text-gold-light">
               Get Involved
             </EditorialEyebrow>
             <EditorialHeading
               id="foods-cta-heading"
-              className="mt-4 text-[#FCFAEF]"
+              className="mt-4 text-paper"
             >
               Join the Movement
             </EditorialHeading>
-            <EditorialLead className="mx-auto mt-6 max-w-2xl text-[#FCFAEF]/85 dark:text-[#FCFAEF]/85">
+            <EditorialLead className="mx-auto mt-6 max-w-2xl text-paper/85 dark:text-paper/85">
               Help us make nutrition the foundation of sustainable healthcare.
               Your partnership advances farms, stores, and clinics that belong to
               the communities they serve.

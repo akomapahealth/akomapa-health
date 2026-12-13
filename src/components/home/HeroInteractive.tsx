@@ -41,7 +41,7 @@ export default function HeroInteractive() {
             type="button"
             size="lg"
             onClick={() => setVideoOpen(true)}
-            className="bg-[#0097b2] text-[#FCFAEF] hover:bg-[#005A55]"
+            className="bg-teal text-paper hover:bg-[#005A55]"
             aria-label="Watch hero background video"
           >
             <Play className="mr-2 h-5 w-5" aria-hidden="true" />
@@ -69,7 +69,7 @@ export default function HeroInteractive() {
               strokeWidth="1.5"
               strokeDasharray="94 188"
               strokeLinecap="round"
-              className="text-[#FCFAEF]/60"
+              className="text-paper/60"
             />
           </svg>
           <button
@@ -77,10 +77,10 @@ export default function HeroInteractive() {
             onClick={() => {
               window.scrollTo({ top: window.innerHeight, behavior: "smooth" });
             }}
-            className="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#FCFAEF]/80 bg-[#FCFAEF]/10 backdrop-blur-sm transition-all duration-300 hover:bg-[#FCFAEF]/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b]"
+            className="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-paper/80 bg-paper/10 backdrop-blur-sm transition-all duration-300 hover:bg-paper/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             aria-label="Scroll down"
           >
-            <InlineChevron className="hero-scroll-chevron h-5 w-5 -rotate-90 text-[#FCFAEF]" />
+            <InlineChevron className="hero-scroll-chevron h-5 w-5 -rotate-90 text-paper" />
           </button>
         </div>
       </div>

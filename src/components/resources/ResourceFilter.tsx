@@ -72,17 +72,17 @@ export default function ResourceFilter({
   return (
     <div
       data-resource-filter
-      className="border border-[#1C1F1E]/12 bg-[#FCFAEF] dark:border-[#FCFAEF]/15 dark:bg-[#121514] lg:sticky lg:top-24"
+      className="border border-night/12 bg-paper dark:border-paper/15 dark:bg-night-deep lg:sticky lg:top-24"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1C1F1E]/10 px-5 py-4 dark:border-[#FCFAEF]/10 sm:px-6">
-        <h3 className="font-heading text-lg font-semibold text-[#1C1F1E] dark:text-[#FCFAEF]">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-night/10 px-5 py-4 dark:border-paper/10 sm:px-6">
+        <h3 className="font-heading text-lg font-medium text-night dark:text-paper">
           Filter Resources
         </h3>
         {hasActiveFilters ? (
           <button
             type="button"
             onClick={resetFilters}
-            className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[#0F4C5C] transition-colors hover:text-[#0097b2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] focus-visible:ring-offset-2 dark:text-[#66C4DC]"
+            className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-teal-deep transition-colors hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 dark:text-teal-light"
           >
             <FilterX size={16} aria-hidden="true" />
             Reset
@@ -104,11 +104,11 @@ export default function ResourceFilter({
             placeholder="Search resources..."
             value={searchInput}
             onChange={handleSearchChange}
-            className="min-h-11 flex-1 border-[#1C1F1E]/15 bg-white dark:border-[#FCFAEF]/20 dark:bg-[#1C1F1E]"
+            className="min-h-11 flex-1 border-night/15 bg-white dark:border-paper/20 dark:bg-night"
           />
           <button
             type="submit"
-            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-md bg-[#0097b2] px-5 py-3 text-sm font-semibold text-[#FCFAEF] transition-colors hover:bg-[#eeba2b] hover:text-[#1C1F1E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] focus-visible:ring-offset-2"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-md bg-teal px-5 py-3 text-sm font-semibold text-paper transition-colors hover:bg-gold hover:text-night focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
           >
             <Search size={16} aria-hidden="true" />
             Search
@@ -119,7 +119,7 @@ export default function ResourceFilter({
           <div>
             <Label
               htmlFor="category"
-              className="mb-2 block text-sm font-semibold text-[#1C1F1E] dark:text-[#FCFAEF]"
+              className="mb-2 block text-sm font-semibold text-night dark:text-paper"
             >
               Category
             </Label>
@@ -139,7 +139,7 @@ export default function ResourceFilter({
           <div>
             <Label
               htmlFor="type"
-              className="mb-2 block text-sm font-semibold text-[#1C1F1E] dark:text-[#FCFAEF]"
+              className="mb-2 block text-sm font-semibold text-night dark:text-paper"
             >
               Resource Type
             </Label>
@@ -161,7 +161,7 @@ export default function ResourceFilter({
           <div className="sm:col-span-2 lg:col-span-1">
             <Label
               htmlFor="program"
-              className="mb-2 block text-sm font-semibold text-[#1C1F1E] dark:text-[#FCFAEF]"
+              className="mb-2 block text-sm font-semibold text-night dark:text-paper"
             >
               Related Program
             </Label>
@@ -186,13 +186,13 @@ export default function ResourceFilter({
           </div>
         </div>
 
-        <div className="border-t border-[#1C1F1E]/10 pt-4 dark:border-[#FCFAEF]/10">
+        <div className="border-t border-night/10 pt-4 dark:border-paper/10">
           <p
-            className="text-sm text-[#2F3332]/80 dark:text-[#E6E7E7]/80"
+            className="text-sm text-ink/80 dark:text-mist/80"
             aria-live="polite"
           >
             Showing{" "}
-            <span className="font-semibold text-[#1C1F1E] dark:text-[#FCFAEF]">
+            <span className="font-semibold text-night dark:text-paper">
               {totalResources}
             </span>{" "}
             resource{totalResources !== 1 ? "s" : ""}

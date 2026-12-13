@@ -52,8 +52,8 @@ export function AuthorAvatar({
       aria-hidden="true"
       className={cn(
         "inline-flex shrink-0 items-center justify-center rounded-full",
-        "bg-[#0097b2]/12 font-heading text-sm font-bold text-[#036576]",
-        "dark:bg-[#0097b2]/25 dark:text-[#66C4DC]",
+        "bg-teal/12 font-heading text-sm font-medium text-[#036576]",
+        "dark:bg-teal/25 dark:text-teal-light",
         sizeClassName,
         className,
       )}

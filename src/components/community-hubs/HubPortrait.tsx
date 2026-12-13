@@ -42,7 +42,7 @@ export default function HubPortrait({
     return (
       <div
         className={cn(
-          "relative aspect-[4/5] overflow-hidden rounded-md bg-[#E6E7E7] dark:bg-[#2F3332]",
+          "relative aspect-[4/5] overflow-hidden rounded-md bg-mist dark:bg-ink",
           className,
         )}
       >
@@ -81,7 +81,7 @@ export default function HubPortrait({
     >
       <span
         aria-hidden="true"
-        className="font-heading text-3xl font-semibold tracking-wide text-[color-mix(in_srgb,var(--hub-people-accent,#0097b2)_72%,#1C1F1E)] dark:text-[color-mix(in_srgb,var(--hub-people-accent,#F5C94D)_55%,#FCFAEF)] sm:text-4xl"
+        className="font-heading text-3xl font-medium tracking-wide text-[color-mix(in_srgb,var(--hub-people-accent,#0097b2)_72%,#1C1F1E)] dark:text-[color-mix(in_srgb,var(--hub-people-accent,#F5C94D)_55%,#FCFAEF)] sm:text-4xl"
       >
         {label}
       </span>

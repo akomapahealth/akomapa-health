@@ -37,9 +37,9 @@ const whyAkomapaSteps = [
 
 const markerAccentClasses: Record<WhyAkomapaStep["accent"], string> = {
   teal:
-    "border-[#0F4C5C] bg-[#0F4C5C] text-[#FCFAEF] dark:border-[#66C4DC] dark:bg-[#66C4DC] dark:text-[#121514]",
+    "border-teal-deep bg-teal-deep text-paper dark:border-teal-light dark:bg-teal-light dark:text-night-deep",
   gold:
-    "border-[#7A5200] bg-[#eeba2b] text-[#1C1F1E] dark:border-[#F5C94D] dark:bg-[#F5C94D] dark:text-[#121514]",
+    "border-[#7A5200] bg-gold text-night dark:border-gold-light dark:bg-gold-light dark:text-night-deep",
 };
 
 export default function WhyAkomapaSection() {
@@ -76,7 +76,7 @@ export default function WhyAkomapaSection() {
                 "md:col-span-2 lg:col-span-1",
             )}
           >
-            <div className="homepage-hover-card relative h-full rounded-xl border border-[#8C908E] bg-white p-7 dark:border-[#69706E] dark:bg-[#1C1F1E] md:p-8">
+            <div className="homepage-hover-card relative h-full rounded-xl border border-[#8C908E] bg-white p-7 dark:border-[#69706E] dark:bg-night md:p-8">
               <span
                 aria-hidden="true"
                 data-accent={step.accent}
@@ -94,10 +94,10 @@ export default function WhyAkomapaSection() {
                   className="absolute left-[5.5rem] top-[3.75rem] z-0 hidden h-px bg-[#527B80] dark:bg-[#7AAAB4] lg:block lg:-right-14"
                 />
               ) : null}
-              <h3 className="mt-6 font-heading text-xl font-semibold leading-snug text-[#0097b2] dark:text-[#66C4DC]">
+              <h3 className="mt-6 font-heading text-xl font-medium leading-snug text-teal dark:text-teal-light">
                 {step.title}
               </h3>
-              <p className="mt-3 text-base leading-relaxed text-[#2F3332] dark:text-[#E6E7E7]">
+              <p className="mt-3 text-base leading-relaxed text-ink dark:text-mist">
                 {step.body}
               </p>
             </div>
@@ -106,7 +106,7 @@ export default function WhyAkomapaSection() {
       </ol>
 
       <FadeIn delay={0.1}>
-        <p className="mt-12 max-w-3xl font-heading text-xl font-semibold leading-snug text-[#1C1F1E] dark:text-[#FCFAEF] md:text-2xl">
+        <p className="mt-12 max-w-3xl font-heading text-xl font-medium leading-snug text-night dark:text-paper md:text-2xl">
           Akomapa is building healthier communities by caring for today&apos;s
           patients and preparing tomorrow&apos;s NCD-ready health leaders.
         </p>

@@ -88,21 +88,21 @@ export default function HealthCrisisSection() {
   return (
     <section
       id="why-it-matters"
-      className="py-16 md:py-24 bg-[#0097b2] dark:bg-[#1C1F1E] text-[#FCFAEF] relative overflow-hidden"
+      className="py-16 md:py-24 bg-teal dark:bg-night text-paper relative overflow-hidden"
     >
       {/* Background decorative elements */}
-      <div className="absolute right-0 top-0 w-64 h-64 rounded-full bg-[#0097b2]/20 blur-3xl"></div>
-      <div className="absolute left-0 bottom-0 w-96 h-96 rounded-full bg-[#eeba2b]/20 blur-3xl"></div>
+      <div className="absolute right-0 top-0 w-64 h-64 rounded-full bg-teal/20 blur-3xl"></div>
+      <div className="absolute left-0 bottom-0 w-96 h-96 rounded-full bg-gold/20 blur-3xl"></div>
       
       <div className="site-container mx-auto px-4 relative z-10">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-[#F5C94D] font-bold text-lg mb-2">
+          <h2 className="text-gold-light font-bold text-lg mb-2">
             WHY IT MATTERS
           </h2>
-          <h3 className="text-3xl md:text-4xl font-bold mb-6 text-[#FCFAEF]">
+          <h3 className="text-3xl md:text-4xl font-bold mb-6 text-paper">
             Responding to a Global Health Crisis with Innovation and Evidence
           </h3>
-          <p className="text-lg text-[#E6E7E7]">
+          <p className="text-lg text-mist">
             Non-communicable diseases are a rising global crisis. We&apos;re meeting the challenge with student-led
             innovations—anchored in research, fueled by global partnerships, and built alongside communities.
           </p>
@@ -133,7 +133,7 @@ export default function HealthCrisisSection() {
         </div>
 
         <div className="text-center mt-12 md:mt-14">
-          <Button asChild className="h-14 rounded-full px-8 text-base font-semibold bg-[#FCFAEF] text-[#0097b2] hover:bg-[#F5C94D] hover:text-[#1C1F1E] transition-colors cursor-pointer md:h-16 md:px-10 md:text-lg">
+          <Button asChild className="h-14 rounded-full px-8 text-base font-semibold bg-paper text-teal hover:bg-gold-light hover:text-night transition-colors cursor-pointer md:h-16 md:px-10 md:text-lg">
             <Link href="/research" className="flex items-center">
               Explore Our Science <ArrowRight size={20} className="ml-2.5" />
             </Link>

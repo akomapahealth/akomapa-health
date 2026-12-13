@@ -60,11 +60,11 @@ function ResourcesExplorerInner() {
       <EditorialBand
         tone="cream"
         aria-labelledby="resources-hero-heading"
-        className="border-b border-[#1C1F1E]/10 dark:border-[#FCFAEF]/10"
+        className="border-b border-night/10 dark:border-paper/10"
         containerClassName="py-14 sm:py-16 md:py-20"
       >
         <FadeIn className="max-w-3xl">
-          <EditorialEyebrow className="text-[#0F4C5C] dark:text-[#66C4DC]">
+          <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
             Knowledge Library
           </EditorialEyebrow>
           <EditorialHeading
@@ -109,12 +109,12 @@ export default function ResourcesExplorer() {
     <Suspense
       fallback={
         <div
-          className="flex min-h-[50vh] items-center justify-center bg-[#FCFAEF] dark:bg-[#121514]"
+          className="flex min-h-[50vh] items-center justify-center bg-paper dark:bg-night-deep"
           role="status"
         >
           <div className="text-center">
-            <span className="mx-auto block h-8 w-8 animate-spin rounded-full border-2 border-[#0097b2]/20 border-b-[#0097b2] motion-reduce:animate-none" />
-            <p className="mt-4 text-sm font-medium text-[#2F3332] dark:text-[#E6E7E7]">
+            <span className="mx-auto block h-8 w-8 animate-spin rounded-full border-2 border-teal/20 border-b-teal motion-reduce:animate-none" />
+            <p className="mt-4 text-sm font-medium text-ink dark:text-mist">
               Loading resources…
             </p>
           </div>

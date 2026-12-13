@@ -24,8 +24,8 @@ describe("JoinTheMovementSection", () => {
     const section = screen.getByRole("region", { name: heading });
 
     expect(section).toHaveAttribute("data-join-the-movement");
-    expect(section).toHaveClass("bg-[#0F4C5C]");
-    expect(section).not.toHaveClass("bg-[#121514]");
+    expect(section).toHaveClass("bg-teal-deep");
+    expect(section).not.toHaveClass("bg-night-deep");
     expect(
       within(section).getByRole("heading", {
         level: 2,
@@ -45,7 +45,7 @@ describe("JoinTheMovementSection", () => {
     });
 
     expect(supportLink).toHaveAttribute("href", "/donate");
-    expect(supportLink).toHaveClass("bg-[#eeba2b]");
+    expect(supportLink).toHaveClass("bg-gold");
     expect(partnershipLink).toHaveAttribute("href", "/partnerships");
     expect(participationLink).toHaveAttribute("href", "/get-involved");
   });

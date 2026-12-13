@@ -97,21 +97,21 @@ export default function DonatePageContent({
       <EditorialBand
         tone="teal"
         aria-labelledby="donate-hero-heading"
-        className="border-b border-[#FCFAEF]/20 bg-[#0F4C5C]"
+        className="border-b border-paper/20 bg-teal-deep"
         containerClassName="py-14 sm:py-16 md:py-20 lg:py-24"
       >
         <FadeIn>
-          <EditorialEyebrow tone="gold" className="text-[#F5C94D]">
+          <EditorialEyebrow tone="gold" className="text-gold-light">
             Give With Purpose
           </EditorialEyebrow>
           <EditorialHeading
             as="h1"
             id="donate-hero-heading"
-            className="mt-5 max-w-4xl text-[2.35rem] text-[#FCFAEF] sm:text-[3rem] md:text-[3.7rem] lg:text-[4.35rem]"
+            className="mt-5 max-w-4xl text-[2.35rem] text-paper sm:text-[3rem] md:text-[3.7rem] lg:text-[4.35rem]"
           >
             Every act of generosity saves a life.
           </EditorialHeading>
-          <EditorialLead className="mt-6 max-w-3xl text-[#FCFAEF]/88 dark:text-[#FCFAEF]/88">
+          <EditorialLead className="mt-6 max-w-3xl text-paper/88 dark:text-paper/88">
             At Akomapa, we believe that healing is a shared calling—and
             transformation begins with bold hearts who dare to act. We are
             building something rare: a student-powered, community-rooted, and
@@ -142,22 +142,22 @@ export default function DonatePageContent({
             href="/donate?entry=partner&frequency=monthly"
             aria-current={activeSection === "partner" ? "page" : undefined}
             className={cn(
-              "min-h-14 cursor-pointer border-2 px-4 py-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] focus-visible:ring-offset-2",
+              "min-h-14 cursor-pointer border-2 px-4 py-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
               activeSection === "partner"
-                ? "border-[#eeba2b] bg-white dark:bg-[#1C1F1E]"
-                : "border-[#1C1F1E]/12 bg-transparent hover:border-[#0097b2]/40 dark:border-[#FCFAEF]/15",
+                ? "border-gold bg-white dark:bg-night"
+                : "border-night/12 bg-transparent hover:border-teal/40 dark:border-paper/15",
             )}
           >
             <span className="flex items-center justify-between gap-2">
-              <span className="font-semibold text-[#1C1F1E] dark:text-[#FCFAEF]">
+              <span className="font-semibold text-night dark:text-paper">
                 Partners Program
               </span>
-              <span className="font-subheading text-[10px] font-bold uppercase tracking-[0.14em] text-[#C9920F] dark:text-[#F5C94D]">
+              <span className="font-subheading text-xs font-semibold tracking-normal text-gold-deep dark:text-gold-light">
                 Featured
               </span>
             </span>
             {activeSection === "partner" ? (
-              <span className="mt-1 block text-xs text-[#2F3332]/70 dark:text-[#E6E7E7]/70">
+              <span className="mt-1 block text-xs text-ink/70 dark:text-mist/70">
                 Currently viewing
               </span>
             ) : null}
@@ -169,17 +169,17 @@ export default function DonatePageContent({
             href="/donate?entry=one-time"
             aria-current={activeSection === "one-time" ? "page" : undefined}
             className={cn(
-              "min-h-14 cursor-pointer border-2 px-4 py-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] focus-visible:ring-offset-2",
+              "min-h-14 cursor-pointer border-2 px-4 py-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
               activeSection === "one-time"
-                ? "border-[#0097b2] bg-white dark:bg-[#1C1F1E]"
-                : "border-[#1C1F1E]/12 bg-transparent hover:border-[#0097b2]/40 dark:border-[#FCFAEF]/15",
+                ? "border-teal bg-white dark:bg-night"
+                : "border-night/12 bg-transparent hover:border-teal/40 dark:border-paper/15",
             )}
           >
-            <span className="font-semibold text-[#1C1F1E] dark:text-[#FCFAEF]">
+            <span className="font-semibold text-night dark:text-paper">
               One-Time Gift
             </span>
             {activeSection === "one-time" ? (
-              <span className="mt-1 block text-xs text-[#2F3332]/70 dark:text-[#E6E7E7]/70">
+              <span className="mt-1 block text-xs text-ink/70 dark:text-mist/70">
                 Currently viewing
               </span>
             ) : null}
@@ -189,12 +189,12 @@ export default function DonatePageContent({
         {activeSection === "partner" ? (
           <div className="mt-12 space-y-12">
             <FadeIn>
-              <div className="border-t-2 border-[#eeba2b] bg-white px-6 py-8 dark:bg-[#1C1F1E] sm:px-8 sm:py-10">
+              <div className="border-t-2 border-gold bg-white px-6 py-8 dark:bg-night sm:px-8 sm:py-10">
                 <div className="mx-auto max-w-3xl text-center">
-                  <h2 className="font-heading text-2xl font-semibold text-[#1C1F1E] dark:text-[#FCFAEF] sm:text-3xl md:text-4xl">
+                  <h2 className="font-heading text-2xl font-medium text-night dark:text-paper sm:text-3xl md:text-4xl">
                     The Akomapa Partners Program
                   </h2>
-                  <p className="mt-5 text-base leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7]/80 sm:text-lg">
+                  <p className="mt-5 text-base leading-relaxed text-ink/80 dark:text-mist/80 sm:text-lg">
                     But we cannot do it alone. The Akomapa Partners Program is a
                     growing community of monthly donors who believe in our
                     mission and walk with us—month by month, life by life.
@@ -206,25 +206,25 @@ export default function DonatePageContent({
                 </div>
 
                 <dl className="mx-auto mt-10 grid max-w-md grid-cols-1 gap-6 sm:grid-cols-2">
-                  <div className="border-l-2 border-[#eeba2b] pl-4 text-left">
-                    <dt className="text-xs font-medium uppercase tracking-wide text-[#2F3332]/70 dark:text-[#E6E7E7]/70">
+                  <div className="border-l-2 border-gold pl-4 text-left">
+                    <dt className="text-xs font-medium uppercase tracking-wide text-ink/70 dark:text-mist/70">
                       Community Members Reached Monthly
                     </dt>
-                    <dd className="mt-2 font-heading text-4xl font-bold text-[#1C1F1E] dark:text-[#FCFAEF]">
+                    <dd className="mt-2 font-heading text-4xl font-medium text-night dark:text-paper">
                       50+
                     </dd>
                   </div>
-                  <div className="border-l-2 border-[#0097b2] pl-4 text-left">
-                    <dt className="text-xs font-medium uppercase tracking-wide text-[#2F3332]/70 dark:text-[#E6E7E7]/70">
+                  <div className="border-l-2 border-teal pl-4 text-left">
+                    <dt className="text-xs font-medium uppercase tracking-wide text-ink/70 dark:text-mist/70">
                       Monthly Impact Starts
                     </dt>
-                    <dd className="mt-2 font-heading text-4xl font-bold text-[#1C1F1E] dark:text-[#FCFAEF]">
+                    <dd className="mt-2 font-heading text-4xl font-medium text-night dark:text-paper">
                       $25
                     </dd>
                   </div>
                 </dl>
 
-                <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-md border border-[#1C1F1E]/10 dark:border-[#FCFAEF]/15">
+                <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-md border border-night/10 dark:border-paper/15">
                   <Image
                     src="/highlights/Akomapa-66.jpg"
                     alt="Akomapa Partners Program - Community healthcare delivery"
@@ -238,29 +238,29 @@ export default function DonatePageContent({
                   {impactAreas.map((impact) => (
                     <article
                       key={impact.title}
-                      className="border-t border-[#0097b2]/30 pt-5"
+                      className="border-t border-teal/30 pt-5"
                     >
-                      <h3 className="font-heading text-lg font-semibold text-[#1C1F1E] dark:text-[#FCFAEF]">
+                      <h3 className="font-heading text-lg font-medium text-night dark:text-paper">
                         {impact.title}
                       </h3>
-                      <p className="mt-3 text-sm leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7]/80 sm:text-base">
+                      <p className="mt-3 text-sm leading-relaxed text-ink/80 dark:text-mist/80 sm:text-base">
                         {impact.description}
                       </p>
                     </article>
                   ))}
                 </div>
 
-                <div className="mt-10 border border-[#eeba2b]/35 bg-[#FCFAEF] px-5 py-6 dark:bg-[#121514] sm:px-8 sm:py-8">
-                  <h3 className="text-center font-heading text-xl font-semibold text-[#1C1F1E] dark:text-[#FCFAEF] sm:text-2xl">
+                <div className="mt-10 border border-gold/35 bg-paper px-5 py-6 dark:bg-night-deep sm:px-8 sm:py-8">
+                  <h3 className="text-center font-heading text-xl font-medium text-night dark:text-paper sm:text-2xl">
                     As a Partner, you&apos;ll receive:
                   </h3>
                   <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
                     {partnerBenefits.map((benefit) => (
                       <div key={benefit.title}>
-                        <h4 className="font-semibold text-[#1C1F1E] dark:text-[#FCFAEF]">
+                        <h4 className="font-semibold text-night dark:text-paper">
                           {benefit.title}
                         </h4>
-                        <p className="mt-1 text-sm leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7]/80">
+                        <p className="mt-1 text-sm leading-relaxed text-ink/80 dark:text-mist/80">
                           {benefit.description}
                         </p>
                       </div>
@@ -278,12 +278,12 @@ export default function DonatePageContent({
         ) : (
           <div className="mt-12 space-y-12">
             <FadeIn>
-              <div className="border-t-2 border-[#0097b2] bg-white px-6 py-8 dark:bg-[#1C1F1E] sm:px-8 sm:py-10">
+              <div className="border-t-2 border-teal bg-white px-6 py-8 dark:bg-night sm:px-8 sm:py-10">
                 <div className="mx-auto max-w-3xl text-center">
-                  <h2 className="font-heading text-2xl font-semibold text-[#1C1F1E] dark:text-[#FCFAEF] sm:text-3xl md:text-4xl">
+                  <h2 className="font-heading text-2xl font-medium text-night dark:text-paper sm:text-3xl md:text-4xl">
                     Make a One-Time Gift
                   </h2>
-                  <p className="mt-5 text-base leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7]/80 sm:text-lg">
+                  <p className="mt-5 text-base leading-relaxed text-ink/80 dark:text-mist/80 sm:text-lg">
                     Give at your own pace through Givebutter&apos;s secure checkout.
                     Every one-time contribution, large or small, fuels
                     medications, labs, and care at our clinic sites.
@@ -296,18 +296,18 @@ export default function DonatePageContent({
                     return (
                       <article
                         key={benefit.title}
-                        className="border-t border-[#0097b2]/30 pt-5 text-left"
+                        className="border-t border-teal/30 pt-5 text-left"
                       >
-                        <div className="mb-3 inline-flex h-11 w-11 items-center justify-center border border-[#0097b2]/30 text-[#0097b2] dark:border-[#66C4DC]/40 dark:text-[#66C4DC]">
+                        <div className="mb-3 inline-flex h-11 w-11 items-center justify-center border border-teal/30 text-teal dark:border-teal-light/40 dark:text-teal-light">
                           <IconComponent
                             className="h-5 w-5"
                             aria-hidden="true"
                           />
                         </div>
-                        <h4 className="font-semibold text-[#1C1F1E] dark:text-[#FCFAEF]">
+                        <h4 className="font-semibold text-night dark:text-paper">
                           {benefit.title}
                         </h4>
-                        <p className="mt-2 text-sm leading-relaxed text-[#2F3332]/75 dark:text-[#E6E7E7]/75">
+                        <p className="mt-2 text-sm leading-relaxed text-ink/75 dark:text-mist/75">
                           {benefit.description}
                         </p>
                       </article>
@@ -329,33 +329,33 @@ export default function DonatePageContent({
         tone="teal"
         marker="02"
         aria-labelledby="corporate-giving-heading"
-        className="border-t border-[#FCFAEF]/15 bg-[#0F4C5C]"
+        className="border-t border-paper/15 bg-teal-deep"
       >
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
           <FadeIn className="lg:col-span-6">
-            <EditorialEyebrow tone="gold" className="text-[#F5C94D]">
+            <EditorialEyebrow tone="gold" className="text-gold-light">
               Corporate Partnerships
             </EditorialEyebrow>
             <EditorialHeading
               id="corporate-giving-heading"
-              className="mt-4 text-[#FCFAEF]"
+              className="mt-4 text-paper"
             >
               Corporate Sponsorship Opportunities
             </EditorialHeading>
-            <EditorialLead className="mt-5 text-[#FCFAEF]/85 dark:text-[#FCFAEF]/85">
+            <EditorialLead className="mt-5 text-paper/85 dark:text-paper/85">
               We welcome corporate partnerships with mission-aligned businesses
               and organizations seeking to invest in health equity.
             </EditorialLead>
-            <h3 className="mt-8 font-heading text-xl font-semibold text-[#FCFAEF] sm:text-2xl">
+            <h3 className="mt-8 font-heading text-xl font-medium text-paper sm:text-2xl">
               Transform Lives Together
             </h3>
-            <p className="mt-3 text-base leading-relaxed text-[#FCFAEF]/85 sm:text-lg">
+            <p className="mt-3 text-base leading-relaxed text-paper/85 sm:text-lg">
               Your company&apos;s support can transform lives, and we&apos;re
               happy to work with you to recognize your contribution, including
               co-branding opportunities, features in our updates, and
               involvement in community events.
             </p>
-            <ul className="mt-6 space-y-3 text-base text-[#FCFAEF]/85 sm:text-lg">
+            <ul className="mt-6 space-y-3 text-base text-paper/85 sm:text-lg">
               {[
                 "Financial contributions",
                 "Donations of medications and medical supplies",
@@ -365,7 +365,7 @@ export default function DonatePageContent({
                 <li key={item} className="flex gap-3">
                   <span
                     aria-hidden="true"
-                    className="mt-2 h-1.5 w-1.5 shrink-0 bg-[#eeba2b]"
+                    className="mt-2 h-1.5 w-1.5 shrink-0 bg-gold"
                   />
                   <span>{item}</span>
                 </li>
@@ -382,11 +382,7 @@ export default function DonatePageContent({
           </FadeIn>
 
           <FadeIn delay={0.1} className="relative lg:col-span-6">
-            <span
-              aria-hidden="true"
-              className="absolute -top-3 left-0 z-10 h-1 w-24 bg-[#eeba2b] md:w-36"
-            />
-            <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-[#FCFAEF]/25">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-paper/25">
               <Image
                 src="/highlights/Akomapa-73.jpg"
                 alt="Corporate partnerships and collaboration"

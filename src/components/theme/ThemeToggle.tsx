@@ -19,20 +19,20 @@ export function ThemeToggle() {
         <Button 
           variant="outline" 
           size="icon" 
-          className="h-8 w-8 border-[#C1C3C3] dark:border-[#FCFAEF]/20 bg-[#FCFAEF] dark:bg-[#2F3332] hover:bg-[#eeba2b]/10 hover:border-[#eeba2b] dark:hover:bg-[#eeba2b]/20"
+          className="h-11 w-11 rounded-full border-hairline bg-transparent hover:bg-fg/[0.06] dark:bg-transparent"
         >
-          <Sun className="h-4 w-4 rotate-0 scale-100 transition-all text-[#0097b2] dark:-rotate-90 dark:scale-0" />
-          <Moon className="absolute h-4 w-4 rotate-90 scale-0 transition-all text-[#0097b2] dark:rotate-0 dark:scale-100" />
+          <Sun className="h-4 w-4 rotate-0 scale-100 transition-all text-fg dark:-rotate-90 dark:scale-0" />
+          <Moon className="absolute h-4 w-4 rotate-90 scale-0 transition-all text-fg dark:rotate-0 dark:scale-100" />
           <span className="sr-only">Toggle theme</span>
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-48 rounded-md shadow-lg bg-[#FCFAEF] dark:bg-[#2F3332] ring-1 ring-[#C1C3C3] ring-opacity-5 dark:ring-[#FCFAEF] dark:ring-opacity-10">
+      <DropdownMenuContent align="end" className="w-48 rounded-2xl border border-hairline bg-surface p-1.5 shadow-[0_18px_40px_-12px_rgba(15,76,92,0.22)] dark:bg-night-raised">
         <DropdownMenuItem 
           onClick={() => setTheme("light")}
           className={`px-4 py-2 text-sm font-body ${
             theme === "light" 
-              ? "bg-[#0097b2]/10 dark:bg-[#0097b2]/20 text-[#0097b2] dark:text-[#FCFAEF]" 
-              : "text-[#2F3332] dark:text-[#FCFAEF] hover:bg-[#eeba2b]/10 dark:hover:bg-[#eeba2b]/20 hover:text-[#eeba2b]"
+              ? "bg-teal/10 dark:bg-teal/20 text-teal dark:text-paper" 
+              : "text-ink dark:text-paper hover:bg-gold/10 dark:hover:bg-gold/20 hover:text-gold"
           }`}
         >
           Light
@@ -41,8 +41,8 @@ export function ThemeToggle() {
           onClick={() => setTheme("dark")}
           className={`px-4 py-2 text-sm font-body ${
             theme === "dark" 
-              ? "bg-[#0097b2]/10 dark:bg-[#0097b2]/20 text-[#0097b2] dark:text-[#FCFAEF]" 
-              : "text-[#2F3332] dark:text-[#FCFAEF] hover:bg-[#eeba2b]/10 dark:hover:bg-[#eeba2b]/20 hover:text-[#eeba2b]"
+              ? "bg-teal/10 dark:bg-teal/20 text-teal dark:text-paper" 
+              : "text-ink dark:text-paper hover:bg-gold/10 dark:hover:bg-gold/20 hover:text-gold"
           }`}
         >
           Dark
@@ -51,8 +51,8 @@ export function ThemeToggle() {
           onClick={() => setTheme("system")}
           className={`px-4 py-2 text-sm font-body ${
             theme === "system" 
-              ? "bg-[#0097b2]/10 dark:bg-[#0097b2]/20 text-[#0097b2] dark:text-[#FCFAEF]" 
-              : "text-[#2F3332] dark:text-[#FCFAEF] hover:bg-[#eeba2b]/10 dark:hover:bg-[#eeba2b]/20 hover:text-[#eeba2b]"
+              ? "bg-teal/10 dark:bg-teal/20 text-teal dark:text-paper" 
+              : "text-ink dark:text-paper hover:bg-gold/10 dark:hover:bg-gold/20 hover:text-gold"
           }`}
         >
           System

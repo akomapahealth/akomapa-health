@@ -19,7 +19,7 @@ export default function ResearchPaperList() {
       aria-labelledby="research-publications-heading"
     >
       <FadeIn>
-        <EditorialEyebrow className="text-[#0F4C5C] dark:text-[#66C4DC]">
+        <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
           Our Science
         </EditorialEyebrow>
         <EditorialHeading

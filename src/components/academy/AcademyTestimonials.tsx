@@ -52,11 +52,11 @@ export default function AcademyTestimonials() {
       marker="05"
       id="academy-testimonials"
       aria-labelledby="academy-testimonials-heading"
-      className="bg-[#F4F1E8] dark:bg-[#1C1F1E]"
+      className="bg-[#F4F1E8] dark:bg-night"
     >
       <FadeIn>
         <div className="max-w-3xl">
-          <EditorialEyebrow className="text-[#0F4C5C] dark:text-[#66C4DC]">
+          <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
             Testimonials
           </EditorialEyebrow>
           <EditorialHeading id="academy-testimonials-heading" className="mt-4">
@@ -81,7 +81,7 @@ export default function AcademyTestimonials() {
         }}
       >
         <div
-          className="border border-[#1C1F1E]/15 bg-[#FCFAEF] px-6 py-8 dark:border-[#FCFAEF]/20 dark:bg-[#121514] md:px-10 md:py-10"
+          className="border border-night/15 bg-paper px-6 py-8 dark:border-paper/20 dark:bg-night-deep md:px-10 md:py-10"
           aria-live="polite"
           aria-atomic="true"
         >
@@ -93,13 +93,13 @@ export default function AcademyTestimonials() {
               exit={{ opacity: shouldReduceMotion ? 1 : 0 }}
               transition={{ duration: shouldReduceMotion ? 0 : 0.25 }}
             >
-              <blockquote className="font-heading text-xl leading-relaxed text-[#1C1F1E] dark:text-[#FCFAEF] md:text-2xl">
+              <blockquote className="font-heading text-xl leading-relaxed text-night dark:text-paper md:text-2xl">
                 <span className="sr-only">Quote from {testimonial.name}: </span>
                 &quot;{testimonial.quote}&quot;
               </blockquote>
 
-              <footer className="mt-8 flex items-center gap-4 border-t border-[#1C1F1E]/15 pt-6 dark:border-[#FCFAEF]/20">
-                <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-md bg-[#E6E7E7] dark:bg-[#2F3332]">
+              <footer className="mt-8 flex items-center gap-4 border-t border-night/15 pt-6 dark:border-paper/20">
+                <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-md bg-mist dark:bg-ink">
                   <Image
                     src={testimonial.image}
                     alt=""
@@ -109,10 +109,10 @@ export default function AcademyTestimonials() {
                   />
                 </div>
                 <div>
-                  <cite className="not-italic font-heading text-lg font-semibold text-[#1C1F1E] dark:text-[#FCFAEF]">
+                  <cite className="not-italic font-heading text-lg font-medium text-night dark:text-paper">
                     {testimonial.name}
                   </cite>
-                  <p className="text-sm text-[#0097b2] dark:text-[#66C4DC]">
+                  <p className="text-sm text-teal dark:text-teal-light">
                     {testimonial.title}
                   </p>
                 </div>
@@ -130,10 +130,10 @@ export default function AcademyTestimonials() {
                 role="tab"
                 aria-selected={index === currentIndex}
                 onClick={() => setCurrentIndex(index)}
-                className={`inline-flex h-11 min-w-11 items-center justify-center rounded-md px-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] focus-visible:ring-offset-2 ${
+                className={`inline-flex h-11 min-w-11 items-center justify-center rounded-md px-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 ${
                   index === currentIndex
-                    ? "text-[#0097b2] dark:text-[#66C4DC]"
-                    : "text-[#0097b2]/40 dark:text-[#66C4DC]/40"
+                    ? "text-teal dark:text-teal-light"
+                    : "text-teal/40 dark:text-teal-light/40"
                 }`}
                 aria-label={`Show testimonial ${index + 1} from ${item.name}`}
               >
@@ -153,7 +153,7 @@ export default function AcademyTestimonials() {
             <button
               type="button"
               onClick={handlePrevious}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-[#1C1F1E]/15 text-[#0097b2] transition-colors hover:border-[#0097b2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] focus-visible:ring-offset-2 dark:border-[#FCFAEF]/25 dark:text-[#66C4DC]"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-night/15 text-teal transition-colors hover:border-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 dark:border-paper/25 dark:text-teal-light"
               aria-label="Previous testimonial"
             >
               <ChevronLeft className="h-5 w-5" aria-hidden="true" />
@@ -161,7 +161,7 @@ export default function AcademyTestimonials() {
             <button
               type="button"
               onClick={handleNext}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-[#1C1F1E]/15 text-[#0097b2] transition-colors hover:border-[#0097b2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] focus-visible:ring-offset-2 dark:border-[#FCFAEF]/25 dark:text-[#66C4DC]"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-night/15 text-teal transition-colors hover:border-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 dark:border-paper/25 dark:text-teal-light"
               aria-label="Next testimonial"
             >
               <ChevronRight className="h-5 w-5" aria-hidden="true" />

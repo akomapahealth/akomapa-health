@@ -15,7 +15,7 @@ export default function MissionVisionSection() {
       aria-labelledby="mission-vision-heading"
     >
       <div className="max-w-3xl">
-        <EditorialEyebrow className="text-[#0F4C5C] dark:text-[#66C4DC]">
+        <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
           Purpose &amp; Direction
         </EditorialEyebrow>
         <EditorialHeading id="mission-vision-heading" className="mt-4">
@@ -27,21 +27,21 @@ export default function MissionVisionSection() {
         </EditorialLead>
       </div>
 
-      <dl className="mt-12 grid border-y border-[#1C1F1E]/15 lg:grid-cols-12 dark:border-[#FCFAEF]/20">
+      <dl className="mt-12 grid border-y border-night/15 lg:grid-cols-12 dark:border-paper/20">
         <div className="py-8 lg:col-span-5 lg:pr-12">
-          <dt className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#0F4C5C] dark:text-[#66C4DC]">
+          <dt className="font-subheading text-sm font-semibold tracking-normal text-teal-deep dark:text-teal-light">
             Our Mission
           </dt>
-          <dd className="mt-5 font-heading text-xl font-semibold leading-relaxed text-[#1C1F1E] dark:text-[#FCFAEF] md:text-2xl">
+          <dd className="mt-5 font-heading text-xl font-medium leading-relaxed text-night dark:text-paper md:text-2xl">
             {BRAND.mission}
           </dd>
         </div>
 
-        <div className="border-t border-[#1C1F1E]/15 py-8 lg:col-span-7 lg:border-l lg:border-t-0 lg:pl-12 dark:border-[#FCFAEF]/20">
-          <dt className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#765500] dark:text-[#F5C94D]">
+        <div className="border-t border-night/15 py-8 lg:col-span-7 lg:border-l lg:border-t-0 lg:pl-12 dark:border-paper/20">
+          <dt className="font-subheading text-sm font-semibold tracking-normal text-[#765500] dark:text-gold-light">
             Our Vision
           </dt>
-          <dd className="mt-5 max-w-3xl text-lg leading-relaxed text-[#2F3332]/85 dark:text-[#E6E7E7]/85 md:text-xl">
+          <dd className="mt-5 max-w-3xl text-lg leading-relaxed text-ink/85 dark:text-mist/85 md:text-xl">
             {BRAND.vision}
           </dd>
         </div>

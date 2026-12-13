@@ -18,7 +18,7 @@ export default function ResourceGrid({ resources }: { resources: Resource[] }) {
   return (
     <div>
       <p
-        className="mb-6 text-sm font-medium text-[#2F3332]/80 dark:text-[#E6E7E7]/80"
+        className="mb-6 text-sm font-medium text-ink/80 dark:text-mist/80"
         aria-live="polite"
       >
         Showing {resources.length} resource

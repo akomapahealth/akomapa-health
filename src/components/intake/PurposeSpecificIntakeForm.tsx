@@ -287,9 +287,9 @@ export default function PurposeSpecificIntakeForm({
   if (state === "success")
     return (
       <div role="status" aria-live="polite" className="space-y-5">
-        <div className="flex gap-3 border border-[#0097b2]/30 bg-[#0097b2]/8 p-4">
+        <div className="flex gap-3 border border-teal/30 bg-teal/8 p-4">
           <CheckCircle2
-            className="h-5 w-5 shrink-0 text-[#0097b2]"
+            className="h-5 w-5 shrink-0 text-teal"
             aria-hidden="true"
           />
           <div>

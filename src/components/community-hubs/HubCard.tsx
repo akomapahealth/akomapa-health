@@ -21,7 +21,7 @@ export default function HubCard({ hub }: HubCardProps) {
       data-hub-id={hub.id}
       data-accent-color={hub.color}
       data-hub-status={hub.status}
-      className="flex h-full flex-col border border-[#1C1F1E]/15 bg-transparent dark:border-[#FCFAEF]/20"
+      className="flex h-full flex-col border border-night/15 bg-transparent dark:border-paper/20"
       style={
         {
           borderTopWidth: "3px",
@@ -29,7 +29,7 @@ export default function HubCard({ hub }: HubCardProps) {
         } as CSSProperties
       }
     >
-      <div className="relative aspect-[16/10] overflow-hidden bg-[#0F4C5C]/10">
+      <div className="relative aspect-[16/10] overflow-hidden bg-teal-deep/10">
         <Image
           src={hub.image}
           alt={`${hub.name} in ${hub.location}`}
@@ -40,32 +40,32 @@ export default function HubCard({ hub }: HubCardProps) {
       </div>
 
       <div className="flex flex-1 flex-col px-5 py-6 sm:px-6">
-        <p className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#0F4C5C] dark:text-[#66C4DC]">
+        <p className="font-subheading text-sm font-semibold tracking-normal text-teal-deep dark:text-teal-light">
           {statusLabel}
         </p>
 
-        <h3 className="mt-3 font-heading text-2xl font-semibold leading-tight text-[#1C1F1E] dark:text-[#FCFAEF]">
+        <h3 className="mt-3 font-heading text-2xl font-medium leading-tight text-night dark:text-paper">
           {hub.name}
         </h3>
 
-        <p className="mt-3 text-sm font-medium text-[#0097b2] dark:text-[#66C4DC]">
+        <p className="mt-3 text-sm font-medium text-teal dark:text-teal-light">
           {hub.location}, {hub.country}
         </p>
 
-        <p className="mt-4 flex-1 text-base leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7]/80">
+        <p className="mt-4 flex-1 text-base leading-relaxed text-ink/80 dark:text-mist/80">
           {hub.description}
         </p>
 
-        <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-[#1C1F1E]/10 pt-5 text-sm dark:border-[#FCFAEF]/15">
+        <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-night/10 pt-5 text-sm dark:border-paper/15">
           <div>
-            <dt className="text-[#2F3332]/60 dark:text-[#E6E7E7]/60">Served</dt>
-            <dd className="mt-1 font-semibold text-[#1C1F1E] dark:text-[#FCFAEF]">
+            <dt className="text-ink/60 dark:text-mist/60">Served</dt>
+            <dd className="mt-1 font-semibold text-night dark:text-paper">
               {hub.metrics.communityMembersServed.toLocaleString()}
             </dd>
           </div>
           <div>
-            <dt className="text-[#2F3332]/60 dark:text-[#E6E7E7]/60">Students</dt>
-            <dd className="mt-1 font-semibold text-[#1C1F1E] dark:text-[#FCFAEF]">
+            <dt className="text-ink/60 dark:text-mist/60">Students</dt>
+            <dd className="mt-1 font-semibold text-night dark:text-paper">
               {hub.metrics.studentsTrained.toLocaleString()}
             </dd>
           </div>
@@ -73,7 +73,7 @@ export default function HubCard({ hub }: HubCardProps) {
 
         <EditorialArrowLink
           href={href}
-          className="mt-6 text-[#0F4C5C] hover:text-[#0097b2] dark:text-[#66C4DC] dark:hover:text-[#F5C94D]"
+          className="mt-6 text-teal-deep hover:text-teal dark:text-teal-light dark:hover:text-gold-light"
         >
           <span className="sr-only">{hub.name}: </span>
           Learn More

@@ -38,7 +38,7 @@ export default function HubInnovation({ items = [], emptyState }: HubInnovationP
     >
       <FadeIn>
         <div className="max-w-3xl">
-          <EditorialEyebrow className="text-[#0F4C5C] dark:text-[#66C4DC]">
+          <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
             Innovation
           </EditorialEyebrow>
           <EditorialHeading id="hub-innovation-heading" className="mt-4">
@@ -48,17 +48,17 @@ export default function HubInnovation({ items = [], emptyState }: HubInnovationP
       </FadeIn>
 
       {hasItems ? (
-        <FadeInStagger className="mt-12 grid gap-0 border-t border-[#1C1F1E]/15 md:grid-cols-2 lg:grid-cols-3 dark:border-[#FCFAEF]/20">
+        <FadeInStagger className="mt-12 grid gap-0 border-t border-night/15 md:grid-cols-2 lg:grid-cols-3 dark:border-paper/20">
           {items.map((item) => (
             <FadeInStaggerItem key={item.id} direction="up">
-              <article className="flex h-full flex-col border-b border-[#1C1F1E]/15 px-1 py-7 md:border-r md:px-6 dark:border-[#FCFAEF]/20">
-                <p className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#0097b2] dark:text-[#66C4DC]">
+              <article className="flex h-full flex-col border-b border-night/15 px-1 py-7 md:border-r md:px-6 dark:border-paper/20">
+                <p className="font-subheading text-sm font-semibold tracking-normal text-teal dark:text-teal-light">
                   {categoryLabels[item.category]}
                 </p>
-                <h3 className="mt-3 font-heading text-xl font-semibold text-[#1C1F1E] dark:text-[#FCFAEF]">
+                <h3 className="mt-3 font-heading text-xl font-medium text-night dark:text-paper">
                   {item.title}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7]/80">
+                <p className="mt-3 text-sm leading-relaxed text-ink/80 dark:text-mist/80">
                   {item.description}
                 </p>
               </article>

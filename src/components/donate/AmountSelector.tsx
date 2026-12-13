@@ -32,16 +32,16 @@ export default function AmountSelector({
             aria-pressed={selectedPreset === option.value}
             onClick={() => onSelectPreset(option.value)}
             className={cn(
-              "rounded-md border-2 bg-white px-4 py-3 text-left transition-[border-color,background-color] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] focus-visible:ring-offset-2 dark:bg-[#121514]",
+              "rounded-md border-2 bg-white px-4 py-3 text-left transition-[border-color,background-color] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 dark:bg-night-deep",
               selectedPreset === option.value
-                ? "border-[#eeba2b] bg-[#FCFAEF] ring-1 ring-[#eeba2b]/35 dark:bg-[#1C1F1E]"
-                : "border-[#1C1F1E]/12 hover:border-[#0097b2]/55 dark:border-[#FCFAEF]/20",
+                ? "border-gold bg-paper ring-1 ring-gold/35 dark:bg-night"
+                : "border-night/12 hover:border-teal/55 dark:border-paper/20",
             )}
           >
-            <p className="font-heading text-lg font-bold text-[#1C1F1E] dark:text-[#FCFAEF]">
+            <p className="font-heading text-lg font-medium text-night dark:text-paper">
               {option.label}
             </p>
-            <p className="text-xs text-[#2F3332]/80 dark:text-[#E6E7E7]/80">
+            <p className="text-xs text-ink/80 dark:text-mist/80">
               {option.impact}
             </p>
           </button>
@@ -52,16 +52,16 @@ export default function AmountSelector({
           aria-pressed={selectedPreset === "custom"}
           onClick={() => onSelectPreset("custom")}
           className={cn(
-            "rounded-md border-2 bg-white px-4 py-3 text-left transition-[border-color,background-color] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] focus-visible:ring-offset-2 dark:bg-[#121514]",
+            "rounded-md border-2 bg-white px-4 py-3 text-left transition-[border-color,background-color] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 dark:bg-night-deep",
             selectedPreset === "custom"
-              ? "border-[#eeba2b] bg-[#FCFAEF] ring-1 ring-[#eeba2b]/35 dark:bg-[#1C1F1E]"
-              : "border-[#1C1F1E]/12 hover:border-[#0097b2]/55 dark:border-[#FCFAEF]/20",
+              ? "border-gold bg-paper ring-1 ring-gold/35 dark:bg-night"
+              : "border-night/12 hover:border-teal/55 dark:border-paper/20",
           )}
         >
-          <p className="font-heading text-lg font-bold text-[#1C1F1E] dark:text-[#FCFAEF]">
+          <p className="font-heading text-lg font-medium text-night dark:text-paper">
             Custom
           </p>
-          <p className="text-xs text-[#2F3332]/80 dark:text-[#E6E7E7]/80">
+          <p className="text-xs text-ink/80 dark:text-mist/80">
             Enter your own amount
           </p>
         </button>

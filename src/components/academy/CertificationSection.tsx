@@ -24,15 +24,11 @@ export default function CertificationSection() {
       marker="04"
       id="certification"
       aria-labelledby="certification-heading"
-      className="border-y border-[#FCFAEF]/15 bg-[#0F4C5C]"
+      className="border-y border-paper/15 bg-teal-deep"
     >
       <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
         <FadeIn direction="up" delay={0.1} className="relative lg:col-span-5">
-          <span
-            aria-hidden="true"
-            className="absolute -top-3 left-0 z-10 h-1 w-24 bg-[#eeba2b] md:w-36"
-          />
-          <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-[#FCFAEF]/25 bg-[#0F4C5C] lg:aspect-[4/5]">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-paper/25 bg-teal-deep lg:aspect-[4/5]">
             <Image
               src="/highlights/Akomapa-40.jpg"
               alt="Academy scholars in a learning session"
@@ -44,24 +40,24 @@ export default function CertificationSection() {
         </FadeIn>
 
         <FadeIn direction="up" delay={0.15} className="lg:col-span-7">
-          <EditorialEyebrow tone="gold" className="text-[#F5C94D]">
+          <EditorialEyebrow tone="gold" className="text-gold-light">
             Certification
           </EditorialEyebrow>
           <EditorialHeading
             id="certification-heading"
-            className="mt-4 text-[#FCFAEF]"
+            className="mt-4 text-paper"
           >
             {academyCurriculum.certificationName}
           </EditorialHeading>
-          <EditorialLead className="mt-5 text-[#FCFAEF]/85 dark:text-[#FCFAEF]/85">
+          <EditorialLead className="mt-5 text-paper/85 dark:text-paper/85">
             {academyCurriculum.certificationDescription}
           </EditorialLead>
 
-          <ul className="mt-8 space-y-4 border-t border-[#FCFAEF]/25 pt-6">
+          <ul className="mt-8 space-y-4 border-t border-paper/25 pt-6">
             {certificationRequirements.map((requirement) => (
               <li
                 key={requirement}
-                className="border-b border-[#FCFAEF]/15 pb-4 text-base leading-relaxed text-[#FCFAEF]/90 last:border-b-0 last:pb-0"
+                className="border-b border-paper/15 pb-4 text-base leading-relaxed text-paper/90 last:border-b-0 last:pb-0"
               >
                 {requirement}
               </li>

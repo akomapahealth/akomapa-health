@@ -27,20 +27,20 @@ import {
 } from "@/config/navigation";
 
 const navLinkClass = (isActive: boolean) =>
-  `relative flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-md px-2 font-subheading text-sm font-medium leading-none transition-colors after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:origin-center after:scale-x-0 after:bg-[#0097b2] after:transition-transform hover:bg-[#eeba2b]/8 hover:text-[#9A6A00] dark:hover:bg-[#eeba2b]/10 dark:hover:text-[#F5C94D] ${
+  `relative flex min-h-11 items-center gap-1 whitespace-nowrap px-2.5 font-subheading text-[0.9375rem] font-medium leading-none transition-colors duration-200 after:absolute after:inset-x-2.5 after:bottom-1.5 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 after:ease-[var(--ease-out-expo)] hover:after:scale-x-100 data-[state=open]:after:scale-x-100 ${
     isActive
-      ? "bg-[#0097b2]/8 text-[#007F96] after:scale-x-100 dark:bg-[#66C4DC]/10 dark:text-[#66C4DC]"
-      : "text-[#2F3332] dark:text-[#FCFAEF]"
+      ? "text-teal after:scale-x-100 dark:text-teal-light"
+      : "text-fg/80 hover:text-fg"
   }`;
 
 const dropdownPanelClass =
-  "min-w-64 rounded-lg border border-[#0F4C5C]/12 bg-[#FCFAEF] p-1.5 shadow-[0_18px_45px_rgba(15,76,92,0.16)] dark:border-[#FCFAEF]/10 dark:bg-[#202423]";
+  "min-w-64 rounded-2xl border border-hairline bg-surface p-2 shadow-[0_18px_40px_-12px_rgba(15,76,92,0.22)] dark:bg-night-raised";
 
 const dropdownItemClass = (isActive: boolean) =>
-  `flex min-h-11 items-center rounded-md px-3.5 py-2.5 text-sm font-body cursor-pointer outline-none transition-colors ${
+  `flex min-h-11 items-center rounded-xl px-3.5 py-2.5 text-[0.9375rem] font-body cursor-pointer outline-none transition-colors ${
     isActive
-      ? "bg-[#0097b2]/10 text-[#007F96] dark:bg-[#66C4DC]/12 dark:text-[#66C4DC]"
-      : "text-[#2F3332] hover:bg-[#eeba2b]/10 hover:text-[#8A6100] dark:text-[#FCFAEF] dark:hover:bg-[#eeba2b]/12 dark:hover:text-[#F5C94D]"
+      ? "bg-teal/8 font-medium text-teal dark:bg-teal-light/12 dark:text-teal-light"
+      : "text-fg/85 hover:bg-surface-alt hover:text-fg focus:bg-surface-alt focus:text-fg"
   }`;
 
 function NavDropdownNode({
@@ -103,11 +103,11 @@ function NavDropdown({
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          className={navLinkClass(isActive)}
+          className={`group ${navLinkClass(isActive)}`}
           aria-haspopup="menu"
         >
           {item.name}
-          <ChevronDown className="h-4 w-4" aria-hidden="true" />
+          <ChevronDown className="h-3.5 w-3.5 opacity-60 transition-transform duration-200 group-data-[state=open]:rotate-180" aria-hidden="true" />
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className={dropdownPanelClass}>
@@ -143,10 +143,10 @@ function HeaderContent() {
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full border-b border-[#0F4C5C]/10 backdrop-blur-xl transition-all duration-300 dark:border-[#FCFAEF]/10 ${
+      className={`sticky top-0 z-50 w-full border-b transition-[padding,background-color,border-color] duration-300 ${
         isScrolled
-          ? "bg-[#FCFAEF]/98 py-2 shadow-[0_8px_24px_rgba(15,76,92,0.08)] dark:bg-[#121514]/98"
-          : "bg-[#FCFAEF]/94 py-3 dark:bg-[#121514]/94"
+          ? "border-hairline bg-canvas/95 py-2 backdrop-blur-md"
+          : "border-transparent bg-canvas py-3.5"
       }`}
     >
       <div className="site-container mx-auto px-4">
@@ -154,7 +154,7 @@ function HeaderContent() {
           <BrandLogo className="flex-shrink-0" priority />
 
           <nav
-            className="hidden items-center justify-self-center gap-x-3 xl:flex 2xl:gap-x-5"
+            className="hidden items-center justify-self-center gap-x-1 xl:flex 2xl:gap-x-3"
             aria-label="Main"
           >
             {mainNavigation.map((item) =>
@@ -180,7 +180,7 @@ function HeaderContent() {
           <div className="col-start-3 hidden items-center gap-2.5 xl:flex">
             <Button
               asChild
-              className="min-h-11 rounded-md bg-[#0097b2] px-5 font-subheading font-semibold text-[#FCFAEF] shadow-sm hover:bg-[#007F96] hover:text-[#FCFAEF]"
+              className="min-h-11 rounded-full bg-gold px-5 font-subheading font-semibold text-night shadow-none hover:bg-gold-light hover:text-night"
             >
               <Link href="/donate">Donate</Link>
             </Button>
@@ -190,8 +190,10 @@ function HeaderContent() {
           <div className="col-start-3 flex items-center space-x-2 xl:hidden">
             <ThemeToggle />
             <button
+              type="button"
               onClick={() => setIsMobileMenuOpen(true)}
-              className="inline-flex items-center justify-center p-2 rounded-md text-[#2F3332] dark:text-[#FCFAEF] hover:text-[#eeba2b] hover:bg-[#eeba2b]/10 dark:hover:bg-[#eeba2b]/20 focus:outline-none"
+              aria-expanded={isMobileMenuOpen}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-fg transition-colors hover:bg-fg/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
             >
               <span className="sr-only">Open main menu</span>
               <Menu className="h-6 w-6" aria-hidden="true" />
@@ -213,12 +215,12 @@ export default function Header() {
   return (
     <Suspense
       fallback={
-        <header className="sticky top-0 z-50 w-full bg-[#FCFAEF] dark:bg-[#121514] py-4">
+        <header className="sticky top-0 z-50 w-full bg-canvas py-3.5">
           <div className="site-container mx-auto px-4">
             <div className="flex items-center">
-              <div className="animate-pulse bg-gray-200 dark:bg-gray-700 h-12 w-48 rounded"></div>
+              <div className="h-11 w-44 rounded-full bg-surface-alt"></div>
               <div className="ml-auto hidden items-center space-x-4 xl:flex">
-                <div className="animate-pulse bg-gray-200 dark:bg-gray-700 h-10 w-32 rounded"></div>
+                <div className="h-11 w-28 rounded-full bg-surface-alt"></div>
               </div>
             </div>
           </div>

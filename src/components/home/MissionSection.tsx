@@ -7,11 +7,11 @@ export default function MissionSection() {
   return (
     <section
       id="mission"
-      className="py-16 md:py-24 bg-gradient-to-r from-[#0097b2] to-[#0F4C5C] dark:bg-[#1C1F1E] relative overflow-hidden"
+      className="py-16 md:py-24 bg-gradient-to-r from-teal to-teal-deep dark:bg-night relative overflow-hidden"
     >
       {/* Decorative elements */}
-      <div className="absolute top-0 right-0 w-64 h-64 bg-[#FCFAEF]/10 dark:bg-[#0097b2]/20 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl"></div>
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#FCFAEF]/10 dark:bg-[#eeba2b]/20 rounded-full translate-y-1/2 -translate-x-1/2 blur-3xl"></div>
+      <div className="absolute top-0 right-0 w-64 h-64 bg-paper/10 dark:bg-teal/20 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl"></div>
+      <div className="absolute bottom-0 left-0 w-96 h-96 bg-paper/10 dark:bg-gold/20 rounded-full translate-y-1/2 -translate-x-1/2 blur-3xl"></div>
 
       <div className="site-container mx-auto px-4 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-14 lg:gap-16 items-start lg:items-center">
@@ -23,11 +23,11 @@ export default function MissionSection() {
             transition={{ duration: 0.7 }}
             viewport={{ once: true }}
           >
-            <div className="w-full max-w-3xl h-full flex flex-col justify-center text-[#FCFAEF] space-y-6 md:space-y-8 lg:space-y-10">
+            <div className="w-full max-w-3xl h-full flex flex-col justify-center text-paper space-y-6 md:space-y-8 lg:space-y-10">
               <h3 className="text-3xl md:text-4xl lg:text-5xl font-semibold leading-tight">
                 Transforming Healthcare. Training Leaders. Building Trust.
               </h3>
-              <p className="text-lg md:text-xl leading-relaxed text-[#FCFAEF]/90">
+              <p className="text-lg md:text-xl leading-relaxed text-paper/90">
                 Akomapa is a global network of student-powered, expert-supervised initiatives transforming
                 how communities access and sustain primary care. We partner with universities, communities,
                 and governments around the world to create new community-based care models, train emerging

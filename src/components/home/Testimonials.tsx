@@ -56,7 +56,7 @@ export default function Testimonials() {
   };
   
   return (
-    <section className="overflow-x-hidden bg-gradient-to-r from-[#0097b2] to-[#0F4C5C] py-16 text-[#FCFAEF] md:py-24 dark:from-[#121514] dark:to-[#0F4C5C]">
+    <section className="overflow-x-hidden bg-gradient-to-r from-teal to-teal-deep py-16 text-paper md:py-24 dark:from-night-deep dark:to-teal-deep">
       <div className="site-container mx-auto px-4">
         <PublicSectionHeader
           eyebrow="Voices from the Field"
@@ -64,8 +64,8 @@ export default function Testimonials() {
           title="Stories of Hope, Leadership, and Impact"
           description="Hear firsthand how our programs are making a difference in the lives of individuals and communities."
           className="mb-12"
-          titleClassName="text-[#FCFAEF] dark:text-[#FCFAEF]"
-          descriptionClassName="text-[#FCFAEF]/85"
+          titleClassName="text-paper dark:text-paper"
+          descriptionClassName="text-paper/85"
         />
         
         <div
@@ -80,15 +80,15 @@ export default function Testimonials() {
               animate={{ opacity: 1, x: 0 }}
               exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: -20 }}
               transition={{ duration: shouldReduceMotion ? 0.01 : 0.3 }}
-              className="flex min-h-[440px] flex-col rounded-xl border border-white/15 bg-[#FCFAEF]/95 p-8 shadow-xl md:min-h-[420px] md:p-12 dark:bg-[#2F3332]"
+              className="flex min-h-[440px] flex-col rounded-xl border border-white/15 bg-paper/95 p-8 shadow-xl md:min-h-[420px] md:p-12 dark:bg-ink"
             >
-              <div className="absolute top-8 left-8 text-[#0097b2] dark:text-[#66C4DC] opacity-20">
+              <div className="absolute top-8 left-8 text-teal dark:text-teal-light opacity-20">
                 <Quote size={64} />
               </div>
               
               <div className="relative z-10 flex flex-col h-full">
                 <div className="flex-1 flex flex-col justify-center">
-                  <blockquote className="text-xl md:text-2xl leading-relaxed text-[#2F3332] dark:text-[#E6E7E7]">
+                  <blockquote className="text-xl md:text-2xl leading-relaxed text-ink dark:text-mist">
                     &quot;{testimonials[currentIndex].quote}&quot;
                   </blockquote>
                 </div>
@@ -104,8 +104,8 @@ export default function Testimonials() {
                     />
                   </div>
                   <div>
-                    <div className="font-bold text-lg text-[#1C1F1E] dark:text-[#FCFAEF]">{testimonials[currentIndex].name}</div>
-                    <div className="text-[#eeba2b] dark:text-[#F5C94D]">{testimonials[currentIndex].title}</div>
+                    <div className="font-bold text-lg text-night dark:text-paper">{testimonials[currentIndex].name}</div>
+                    <div className="text-gold dark:text-gold-light">{testimonials[currentIndex].title}</div>
                   </div>
                 </div>
               </div>
@@ -118,7 +118,7 @@ export default function Testimonials() {
                 key={index}
                 onClick={() => setCurrentIndex(index)}
                 className={`h-3 w-3 rounded-full ${
-                  index === currentIndex ? "bg-[#F5C94D]" : "bg-[#FCFAEF]/30"
+                  index === currentIndex ? "bg-gold-light" : "bg-paper/30"
                 }`}
                 aria-label={`Go to testimonial ${index + 1}`}
               />
@@ -127,7 +127,7 @@ export default function Testimonials() {
           
           <button
             onClick={handlePrevious}
-            className="absolute left-0 top-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#E6E7E7] bg-[#FCFAEF] text-[#0097b2] shadow-md transition hover:bg-white focus:outline-none focus:ring-2 focus:ring-[#66C4DC] dark:border-[#2F3332] dark:bg-[#2F3332] dark:text-[#66C4DC] md:-left-3"
+            className="absolute left-0 top-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-mist bg-paper text-teal shadow-md transition hover:bg-white focus:outline-none focus:ring-2 focus:ring-teal-light dark:border-ink dark:bg-ink dark:text-teal-light md:-left-3"
             aria-label="Previous testimonial"
           >
             <ChevronLeft className="h-6 w-6" />
@@ -135,7 +135,7 @@ export default function Testimonials() {
           
           <button
             onClick={handleNext}
-            className="absolute right-0 top-1/2 flex h-10 w-10 -translate-y-1/2 translate-x-1/2 items-center justify-center rounded-full border border-[#E6E7E7] bg-[#FCFAEF] text-[#0097b2] shadow-md transition hover:bg-white focus:outline-none focus:ring-2 focus:ring-[#66C4DC] dark:border-[#2F3332] dark:bg-[#2F3332] dark:text-[#66C4DC] md:-right-3"
+            className="absolute right-0 top-1/2 flex h-10 w-10 -translate-y-1/2 translate-x-1/2 items-center justify-center rounded-full border border-mist bg-paper text-teal shadow-md transition hover:bg-white focus:outline-none focus:ring-2 focus:ring-teal-light dark:border-ink dark:bg-ink dark:text-teal-light md:-right-3"
             aria-label="Next testimonial"
           >
             <ChevronRight className="h-6 w-6" />

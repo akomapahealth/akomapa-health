@@ -13,17 +13,17 @@ export const metadata: Metadata = buildPageMetadata(
   "/global-health-immersion-program/payment-terms",
 );
 
-const section = "mt-10 border-t border-[#1C1F1E]/15 pt-8 dark:border-[#FCFAEF]/15";
-const heading = "font-heading text-xl font-semibold md:text-2xl";
-const paragraph = "mt-4 leading-7 text-[#2F3332]/85 dark:text-[#E6E7E7]/85";
+const section = "mt-10 border-t border-night/15 pt-8 dark:border-paper/15";
+const heading = "font-heading text-xl font-medium md:text-2xl";
+const paragraph = "mt-4 leading-7 text-ink/85 dark:text-mist/85";
 
 export default function ImmersionPaymentTermsPage() {
   return (
-    <main className="min-h-screen bg-[#FCFAEF] text-[#1C1F1E] dark:bg-[#121514] dark:text-[#FCFAEF]">
+    <main className="min-h-screen bg-paper text-night dark:bg-night-deep dark:text-paper">
       <div className="site-container mx-auto"><Breadcrumb /></div>
       <div className="site-container mx-auto max-w-4xl px-4 py-14 md:py-20">
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#007C95] dark:text-[#66C4DC]">January 2–15, 2027 pilot cohort</p>
-        <h1 className="mt-4 font-heading text-4xl font-semibold leading-tight md:text-5xl">Immersion payment and refund terms</h1>
+        <p className="text-sm font-semibold tracking-normal text-[#007C95] dark:text-teal-light">January 2–15, 2027 pilot cohort</p>
+        <h1 className="mt-4 font-heading text-4xl font-medium leading-tight md:text-5xl">Immersion payment and refund terms</h1>
         <p className={paragraph}>These terms apply to payments for Akomapa&apos;s January 2027 Global Health Immersion Program. Version {IMMERSION_TERMS_VERSION}. Please read them before choosing a payment option.</p>
 
         <section className={section} aria-labelledby="immersion-terms-fee">
@@ -59,7 +59,7 @@ export default function ImmersionPaymentTermsPage() {
           <p className={paragraph}>Stripe will provide a payment receipt for a successful live payment. This is a program payment, not a charitable donation, so the receipt is not a donation tax acknowledgment. Please never send card numbers or security codes by email or through the Contact Us form.</p>
         </section>
 
-        <p className="mt-12 border-t border-[#1C1F1E]/15 pt-6 text-sm leading-6 text-[#2F3332]/70 dark:border-[#FCFAEF]/15 dark:text-[#E6E7E7]/70">These terms describe the payment policy for this pilot. Akomapa will communicate the final itinerary and operational instructions directly to selected participants. The terms you accept when starting Checkout govern that payment; material changes will be communicated and will not be applied retroactively without your agreement.</p>
+        <p className="mt-12 border-t border-night/15 pt-6 text-sm leading-6 text-ink/70 dark:border-paper/15 dark:text-mist/70">These terms describe the payment policy for this pilot. Akomapa will communicate the final itinerary and operational instructions directly to selected participants. The terms you accept when starting Checkout govern that payment; material changes will be communicated and will not be applied retroactively without your agreement.</p>
       </div>
     </main>
   );

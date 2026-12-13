@@ -60,44 +60,44 @@ export default function ImpactSnapshot() {
   return (
     <section
       aria-labelledby="impact-snapshot-heading"
-      className="bg-[#FCFAEF] text-[#1C1F1E] dark:bg-[#121514] dark:text-[#FCFAEF]"
+      className="bg-paper text-night dark:bg-night-deep dark:text-paper"
     >
       <div className="site-container mx-auto px-4">
-        <div className="border-y border-[#D8D6C8] py-8 dark:border-[#2F3332] md:py-10">
+        <div className="border-y border-paper-line py-8 dark:border-ink md:py-10">
           <div className="grid gap-8 lg:grid-cols-[minmax(0,0.34fr)_minmax(0,0.66fr)] lg:items-center">
             <div className="max-w-xl">
-              <p className="font-subheading text-sm font-bold uppercase tracking-[0.18em] text-[#0097b2] dark:text-[#66C4DC]">
+              <p className="font-subheading text-sm font-semibold tracking-normal text-teal dark:text-teal-light">
                 Akomapa at a glance
               </p>
               <h2
                 id="impact-snapshot-heading"
-                className="mt-3 font-heading text-3xl font-bold leading-tight text-[#1C1F1E] dark:text-[#FCFAEF] md:text-4xl"
+                className="mt-3 font-heading text-3xl font-medium leading-tight text-night dark:text-paper md:text-4xl"
               >
                 Early numbers from a growing health leadership movement.
               </h2>
               <Link
                 href="/impact"
-                className="mt-5 inline-flex w-fit items-center gap-2 text-sm font-bold text-[#0097b2] transition-colors hover:text-[#0F4C5C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0097b2] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FCFAEF] dark:text-[#66C4DC] dark:hover:text-[#F5C94D] dark:focus-visible:ring-[#F5C94D] dark:focus-visible:ring-offset-[#121514]"
+                className="mt-5 inline-flex w-fit items-center gap-2 text-sm font-bold text-teal transition-colors hover:text-teal-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 focus-visible:ring-offset-paper dark:text-teal-light dark:hover:text-gold-light dark:focus-visible:ring-gold-light dark:focus-visible:ring-offset-night-deep"
               >
                 Explore impact
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
 
-            <dl className="grid gap-0 overflow-hidden rounded-lg border border-[#D8D6C8] bg-white/70 dark:border-[#2F3332] dark:bg-[#1C1F1E]/72 sm:grid-cols-2 lg:grid-cols-4">
+            <dl className="grid gap-0 overflow-hidden rounded-lg border border-paper-line bg-white/70 dark:border-ink dark:bg-night/72 sm:grid-cols-2 lg:grid-cols-4">
               {snapshotMetrics.map((metric) => (
                 <div
                   key={metric.id}
-                  className="border-b border-[#D8D6C8] p-5 last:border-b-0 dark:border-[#2F3332] sm:[&:nth-child(odd)]:border-r sm:[&:nth-last-child(-n+2)]:border-b-0 lg:border-b-0 lg:border-r lg:last:border-r-0 sm:p-6"
+                  className="border-b border-paper-line p-5 last:border-b-0 dark:border-ink sm:[&:nth-child(odd)]:border-r sm:[&:nth-last-child(-n+2)]:border-b-0 lg:border-b-0 lg:border-r lg:last:border-r-0 sm:p-6"
                 >
-                  <dt className="text-sm font-semibold leading-snug text-[#2F3332]/78 dark:text-[#E6E7E7]/82">
+                  <dt className="text-sm font-semibold leading-snug text-ink/78 dark:text-mist/82">
                     {metric.label}
                   </dt>
                   <dd className="mt-3">
-                    <span className="font-heading text-4xl font-bold tracking-tight text-[#0097b2] dark:text-[#66C4DC] md:text-5xl">
+                    <span className="font-heading text-4xl font-medium tracking-tight text-teal dark:text-teal-light md:text-5xl">
                       {metric.value}
                     </span>
-                    <span className="mt-2 block text-xs font-bold uppercase tracking-[0.16em] text-[#2F3332]/58 dark:text-[#E6E7E7]/58">
+                    <span className="mt-2 block text-sm font-semibold tracking-normal text-ink/58 dark:text-mist/58">
                       {metric.context}
                     </span>
                   </dd>

@@ -72,9 +72,9 @@ function ProviderFailureMessage() {
     <div
       role="alert"
       data-intake-provider-state="provider_error"
-      className="flex min-h-64 items-center justify-center border border-[#1C1F1E]/14 bg-white p-6 text-center dark:border-[#FCFAEF]/16 dark:bg-[#121514]"
+      className="flex min-h-64 items-center justify-center border border-night/14 bg-white p-6 text-center dark:border-paper/16 dark:bg-night-deep"
     >
-      <p className="max-w-md text-sm leading-6 text-[#2F3332]/82 dark:text-[#E6E7E7]/82">
+      <p className="max-w-md text-sm leading-6 text-ink/82 dark:text-mist/82">
         The secure form could not be displayed. Use the direct option below
         instead.
       </p>
@@ -91,14 +91,14 @@ function UnavailableState({
     <div
       role="status"
       data-intake-provider-state={state}
-      className="border border-[#1C1F1E]/14 bg-white p-5 dark:border-[#FCFAEF]/16 dark:bg-[#121514]"
+      className="border border-night/14 bg-white p-5 dark:border-paper/16 dark:bg-night-deep"
     >
       <p className="font-semibold">
         {state === "disabled"
           ? "Embedded Immersion intake is not enabled yet."
           : "The embedded Immersion form is temporarily unavailable."}
       </p>
-      <p className="mt-2 text-sm leading-6 text-[#2F3332]/78 dark:text-[#E6E7E7]/78">
+      <p className="mt-2 text-sm leading-6 text-ink/78 dark:text-mist/78">
         Use the direct option below. Your page and navigation remain available.
       </p>
     </div>
@@ -111,12 +111,12 @@ function CompletionState() {
       role="status"
       aria-live="polite"
       data-intake-provider-state="completed"
-      className="border border-[#0097b2]/30 bg-[#0097b2]/8 p-5"
+      className="border border-teal/30 bg-teal/8 p-5"
     >
-      <p className="font-heading text-xl font-semibold">
+      <p className="font-heading text-xl font-medium">
         Thank you. Your request is complete.
       </p>
-      <p className="mt-2 text-sm leading-6 text-[#2F3332]/80 dark:text-[#E6E7E7]/80">
+      <p className="mt-2 text-sm leading-6 text-ink/80 dark:text-mist/80">
         The Immersion Program team will review it and follow up using the
         details you provided.
       </p>
@@ -242,7 +242,7 @@ export default function IntakeFormDialogProvider({
                   <div
                     role="status"
                     data-intake-provider-state="loading"
-                    className="flex min-h-64 items-center justify-center border border-[#1C1F1E]/14 bg-white p-6 text-sm dark:border-[#FCFAEF]/16 dark:bg-[#121514]"
+                    className="flex min-h-64 items-center justify-center border border-night/14 bg-white p-6 text-sm dark:border-paper/16 dark:bg-night-deep"
                   >
                     Loading the secure Immersion form…
                   </div>

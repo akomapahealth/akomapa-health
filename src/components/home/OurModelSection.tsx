@@ -72,18 +72,18 @@ export default function OurModelSection() {
             >
               <Link
                 href={item.href}
-                className="group relative flex h-full flex-col rounded-xl p-3 transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0097b2] dark:hover:bg-[#1C1F1E]"
+                className="group relative flex h-full flex-col rounded-xl p-3 transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal dark:hover:bg-night"
               >
-                <span className="relative z-10 flex h-14 w-14 items-center justify-center rounded-md border border-[#1C1F1E]/25 bg-white font-subheading text-base font-bold tracking-[0.1em] text-[#0097b2] transition-colors group-hover:border-transparent group-hover:bg-[#0097b2] group-hover:text-[#FCFAEF] dark:border-[#FCFAEF]/25 dark:bg-[#1C1F1E] dark:text-[#66C4DC] dark:group-hover:bg-[#0097b2] dark:group-hover:text-[#FCFAEF]">
+                <span className="relative z-10 flex h-14 w-14 items-center justify-center rounded-md border border-night/25 bg-white font-subheading text-base font-bold tracking-[0.1em] text-teal transition-colors group-hover:border-transparent group-hover:bg-teal group-hover:text-paper dark:border-paper/25 dark:bg-night dark:text-teal-light dark:group-hover:bg-teal dark:group-hover:text-paper">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <h3 className="mt-5 font-heading text-lg font-semibold leading-snug text-[#1C1F1E] transition-colors group-hover:text-[#0097b2] dark:text-[#FCFAEF] dark:group-hover:text-[#66C4DC]">
+                <h3 className="mt-5 font-heading text-lg font-medium leading-snug text-night transition-colors group-hover:text-teal dark:text-paper dark:group-hover:text-teal-light">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7]/80">
+                <p className="mt-2 text-sm leading-relaxed text-ink/80 dark:text-mist/80">
                   {item.body}
                 </p>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0097b2] dark:text-[#66C4DC]">
+                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-teal dark:text-teal-light">
                   {item.cta}
                   <InlineArrow className="transition-transform group-hover:translate-x-0.5" />
                 </span>
@@ -97,7 +97,7 @@ export default function OurModelSection() {
               {index < components.length - 1 ? (
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute hidden border-t border-dashed border-[#C1C3C3] dark:border-[#4F5554] lg:block"
+                  className="pointer-events-none absolute hidden border-t border-dashed border-mist-dim dark:border-ink-soft lg:block"
                   style={{ left: "68px", right: "-36px", top: "40px" }}
                 />
               ) : null}

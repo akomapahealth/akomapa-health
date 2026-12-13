@@ -22,7 +22,7 @@ export default function HubEmptyState({
   return (
     <div
       data-hub-empty-state
-      className="max-w-2xl border-l-2 border-[#eeba2b] pl-6 sm:pl-8"
+      className="max-w-2xl border-l-2 border-gold pl-6 sm:pl-8"
     >
       <EditorialHeading
         as="h3"
@@ -32,7 +32,7 @@ export default function HubEmptyState({
         {title}
       </EditorialHeading>
       <EditorialLead
-        className={tone === "dark" ? "mt-3 text-[#FCFAEF]/80 dark:text-[#FCFAEF]/80" : "mt-3"}
+        className={tone === "dark" ? "mt-3 text-paper/80 dark:text-paper/80" : "mt-3"}
       >
         {description}
       </EditorialLead>

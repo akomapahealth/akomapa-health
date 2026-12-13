@@ -108,7 +108,7 @@ export default function VolunteerPortraitGrid({
                   data-volunteer-portrait-trigger={portrait.id}
                   aria-label={`View volunteer portrait ${index + 1} of ${portraits.length}`}
                   onClick={() => openPortrait(index)}
-                  className="group relative h-full w-full overflow-hidden rounded-md border border-[#FCFAEF]/20 bg-[#0F4C5C] text-left shadow-sm transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-[#F5C94D]/80 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C94D] focus-visible:ring-offset-4 focus-visible:ring-offset-[#0F4C5C] motion-reduce:hover:translate-y-0 motion-reduce:transition-none"
+                  className="group relative h-full w-full overflow-hidden rounded-md border border-paper/20 bg-teal-deep text-left shadow-sm transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-gold-light/80 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-light focus-visible:ring-offset-4 focus-visible:ring-offset-teal-deep motion-reduce:hover:translate-y-0 motion-reduce:transition-none"
                 >
                   <Image
                     src={portrait.image!}
@@ -123,21 +123,21 @@ export default function VolunteerPortraitGrid({
                   />
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#121514]/60 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
+                    className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-night-deep/60 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
                   />
                   <span className="sr-only">Open volunteer portrait</span>
                 </button>
               ) : (
                 <div
                   data-volunteer-portrait-pending={portrait.id}
-                  className="h-full min-h-[7.5rem] overflow-hidden rounded-md border border-[#FCFAEF]/20"
+                  className="h-full min-h-[7.5rem] overflow-hidden rounded-md border border-paper/20"
                 >
                   <HubPortrait
                     name={portrait.name}
                     alt={portrait.alt}
                     monogram="AH"
                     sizes={sizes}
-                    className="h-full rounded-md bg-[color-mix(in_srgb,#F5C94D_18%,#0F4C5C)] ring-[#F5C94D]/35 aspect-auto"
+                    className="h-full rounded-md bg-[color-mix(in_srgb,#F5C94D_18%,#0F4C5C)] ring-gold-light/35 aspect-auto"
                   />
                 </div>
               )}
@@ -155,16 +155,16 @@ export default function VolunteerPortraitGrid({
                 Math.min(currentCount + portraitBatchSize, portraits.length),
               )
             }
-            className="inline-flex min-h-12 items-center justify-center rounded-md border border-[#FCFAEF]/60 px-6 text-sm font-semibold text-[#FCFAEF] transition-colors hover:border-[#F5C94D] hover:bg-[#F5C94D] hover:text-[#1C1F1E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C94D] focus-visible:ring-offset-4 focus-visible:ring-offset-[#0F4C5C] motion-reduce:transition-none"
+            className="inline-flex min-h-12 items-center justify-center rounded-md border border-paper/60 px-6 text-sm font-semibold text-paper transition-colors hover:border-gold-light hover:bg-gold-light hover:text-night focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-light focus-visible:ring-offset-4 focus-visible:ring-offset-teal-deep motion-reduce:transition-none"
           >
             Load more volunteers
           </button>
-          <p className="text-sm text-[#FCFAEF]/70" aria-live="polite">
+          <p className="text-sm text-paper/70" aria-live="polite">
             Showing {displayedPortraits.length} of {portraits.length} portraits
           </p>
         </div>
       ) : (
-        <p className="mt-8 text-center text-sm text-[#FCFAEF]/70" aria-live="polite">
+        <p className="mt-8 text-center text-sm text-paper/70" aria-live="polite">
           Showing all {portraits.length} portraits
         </p>
       )}
@@ -196,7 +196,7 @@ export default function VolunteerPortraitGrid({
           >
             <DialogBackdrop
               data-testid="volunteer-dialog-backdrop"
-              className="fixed inset-0 bg-[#121514]/85 backdrop-blur-sm"
+              className="fixed inset-0 bg-night-deep/85 backdrop-blur-sm"
             />
           </TransitionChild>
 
@@ -215,7 +215,7 @@ export default function VolunteerPortraitGrid({
                 leaveTo="opacity-0 translate-y-2"
               >
                 <DialogPanel
-                  className="relative w-full max-w-3xl overflow-hidden rounded-md bg-[#FCFAEF] text-[#1C1F1E] shadow-2xl dark:bg-[#1C1F1E] dark:text-[#FCFAEF]"
+                  className="relative w-full max-w-3xl overflow-hidden rounded-md bg-paper text-night shadow-2xl dark:bg-night dark:text-paper"
                 >
                   {selectedPortrait ? (
                     <>
@@ -224,13 +224,13 @@ export default function VolunteerPortraitGrid({
                         data-autofocus
                         onClick={() => setIsDialogOpen(false)}
                         aria-label="Close volunteer portrait"
-                        className="absolute right-3 top-3 z-10 inline-flex h-11 w-11 items-center justify-center rounded-md bg-[#FCFAEF] text-[#1C1F1E] shadow-md transition-colors hover:bg-[#eeba2b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F4C5C] focus-visible:ring-offset-2 dark:bg-[#1C1F1E] dark:text-[#FCFAEF] dark:hover:bg-[#0F4C5C] dark:focus-visible:ring-[#F5C94D]"
+                        className="absolute right-3 top-3 z-10 inline-flex h-11 w-11 items-center justify-center rounded-md bg-paper text-night shadow-md transition-colors hover:bg-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-deep focus-visible:ring-offset-2 dark:bg-night dark:text-paper dark:hover:bg-teal-deep dark:focus-visible:ring-gold-light"
                       >
                         <X className="h-5 w-5" aria-hidden="true" />
                       </button>
 
                       <div className="grid md:grid-cols-[minmax(0,1.35fr)_minmax(16rem,0.65fr)]">
-                        <div className="relative aspect-[4/5] min-h-0 bg-[#0F4C5C] md:aspect-auto md:min-h-[34rem]">
+                        <div className="relative aspect-[4/5] min-h-0 bg-teal-deep md:aspect-auto md:min-h-[34rem]">
                           {selectedHasImage && selectedPortrait.image ? (
                             <Image
                               src={selectedPortrait.image}
@@ -258,7 +258,7 @@ export default function VolunteerPortraitGrid({
                                 type="button"
                                 onClick={selectPreviousPortrait}
                                 aria-label="View previous volunteer portrait"
-                                className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#121514]/75 text-[#FCFAEF] shadow-lg backdrop-blur-sm transition-colors hover:bg-[#F5C94D] hover:text-[#1C1F1E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C94D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#121514] motion-reduce:transition-none"
+                                className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-night-deep/75 text-paper shadow-lg backdrop-blur-sm transition-colors hover:bg-gold-light hover:text-night focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-light focus-visible:ring-offset-2 focus-visible:ring-offset-night-deep motion-reduce:transition-none"
                               >
                                 <ChevronLeft className="h-6 w-6" aria-hidden="true" />
                               </button>
@@ -266,7 +266,7 @@ export default function VolunteerPortraitGrid({
                                 type="button"
                                 onClick={selectNextPortrait}
                                 aria-label="View next volunteer portrait"
-                                className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#121514]/75 text-[#FCFAEF] shadow-lg backdrop-blur-sm transition-colors hover:bg-[#F5C94D] hover:text-[#1C1F1E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C94D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#121514] motion-reduce:transition-none"
+                                className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-night-deep/75 text-paper shadow-lg backdrop-blur-sm transition-colors hover:bg-gold-light hover:text-night focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-light focus-visible:ring-offset-2 focus-visible:ring-offset-night-deep motion-reduce:transition-none"
                               >
                                 <ChevronRight className="h-6 w-6" aria-hidden="true" />
                               </button>
@@ -275,20 +275,20 @@ export default function VolunteerPortraitGrid({
                         </div>
 
                         <div className="flex flex-col justify-end p-6 sm:p-8 md:p-9">
-                          <p className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#0097b2] dark:text-[#66C4DC]">
+                          <p className="font-subheading text-sm font-semibold tracking-normal text-teal dark:text-teal-light">
                             {hubName}
                           </p>
-                          <DialogTitle className="mt-3 pr-10 font-heading text-2xl font-semibold leading-tight">
+                          <DialogTitle className="mt-3 pr-10 font-heading text-2xl font-medium leading-tight">
                             Our Volunteer Community
                           </DialogTitle>
-                          <DialogDescription className="mt-4 text-sm leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7]/80">
+                          <DialogDescription className="mt-4 text-sm leading-relaxed text-ink/80 dark:text-mist/80">
                             {volunteerTribute}
                           </DialogDescription>
                           <p className="sr-only" aria-live="polite">
                             Portrait {selectedPosition} of {portraits.length}
                           </p>
                           {hasMultiplePortraits ? (
-                            <p className="mt-6 border-t border-[#1C1F1E]/15 pt-4 text-xs leading-relaxed text-[#2F3332]/65 dark:border-[#FCFAEF]/20 dark:text-[#E6E7E7]/65">
+                            <p className="mt-6 border-t border-night/15 pt-4 text-xs leading-relaxed text-ink/65 dark:border-paper/20 dark:text-mist/65">
                               Use the previous and next buttons or the Left and Right arrow keys to browse.
                             </p>
                           ) : null}

@@ -32,8 +32,8 @@ export default function PhilosophySection({
       className={cn(
         "scroll-mt-28 border-b",
         isTeal
-          ? "border-[#FCFAEF]/20 bg-[#0F4C5C]"
-          : "border-[#1C1F1E]/10 dark:border-[#FCFAEF]/15",
+          ? "border-paper/20 bg-teal-deep"
+          : "border-night/10 dark:border-paper/15",
         className,
       )}
     >
@@ -51,8 +51,8 @@ export default function PhilosophySection({
             className={cn(
               "relative aspect-[4/3] overflow-hidden rounded-md border",
               isTeal
-                ? "border-[#FCFAEF]/25 bg-[#0F4C5C]"
-                : "border-[#1C1F1E]/15 bg-[#E6E7E7] dark:border-[#FCFAEF]/20 dark:bg-[#2F3332]",
+                ? "border-paper/25 bg-teal-deep"
+                : "border-night/15 bg-mist dark:border-paper/20 dark:bg-ink",
             )}
           >
             {section.image ? (
@@ -80,15 +80,15 @@ export default function PhilosophySection({
             tone={isTeal ? "gold" : "teal"}
             className={
               isTeal
-                ? "text-[#F5C94D]"
-                : "text-[#0F4C5C] dark:text-[#66C4DC]"
+                ? "text-gold-light"
+                : "text-teal-deep dark:text-teal-light"
             }
           >
             Principle {section.order}
           </EditorialEyebrow>
           <EditorialHeading
             id={headingId}
-            className={cn("mt-4", isTeal && "text-[#FCFAEF]")}
+            className={cn("mt-4", isTeal && "text-paper")}
           >
             {section.title}
           </EditorialHeading>
@@ -96,8 +96,8 @@ export default function PhilosophySection({
             className={cn(
               "mt-6 space-y-5 text-base leading-8 sm:text-lg",
               isTeal
-                ? "text-[#FCFAEF]/85"
-                : "text-[#2F3332]/85 dark:text-[#E6E7E7]/85",
+                ? "text-paper/85"
+                : "text-ink/85 dark:text-mist/85",
             )}
           >
             {paragraphs.map((paragraph) => (
@@ -110,16 +110,16 @@ export default function PhilosophySection({
               className={cn(
                 "mt-8 border-l-2 pl-5",
                 isTeal
-                  ? "border-[#F5C94D]"
-                  : "border-[#0097b2] dark:border-[#66C4DC]",
+                  ? "border-gold-light"
+                  : "border-teal dark:border-teal-light",
               )}
             >
               <p
                 className={cn(
-                  "font-heading text-xl font-semibold leading-snug sm:text-2xl",
+                  "font-heading text-xl font-medium leading-snug sm:text-2xl",
                   isTeal
-                    ? "text-[#FCFAEF]"
-                    : "text-[#1C1F1E] dark:text-[#FCFAEF]",
+                    ? "text-paper"
+                    : "text-night dark:text-paper",
                 )}
               >
                 {section.quote.text}
@@ -128,8 +128,8 @@ export default function PhilosophySection({
                 className={cn(
                   "mt-4 text-sm font-semibold",
                   isTeal
-                    ? "text-[#F5C94D]"
-                    : "text-[#0F4C5C] dark:text-[#66C4DC]",
+                    ? "text-gold-light"
+                    : "text-teal-deep dark:text-teal-light",
                 )}
               >
                 {section.quote.author}
@@ -137,8 +137,8 @@ export default function PhilosophySection({
                   className={cn(
                     "block pt-1 font-normal",
                     isTeal
-                      ? "text-[#FCFAEF]/75"
-                      : "text-[#2F3332]/75 dark:text-[#E6E7E7]/75",
+                      ? "text-paper/75"
+                      : "text-ink/75 dark:text-mist/75",
                   )}
                 >
                   {section.quote.role}

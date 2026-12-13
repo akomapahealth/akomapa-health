@@ -20,7 +20,7 @@ export default function HubCardGrid() {
     >
       <FadeIn>
         <div className="max-w-3xl">
-          <EditorialEyebrow className="text-[#0F4C5C] dark:text-[#66C4DC]">
+          <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
             Our Hubs
           </EditorialEyebrow>
           <EditorialHeading id="our-hubs-heading" className="mt-4">

@@ -7,10 +7,10 @@ import { CONTACT } from "@/config/contact";
 import CookieSettingsButton from "@/components/consent/CookieSettingsButton";
 
 const footerLinkClass =
-  "inline-flex min-h-7 items-center text-[#2F3332]/75 transition-colors hover:text-[#0097b2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0097b2] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FCFAEF] dark:text-[#FCFAEF]/85 dark:hover:text-[#F5C94D] dark:focus-visible:ring-[#F5C94D] dark:focus-visible:ring-offset-[#121514]";
+  "inline-flex min-h-7 items-center text-ink/75 transition-colors hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 focus-visible:ring-offset-paper dark:text-paper/85 dark:hover:text-gold-light dark:focus-visible:ring-gold-light dark:focus-visible:ring-offset-night-deep";
 
 const footerSocialLinkClass =
-  "inline-flex h-10 w-10 items-center justify-center border border-[#2F3332]/15 text-[#2F3332] transition-colors hover:border-[#0097b2] hover:bg-[#0097b2] hover:text-[#FCFAEF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0097b2] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FCFAEF] dark:border-[#FCFAEF]/20 dark:text-[#FCFAEF] dark:hover:border-[#F5C94D] dark:hover:bg-[#F5C94D] dark:hover:text-[#121514] dark:focus-visible:ring-[#F5C94D] dark:focus-visible:ring-offset-[#121514]";
+  "inline-flex h-10 w-10 items-center justify-center border border-ink/15 text-ink transition-colors hover:border-teal hover:bg-teal hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 focus-visible:ring-offset-paper dark:border-paper/20 dark:text-paper dark:hover:border-gold-light dark:hover:bg-gold-light dark:hover:text-night-deep dark:focus-visible:ring-gold-light dark:focus-visible:ring-offset-night-deep";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -18,12 +18,8 @@ export default function Footer() {
   return (
     <footer
       data-site-footer
-      className="relative overflow-hidden border-t border-[#0097b2]/20 bg-[#FCFAEF] text-[#1C1F1E] dark:border-[#66C4DC]/20 dark:bg-[#121514] dark:text-[#FCFAEF]"
+      className="relative overflow-hidden border-t border-teal/20 bg-paper text-night dark:border-teal-light/20 dark:bg-night-deep dark:text-paper"
     >
-      <span
-        aria-hidden="true"
-        className="absolute left-0 top-0 h-1 w-24 bg-[#eeba2b] md:w-40"
-      />
 
       <div className="site-container mx-auto px-4 pt-14 pb-[max(3.5rem,calc(5rem+env(safe-area-inset-bottom)))] md:pt-16 md:pb-[max(4rem,calc(5.5rem+env(safe-area-inset-bottom)))] lg:pt-20">
         <div
@@ -33,13 +29,13 @@ export default function Footer() {
           {/* Logo and mission */}
           <div
             data-footer-brand
-            className="border-b border-[#2F3332]/15 pb-9 md:border-b-0 md:pb-0 dark:border-[#FCFAEF]/20"
+            className="border-b border-ink/15 pb-9 md:border-b-0 md:pb-0 dark:border-paper/20"
           >
             <BrandLogo width={220} height={60} />
-            <p className="mt-6 max-w-sm font-body text-lg leading-relaxed text-[#2F3332]/85 dark:text-[#FCFAEF]">
+            <p className="mt-6 max-w-sm font-body text-lg leading-relaxed text-ink/85 dark:text-paper">
               {BRAND.footerMission}
             </p>
-            <p className="mt-5 max-w-sm font-body text-sm leading-relaxed text-[#2F3332]/65 dark:text-[#E6E7E7]/80">
+            <p className="mt-5 max-w-sm font-body text-sm leading-relaxed text-ink/65 dark:text-mist/80">
               {BRAND.legalNotice}
             </p>
             <div
@@ -126,14 +122,14 @@ export default function Footer() {
           </div>
 
           {/* Quick Links */}
-          <div className="border-t border-[#2F3332]/15 pt-5 md:border-t-0 md:pt-0 dark:border-[#FCFAEF]/20">
+          <div className="border-t border-ink/15 pt-5 md:border-t-0 md:pt-0 dark:border-paper/20">
             <p
               aria-hidden="true"
-              className="mb-4 font-subheading text-xs font-bold tracking-[0.2em] text-[#C9920F] dark:text-[#F5C94D]"
+              className="mb-4 font-subheading text-xs font-bold tracking-[0.2em] text-gold-deep dark:text-gold-light"
             >
               01
             </p>
-            <h3 className="mb-5 font-heading text-lg font-bold tracking-tight">
+            <h3 className="mb-5 font-heading text-lg font-medium tracking-tight">
               Quick Links
             </h3>
             <ul className="space-y-2 font-body text-sm leading-relaxed md:text-base">
@@ -166,14 +162,14 @@ export default function Footer() {
           </div>
 
           {/* Initiatives */}
-          <div className="border-t border-[#2F3332]/15 pt-5 md:border-t-0 md:pt-0 dark:border-[#FCFAEF]/20">
+          <div className="border-t border-ink/15 pt-5 md:border-t-0 md:pt-0 dark:border-paper/20">
             <p
               aria-hidden="true"
-              className="mb-4 font-subheading text-xs font-bold tracking-[0.2em] text-[#C9920F] dark:text-[#F5C94D]"
+              className="mb-4 font-subheading text-xs font-bold tracking-[0.2em] text-gold-deep dark:text-gold-light"
             >
               02
             </p>
-            <h3 className="mb-5 font-heading text-lg font-bold tracking-tight">
+            <h3 className="mb-5 font-heading text-lg font-medium tracking-tight">
               Our Initiatives
             </h3>
             <ul className="space-y-2 font-body text-sm leading-relaxed md:text-base">
@@ -206,14 +202,14 @@ export default function Footer() {
           </div>
 
           {/* Contact Information */}
-          <div className="border-t border-[#2F3332]/15 pt-5 md:border-t-0 md:pt-0 dark:border-[#FCFAEF]/20">
+          <div className="border-t border-ink/15 pt-5 md:border-t-0 md:pt-0 dark:border-paper/20">
             <p
               aria-hidden="true"
-              className="mb-4 font-subheading text-xs font-bold tracking-[0.2em] text-[#C9920F] dark:text-[#F5C94D]"
+              className="mb-4 font-subheading text-xs font-bold tracking-[0.2em] text-gold-deep dark:text-gold-light"
             >
               03
             </p>
-            <h3 className="mb-5 font-heading text-lg font-bold tracking-tight">
+            <h3 className="mb-5 font-heading text-lg font-medium tracking-tight">
               Contact Us
             </h3>
             <ul className="space-y-2 font-body text-sm leading-relaxed md:text-base">
@@ -229,7 +225,7 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-2">
                 <Mail
-                  className="h-4 w-4 flex-shrink-0 text-[#C9920F] dark:text-[#F5C94D]"
+                  className="h-4 w-4 flex-shrink-0 text-gold-deep dark:text-gold-light"
                   aria-hidden="true"
                 />
                 <a
@@ -247,9 +243,9 @@ export default function Footer() {
 
         <div
           data-footer-legal
-          className="mt-10 flex flex-col gap-4 border-t border-[#2F3332]/15 pt-6 pe-20 dark:border-[#FCFAEF]/20 sm:flex-row sm:items-center sm:justify-between sm:pe-[5.5rem]"
+          className="mt-10 flex flex-col gap-4 border-t border-ink/15 pt-6 pe-20 dark:border-paper/20 sm:flex-row sm:items-center sm:justify-between sm:pe-[5.5rem]"
         >
-          <p className="font-body text-sm text-[#2F3332]/70 dark:text-[#E6E7E7]">
+          <p className="font-body text-sm text-ink/70 dark:text-mist">
             &copy; {currentYear} Akomapa Health. All rights reserved.
           </p>
           <div className="flex flex-wrap gap-x-6 gap-y-2">

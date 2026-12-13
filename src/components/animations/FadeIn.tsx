@@ -49,6 +49,7 @@ export function FadeIn({
 
   return (
     <MotionComponent
+      data-reveal
       initial="hidden"
       whileInView="visible"
       viewport={{ once, amount }}
@@ -83,6 +84,7 @@ export function FadeInStagger({
 
   return (
     <motion.div
+      data-reveal
       initial="hidden"
       whileInView="visible"
       viewport={{ once, amount }}
@@ -113,7 +115,7 @@ export function FadeInStaggerItem({
   });
 
   return (
-    <motion.div variants={itemVariants} className={className}>
+    <motion.div data-reveal variants={itemVariants} className={className}>
       {children}
     </motion.div>
   );

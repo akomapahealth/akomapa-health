@@ -19,7 +19,7 @@ export default function FiveMissions() {
     >
       <FadeIn>
         <div className="max-w-3xl">
-          <EditorialEyebrow className="text-[#0F4C5C] dark:text-[#66C4DC]">
+          <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
             Every Hub, Five Missions
           </EditorialEyebrow>
           <EditorialHeading id="five-missions-heading" className="mt-4">
@@ -33,22 +33,22 @@ export default function FiveMissions() {
         </div>
       </FadeIn>
 
-      <ol className="mt-12 grid border-t border-[#1C1F1E]/15 md:grid-cols-2 xl:grid-cols-5 dark:border-[#FCFAEF]/20">
+      <ol className="mt-12 grid border-t border-night/15 md:grid-cols-2 xl:grid-cols-5 dark:border-paper/20">
         {hubMissions.map((mission, index) => (
           <li
             key={mission.id}
-            className="border-b border-[#1C1F1E]/15 px-1 py-7 md:odd:border-r md:px-6 xl:border-r xl:px-5 xl:last:border-r-0 dark:border-[#FCFAEF]/20"
+            className="border-b border-night/15 px-1 py-7 md:odd:border-r md:px-6 xl:border-r xl:px-5 xl:last:border-r-0 dark:border-paper/20"
           >
             <span
               aria-hidden="true"
-              className="font-heading text-4xl font-semibold tracking-[-0.06em] text-[#0097b2]/55 dark:text-[#66C4DC]/65"
+              className="font-heading text-4xl font-medium tracking-[-0.06em] text-teal/55 dark:text-teal-light/65"
             >
               {String(index + 1).padStart(2, "0")}
             </span>
-            <h3 className="mt-5 font-heading text-xl font-semibold text-[#1C1F1E] dark:text-[#FCFAEF]">
+            <h3 className="mt-5 font-heading text-xl font-medium text-night dark:text-paper">
               {mission.title}
             </h3>
-            <p className="mt-3 text-sm leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7]/80">
+            <p className="mt-3 text-sm leading-relaxed text-ink/80 dark:text-mist/80">
               {mission.description}
             </p>
           </li>

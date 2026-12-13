@@ -22,10 +22,10 @@ type CookieSettingsDialogProps = {
 };
 
 const categoryClassName =
-  "space-y-2 border-t border-[#0F4C5C]/15 pt-5 dark:border-[#FCFAEF]/15";
+  "space-y-2 border-t border-teal-deep/15 pt-5 dark:border-paper/15";
 
 const categoryTitleClassName =
-  "font-heading text-base font-semibold text-[#1C1F1E] dark:text-[#FCFAEF]";
+  "font-heading text-base font-medium text-night dark:text-paper";
 
 /**
  * Lets visitors revisit or withdraw their choice at any time. Necessary
@@ -54,7 +54,7 @@ export default function CookieSettingsDialog({
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-[60] bg-[#121514]/70 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 motion-reduce:animate-none" />
+        <Dialog.Overlay className="fixed inset-0 z-[60] bg-night-deep/70 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 motion-reduce:animate-none" />
         <Dialog.Content
           onCloseAutoFocus={onCloseAutoFocus}
           className={cn(
@@ -66,13 +66,13 @@ export default function CookieSettingsDialog({
           <div className="flex items-start justify-between gap-4 px-5 pt-5 sm:px-6 sm:pt-6">
             <div className="space-y-2">
               <p className={consentEyebrowClassName}>Your privacy</p>
-              <Dialog.Title className="font-heading text-xl font-semibold leading-snug text-[#1C1F1E] dark:text-[#FCFAEF] sm:text-2xl">
+              <Dialog.Title className="font-heading text-xl font-medium leading-snug text-night dark:text-paper sm:text-2xl">
                 Cookie settings
               </Dialog.Title>
             </div>
             <Dialog.Close
               aria-label="Close cookie settings"
-              className="-mr-2 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-[#2F3332] transition-colors hover:bg-[#0F4C5C]/10 hover:text-[#0F4C5C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] dark:text-[#E6E7E7] dark:hover:bg-[#FCFAEF]/10 dark:hover:text-[#F5C94D] dark:focus-visible:ring-[#F5C94D]"
+              className="-mr-2 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-ink transition-colors hover:bg-teal-deep/10 hover:text-teal-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold dark:text-mist dark:hover:bg-paper/10 dark:hover:text-gold-light dark:focus-visible:ring-gold-light"
             >
               <X aria-hidden="true" className="h-5 w-5" />
             </Dialog.Close>
@@ -90,7 +90,7 @@ export default function CookieSettingsDialog({
                 <h3 id={`${analyticsId}-necessary`} className={categoryTitleClassName}>
                   Necessary
                 </h3>
-                <p className="font-subheading text-xs font-bold uppercase tracking-[0.12em] text-[#0F4C5C] dark:text-[#66C4DC]">
+                <p className="font-subheading text-sm font-semibold tracking-normal text-teal-deep dark:text-teal-light">
                   Always on
                 </p>
               </div>
@@ -112,12 +112,12 @@ export default function CookieSettingsDialog({
                   checked={analyticsDraft}
                   onCheckedChange={(checked) => setAnalyticsDraft(checked === true)}
                   aria-describedby={analyticsDescriptionId}
-                  className="mt-0.5 size-5 border-[#0F4C5C]/60 data-[state=checked]:border-[#0F4C5C] data-[state=checked]:bg-[#0F4C5C] data-[state=checked]:text-[#FCFAEF] focus-visible:ring-[#eeba2b]/60 dark:border-[#66C4DC]/70 dark:data-[state=checked]:border-[#66C4DC] dark:data-[state=checked]:bg-[#66C4DC] dark:data-[state=checked]:text-[#121514]"
+                  className="mt-0.5 size-5 border-teal-deep/60 data-[state=checked]:border-teal-deep data-[state=checked]:bg-teal-deep data-[state=checked]:text-paper focus-visible:ring-gold/60 dark:border-teal-light/70 dark:data-[state=checked]:border-teal-light dark:data-[state=checked]:bg-teal-light dark:data-[state=checked]:text-night-deep"
                 />
                 <div className="space-y-1">
                   <label
                     htmlFor={analyticsId}
-                    className="cursor-pointer font-subheading text-sm font-semibold text-[#1C1F1E] dark:text-[#FCFAEF]"
+                    className="cursor-pointer font-subheading text-sm font-semibold text-night dark:text-paper"
                   >
                     Allow Google Analytics cookies
                   </label>
@@ -131,7 +131,7 @@ export default function CookieSettingsDialog({
             </section>
           </div>
 
-          <div className="flex flex-col-reverse gap-3 border-t border-[#0F4C5C]/15 px-5 py-4 dark:border-[#FCFAEF]/15 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <div className="flex flex-col-reverse gap-3 border-t border-teal-deep/15 px-5 py-4 dark:border-paper/15 sm:flex-row sm:items-center sm:justify-between sm:px-6">
             <Link
               href="/cookie-policy"
               onClick={() => onOpenChange(false)}

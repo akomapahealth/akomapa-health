@@ -42,19 +42,19 @@ export default function BecomePartnerCTA() {
       id="become-a-partner"
       tone="teal"
       aria-labelledby="become-partner-heading"
-      className="scroll-mt-20 border-t border-[#FCFAEF]/15 bg-[#0F4C5C]"
+      className="scroll-mt-20 border-t border-paper/15 bg-teal-deep"
     >
       <FadeIn className="mx-auto max-w-3xl space-y-4 text-center">
-        <EditorialEyebrow tone="gold" className="text-[#F5C94D]">
+        <EditorialEyebrow tone="gold" className="text-gold-light">
           {becomePartnerContent.eyebrow}
         </EditorialEyebrow>
         <EditorialHeading
           id="become-partner-heading"
-          className="text-[#FCFAEF]"
+          className="text-paper"
         >
           {becomePartnerContent.heading}
         </EditorialHeading>
-        <EditorialLead className="mx-auto max-w-2xl text-[#FCFAEF]/85 dark:text-[#FCFAEF]/85">
+        <EditorialLead className="mx-auto max-w-2xl text-paper/85 dark:text-paper/85">
           {becomePartnerContent.description}
         </EditorialLead>
       </FadeIn>
@@ -67,9 +67,9 @@ export default function BecomePartnerCTA() {
           const Icon = iconMap[type.icon];
           return (
             <FadeInStaggerItem key={type.label} direction="up">
-              <div className="inline-flex min-h-11 items-center gap-2 border border-[#66C4DC]/50 px-4 py-2.5 text-sm font-medium text-[#FCFAEF]">
+              <div className="inline-flex min-h-11 items-center gap-2 border border-teal-light/50 px-4 py-2.5 text-sm font-medium text-paper">
                 {Icon ? (
-                  <Icon className="h-4 w-4 text-[#F5C94D]" aria-hidden="true" />
+                  <Icon className="h-4 w-4 text-gold-light" aria-hidden="true" />
                 ) : null}
                 {type.label}
               </div>

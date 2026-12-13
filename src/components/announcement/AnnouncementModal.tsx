@@ -24,7 +24,7 @@ const STORAGE_KEY = ANNOUNCEMENTS_DISMISSED_STORAGE_KEY;
 const AUTO_ADVANCE_MS = 6000;
 
 const mediaControlClassName =
-  "inline-flex h-11 w-11 items-center justify-center rounded-md bg-[#FCFAEF] text-[#1C1F1E] shadow-sm transition-colors hover:bg-[#eeba2b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] focus-visible:ring-offset-2 dark:bg-[#1C1F1E] dark:text-[#FCFAEF] dark:hover:bg-[#0F4C5C] dark:focus-visible:ring-[#F5C94D]";
+  "inline-flex h-11 w-11 items-center justify-center rounded-md bg-paper text-night shadow-sm transition-colors hover:bg-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 dark:bg-night dark:text-paper dark:hover:bg-teal-deep dark:focus-visible:ring-gold-light";
 
 const slideCtaClassName =
   "min-w-0 flex-1 justify-center px-3 py-2.5 text-center leading-tight sm:flex-none sm:px-6 sm:py-3";
@@ -268,7 +268,7 @@ export default function AnnouncementModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: motionDurations.enter, ease: [...MOTION_EASE] }}
-          className="fixed inset-0 z-50 flex flex-col items-center justify-end overflow-hidden bg-[#121514]/75 sm:justify-center sm:p-4"
+          className="fixed inset-0 z-50 flex flex-col items-center justify-end overflow-hidden bg-night-deep/75 sm:justify-center sm:p-4"
           onClick={close}
         >
           <motion.div
@@ -281,7 +281,7 @@ export default function AnnouncementModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             transition={{ duration: motionDurations.enter, ease: [...MOTION_EASE] }}
-            className="relative flex h-[min(90dvh,max-content)] max-h-[90dvh] min-h-0 w-full flex-col overflow-hidden rounded-t-md border border-[#1C1F1E]/10 bg-[#FCFAEF] pb-[env(safe-area-inset-bottom)] shadow-2xl outline-none dark:border-[#FCFAEF]/12 dark:bg-[#1C1F1E] sm:h-[min(88dvh,40rem,max-content)] sm:max-h-[min(88dvh,40rem)] sm:max-w-[680px] sm:rounded-md"
+            className="relative flex h-[min(90dvh,max-content)] max-h-[90dvh] min-h-0 w-full flex-col overflow-hidden rounded-t-md border border-night/10 bg-paper pb-[env(safe-area-inset-bottom)] shadow-2xl outline-none dark:border-paper/12 dark:bg-night sm:h-[min(88dvh,40rem,max-content)] sm:max-h-[min(88dvh,40rem)] sm:max-w-[680px] sm:rounded-md"
             onClick={(e) => e.stopPropagation()}
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
@@ -361,7 +361,7 @@ export default function AnnouncementModal({
                               className="absolute inset-0 z-10 flex items-center justify-center"
                               aria-label="Play video"
                             >
-                              <span className="inline-flex h-14 w-14 items-center justify-center rounded-md bg-[#FCFAEF] text-[#0097b2] shadow-sm transition-colors hover:bg-[#eeba2b] hover:text-[#1C1F1E] sm:h-16 sm:w-16">
+                              <span className="inline-flex h-14 w-14 items-center justify-center rounded-md bg-paper text-teal shadow-sm transition-colors hover:bg-gold hover:text-night sm:h-16 sm:w-16">
                                 <EditorialPlay className="ml-0.5 h-5 w-5 sm:h-6 sm:w-6" />
                               </span>
                             </button>
@@ -372,7 +372,7 @@ export default function AnnouncementModal({
                       {videoPlaying ? null : confetti}
 
                       {currentSlide.tag && !videoPlaying ? (
-                        <div className="absolute top-3 left-3 z-10 rounded-md bg-[#FCFAEF]/95 px-3 py-2 dark:bg-[#1C1F1E]/95">
+                        <div className="absolute top-3 left-3 z-10 rounded-md bg-paper/95 px-3 py-2 dark:bg-night/95">
                           <EditorialEyebrow
                             tone={tagEyebrowTone(currentSlide.tagColor)}
                           >
@@ -382,7 +382,7 @@ export default function AnnouncementModal({
                       ) : null}
 
                       {showNavigation && !videoPlaying ? (
-                        <span className="absolute bottom-3 right-3 rounded-md bg-[#FCFAEF]/95 px-2.5 py-1 font-subheading text-xs font-semibold tracking-wide text-[#1C1F1E] dark:bg-[#1C1F1E]/95 dark:text-[#FCFAEF]">
+                        <span className="absolute bottom-3 right-3 rounded-md bg-paper/95 px-2.5 py-1 font-subheading text-xs font-semibold tracking-wide text-night dark:bg-night/95 dark:text-paper">
                           {currentIndex + 1} / {slides.length}
                         </span>
                       ) : null}
@@ -432,16 +432,16 @@ export default function AnnouncementModal({
 
                     <time
                       dateTime={currentSlide.publishedAt}
-                      className="mb-2 block font-subheading text-xs font-semibold uppercase tracking-[0.14em] text-[#2F3332]/58 dark:text-[#E6E7E7]/58"
+                      className="mb-2 block font-subheading text-sm font-semibold tracking-normal text-ink/58 dark:text-mist/58"
                     >
                       {formatAnnouncementDate(currentSlide.publishedAt)}
                     </time>
 
-                    <h2 className="mb-2 font-heading text-xl font-semibold leading-tight text-[#1C1F1E] dark:text-[#FCFAEF] sm:mb-3 sm:text-2xl">
+                    <h2 className="mb-2 font-heading text-xl font-medium leading-tight text-night dark:text-paper sm:mb-3 sm:text-2xl">
                       {currentSlide.title}
                     </h2>
 
-                    <p className="max-w-xl text-sm leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7]/80 sm:text-base">
+                    <p className="max-w-xl text-sm leading-relaxed text-ink/80 dark:text-mist/80 sm:text-base">
                       {currentSlide.description}
                     </p>
                   </div>
@@ -449,7 +449,7 @@ export default function AnnouncementModal({
               </AnimatePresence>
             </div>
 
-            <div className="relative z-20 shrink-0 border-t border-[#1C1F1E]/15 bg-[#FCFAEF] px-4 pt-4 pb-5 dark:border-[#FCFAEF]/20 dark:bg-[#1C1F1E] sm:px-8">
+            <div className="relative z-20 shrink-0 border-t border-night/15 bg-paper px-4 pt-4 pb-5 dark:border-paper/20 dark:bg-night sm:px-8">
               {hasPrimaryCta || hasSecondaryCta ? (
                 <div
                   data-testid="announcement-modal-ctas"
@@ -526,7 +526,7 @@ export default function AnnouncementModal({
                 <button
                   type="button"
                   onClick={close}
-                  className="inline-flex min-h-11 items-center rounded-md px-3 text-sm text-[#2F3332]/55 transition-colors hover:text-[#1C1F1E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] focus-visible:ring-offset-2 dark:text-[#FCFAEF]/45 dark:hover:text-[#FCFAEF]"
+                  className="inline-flex min-h-11 items-center rounded-md px-3 text-sm text-ink/55 transition-colors hover:text-night focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 dark:text-paper/45 dark:hover:text-paper"
                 >
                   Dismiss
                 </button>
@@ -550,10 +550,10 @@ export default function AnnouncementModal({
                         aria-selected={index === currentIndex}
                         aria-label={`Go to announcement ${index + 1}: ${slide.title}`}
                         className={cn(
-                          "h-1.5 rounded-sm transition-[width,background-color] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] focus-visible:ring-offset-2",
+                          "h-1.5 rounded-sm transition-[width,background-color] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
                           index === currentIndex
-                            ? "w-6 bg-[#0097b2] dark:bg-[#66C4DC]"
-                            : "w-2 bg-[#1C1F1E]/15 hover:bg-[#1C1F1E]/30 dark:bg-[#FCFAEF]/15 dark:hover:bg-[#FCFAEF]/30",
+                            ? "w-6 bg-teal dark:bg-teal-light"
+                            : "w-2 bg-night/15 hover:bg-night/30 dark:bg-paper/15 dark:hover:bg-paper/30",
                         )}
                       />
                     ))}

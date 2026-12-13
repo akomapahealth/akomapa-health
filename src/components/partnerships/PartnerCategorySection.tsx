@@ -36,8 +36,8 @@ function PartnerCard({
       className={cn(
         "flex h-full flex-col border-t-2 pt-5",
         onTeal
-          ? "border-[#eeba2b]"
-          : "border-[#0097b2] dark:border-[#66C4DC]",
+          ? "border-gold"
+          : "border-teal dark:border-teal-light",
       )}
     >
       {partner.logo ? (
@@ -58,8 +58,8 @@ function PartnerCard({
         className={cn(
           "text-base font-semibold lg:text-lg",
           onTeal
-            ? "text-[#FCFAEF]"
-            : "text-[#1C1F1E] dark:text-[#FCFAEF]",
+            ? "text-paper"
+            : "text-night dark:text-paper",
         )}
       >
         {partner.name}
@@ -69,8 +69,8 @@ function PartnerCard({
         className={cn(
           "mt-2 flex items-center gap-1.5 text-xs font-medium",
           onTeal
-            ? "text-[#F5C94D]"
-            : "text-[#0097b2] dark:text-[#66C4DC]",
+            ? "text-gold-light"
+            : "text-teal dark:text-teal-light",
         )}
       >
         <MapPin className="h-3 w-3" aria-hidden="true" />
@@ -81,8 +81,8 @@ function PartnerCard({
         className={cn(
           "mt-3 flex-1 text-sm leading-relaxed",
           onTeal
-            ? "text-[#FCFAEF]/80"
-            : "text-[#2F3332]/75 dark:text-[#E6E7E7]/75",
+            ? "text-paper/80"
+            : "text-ink/75 dark:text-mist/75",
         )}
       >
         {partner.description}
@@ -94,10 +94,10 @@ function PartnerCard({
           target="_blank"
           rel="noopener noreferrer"
           className={cn(
-            "mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] focus-visible:ring-offset-2",
+            "mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
             onTeal
-              ? "text-[#F5C94D] hover:text-[#FCFAEF] focus-visible:ring-offset-[#0F4C5C]"
-              : "text-[#0097b2] hover:text-[#0F4C5C] dark:text-[#66C4DC] dark:hover:text-[#F5C94D]",
+              ? "text-gold-light hover:text-paper focus-visible:ring-offset-teal-deep"
+              : "text-teal hover:text-teal-deep dark:text-teal-light dark:hover:text-gold-light",
           )}
         >
           Visit Website
@@ -121,8 +121,8 @@ function SinglePartnerLayout({
         className={cn(
           "mx-auto max-w-4xl border-t-2 pt-6",
           onTeal
-            ? "border-[#eeba2b]"
-            : "border-[#0097b2] dark:border-[#66C4DC]",
+            ? "border-gold"
+            : "border-teal dark:border-teal-light",
         )}
       >
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-10">
@@ -145,8 +145,8 @@ function SinglePartnerLayout({
               className={cn(
                 "text-lg font-semibold sm:text-xl",
                 onTeal
-                  ? "text-[#FCFAEF]"
-                  : "text-[#1C1F1E] dark:text-[#FCFAEF]",
+                  ? "text-paper"
+                  : "text-night dark:text-paper",
               )}
             >
               {partner.name}
@@ -155,8 +155,8 @@ function SinglePartnerLayout({
               className={cn(
                 "mt-2 flex items-center gap-1.5 text-xs font-medium",
                 onTeal
-                  ? "text-[#F5C94D]"
-                  : "text-[#0097b2] dark:text-[#66C4DC]",
+                  ? "text-gold-light"
+                  : "text-teal dark:text-teal-light",
               )}
             >
               <MapPin className="h-3 w-3" aria-hidden="true" />
@@ -166,8 +166,8 @@ function SinglePartnerLayout({
               className={cn(
                 "mt-3 text-sm leading-relaxed sm:text-base",
                 onTeal
-                  ? "text-[#FCFAEF]/80"
-                  : "text-[#2F3332]/75 dark:text-[#E6E7E7]/75",
+                  ? "text-paper/80"
+                  : "text-ink/75 dark:text-mist/75",
               )}
             >
               {partner.description}
@@ -178,10 +178,10 @@ function SinglePartnerLayout({
                 target="_blank"
                 rel="noopener noreferrer"
                 className={cn(
-                  "mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] focus-visible:ring-offset-2",
+                  "mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
                   onTeal
-                    ? "text-[#F5C94D] hover:text-[#FCFAEF] focus-visible:ring-offset-[#0F4C5C]"
-                    : "text-[#0097b2] hover:text-[#0F4C5C] dark:text-[#66C4DC] dark:hover:text-[#F5C94D]",
+                    ? "text-gold-light hover:text-paper focus-visible:ring-offset-teal-deep"
+                    : "text-teal hover:text-teal-deep dark:text-teal-light dark:hover:text-gold-light",
                 )}
               >
                 Visit Website
@@ -213,26 +213,26 @@ export default function PartnerCategorySection({
       aria-labelledby={`partners-${category}-heading`}
       className={cn(
         "scroll-mt-20",
-        isTeal && "bg-[#0F4C5C]",
+        isTeal && "bg-teal-deep",
       )}
     >
       <FadeIn className="mx-auto mb-12 max-w-3xl space-y-4 text-center md:mb-16">
         <EditorialEyebrow
           tone={isTeal ? "gold" : "teal"}
-          className={isTeal ? "text-[#F5C94D]" : undefined}
+          className={isTeal ? "text-gold-light" : undefined}
         >
           {meta.eyebrow}
         </EditorialEyebrow>
         <EditorialHeading
           id={`partners-${category}-heading`}
-          className={isTeal ? "text-[#FCFAEF]" : undefined}
+          className={isTeal ? "text-paper" : undefined}
         >
           {meta.heading}
         </EditorialHeading>
         <EditorialLead
           className={
             isTeal
-              ? "text-[#FCFAEF]/85 dark:text-[#FCFAEF]/85"
+              ? "text-paper/85 dark:text-paper/85"
               : undefined
           }
         >

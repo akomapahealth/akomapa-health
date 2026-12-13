@@ -23,21 +23,33 @@ import {
 
 const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
-const chillax = localFont({
+// Display voice: Bricolage Grotesque (OFL, opsz+wght variable) replaces the
+// heavy rounded Chillax headings. Source Serif 4 italic is a rare editorial accent.
+const bricolage = localFont({
   src: [
     {
-      path: "../fonts/chillax/Chillax-Semibold.woff2",
-      weight: "600",
-      style: "normal",
-    },
-    {
-      path: "../fonts/chillax/Chillax-Bold.woff2",
-      weight: "700",
+      path: "../fonts/bricolage-grotesque/BricolageGrotesque-Latin-Variable.woff2",
+      weight: "200 800",
       style: "normal",
     },
   ],
-  variable: "--font-chillax",
+  variable: "--font-bricolage",
   display: "swap",
+  adjustFontFallback: "Arial",
+});
+
+const sourceSerif = localFont({
+  src: [
+    {
+      path: "../fonts/source-serif-4/SourceSerif4-Latin-Italic-Variable.woff2",
+      weight: "200 900",
+      style: "italic",
+    },
+  ],
+  variable: "--font-source-serif",
+  display: "swap",
+  preload: false,
+  adjustFontFallback: "Times New Roman",
 });
 
 const plusJakartaSans = localFont({
@@ -116,6 +128,14 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        {/* framer-motion server-renders entrance states as inline opacity:0;
+            without JS that content would never appear. */}
+        <noscript
+          dangerouslySetInnerHTML={{
+            __html:
+              '<style>main [style*="opacity:0"]{opacity:1!important;transform:none!important}</style>',
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -127,7 +147,8 @@ export default function RootLayout({
         suppressHydrationWarning
         className={cn(
           "min-h-screen bg-background font-sans antialiased",
-          chillax.variable,
+          bricolage.variable,
+          sourceSerif.variable,
           plusJakartaSans.variable
         )}
       >

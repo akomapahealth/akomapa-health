@@ -22,7 +22,7 @@ export default function Content() {
       <EditorialBand
         tone="cream"
         aria-labelledby="roadmap-hero-heading"
-        className="relative overflow-hidden border-b border-[#1C1F1E]/10 dark:border-[#FCFAEF]/15"
+        className="relative overflow-hidden border-b border-night/10 dark:border-paper/15"
         containerClassName="py-14 sm:py-16 md:py-20 lg:py-24"
       >
         <div className="pointer-events-none absolute inset-0 opacity-[0.08]" aria-hidden>
@@ -37,7 +37,7 @@ export default function Content() {
         </div>
 
         <FadeIn className="relative z-10 mx-auto max-w-4xl text-center">
-          <EditorialEyebrow className="text-[#0F4C5C] dark:text-[#66C4DC]">
+          <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
             Akomapa&apos;s 3-Year Roadmap
           </EditorialEyebrow>
           <EditorialHeading
@@ -65,7 +65,7 @@ export default function Content() {
       >
         <FadeIn>
           <div className="max-w-3xl">
-            <EditorialEyebrow className="text-[#0F4C5C] dark:text-[#66C4DC]">
+            <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
               Chronology
             </EditorialEyebrow>
             <EditorialHeading id="roadmap-timeline-heading" className="mt-4">
@@ -74,26 +74,26 @@ export default function Content() {
           </div>
         </FadeIn>
 
-        <ol className="mt-12 border-t border-[#1C1F1E]/15 dark:border-[#FCFAEF]/20">
+        <ol className="mt-12 border-t border-night/15 dark:border-paper/20">
           {phases.map((phase, index) => (
             <li
               key={phase.id}
-              className="grid gap-3 border-b border-[#1C1F1E]/15 py-7 sm:grid-cols-[auto_1fr] sm:gap-8 dark:border-[#FCFAEF]/20"
+              className="grid gap-3 border-b border-night/15 py-7 sm:grid-cols-[auto_1fr] sm:gap-8 dark:border-paper/20"
             >
               <span
                 aria-hidden="true"
-                className="font-heading text-3xl font-semibold tracking-[-0.06em] text-[#0097b2]/55 dark:text-[#66C4DC]/65"
+                className="font-heading text-3xl font-medium tracking-[-0.06em] text-teal/55 dark:text-teal-light/65"
               >
                 {String(index + 1).padStart(2, "0")}
               </span>
               <div>
-                <h3 className="font-heading text-xl font-semibold text-[#1C1F1E] dark:text-[#FCFAEF]">
+                <h3 className="font-heading text-xl font-medium text-night dark:text-paper">
                   {phase.title}
                 </h3>
-                <p className="mt-2 font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#0097b2] dark:text-[#66C4DC]">
+                <p className="mt-2 font-subheading text-sm font-semibold tracking-normal text-teal dark:text-teal-light">
                   {phase.period}
                 </p>
-                <p className="mt-3 text-sm leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7]/80 md:text-base">
+                <p className="mt-3 text-sm leading-relaxed text-ink/80 dark:text-mist/80 md:text-base">
                   {phase.focus}
                 </p>
               </div>
@@ -107,20 +107,20 @@ export default function Content() {
         marker="03"
         id="roadmap-cta"
         aria-labelledby="roadmap-cta-heading"
-        className="bg-[#0F4C5C]"
+        className="bg-teal-deep"
       >
         <FadeIn>
           <div className="mx-auto max-w-3xl text-center">
-            <EditorialEyebrow tone="gold" className="text-[#F5C94D]">
+            <EditorialEyebrow tone="gold" className="text-gold-light">
               Get Involved
             </EditorialEyebrow>
             <EditorialHeading
               id="roadmap-cta-heading"
-              className="mt-4 text-[#FCFAEF]"
+              className="mt-4 text-paper"
             >
               Help us bring this vision to life
             </EditorialHeading>
-            <EditorialLead className="mx-auto mt-6 max-w-2xl text-[#FCFAEF]/85 dark:text-[#FCFAEF]/85">
+            <EditorialLead className="mx-auto mt-6 max-w-2xl text-paper/85 dark:text-paper/85">
               Whether you&apos;re a donor, global health ally, or community
               partner — we invite you to walk this road with us.
             </EditorialLead>

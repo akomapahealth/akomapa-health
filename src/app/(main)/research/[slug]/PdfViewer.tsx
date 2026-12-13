@@ -50,7 +50,7 @@ export default function PdfViewer({ pdfUrl }: { pdfUrl: string }) {
 
   return (
     <div data-testid="pdf-viewer-loaded">
-      <div className="border border-b-0 border-[#1C1F1E]/12 bg-white p-4 dark:border-[#FCFAEF]/15 dark:bg-[#1C1F1E] sm:p-5">
+      <div className="border border-b-0 border-night/12 bg-white p-4 dark:border-paper/15 dark:bg-night sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <Button
@@ -63,7 +63,7 @@ export default function PdfViewer({ pdfUrl }: { pdfUrl: string }) {
               <ChevronLeft className="h-4 w-4" aria-hidden="true" />
             </Button>
             <span
-              className="min-w-24 text-center text-sm font-medium text-[#2F3332] dark:text-[#FCFAEF] sm:text-base"
+              className="min-w-24 text-center text-sm font-medium text-ink dark:text-paper sm:text-base"
               aria-live="polite"
             >
               Page {pageNumber} of {numPages || "—"}
@@ -92,7 +92,7 @@ export default function PdfViewer({ pdfUrl }: { pdfUrl: string }) {
               <ZoomOut className="h-4 w-4" aria-hidden="true" />
             </Button>
             <span
-              className="min-w-14 text-center text-sm font-medium text-[#2F3332] dark:text-[#FCFAEF] sm:text-base"
+              className="min-w-14 text-center text-sm font-medium text-ink dark:text-paper sm:text-base"
               aria-live="polite"
             >
               {Math.round(scale * 100)}%
@@ -118,7 +118,7 @@ export default function PdfViewer({ pdfUrl }: { pdfUrl: string }) {
         </div>
       </div>
 
-      <div className="overflow-hidden border border-[#1C1F1E]/12 bg-white dark:border-[#FCFAEF]/15 dark:bg-[#1C1F1E]">
+      <div className="overflow-hidden border border-night/12 bg-white dark:border-paper/15 dark:bg-night">
         {error && (
           <Alert variant="destructive" className="m-6" role="alert">
             <AlertDescription>{error}</AlertDescription>
@@ -128,8 +128,8 @@ export default function PdfViewer({ pdfUrl }: { pdfUrl: string }) {
         {isLoading && !error && (
           <div className="flex items-center justify-center py-16" role="status">
             <div className="text-center">
-              <span className="mx-auto block h-12 w-12 animate-spin rounded-full border-2 border-[#0097b2]/20 border-b-[#0097b2] motion-reduce:animate-none" />
-              <span className="mt-4 block text-[#2F3332] dark:text-[#FCFAEF]">
+              <span className="mx-auto block h-12 w-12 animate-spin rounded-full border-2 border-teal/20 border-b-teal motion-reduce:animate-none" />
+              <span className="mt-4 block text-ink dark:text-paper">
                 Loading PDF…
               </span>
             </div>
@@ -144,7 +144,7 @@ export default function PdfViewer({ pdfUrl }: { pdfUrl: string }) {
             options={pdfOptions}
             loading={null}
             error={null}
-            className="mx-auto w-max border border-[#1C1F1E]/12 dark:border-[#FCFAEF]/15"
+            className="mx-auto w-max border border-night/12 dark:border-paper/15"
           >
             <Page
               pageNumber={pageNumber}

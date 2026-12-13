@@ -59,7 +59,7 @@ function TeamPortrait({
       data-team-portrait
       className={cn(
         "relative aspect-[4/5] overflow-hidden rounded-md",
-        appearance === "advisor" ? "bg-[#2F3332]" : "bg-[#E6E7E7] dark:bg-[#2F3332]",
+        appearance === "advisor" ? "bg-ink" : "bg-mist dark:bg-ink",
       )}
     >
       <Image
@@ -93,15 +93,15 @@ export default function TeamMemberDialog({
   const controlClass = cn(
     "inline-flex min-h-11 items-center justify-center rounded-md border px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
     isAdvisor
-      ? "border-[#F5C94D]/70 text-[#F5C94D] hover:bg-[#F5C94D] hover:text-[#1C1F1E] focus-visible:ring-[#F5C94D] focus-visible:ring-offset-[#1C1F1E]"
-      : "border-[#0F4C5C] text-[#0F4C5C] hover:bg-[#0F4C5C] hover:text-[#FCFAEF] focus-visible:ring-[#0F4C5C] dark:border-[#66C4DC] dark:text-[#66C4DC] dark:hover:bg-[#66C4DC] dark:hover:text-[#1C1F1E] dark:focus-visible:ring-[#F5C94D]",
+      ? "border-gold-light/70 text-gold-light hover:bg-gold-light hover:text-night focus-visible:ring-gold-light focus-visible:ring-offset-night"
+      : "border-teal-deep text-teal-deep hover:bg-teal-deep hover:text-paper focus-visible:ring-teal-deep dark:border-teal-light dark:text-teal-light dark:hover:bg-teal-light dark:hover:text-night dark:focus-visible:ring-gold-light",
   );
 
   const iconControlClass = cn(
     "inline-flex h-11 w-11 items-center justify-center rounded-md border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
     isAdvisor
-      ? "border-[#FCFAEF]/45 text-[#FCFAEF] hover:border-[#F5C94D] hover:text-[#F5C94D] focus-visible:ring-[#F5C94D] focus-visible:ring-offset-[#1C1F1E]"
-      : "border-[#1C1F1E]/45 text-[#1C1F1E] hover:border-[#0097b2] hover:text-[#0097b2] focus-visible:ring-[#0F4C5C] dark:border-[#FCFAEF]/45 dark:text-[#FCFAEF] dark:hover:border-[#66C4DC] dark:hover:text-[#66C4DC] dark:focus-visible:ring-[#F5C94D]",
+      ? "border-paper/45 text-paper hover:border-gold-light hover:text-gold-light focus-visible:ring-gold-light focus-visible:ring-offset-night"
+      : "border-night/45 text-night hover:border-teal hover:text-teal focus-visible:ring-teal-deep dark:border-paper/45 dark:text-paper dark:hover:border-teal-light dark:hover:text-teal-light dark:focus-visible:ring-gold-light",
   );
 
   return (
@@ -112,11 +112,11 @@ export default function TeamMemberDialog({
         className={cn(
           "group h-full min-w-0 border-t pt-5",
           isMember
-            ? "grid grid-cols-[minmax(7rem,0.78fr)_minmax(0,1.22fr)] gap-5 border-[#0F4C5C]/25 sm:grid-cols-[minmax(8rem,0.8fr)_minmax(0,1.2fr)] dark:border-[#66C4DC]/30"
+            ? "grid grid-cols-[minmax(7rem,0.78fr)_minmax(0,1.22fr)] gap-5 border-teal-deep/25 sm:grid-cols-[minmax(8rem,0.8fr)_minmax(0,1.2fr)] dark:border-teal-light/30"
             : "flex flex-col",
           isAdvisor
-            ? "border-[#FCFAEF]/25"
-            : !isMember && "border-[#1C1F1E]/20 dark:border-[#FCFAEF]/25",
+            ? "border-paper/25"
+            : !isMember && "border-night/20 dark:border-paper/25",
         )}
       >
         <TeamPortrait member={member} appearance={appearance} />
@@ -124,20 +124,20 @@ export default function TeamMemberDialog({
         <div className={cn("flex min-w-0 flex-1 flex-col", !isMember && "pt-5")}>
           <p
             className={cn(
-              "font-subheading text-xs font-bold uppercase tracking-[0.16em]",
+              "font-subheading text-sm font-semibold tracking-normal",
               isAdvisor
-                ? "text-[#F5C94D]"
-                : "text-[#0F4C5C] dark:text-[#66C4DC]",
+                ? "text-gold-light"
+                : "text-teal-deep dark:text-teal-light",
             )}
           >
             {member.affiliation}
           </p>
           <h3
             className={cn(
-              "mt-3 break-words font-heading text-xl font-semibold",
+              "mt-3 break-words font-heading text-xl font-medium",
               isAdvisor
-                ? "text-[#FCFAEF]"
-                : "text-[#1C1F1E] dark:text-[#FCFAEF]",
+                ? "text-paper"
+                : "text-night dark:text-paper",
             )}
           >
             {member.name}
@@ -146,8 +146,8 @@ export default function TeamMemberDialog({
             className={cn(
               "mt-2 text-base leading-relaxed",
               isAdvisor
-                ? "text-[#FCFAEF]/75"
-                : "text-[#2F3332]/80 dark:text-[#E6E7E7]/80",
+                ? "text-paper/75"
+                : "text-ink/80 dark:text-mist/80",
             )}
           >
             {member.title}
@@ -197,7 +197,7 @@ export default function TeamMemberDialog({
             leaveFrom="opacity-100"
             leaveTo="opacity-0"
           >
-            <div className="fixed inset-0 bg-[#121514]/75" />
+            <div className="fixed inset-0 bg-night-deep/75" />
           </TransitionChild>
 
           <div className="fixed inset-0 z-50 overflow-y-auto">
@@ -211,18 +211,18 @@ export default function TeamMemberDialog({
                 leaveFrom="opacity-100 translate-y-0"
                 leaveTo="opacity-0 translate-y-3"
               >
-                <DialogPanel className="relative max-h-[calc(100vh-2rem)] w-full max-w-4xl overflow-y-auto rounded-md bg-[#FCFAEF] text-[#1C1F1E] shadow-2xl dark:bg-[#1C1F1E] dark:text-[#FCFAEF] sm:max-h-[calc(100vh-3rem)]">
+                <DialogPanel className="relative max-h-[calc(100vh-2rem)] w-full max-w-4xl overflow-y-auto rounded-md bg-paper text-night shadow-2xl dark:bg-night dark:text-paper sm:max-h-[calc(100vh-3rem)]">
                   <button
                     type="button"
                     onClick={() => setIsOpen(false)}
                     aria-label={`Close ${member.name} biography`}
-                    className="absolute right-3 top-3 z-10 inline-flex h-11 w-11 items-center justify-center rounded-md bg-[#FCFAEF] text-[#1C1F1E] shadow-sm transition-colors hover:bg-[#eeba2b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F4C5C] focus-visible:ring-offset-2 dark:bg-[#1C1F1E] dark:text-[#FCFAEF] dark:hover:bg-[#0F4C5C] dark:focus-visible:ring-[#F5C94D]"
+                    className="absolute right-3 top-3 z-10 inline-flex h-11 w-11 items-center justify-center rounded-md bg-paper text-night shadow-sm transition-colors hover:bg-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-deep focus-visible:ring-offset-2 dark:bg-night dark:text-paper dark:hover:bg-teal-deep dark:focus-visible:ring-gold-light"
                   >
                     <X className="h-5 w-5" aria-hidden="true" />
                   </button>
 
                   <div className="grid md:grid-cols-[minmax(15rem,0.8fr)_minmax(0,1.2fr)]">
-                    <div className="relative aspect-[4/3] bg-[#E6E7E7] md:aspect-auto md:min-h-[32rem] dark:bg-[#2F3332]">
+                    <div className="relative aspect-[4/3] bg-mist md:aspect-auto md:min-h-[32rem] dark:bg-ink">
                       <Image
                         src={member.image}
                         alt={`Headshot of ${member.name}, ${member.title}`}
@@ -233,25 +233,25 @@ export default function TeamMemberDialog({
                     </div>
 
                     <div className="p-6 sm:p-8 md:p-10">
-                      <p className="font-subheading text-xs font-bold uppercase tracking-[0.16em] text-[#0F4C5C] dark:text-[#66C4DC]">
+                      <p className="font-subheading text-sm font-semibold tracking-normal text-teal-deep dark:text-teal-light">
                         {member.affiliation}
                       </p>
                       <DialogTitle
                         as="h2"
-                        className="mt-3 pr-12 font-heading text-2xl font-semibold sm:text-3xl"
+                        className="mt-3 pr-12 font-heading text-2xl font-medium sm:text-3xl"
                       >
                         {member.name}
                       </DialogTitle>
-                      <p className="mt-2 text-base font-semibold text-[#0097b2] dark:text-[#66C4DC] sm:text-lg">
+                      <p className="mt-2 text-base font-semibold text-teal dark:text-teal-light sm:text-lg">
                         {member.title}
                       </p>
-                      <p className="mt-7 max-w-[70ch] text-base leading-8 text-[#2F3332]/85 dark:text-[#E6E7E7]/85">
+                      <p className="mt-7 max-w-[70ch] text-base leading-8 text-ink/85 dark:text-mist/85">
                         {member.bio}
                       </p>
 
                       {email || linkedin ? (
-                        <div className="mt-8 border-t border-[#1C1F1E]/15 pt-6 dark:border-[#FCFAEF]/20">
-                          <p className="font-subheading text-xs font-bold uppercase tracking-[0.16em]">
+                        <div className="mt-8 border-t border-night/15 pt-6 dark:border-paper/20">
+                          <p className="font-subheading text-sm font-semibold tracking-normal">
                             Connect
                           </p>
                           <div className="mt-4 flex flex-wrap gap-3">
@@ -259,7 +259,7 @@ export default function TeamMemberDialog({
                               <Link
                                 href={`mailto:${email}`}
                                 aria-label={`Email ${member.name}`}
-                                className="inline-flex min-h-11 items-center gap-2 rounded-md border border-[#1C1F1E]/20 px-4 py-2 text-sm font-semibold hover:border-[#0097b2] hover:text-[#0097b2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] dark:border-[#FCFAEF]/25 dark:hover:border-[#66C4DC] dark:hover:text-[#66C4DC]"
+                                className="inline-flex min-h-11 items-center gap-2 rounded-md border border-night/20 px-4 py-2 text-sm font-semibold hover:border-teal hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold dark:border-paper/25 dark:hover:border-teal-light dark:hover:text-teal-light"
                               >
                                 <Mail className="h-4 w-4" aria-hidden="true" />
                                 Email
@@ -271,7 +271,7 @@ export default function TeamMemberDialog({
                                 target="_blank"
                                 rel="noreferrer"
                                 aria-label={`View ${member.name} on LinkedIn`}
-                                className="inline-flex min-h-11 items-center gap-2 rounded-md border border-[#1C1F1E]/20 px-4 py-2 text-sm font-semibold hover:border-[#0097b2] hover:text-[#0097b2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] dark:border-[#FCFAEF]/25 dark:hover:border-[#66C4DC] dark:hover:text-[#66C4DC]"
+                                className="inline-flex min-h-11 items-center gap-2 rounded-md border border-night/20 px-4 py-2 text-sm font-semibold hover:border-teal hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold dark:border-paper/25 dark:hover:border-teal-light dark:hover:text-teal-light"
                               >
                                 <Linkedin className="h-4 w-4" aria-hidden="true" />
                                 LinkedIn

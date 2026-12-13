@@ -32,29 +32,29 @@ export default function CommunityModel() {
 
       <ol
         data-ncd-community-model
-        className="mt-14 space-y-0 border-t border-[#1C1F1E]/15 dark:border-[#FCFAEF]/20"
+        className="mt-14 space-y-0 border-t border-night/15 dark:border-paper/20"
       >
         {stages.map((stage, index) => (
           <li
             key={stage.id}
-            className="border-b border-[#1C1F1E]/15 py-8 dark:border-[#FCFAEF]/20 lg:py-10"
+            className="border-b border-night/15 py-8 dark:border-paper/20 lg:py-10"
           >
             <FadeIn>
               <div className="grid gap-4 sm:grid-cols-[5rem_1fr] sm:gap-8">
                 <span
                   aria-hidden="true"
-                  className="font-heading text-3xl font-semibold tracking-tight text-[#0097b2]/55 dark:text-[#66C4DC]/65"
+                  className="font-heading text-3xl font-medium tracking-tight text-teal/55 dark:text-teal-light/65"
                 >
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <div>
-                  <h3 className="font-heading text-lg font-semibold text-[#1C1F1E] dark:text-[#FCFAEF] md:text-xl">
+                  <h3 className="font-heading text-lg font-medium text-night dark:text-paper md:text-xl">
                     {stage.title}
                   </h3>
-                  <p className="mt-1 font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#0097b2] dark:text-[#66C4DC]">
+                  <p className="mt-1 font-subheading text-sm font-semibold tracking-normal text-teal dark:text-teal-light">
                     {stage.who}
                   </p>
-                  <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#2F3332]/75 dark:text-[#E6E7E7]/75 md:text-base">
+                  <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink/75 dark:text-mist/75 md:text-base">
                     {stage.description}
                   </p>
                 </div>

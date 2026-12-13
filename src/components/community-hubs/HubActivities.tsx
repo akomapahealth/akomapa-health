@@ -19,7 +19,7 @@ export default function HubActivities() {
     >
       <FadeIn>
         <div className="max-w-3xl">
-          <EditorialEyebrow className="text-[#0F4C5C] dark:text-[#66C4DC]">
+          <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
             What Happens at Each Hub
           </EditorialEyebrow>
           <EditorialHeading id="hub-activities-heading" className="mt-4">
@@ -33,22 +33,22 @@ export default function HubActivities() {
         </div>
       </FadeIn>
 
-      <ol className="mt-12 grid border-t border-[#1C1F1E]/15 sm:grid-cols-2 dark:border-[#FCFAEF]/20">
+      <ol className="mt-12 grid border-t border-night/15 sm:grid-cols-2 dark:border-paper/20">
         {hubActivities.map((activity, index) => (
           <li
             key={activity.id}
-            className="border-b border-[#1C1F1E]/15 px-1 py-7 sm:odd:border-r sm:px-6 dark:border-[#FCFAEF]/20"
+            className="border-b border-night/15 px-1 py-7 sm:odd:border-r sm:px-6 dark:border-paper/20"
           >
             <span
               aria-hidden="true"
-              className="font-subheading text-xs font-bold tracking-[0.2em] text-[#0097b2] dark:text-[#66C4DC]"
+              className="font-subheading text-xs font-bold tracking-[0.2em] text-teal dark:text-teal-light"
             >
               {String(index + 1).padStart(2, "0")}
             </span>
-            <h3 className="mt-4 font-heading text-lg font-semibold text-[#1C1F1E] dark:text-[#FCFAEF]">
+            <h3 className="mt-4 font-heading text-lg font-medium text-night dark:text-paper">
               {activity.title}
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7]/80">
+            <p className="mt-2 text-sm leading-relaxed text-ink/80 dark:text-mist/80">
               {activity.description}
             </p>
           </li>

@@ -34,7 +34,7 @@ export default function HealthImpactSection() {
       <FadeIn>
         <div className="max-w-3xl">
           <EditorialEyebrow>Health Impact</EditorialEyebrow>
-          <p className="mt-3 font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#0F4C5C]/70 dark:text-[#66C4DC]/80">
+          <p className="mt-3 font-subheading text-sm font-semibold tracking-normal text-teal-deep/70 dark:text-teal-light/80">
             Current results
           </p>
           <EditorialHeading id="health-impact-heading" className="mt-4">
@@ -51,7 +51,7 @@ export default function HealthImpactSection() {
       <FadeInStagger className="mt-12" staggerDelay={0.08}>
         <dl
           data-health-impact-metrics
-          className="grid border-y border-[#1C1F1E]/15 sm:grid-cols-2 lg:grid-cols-3 dark:border-[#FCFAEF]/20"
+          className="grid border-y border-night/15 sm:grid-cols-2 lg:grid-cols-3 dark:border-paper/20"
         >
           {healthImpact.metrics.map((metric, index) => {
             const { value, prefix, suffix } = parseMetricDisplayValue(
@@ -60,16 +60,16 @@ export default function HealthImpactSection() {
             return (
               <FadeInStaggerItem key={metric.id} direction="up">
                 <div
-                  className={`flex min-h-44 flex-col justify-between border-[#1C1F1E]/15 px-1 py-7 sm:px-6 dark:border-[#FCFAEF]/20 ${metricDividerClasses[index]}`}
+                  className={`flex min-h-44 flex-col justify-between border-night/15 px-1 py-7 sm:px-6 dark:border-paper/20 ${metricDividerClasses[index]}`}
                 >
                   <span
                     aria-hidden="true"
-                    className="block font-subheading text-xs font-bold tracking-[0.2em] text-[#0097b2] dark:text-[#66C4DC]"
+                    className="block font-subheading text-xs font-bold tracking-[0.2em] text-teal dark:text-teal-light"
                   >
                     0{index + 1}
                   </span>
                   <div className="mt-6">
-                    <dt className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#2F3332]/70 dark:text-[#E6E7E7]/70">
+                    <dt className="font-subheading text-sm font-semibold tracking-normal text-ink/70 dark:text-mist/70">
                       {metric.label}
                     </dt>
                     <dd className="mt-4">
@@ -78,11 +78,11 @@ export default function HealthImpactSection() {
                         prefix={prefix}
                         suffix={suffix}
                         durationMs={2000}
-                        className="font-heading text-4xl font-semibold tracking-tight text-[#0097b2] md:text-5xl dark:text-[#66C4DC]"
+                        className="font-heading text-4xl font-medium tracking-tight text-teal md:text-5xl dark:text-teal-light"
                       />
                       {metric.futureValue ? (
-                        <p className="mt-3 text-sm leading-relaxed text-[#2F3332]/70 dark:text-[#E6E7E7]/70">
-                          <span className="font-semibold text-[#1C1F1E] dark:text-[#FCFAEF]">
+                        <p className="mt-3 text-sm leading-relaxed text-ink/70 dark:text-mist/70">
+                          <span className="font-semibold text-night dark:text-paper">
                             Target {metric.futureValue}
                           </span>
                           {metric.futureYear

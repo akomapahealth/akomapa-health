@@ -44,7 +44,7 @@ export default function NewsCategoryListing() {
       aria-labelledby="news-listing-heading"
     >
       <FadeIn duration={motionDurations.enter}>
-        <EditorialEyebrow className="text-[#0F4C5C] dark:text-[#66C4DC]">
+        <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
           All News
         </EditorialEyebrow>
         <EditorialHeading id="news-listing-heading" className="mt-4 max-w-3xl">

@@ -64,11 +64,11 @@ function isDraftEmpty(data: GeneralInquiryDraft) {
 
 function ContactDetails() {
   return (
-    <div className="mt-8 border-t border-[#1C1F1E]/10 pt-8 dark:border-[#FCFAEF]/15">
+    <div className="mt-8 border-t border-night/10 pt-8 dark:border-paper/15">
       <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
         <div className="flex items-start">
           <Mail
-            className="mr-3 mt-0.5 h-5 w-5 shrink-0 text-[#0097b2] dark:text-[#66C4DC]"
+            className="mr-3 mt-0.5 h-5 w-5 shrink-0 text-teal dark:text-teal-light"
             aria-hidden="true"
           />
           <div className="min-w-0 flex-1">
@@ -87,7 +87,7 @@ function ContactDetails() {
         {CONTACT.offices.map((office) => (
           <div key={office.id} className="flex items-start">
             <MapPin
-              className="mr-3 mt-0.5 h-5 w-5 shrink-0 text-[#0097b2] dark:text-[#66C4DC]"
+              className="mr-3 mt-0.5 h-5 w-5 shrink-0 text-teal dark:text-teal-light"
               aria-hidden="true"
             />
             <div className="min-w-0 flex-1">
@@ -186,13 +186,13 @@ function ContactFormContent() {
         className={cn(editorialFormShellClassName, "text-center")}
       >
         <CheckCircle
-          className="mx-auto mb-4 h-12 w-12 text-[#0097b2] dark:text-[#66C4DC]"
+          className="mx-auto mb-4 h-12 w-12 text-teal dark:text-teal-light"
           aria-hidden="true"
         />
-        <h3 className="font-heading text-2xl font-semibold">
+        <h3 className="font-heading text-2xl font-medium">
           Message received
         </h3>
-        <p className="mx-auto mt-2 max-w-lg leading-7 text-[#2F3332]/80 dark:text-[#E6E7E7]/80">
+        <p className="mx-auto mt-2 max-w-lg leading-7 text-ink/80 dark:text-mist/80">
           Your inquiry was safely stored. Our team will review it and respond as
           soon as practical.
         </p>
@@ -212,10 +212,10 @@ function ContactFormContent() {
     <div className={editorialFormShellClassName}>
       <div className="mb-8">
         <p className={editorialLabelClassName}>General inquiry</p>
-        <h3 className="mb-2 mt-3 font-heading text-2xl font-bold sm:text-3xl">
+        <h3 className="mb-2 mt-3 font-heading text-2xl font-medium sm:text-3xl">
           Get in touch
         </h3>
-        <p className="max-w-xl leading-7 text-[#2F3332]/80 dark:text-[#E6E7E7]/80">
+        <p className="max-w-xl leading-7 text-ink/80 dark:text-mist/80">
           Ask a general question here. For partnership, program, or volunteer
           requests, use the purpose-specific form on the relevant page.
         </p>

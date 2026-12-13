@@ -51,19 +51,19 @@ export default function AkomapaMeaningSection() {
             <ul
               aria-label="Akomapa values"
               data-values-list
-              className="mt-9 grid border-y border-[#0097b2]/25 sm:grid-cols-3 dark:border-[#66C4DC]/25"
+              className="mt-9 grid border-y border-teal/25 sm:grid-cols-3 dark:border-teal-light/25"
             >
               {values.map((value, index) => (
                 <li
                   key={value.name}
-                  className={`flex min-h-32 flex-col justify-between border-[#0097b2]/25 py-5 sm:px-5 dark:border-[#66C4DC]/25 ${
+                  className={`flex min-h-32 flex-col justify-between border-teal/25 py-5 sm:px-5 dark:border-teal-light/25 ${
                     index > 0 ? "border-t sm:border-l sm:border-t-0" : ""
                   }`}
                 >
-                  <span className="font-subheading text-xs font-bold tracking-[0.2em] text-[#C9920F] dark:text-[#F5C94D]">
+                  <span className="font-subheading text-xs font-bold tracking-[0.2em] text-gold-deep dark:text-gold-light">
                     {value.number}
                   </span>
-                  <span className="font-heading text-2xl font-semibold text-[#0097b2] dark:text-[#66C4DC]">
+                  <span className="font-heading text-2xl font-medium text-teal dark:text-teal-light">
                     {value.name}
                   </span>
                 </li>
@@ -79,7 +79,7 @@ export default function AkomapaMeaningSection() {
         <FadeIn direction="left" className="lg:col-span-5">
           <div
             data-values-image
-            className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden border-l-[6px] border-[#eeba2b] bg-[#E6E7E7] dark:bg-[#2F3332]"
+            className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden border-l-[6px] border-gold bg-mist dark:bg-ink"
           >
             <Image
               src="/highlights/Akomapa-48.jpg"
@@ -88,11 +88,11 @@ export default function AkomapaMeaningSection() {
               sizes="(min-width: 1024px) 40vw, 100vw"
               className="object-cover"
             />
-            <div className="absolute inset-x-0 bottom-0 border-t border-white/30 bg-[#0F4C5C]/95 px-5 py-4 text-[#FCFAEF] backdrop-blur-sm">
-              <p className="font-heading text-base font-semibold text-[#0097b2] dark:text-[#66C4DC]">
+            <div className="absolute inset-x-0 bottom-0 border-t border-white/30 bg-teal-deep/95 px-5 py-4 text-paper backdrop-blur-sm">
+              <p className="font-heading text-base font-medium text-teal dark:text-teal-light">
                 Nya Akomapa
               </p>
-              <p className="text-xs text-[#FCFAEF]/75">
+              <p className="text-xs text-paper/75">
                 &ldquo;Have a good heart&rdquo;
               </p>
             </div>

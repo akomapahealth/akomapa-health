@@ -127,7 +127,7 @@ describe("Community hub detail editorial system", () => {
       "",
     );
     expect(uccHero?.querySelector("[data-hub-hero-panel]")).toHaveClass(
-      "bg-[#07191d]/30",
+      "bg-teal-night/30",
     );
 
     rerender(<CommunityHubDetailPage hub={ugHub} />);
@@ -241,7 +241,7 @@ describe("Community hub detail editorial system", () => {
     const values = document.querySelectorAll("[data-hub-metrics] dd");
     expect(values).toHaveLength(4);
     for (const value of values) {
-      expect(value).toHaveClass("text-[#F5C94D]");
+      expect(value).toHaveClass("text-gold-light");
     }
   });
 
