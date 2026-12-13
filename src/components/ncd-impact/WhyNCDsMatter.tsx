@@ -10,7 +10,6 @@ import {
 import { AnimatedMetric } from "@/components/motion/AnimatedMetric";
 import {
   EditorialBand,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -37,11 +36,10 @@ export default function WhyNCDsMatter() {
     >
       <FadeIn>
         <div className="max-w-3xl">
-          <EditorialEyebrow>{whyNCDsMatterContent.eyebrow}</EditorialEyebrow>
           <p className="mt-3 font-subheading text-sm font-semibold tracking-normal text-teal-deep/70 dark:text-teal-light/80">
             External evidence
           </p>
-          <EditorialHeading id="why-ncds-heading" className="mt-4">
+          <EditorialHeading id="why-ncds-heading">
             {whyNCDsMatterContent.heading}
           </EditorialHeading>
           <EditorialLead className="mt-5">

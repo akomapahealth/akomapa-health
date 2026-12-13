@@ -2,7 +2,6 @@ import Image from "@/components/common/Image";
 import { FadeIn } from "@/components/animations";
 import {
   EditorialBand,
-  EditorialEyebrow,
   type EditorialBandTone,
 } from "@/components/shared/EditorialPrimitives";
 
@@ -42,12 +41,6 @@ export default function ProgramQuoteBand({
       className={className}
     >
       <FadeIn>
-        <EditorialEyebrow
-          tone={onDark ? "gold" : "teal"}
-          className={onDark ? "text-gold-light" : undefined}
-        >
-          {eyebrow}
-        </EditorialEyebrow>
         <h2 id={`${id}-heading`} className="sr-only">
           {eyebrow}
         </h2>

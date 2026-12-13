@@ -3,7 +3,6 @@ import Image from "@/components/common/Image";
 import {
   HomeArrowLink,
   HomeBand,
-  HomeEyebrow,
   HomeHeading,
   HomeLead,
 } from "@/components/home/_home-ui";
@@ -27,8 +26,7 @@ export default function BuiltOnEvidenceSection() {
         </FadeIn>
 
         <FadeIn className="lg:col-span-7">
-          <HomeEyebrow>Built on Evidence</HomeEyebrow>
-          <HomeHeading id={headingId} className="mt-4">
+          <HomeHeading id={headingId}>
             Research before implementation.
           </HomeHeading>
           <div className="mt-6 max-w-2xl space-y-5">

@@ -3,7 +3,6 @@ import Image from "@/components/common/Image";
 import {
   PublicCta,
   PublicSection,
-  SectionEyebrow,
 } from "@/components/shared/PublicPagePrimitives";
 import { studentsChangedContent } from "@/data/homepage-narrative";
 
@@ -34,10 +33,9 @@ export default function StudentsChangedSection() {
 
         <FadeIn className="lg:col-span-7">
           <div className="max-w-3xl">
-            <SectionEyebrow tone="gold">Students as Changemakers</SectionEyebrow>
             <h2
               id={headingId}
-              className="mt-4 font-heading text-4xl font-medium leading-tight text-paper md:text-5xl lg:text-6xl"
+              className="font-heading text-4xl font-medium leading-tight text-paper md:text-5xl lg:text-6xl"
             >
               {studentsChangedContent.heading}
             </h2>

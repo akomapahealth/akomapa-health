@@ -55,7 +55,6 @@ describe("Program detail editorial helpers", () => {
   it("renders ProgramDetailHero with back link, heading, and CTAs", () => {
     render(
       <ProgramDetailHero
-        eyebrow="Test Program"
         title="Program Title"
         lead="Program lead copy."
         image="/highlights/Akomapa-40.jpg"

@@ -7,7 +7,6 @@ import VolunteerPortraitGrid from "@/components/community-hubs/VolunteerPortrait
 import {
   EditorialBand,
   EditorialButton,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -182,8 +181,7 @@ export default function HubPeopleSection({
           data-hub-leadership-presentation={leadershipPresentation}
         >
           <div className="max-w-3xl">
-            <EditorialEyebrow>Student Leadership</EditorialEyebrow>
-            <EditorialHeading id="hub-leadership-heading" className="mt-4">
+            <EditorialHeading id="hub-leadership-heading">
               Meet the People Leading the Work
             </EditorialHeading>
             <EditorialLead className="mt-5">
@@ -250,12 +248,9 @@ export default function HubPeopleSection({
         >
           <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
-              <EditorialEyebrow tone="gold" className="text-gold-light">
-                Our Volunteers
-              </EditorialEyebrow>
               <EditorialHeading
                 id="hub-volunteers-heading"
-                className="mt-4 max-w-3xl text-paper"
+                className="max-w-3xl text-paper"
               >
                 The People Who Make Service Possible
               </EditorialHeading>

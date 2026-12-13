@@ -8,7 +8,6 @@ import {
 } from "@/components/animations";
 import {
   EditorialBand,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -30,10 +29,9 @@ export default function PartnershipPhilosophy() {
       aria-labelledby="partnership-philosophy-heading"
     >
       <FadeIn className="mx-auto max-w-3xl text-center">
-        <EditorialEyebrow>{partnershipPhilosophyContent.eyebrow}</EditorialEyebrow>
         <EditorialHeading
           id="partnership-philosophy-heading"
-          className="mt-4"
+         
         >
           {partnershipPhilosophyContent.heading}
         </EditorialHeading>

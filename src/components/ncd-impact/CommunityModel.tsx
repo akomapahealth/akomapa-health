@@ -1,7 +1,6 @@
 import { FadeIn } from "@/components/animations";
 import {
   EditorialBand,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -20,8 +19,7 @@ export default function CommunityModel() {
     >
       <FadeIn>
         <div className="max-w-3xl">
-          <EditorialEyebrow>{communityModelContent.eyebrow}</EditorialEyebrow>
-          <EditorialHeading id="community-model-heading" className="mt-4">
+          <EditorialHeading id="community-model-heading">
             {communityModelContent.heading}
           </EditorialHeading>
           <EditorialLead className="mt-5">

@@ -162,7 +162,6 @@ describe("Impact editorial system", () => {
       name: "Where we are headed",
     });
     expect(section).toHaveAttribute("data-editorial-tone", "teal");
-    expect(within(section).getByText("Future targets")).toBeVisible();
     expect(
       within(section).getByText(/By 2028 — not yet achieved/i),
     ).toBeVisible();

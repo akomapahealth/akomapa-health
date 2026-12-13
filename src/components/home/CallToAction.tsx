@@ -51,8 +51,6 @@ export default function CallToAction() {
     <section className="py-16 md:py-24 bg-gradient-to-r from-teal to-teal-deep text-paper relative overflow-hidden">
       <div className="relative site-container mx-auto px-4">
         <PublicSectionHeader
-          eyebrow="Get Involved"
-          eyebrowTone="gold"
           title="Build ethical health leaders with us."
           className="mb-12"
           titleClassName="text-paper dark:text-paper"

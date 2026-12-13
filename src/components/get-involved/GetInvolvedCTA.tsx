@@ -2,7 +2,6 @@ import { FadeIn } from "@/components/animations";
 import {
   EditorialBand,
   EditorialButton,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -17,12 +16,9 @@ export default function GetInvolvedCTA() {
       className="border-t border-paper/15 bg-teal-deep"
     >
       <FadeIn className="mx-auto max-w-3xl text-center">
-        <EditorialEyebrow tone="gold" className="text-gold-light">
-          Still deciding?
-        </EditorialEyebrow>
         <EditorialHeading
           id="get-involved-cta-heading"
-          className="mt-4 text-paper"
+          className="text-paper"
         >
           Have questions? Reach out.
         </EditorialHeading>

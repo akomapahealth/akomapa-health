@@ -10,7 +10,6 @@ import {
 import OpenIntakeCta from "@/components/intake/OpenIntakeCta";
 import {
   EditorialBand,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -27,8 +26,7 @@ export default function CurrentOpportunities() {
       aria-labelledby="opportunities-heading"
     >
       <FadeIn className="mx-auto mb-12 max-w-3xl text-center">
-        <EditorialEyebrow>Current Opportunities</EditorialEyebrow>
-        <EditorialHeading id="opportunities-heading" className="mt-4">
+        <EditorialHeading id="opportunities-heading">
           Open now — start where you are
         </EditorialHeading>
         <EditorialLead className="mx-auto mt-5 max-w-2xl">

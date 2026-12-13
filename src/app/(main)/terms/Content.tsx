@@ -13,7 +13,6 @@ import {
 import { PublicationArticleMeasure } from "@/components/publication";
 import {
   EditorialBand,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -59,13 +58,10 @@ export default function Content() {
         containerClassName="py-14 sm:py-16 md:py-20 lg:py-24"
       >
         <FadeIn>
-          <EditorialEyebrow tone="gold" className="text-gold-light">
-            Legal
-          </EditorialEyebrow>
           <EditorialHeading
             as="h1"
             id="terms-of-service-title"
-            className="mt-5 max-w-4xl text-[2.35rem] text-paper sm:text-[3rem] md:text-[3.7rem] lg:text-[4.35rem]"
+            className="max-w-4xl text-[2.35rem] text-paper sm:text-[3rem] md:text-[3.7rem] lg:text-[4.35rem]"
           >
             Terms of Service
           </EditorialHeading>

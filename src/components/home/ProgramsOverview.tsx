@@ -70,8 +70,6 @@ export default function ProgramsOverview() {
     <PublicSection aria-labelledby={headingId} tone="cream" withTexture>
       <FadeIn>
         <PublicSectionHeader
-          eyebrow="Our Pillars"
-          eyebrowTone="gold"
           title="What We Do"
           titleId={headingId}
           description="Akomapa develops ethical health leaders through community-driven care, leadership education, research, innovation, and equitable partnerships."

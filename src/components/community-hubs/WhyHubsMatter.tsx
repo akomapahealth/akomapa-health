@@ -3,7 +3,6 @@
 import { FadeIn } from "@/components/animations";
 import {
   EditorialBand,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -19,12 +18,9 @@ export default function WhyHubsMatter() {
     >
       <FadeIn>
         <div className="max-w-3xl">
-          <EditorialEyebrow tone="gold" className="text-gold-light">
-            Why Our Hubs Matter
-          </EditorialEyebrow>
           <EditorialHeading
             id="why-hubs-matter-heading"
-            className="mt-4 text-paper"
+            className="text-paper"
           >
             More Than a Place to Receive Care
           </EditorialHeading>

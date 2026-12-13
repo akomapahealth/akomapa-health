@@ -9,7 +9,6 @@ import {
 } from "@/components/animations";
 import {
   EditorialBand,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
   EditorialArrowLink,
@@ -76,8 +75,7 @@ export default function ImpactMap() {
     >
       <FadeIn>
         <div className="max-w-3xl">
-          <EditorialEyebrow>Global Footprint</EditorialEyebrow>
-          <EditorialHeading id="impact-map-heading" className="mt-4">
+          <EditorialHeading id="impact-map-heading">
             A growing network of hubs
           </EditorialHeading>
           <EditorialLead className="mt-5">

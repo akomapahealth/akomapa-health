@@ -2,7 +2,6 @@ import Image from "@/components/common/Image";
 import {
   EditorialBand,
   EditorialButton,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -24,13 +23,10 @@ export default function PhilosophyHero() {
     >
       <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
         <div className="lg:col-span-7">
-          <EditorialEyebrow tone="gold" className="text-gold-light">
-            Ethics, Partnership, Impact
-          </EditorialEyebrow>
           <EditorialHeading
             as="h1"
             id="philosophy-hero-heading"
-            className="mt-5 text-[2.5rem] text-paper sm:text-[3.25rem] lg:text-[4.5rem]"
+            className="text-[2.5rem] text-paper sm:text-[3.25rem] lg:text-[4.5rem]"
           >
             Our Philosophy
           </EditorialHeading>

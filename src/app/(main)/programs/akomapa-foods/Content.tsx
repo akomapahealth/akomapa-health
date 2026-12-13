@@ -6,7 +6,6 @@ import ProgramQuoteBand from "@/components/programs/ProgramQuoteBand";
 import {
   EditorialBand,
   EditorialButton,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -93,7 +92,6 @@ export default function Content() {
       </div>
 
       <ProgramDetailHero
-        eyebrow="Akomapa Foods & Stores Initiative"
         title="Nourishing Health. Sustaining Care. Empowering Communities."
         lead="Health begins long before patients reach our clinics. By linking agriculture, nutrition, and economic participation, Akomapa ensures that every community can feed, heal, and sustain itself."
         image="/highlights/Akomapa-47.jpg"
@@ -128,10 +126,7 @@ export default function Content() {
             </div>
           </FadeIn>
           <FadeIn className="order-1 lg:order-2 lg:col-span-7">
-            <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
-              About
-            </EditorialEyebrow>
-            <EditorialHeading id="foods-about-heading" className="mt-4">
+            <EditorialHeading id="foods-about-heading">
               About the Initiative
             </EditorialHeading>
             <div className="mt-6 space-y-5 text-base leading-relaxed text-ink/80 dark:text-mist/80 md:text-lg">
@@ -164,12 +159,9 @@ export default function Content() {
       >
         <FadeIn>
           <div className="max-w-4xl">
-            <EditorialEyebrow tone="gold" className="text-gold-light">
-              Vision
-            </EditorialEyebrow>
             <EditorialHeading
               id="foods-vision-heading"
-              className="mt-4 text-paper"
+              className="text-paper"
             >
               Our Vision
             </EditorialHeading>
@@ -192,10 +184,7 @@ export default function Content() {
       >
         <FadeIn>
           <div className="max-w-3xl">
-            <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
-              Model
-            </EditorialEyebrow>
-            <EditorialHeading id="foods-what-heading" className="mt-4">
+            <EditorialHeading id="foods-what-heading">
               What We Do
             </EditorialHeading>
             <EditorialLead className="mt-5">
@@ -236,10 +225,7 @@ export default function Content() {
       >
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
           <FadeIn className="order-2 lg:order-1 lg:col-span-7">
-            <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
-              Spotlight
-            </EditorialEyebrow>
-            <EditorialHeading id="foods-pilot-heading" className="mt-4">
+            <EditorialHeading id="foods-pilot-heading">
               Pilot Project
             </EditorialHeading>
             <EditorialLead className="mt-5">
@@ -289,12 +275,9 @@ export default function Content() {
       >
         <FadeIn>
           <div className="max-w-3xl">
-            <EditorialEyebrow tone="gold" className="text-gold-light">
-              Goals
-            </EditorialEyebrow>
             <EditorialHeading
               id="foods-goals-heading"
-              className="mt-4 text-paper"
+              className="text-paper"
             >
               Long-Term Goals
             </EditorialHeading>
@@ -336,10 +319,7 @@ export default function Content() {
       >
         <FadeIn>
           <div className="max-w-3xl">
-            <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
-              Partners
-            </EditorialEyebrow>
-            <EditorialHeading id="foods-partners-heading" className="mt-4">
+            <EditorialHeading id="foods-partners-heading">
               Partnerships Fuel Every Harvest
             </EditorialHeading>
             <EditorialLead className="mt-5">
@@ -397,12 +377,9 @@ export default function Content() {
       >
         <FadeIn>
           <div className="mx-auto max-w-3xl text-center">
-            <EditorialEyebrow tone="gold" className="text-gold-light">
-              Get Involved
-            </EditorialEyebrow>
             <EditorialHeading
               id="foods-cta-heading"
-              className="mt-4 text-paper"
+              className="text-paper"
             >
               Join the Movement
             </EditorialHeading>

@@ -5,7 +5,6 @@ import { ChevronDown } from "lucide-react";
 import { FadeIn } from "@/components/animations";
 import {
   EditorialBand,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -23,8 +22,7 @@ export default function GetInvolvedFAQ() {
       aria-labelledby="get-involved-faq-heading"
     >
       <FadeIn className="mx-auto mb-12 max-w-3xl text-center">
-        <EditorialEyebrow>FAQ</EditorialEyebrow>
-        <EditorialHeading id="get-involved-faq-heading" className="mt-4">
+        <EditorialHeading id="get-involved-faq-heading">
           Questions, answered
         </EditorialHeading>
         <EditorialLead className="mx-auto mt-5 max-w-2xl">

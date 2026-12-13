@@ -15,7 +15,6 @@ import {
 import {
   EditorialBand,
   EditorialButton,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -45,9 +44,6 @@ export default function BecomePartnerCTA() {
       className="scroll-mt-20 border-t border-paper/15 bg-teal-deep"
     >
       <FadeIn className="mx-auto max-w-3xl space-y-4 text-center">
-        <EditorialEyebrow tone="gold" className="text-gold-light">
-          {becomePartnerContent.eyebrow}
-        </EditorialEyebrow>
         <EditorialHeading
           id="become-partner-heading"
           className="text-paper"

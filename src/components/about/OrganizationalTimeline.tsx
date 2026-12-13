@@ -1,6 +1,5 @@
 import {
   EditorialBand,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -16,10 +15,7 @@ export default function OrganizationalTimeline() {
     >
       <div className="grid gap-8 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
-          <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
-            Our Journey
-          </EditorialEyebrow>
-          <EditorialHeading id="timeline-heading" className="mt-4">
+          <EditorialHeading id="timeline-heading">
             Organizational Story
           </EditorialHeading>
         </div>

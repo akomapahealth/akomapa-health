@@ -13,7 +13,6 @@ import {
 } from "@/components/publication";
 import {
   EditorialBand,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -44,10 +43,7 @@ export default function NewsCategoryListing() {
       aria-labelledby="news-listing-heading"
     >
       <FadeIn duration={motionDurations.enter}>
-        <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
-          All News
-        </EditorialEyebrow>
-        <EditorialHeading id="news-listing-heading" className="mt-4 max-w-3xl">
+        <EditorialHeading id="news-listing-heading" className="max-w-3xl">
           Everything You Need to Know
         </EditorialHeading>
         <EditorialLead className="mt-5 max-w-3xl">

@@ -9,7 +9,6 @@ import { FadeIn, motionDurations } from "@/components/animations";
 import {
   EditorialBand,
   EditorialButton,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -77,8 +76,7 @@ function BlogListingContent() {
               className="mb-10 max-w-3xl"
               duration={motionDurations.enter}
             >
-              <EditorialEyebrow>Author archive</EditorialEyebrow>
-              <h2 className="mb-4 mt-4 font-heading text-2xl font-medium text-night sm:text-3xl md:text-4xl dark:text-paper">
+              <h2 className="mb-4 font-heading text-2xl font-medium text-night sm:text-3xl md:text-4xl dark:text-paper">
                 Stories by {authorFilter}
               </h2>
               <Link
@@ -125,7 +123,6 @@ function BlogListingContent() {
             className="mb-8 max-w-3xl"
             duration={motionDurations.enter}
           >
-            <EditorialEyebrow>Browse the journal</EditorialEyebrow>
             <EditorialHeading as="h2" className="mb-4 mt-4">
               Follow the ideas that move you
             </EditorialHeading>
@@ -154,10 +151,7 @@ function BlogListingContent() {
       >
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-16">
           <div className="lg:col-span-7">
-            <EditorialEyebrow tone="gold" className="text-gold-light">
-              Add your voice
-            </EditorialEyebrow>
-            <EditorialHeading id="thought-leadership-cta" className="mt-4">
+            <EditorialHeading id="thought-leadership-cta">
               Have a story to tell?
             </EditorialHeading>
             <EditorialLead className="mt-5 max-w-2xl text-paper/82 dark:text-paper/82">

@@ -25,9 +25,6 @@ export const consentTextButtonClassName = cn(
   "dark:text-teal-light dark:decoration-teal-light/40 dark:hover:text-gold-light dark:hover:decoration-gold-light dark:focus-visible:ring-gold-light dark:focus-visible:ring-offset-night",
 );
 
-export const consentEyebrowClassName =
-  "font-subheading text-xs font-bold uppercase tracking-[0.14em] text-teal-deep dark:text-teal-light";
-
 export const consentBodyClassName =
   "font-body text-sm leading-relaxed text-ink dark:text-mist";
 

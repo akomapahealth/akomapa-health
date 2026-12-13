@@ -10,7 +10,6 @@ import {
   MediaFrame,
   PublicCta,
   PublicSection,
-  SectionEyebrow,
 } from "@/components/shared/PublicPagePrimitives";
 import { silentEpidemicContent } from "@/data/homepage-narrative";
 
@@ -41,7 +40,6 @@ export default function SilentEpidemicSection() {
 
           <div className="lg:col-span-7">
             <FadeIn>
-              <SectionEyebrow tone="gold">Why We Began</SectionEyebrow>
               <h2
                 id={headingId}
                 className="font-heading text-4xl font-medium leading-tight text-paper md:text-5xl lg:text-6xl"

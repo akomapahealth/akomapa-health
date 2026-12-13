@@ -9,7 +9,6 @@ import ProgramFactSummary from "@/components/programs/ProgramFactSummary";
 import {
   EditorialBand,
   EditorialButton,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -194,7 +193,6 @@ export default function Content() {
       </div>
 
       <ProgramDetailHero
-        eyebrow="Akomapa Global Health Leadership Training Program"
         title="Training the Next Generation of Ethical, Compassionate, and Impact-Driven Health Leaders"
         lead="A semester-long, certificate-bearing course that equips emerging health professionals with the knowledge, empathy, and vision to lead transformative change in global health."
         image="/highlights/Akomapa-40.jpg"
@@ -217,10 +215,7 @@ export default function Content() {
       >
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
           <FadeIn className="lg:col-span-7">
-            <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
-              About
-            </EditorialEyebrow>
-            <EditorialHeading id="ghltp-about-heading" className="mt-4">
+            <EditorialHeading id="ghltp-about-heading">
               About the Program
             </EditorialHeading>
             <div className="mt-6 space-y-5 text-base leading-relaxed text-ink/80 dark:text-mist/80 md:text-lg">
@@ -266,12 +261,9 @@ export default function Content() {
       >
         <FadeIn>
           <div className="max-w-4xl">
-            <EditorialEyebrow tone="gold" className="text-gold-light">
-              Vision
-            </EditorialEyebrow>
             <EditorialHeading
               id="ghltp-vision-heading"
-              className="mt-4 text-paper"
+              className="text-paper"
             >
               Our Vision
             </EditorialHeading>
@@ -292,10 +284,7 @@ export default function Content() {
       >
         <FadeIn>
           <div className="max-w-3xl">
-            <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
-              Curriculum
-            </EditorialEyebrow>
-            <EditorialHeading id="ghltp-learn-heading" className="mt-4">
+            <EditorialHeading id="ghltp-learn-heading">
               What You&apos;ll Learn
             </EditorialHeading>
             <EditorialLead className="mt-5">
@@ -341,12 +330,9 @@ export default function Content() {
       >
         <FadeIn>
           <div className="max-w-3xl">
-            <EditorialEyebrow tone="gold" className="text-gold-light">
-              Structure
-            </EditorialEyebrow>
             <EditorialHeading
               id="ghltp-how-heading"
-              className="mt-4 text-paper"
+              className="text-paper"
             >
               How the Program Works
             </EditorialHeading>
@@ -391,10 +377,7 @@ export default function Content() {
       >
         <FadeIn>
           <div className="max-w-3xl">
-            <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
-              Partners
-            </EditorialEyebrow>
-            <EditorialHeading id="ghltp-faculty-heading" className="mt-4">
+            <EditorialHeading id="ghltp-faculty-heading">
               Faculty & Contributors
             </EditorialHeading>
             <EditorialLead className="mt-5">
@@ -430,12 +413,9 @@ export default function Content() {
       >
         <FadeIn>
           <div className="max-w-3xl">
-            <EditorialEyebrow tone="gold" className="text-gold-light">
-              Beyond the Classroom
-            </EditorialEyebrow>
             <EditorialHeading
               id="ghltp-benefits-heading"
-              className="mt-4 text-paper"
+              className="text-paper"
             >
               Learning Beyond the Classroom
             </EditorialHeading>
@@ -476,10 +456,7 @@ export default function Content() {
       >
         <FadeIn>
           <div className="max-w-3xl">
-            <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
-              Goals
-            </EditorialEyebrow>
-            <EditorialHeading id="ghltp-impact-heading" className="mt-4">
+            <EditorialHeading id="ghltp-impact-heading">
               Impact Goal
             </EditorialHeading>
             <EditorialLead className="mt-5">By 2027, we aim to:</EditorialLead>
@@ -520,12 +497,9 @@ export default function Content() {
       >
         <FadeIn>
           <div className="mx-auto max-w-3xl text-center">
-            <EditorialEyebrow tone="gold" className="text-gold-light">
-              Testimonials
-            </EditorialEyebrow>
             <EditorialHeading
               id="ghltp-voices-heading"
-              className="mt-4 text-paper"
+              className="text-paper"
             >
               Voices from Participants
             </EditorialHeading>
@@ -545,12 +519,9 @@ export default function Content() {
       >
         <FadeIn>
           <div className="mx-auto max-w-3xl text-center">
-            <EditorialEyebrow tone="gold" className="text-gold-light">
-              Join the Next Cohort
-            </EditorialEyebrow>
             <EditorialHeading
               id="ghltp-cta-heading"
-              className="mt-4 text-paper"
+              className="text-paper"
             >
               Become Part of a Global Movement
             </EditorialHeading>

@@ -2,7 +2,6 @@ import { FadeIn } from "@/components/animations";
 import { PublicationEntry } from "@/components/publication";
 import {
   EditorialBand,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -19,12 +18,9 @@ export default function ResearchPaperList() {
       aria-labelledby="research-publications-heading"
     >
       <FadeIn>
-        <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
-          Our Science
-        </EditorialEyebrow>
         <EditorialHeading
           id="research-publications-heading"
-          className="mt-4 max-w-3xl"
+          className="max-w-3xl"
         >
           Research Publications
         </EditorialHeading>

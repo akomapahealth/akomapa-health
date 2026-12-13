@@ -6,7 +6,6 @@ import { motion, useAnimation, useReducedMotion } from "framer-motion";
 import {
   HomeArrowLink,
   HomeBand,
-  HomeEyebrow,
   HomeHeading,
 } from "@/components/home/_home-ui";
 import { academicAndResearchPartnerLogos } from "@/data/partnerships";
@@ -46,10 +45,7 @@ export default function PartnersSection() {
   return (
     <HomeBand tone="white" aria-labelledby={headingId}>
       <div className="mx-auto max-w-2xl text-center">
-        <HomeEyebrow className="inline-block">
-          Our Research &amp; Academic Partners
-        </HomeEyebrow>
-        <HomeHeading id={headingId} className="mt-4">
+        <HomeHeading id={headingId}>
           Designed with evidence. Driven by collaboration.
         </HomeHeading>
         <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-ink/80 dark:text-mist/80 md:text-lg">

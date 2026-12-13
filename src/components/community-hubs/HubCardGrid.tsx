@@ -4,7 +4,6 @@ import { FadeIn, FadeInStagger, FadeInStaggerItem } from "@/components/animation
 import HubCard from "@/components/community-hubs/HubCard";
 import {
   EditorialBand,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -20,10 +19,7 @@ export default function HubCardGrid() {
     >
       <FadeIn>
         <div className="max-w-3xl">
-          <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
-            Our Hubs
-          </EditorialEyebrow>
-          <EditorialHeading id="our-hubs-heading" className="mt-4">
+          <EditorialHeading id="our-hubs-heading">
             Three Platforms, One Movement
           </EditorialHeading>
           <EditorialLead className="mt-5">

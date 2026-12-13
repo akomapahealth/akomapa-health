@@ -1,6 +1,5 @@
 import {
   EditorialBand,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -18,13 +17,10 @@ export function BlogHero({ postCount }: BlogHeroProps) {
     >
       <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-16">
         <div className="lg:col-span-8">
-          <EditorialEyebrow tone="gold" className="text-gold-light">
-            Ideas grounded in practice
-          </EditorialEyebrow>
           <EditorialHeading
             as="h1"
             id="thought-leadership-heading"
-            className="mt-5 max-w-4xl text-paper"
+            className="max-w-4xl text-paper"
           >
             Thought Leadership
           </EditorialHeading>

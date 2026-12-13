@@ -5,7 +5,6 @@ import { phases } from "@/components/roadmap/phases";
 import {
   EditorialBand,
   EditorialButton,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -25,13 +24,10 @@ export default function Content() {
         containerClassName="py-14 sm:py-16 md:py-20 lg:py-24"
       >
         <FadeIn className="relative z-10 mx-auto max-w-4xl text-center">
-          <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
-            Akomapa&apos;s 3-Year Roadmap
-          </EditorialEyebrow>
           <EditorialHeading
             as="h1"
             id="roadmap-hero-heading"
-            className="mt-5 text-[2.35rem] sm:text-[3rem] md:text-[3.5rem]"
+            className="text-[2.35rem] sm:text-[3rem] md:text-[3.5rem]"
           >
             Building sustainable care, one step at a time.
           </EditorialHeading>
@@ -53,10 +49,7 @@ export default function Content() {
       >
         <FadeIn>
           <div className="max-w-3xl">
-            <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
-              Chronology
-            </EditorialEyebrow>
-            <EditorialHeading id="roadmap-timeline-heading" className="mt-4">
+            <EditorialHeading id="roadmap-timeline-heading">
               Our Journey Timeline
             </EditorialHeading>
           </div>
@@ -99,12 +92,9 @@ export default function Content() {
       >
         <FadeIn>
           <div className="mx-auto max-w-3xl text-center">
-            <EditorialEyebrow tone="gold" className="text-gold-light">
-              Get Involved
-            </EditorialEyebrow>
             <EditorialHeading
               id="roadmap-cta-heading"
-              className="mt-4 text-paper"
+              className="text-paper"
             >
               Help us bring this vision to life
             </EditorialHeading>

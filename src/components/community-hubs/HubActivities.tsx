@@ -3,7 +3,6 @@
 import { FadeIn } from "@/components/animations";
 import {
   EditorialBand,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -19,10 +18,7 @@ export default function HubActivities() {
     >
       <FadeIn>
         <div className="max-w-3xl">
-          <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
-            What Happens at Each Hub
-          </EditorialEyebrow>
-          <EditorialHeading id="hub-activities-heading" className="mt-4">
+          <EditorialHeading id="hub-activities-heading">
             Learning, Care, and Partnership in Action
           </EditorialHeading>
           <EditorialLead className="mt-5">

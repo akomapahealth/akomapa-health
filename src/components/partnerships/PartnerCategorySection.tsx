@@ -10,7 +10,6 @@ import {
 } from "@/components/animations";
 import {
   EditorialBand,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -217,12 +216,6 @@ export default function PartnerCategorySection({
       )}
     >
       <FadeIn className="mx-auto mb-12 max-w-3xl space-y-4 text-center md:mb-16">
-        <EditorialEyebrow
-          tone={isTeal ? "gold" : "teal"}
-          className={isTeal ? "text-gold-light" : undefined}
-        >
-          {meta.eyebrow}
-        </EditorialEyebrow>
         <EditorialHeading
           id={`partners-${category}-heading`}
           className={isTeal ? "text-paper" : undefined}

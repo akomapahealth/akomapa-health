@@ -4,7 +4,6 @@ import { FadeIn, FadeInStagger, FadeInStaggerItem } from "@/components/animation
 import HubEmptyState from "@/components/community-hubs/HubEmptyState";
 import {
   EditorialBand,
-  EditorialEyebrow,
   EditorialHeading,
 } from "@/components/shared/EditorialPrimitives";
 import type { InnovationItem } from "@/lib/types";
@@ -38,10 +37,7 @@ export default function HubInnovation({ items = [], emptyState }: HubInnovationP
     >
       <FadeIn>
         <div className="max-w-3xl">
-          <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
-            Innovation
-          </EditorialEyebrow>
-          <EditorialHeading id="hub-innovation-heading" className="mt-4">
+          <EditorialHeading id="hub-innovation-heading">
             Testing What Works in Community Settings
           </EditorialHeading>
         </div>

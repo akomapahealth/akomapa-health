@@ -18,7 +18,6 @@ import {
 import {
   EditorialBand,
   EditorialButton,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
   EditorialPlay,
@@ -53,16 +52,16 @@ export function NewsDetailContent({ item, relatedItems }: Props) {
           Back to News
         </PublicationBackLink>
 
-        <EditorialEyebrow tone="gold" className="text-gold-light">
-          {item.category}
-        </EditorialEyebrow>
         <EditorialHeading
           as="h1"
           id="news-detail-heading"
-          className="mt-5 max-w-4xl text-[1.85rem] text-paper sm:text-[2.35rem] md:text-[2.85rem] lg:text-[3.25rem]"
+          className="max-w-4xl text-[1.85rem] text-paper sm:text-[2.35rem] md:text-[2.85rem] lg:text-[3.25rem]"
         >
           {item.title}
         </EditorialHeading>
+        <p className="mt-4 text-sm font-medium text-gold-light">
+          {item.category}
+        </p>
 
         <PublicationMeta
           className="mt-5 text-paper/85 [&_dd]:text-paper"
@@ -193,9 +192,6 @@ export function NewsDetailContent({ item, relatedItems }: Props) {
           className="border-t border-night/8 dark:border-paper/10"
         >
           <FadeIn duration={motionDurations.enter}>
-            <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
-              More Updates
-            </EditorialEyebrow>
             <EditorialHeading
               as="h3"
               id="news-related-heading"

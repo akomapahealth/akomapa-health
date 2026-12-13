@@ -38,7 +38,6 @@ export default function CommunityHubsPreviewSection() {
     >
         <FadeIn>
           <PublicSectionHeader
-            eyebrow="Care, Learning, and Partnership"
             title={communityHubsPreviewContent.heading}
             titleId={headingId}
             description={communityHubsPreviewContent.subheading}

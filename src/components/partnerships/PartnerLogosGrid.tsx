@@ -9,7 +9,6 @@ import {
 } from "@/components/animations";
 import {
   EditorialBand,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -23,7 +22,6 @@ export default function PartnerLogosGrid() {
       aria-labelledby="partner-logos-heading"
     >
       <FadeIn className="mx-auto mb-12 max-w-3xl space-y-4 text-center md:mb-16">
-        <EditorialEyebrow>Our Network</EditorialEyebrow>
         <EditorialHeading id="partner-logos-heading">
           Partners &amp; Collaborators
         </EditorialHeading>

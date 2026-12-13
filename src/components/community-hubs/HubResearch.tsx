@@ -5,7 +5,6 @@ import HubEmptyState from "@/components/community-hubs/HubEmptyState";
 import {
   EditorialArrowLink,
   EditorialBand,
-  EditorialEyebrow,
   EditorialHeading,
 } from "@/components/shared/EditorialPrimitives";
 import type { ResearchItem } from "@/lib/types";
@@ -34,10 +33,7 @@ export default function HubResearch({ items = [], emptyState }: HubResearchProps
     >
       <FadeIn>
         <div className="max-w-3xl">
-          <EditorialEyebrow tone="gold" className="text-gold-light">
-            Research
-          </EditorialEyebrow>
-          <EditorialHeading id="hub-research-heading" className="mt-4">
+          <EditorialHeading id="hub-research-heading">
             Evidence From the Community
           </EditorialHeading>
         </div>

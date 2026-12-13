@@ -9,7 +9,6 @@ import {
   PublicCta,
   PublicSection,
   PublicSectionHeader,
-  SectionEyebrow,
   SurfaceCard,
 } from "@/components/shared/PublicPagePrimitives";
 
@@ -95,8 +94,7 @@ export default function RebrandPageShell({
       >
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-7">
-            <SectionEyebrow tone="teal">{eyebrow}</SectionEyebrow>
-            <h1 className="mt-4 font-heading text-4xl font-medium leading-tight text-night dark:text-paper sm:text-5xl lg:text-6xl">
+            <h1 className="font-heading text-4xl font-medium leading-tight text-night dark:text-paper sm:text-5xl lg:text-6xl">
               {title}
             </h1>
             <p className="mt-6 max-w-3xl font-body text-lg leading-8 text-ink/80 dark:text-paper/75 sm:text-xl">
@@ -133,7 +131,6 @@ export default function RebrandPageShell({
 
       <PublicSection tone="cream">
         <PublicSectionHeader
-          eyebrow="What This Builds"
           title="Focused work. Shared standards. One mission."
           description="Each page carries the same visual language while leaving space for its own story, program, and next step."
           className="mb-10"

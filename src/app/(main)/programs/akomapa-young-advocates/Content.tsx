@@ -7,7 +7,6 @@ import ProgramQuoteBand from "@/components/programs/ProgramQuoteBand";
 import {
   EditorialBand,
   EditorialButton,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -163,7 +162,6 @@ export default function Content() {
       </div>
 
       <ProgramDetailHero
-        eyebrow="Akomapa Young Advocates Program"
         title="Educating. Empowering. Inspiring the Next Generation of Health Leaders."
         lead="Led by university students trained through Akomapa clinics, the Young Advocates Program brings education on hypertension, diabetes, mental health, and whole-person wellness—alongside mentorship and leadership development—directly to high schools."
         image="/gallery/gallery-pic-2.jpg"
@@ -186,10 +184,7 @@ export default function Content() {
       >
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
           <FadeIn className="lg:col-span-7">
-            <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
-              About
-            </EditorialEyebrow>
-            <EditorialHeading id="ya-about-heading" className="mt-4">
+            <EditorialHeading id="ya-about-heading">
               About the Program
             </EditorialHeading>
             <div className="mt-6 space-y-5 text-base leading-relaxed text-ink/80 dark:text-mist/80 md:text-lg">
@@ -236,12 +231,9 @@ export default function Content() {
       >
         <FadeIn>
           <div className="max-w-3xl">
-            <EditorialEyebrow tone="gold" className="text-gold-light">
-              Mission
-            </EditorialEyebrow>
             <EditorialHeading
               id="ya-mission-heading"
-              className="mt-4 text-paper"
+              className="text-paper"
             >
               Our Mission
             </EditorialHeading>
@@ -262,10 +254,7 @@ export default function Content() {
       >
         <FadeIn>
           <div className="max-w-3xl">
-            <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
-              Approach
-            </EditorialEyebrow>
-            <EditorialHeading id="ya-what-heading" className="mt-4">
+            <EditorialHeading id="ya-what-heading">
               What We Do
             </EditorialHeading>
             <EditorialLead className="mt-5">
@@ -309,12 +298,9 @@ export default function Content() {
       >
         <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
           <FadeIn className="lg:col-span-6">
-            <EditorialEyebrow tone="gold" className="text-gold-light">
-              Beyond a single visit
-            </EditorialEyebrow>
             <EditorialHeading
               id="ya-mentorship-heading"
-              className="mt-4 text-paper"
+              className="text-paper"
             >
               Ongoing Mentorship
             </EditorialHeading>
@@ -380,10 +366,7 @@ export default function Content() {
       >
         <FadeIn>
           <div className="max-w-3xl">
-            <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
-              Process
-            </EditorialEyebrow>
-            <EditorialHeading id="ya-how-heading" className="mt-4">
+            <EditorialHeading id="ya-how-heading">
               How It Works
             </EditorialHeading>
             <EditorialLead className="mt-5">
@@ -426,12 +409,9 @@ export default function Content() {
       >
         <FadeIn>
           <div className="max-w-3xl">
-            <EditorialEyebrow tone="gold" className="text-gold-light">
-              Results
-            </EditorialEyebrow>
             <EditorialHeading
               id="ya-impact-heading"
-              className="mt-4 text-paper"
+              className="text-paper"
             >
               Our Impact
             </EditorialHeading>
@@ -495,10 +475,7 @@ export default function Content() {
             </div>
           </FadeIn>
           <FadeIn className="order-2 lg:order-1 lg:col-span-7">
-            <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
-              Clinics
-            </EditorialEyebrow>
-            <EditorialHeading id="ya-clinics-heading" className="mt-4">
+            <EditorialHeading id="ya-clinics-heading">
               Powered by Akomapa Clinics
             </EditorialHeading>
             <div className="mt-6 space-y-5 text-base leading-relaxed text-ink/80 dark:text-mist/80 md:text-lg">
@@ -541,10 +518,7 @@ export default function Content() {
       >
         <FadeIn>
           <div className="mx-auto max-w-3xl text-center">
-            <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
-              Get Involved
-            </EditorialEyebrow>
-            <EditorialHeading id="ya-cta-heading" className="mt-4">
+            <EditorialHeading id="ya-cta-heading">
               Partner or Get Involved
             </EditorialHeading>
             <EditorialLead className="mx-auto mt-5 max-w-2xl">

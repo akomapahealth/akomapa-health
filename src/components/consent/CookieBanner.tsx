@@ -10,7 +10,6 @@ import { useCookieConsent } from "@/components/consent/ConsentProvider";
 import {
   consentBodyClassName,
   consentChoiceButtonClassName,
-  consentEyebrowClassName,
   consentSurfaceClassName,
   consentTextButtonClassName,
 } from "@/components/consent/styles";
@@ -97,7 +96,6 @@ export default function CookieBanner() {
           {phase === "prompt" ? (
             <div className="space-y-4">
               <div className="space-y-2">
-                <p className={consentEyebrowClassName}>Cookie choices</p>
                 <h2
                   id={headingId}
                   className="font-heading text-lg font-medium leading-snug text-night dark:text-paper sm:text-xl"

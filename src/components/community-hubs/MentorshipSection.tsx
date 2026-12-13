@@ -4,7 +4,6 @@ import Image from "@/components/common/Image";
 import { FadeIn, FadeInStagger, FadeInStaggerItem } from "@/components/animations";
 import {
   EditorialBand,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -33,10 +32,7 @@ export default function MentorshipSection({ mentorship }: MentorshipSectionProps
     >
       <FadeIn>
         <div className="max-w-3xl">
-          <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
-            Faculty Mentorship
-          </EditorialEyebrow>
-          <EditorialHeading id="faculty-mentorship-heading" className="mt-4">
+          <EditorialHeading id="faculty-mentorship-heading">
             Expert Supervision, Ethical Practice
           </EditorialHeading>
           <EditorialLead className="mt-5">{mentorship.model}</EditorialLead>

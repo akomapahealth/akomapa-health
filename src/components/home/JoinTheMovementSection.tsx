@@ -2,7 +2,7 @@
 
 import { FadeIn } from "@/components/animations";
 import { trackEvent } from "@/lib/analytics";
-import { HomeButton, HomeEyebrow, HomeHeading } from "@/components/home/_home-ui";
+import { HomeButton, HomeHeading } from "@/components/home/_home-ui";
 
 export default function JoinTheMovementSection() {
   const headingId = "join-heading";
@@ -18,13 +18,7 @@ export default function JoinTheMovementSection() {
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(20rem,0.85fr)] lg:items-end lg:gap-16">
           <FadeIn>
             <div data-join-copy className="max-w-3xl">
-              <HomeEyebrow
-                tone="gold"
-                className="text-gold-light dark:text-gold-light"
-              >
-                Join the Movement
-              </HomeEyebrow>
-              <HomeHeading id={headingId} className="mt-4 text-paper">
+              <HomeHeading id={headingId} className="text-paper">
                 Build healthier communities and stronger health leaders with
                 us.
               </HomeHeading>

@@ -1,7 +1,6 @@
 import {
   EditorialBand,
   EditorialButton,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -15,12 +14,9 @@ export default function PhilosophyVision() {
     >
       <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-16">
         <div className="lg:col-span-8">
-          <EditorialEyebrow tone="gold" className="text-gold-light">
-            Our Vision For Global Health
-          </EditorialEyebrow>
           <EditorialHeading
             id="philosophy-vision-heading"
-            className="mt-4 max-w-4xl text-paper"
+            className="max-w-4xl text-paper"
           >
             Transform how global health is taught, practiced, and led.
           </EditorialHeading>

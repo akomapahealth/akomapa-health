@@ -2,7 +2,6 @@ import { FadeIn } from "@/components/animations";
 import {
   EditorialBand,
   EditorialButton,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -16,12 +15,9 @@ export default function ImpactCTA() {
     >
       <FadeIn direction="up">
         <div className="mx-auto max-w-3xl text-center">
-          <EditorialEyebrow tone="gold" className="text-gold-light">
-            Join the Movement
-          </EditorialEyebrow>
           <EditorialHeading
             id="impact-cta-heading"
-            className="mt-4 text-paper"
+            className="text-paper"
           >
             Help us reach our 2028 goals
           </EditorialHeading>

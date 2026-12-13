@@ -3,7 +3,6 @@ import Image from "@/components/common/Image";
 import {
   HomeArrowLink,
   HomeBand,
-  HomeEyebrow,
   HomeHeading,
 } from "@/components/home/_home-ui";
 
@@ -38,8 +37,7 @@ export default function StoriesOfImpactSection() {
     <HomeBand tone="cream" marker="08" aria-labelledby={headingId}>
       <FadeIn>
         <div className="max-w-3xl">
-          <HomeEyebrow>Stories of Impact</HomeEyebrow>
-          <HomeHeading id={headingId} className="mt-4">
+          <HomeHeading id={headingId}>
             Care, leadership, and partnership — one story at a time.
           </HomeHeading>
         </div>

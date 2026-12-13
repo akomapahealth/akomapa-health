@@ -5,7 +5,6 @@ import OpenImmersionInterestCta from "@/components/immersion/OpenImmersionIntere
 import {
   EditorialBand,
   EditorialButton,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -21,12 +20,9 @@ export default function ApplySection() {
     >
       <FadeIn>
         <div className="mx-auto max-w-3xl text-center">
-          <EditorialEyebrow tone="gold" className="text-gold-light">
-            Become a Scholar
-          </EditorialEyebrow>
           <EditorialHeading
             id="apply-heading"
-            className="mt-4 text-paper md:text-[2.6rem]"
+            className="text-paper md:text-[2.6rem]"
           >
             Ready to Lead With Purpose?
           </EditorialHeading>

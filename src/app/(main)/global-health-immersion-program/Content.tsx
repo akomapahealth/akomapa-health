@@ -10,7 +10,6 @@ import { resolveImmersionHeroVideoSrcs } from "@/components/immersion/immersion-
 import ImmersionPaymentSection from "@/components/immersion/ImmersionPaymentSection";
 import {
   PublicCta,
-  SectionEyebrow,
 } from "@/components/shared/PublicPagePrimitives";
 import { immersionProgram } from "@/data/immersion-program";
 import { cn } from "@/lib/utils";
@@ -20,24 +19,17 @@ import { IMMERSION_BALANCE_DUE_LABEL, IMMERSION_REFUND_REQUEST_CUTOFF_LABEL } fr
 const sectionContainerClass =
   "site-container mx-auto px-4 py-16 md:py-20 lg:py-24";
 
-function SectionHeading({
-  eyebrow,
-  title,
+function SectionHeading({  title,
   description,
   tone = "dark",
   id,
-}: {
-  eyebrow: string;
-  title: string;
+}: {  title: string;
   description?: string;
   tone?: "dark" | "light";
   id: string;
 }) {
   return (
     <div className="max-w-3xl">
-      <SectionEyebrow tone={tone === "light" ? "light" : "teal"}>
-        {eyebrow}
-      </SectionEyebrow>
       <h2
         id={id}
         className={cn(
@@ -107,9 +99,7 @@ function GlanceItem({
 export default function Content() {
   const paymentConfig = getImmersionConfig();
   const paymentEnabled = Boolean(paymentConfig);
-  const {
-    eyebrow,
-    applicationStatus,
+  const {    applicationStatus,
     title,
     introduction,
     overview,
@@ -163,13 +153,12 @@ export default function Content() {
             data-immersion-hero-panel
             className="max-w-2xl border border-paper/22 bg-teal-night/32 p-5 shadow-2xl shadow-black/20 backdrop-blur-sm sm:p-6 lg:p-7"
           >
-            <SectionEyebrow tone="light">{eyebrow}</SectionEyebrow>
-            <p className="mt-4 inline-flex border border-gold-light/55 bg-gold-light/12 px-3 py-2 text-sm font-semibold tracking-normal text-gold-light">
+            <p className="inline-flex border border-gold-light/55 bg-gold-light/12 px-3 py-2 text-sm font-semibold tracking-normal text-gold-light">
               {applicationStatus}
             </p>
             <h1
               id="immersion-title"
-              className="mt-4 max-w-3xl font-heading text-[2.15rem] font-medium leading-[1.06] tracking-[-0.025em] text-paper sm:text-[2.75rem] lg:text-[3.5rem]"
+              className="max-w-3xl font-heading text-[2.15rem] font-medium leading-[1.06] tracking-[-0.025em] text-paper sm:text-[2.75rem] lg:text-[3.5rem]"
             >
               {title}
             </h1>
@@ -221,10 +210,9 @@ export default function Content() {
         <div className="site-container mx-auto px-4 py-12 md:py-16">
           <div className="border-b border-night/16 pb-6 dark:border-paper/16">
             <div>
-              <SectionEyebrow>Program overview</SectionEyebrow>
               <h2
                 id="program-facts-title"
-                className="mt-3 font-heading text-2xl font-medium tracking-tight md:text-3xl"
+                className="font-heading text-2xl font-medium tracking-tight md:text-3xl"
               >
                 At a glance
               </h2>
@@ -276,7 +264,6 @@ export default function Content() {
         >
           <FadeIn className="lg:col-span-6">
             <SectionHeading
-              eyebrow="The program"
               title="See health through community, culture, and connection."
               id="program-purpose-title"
             />
@@ -321,7 +308,6 @@ export default function Content() {
         <div className={sectionContainerClass}>
           <FadeIn>
             <SectionHeading
-              eyebrow="The experience"
               title="What participants experience"
               description="Four connected experiences bring global health learning to life."
               tone="light"
@@ -372,7 +358,6 @@ export default function Content() {
         <div className={sectionContainerClass}>
           <FadeIn>
             <SectionHeading
-              eyebrow="Eligibility"
               title="Who the program is for"
               description="For learners ready to approach community health with curiosity, humility, and care."
               id="eligibility-title"
@@ -434,10 +419,9 @@ export default function Content() {
           </figure>
 
           <div className="lg:col-span-6">
-            <SectionEyebrow tone="light">{hostCities.heading}</SectionEyebrow>
             <h2
               id="host-city-title"
-              className="mt-4 font-heading text-[1.9rem] font-medium leading-[1.14] tracking-tight md:text-[2.4rem] lg:text-[2.8rem]"
+              className="font-heading text-[1.9rem] font-medium leading-[1.14] tracking-tight md:text-[2.4rem] lg:text-[2.8rem]"
             >
               {hostCities.name}
             </h2>

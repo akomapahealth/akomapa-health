@@ -112,8 +112,6 @@ export default function ImpactMetrics() {
     <PublicSection tone="cream" withTexture>
       <FadeIn duration={motionDurations.enter}>
         <PublicSectionHeader
-          eyebrow="Our Impact"
-          eyebrowTone="gold"
           title="Community health impact, leadership development, and momentum"
           description="Akomapa measures progress through healthier communities, stronger referral pathways, and students prepared to lead with skill, humility, and a good heart."
           className="mb-16"

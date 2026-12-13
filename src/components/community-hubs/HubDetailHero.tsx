@@ -6,7 +6,6 @@ import { getHubStatusLabel } from "@/components/community-hubs/hub-status";
 import {
   EditorialBand,
   EditorialButton,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -54,16 +53,16 @@ export default function HubDetailHero({ hub }: HubDetailHeroProps) {
               data-hub-hero-panel
               className="border border-paper/20 bg-teal-night/30 p-6 shadow-2xl shadow-black/20 backdrop-blur-sm sm:p-8 lg:p-10"
             >
-              <EditorialEyebrow tone="gold" className="text-gold-light">
-                {statusLabel}
-              </EditorialEyebrow>
               <EditorialHeading
                 as="h1"
                 id="hub-detail-hero-heading"
-                className="mt-5 max-w-4xl text-[2.35rem] text-paper sm:text-[3rem] md:text-[3.5rem] lg:text-[4rem]"
+                className="max-w-4xl text-[2.35rem] text-paper sm:text-[3rem] md:text-[3.5rem] lg:text-[4rem]"
               >
                 {hub.name}
               </EditorialHeading>
+              <p className="mt-4 text-sm font-medium text-gold-light">
+                {statusLabel}
+              </p>
               <p className="mt-4 text-base font-medium text-paper/85 sm:text-lg">
                 {hub.location}, {hub.country}
               </p>
@@ -99,16 +98,16 @@ export default function HubDetailHero({ hub }: HubDetailHeroProps) {
     >
       <div className="grid gap-12 lg:grid-cols-12 lg:items-end lg:gap-16">
         <FadeIn className="lg:col-span-7 lg:pb-8">
-          <EditorialEyebrow tone="gold" className="text-gold-light">
-            {statusLabel}
-          </EditorialEyebrow>
           <EditorialHeading
             as="h1"
             id="hub-detail-hero-heading"
-            className="mt-5 max-w-4xl text-[2.35rem] text-paper sm:text-[3rem] md:text-[3.5rem] lg:text-[4rem]"
+            className="max-w-4xl text-[2.35rem] text-paper sm:text-[3rem] md:text-[3.5rem] lg:text-[4rem]"
           >
             {hub.name}
           </EditorialHeading>
+          <p className="mt-4 text-sm font-medium text-gold-light">
+            {statusLabel}
+          </p>
           <p className="mt-4 text-base font-medium text-paper/85 sm:text-lg">
             {hub.location}, {hub.country}
           </p>

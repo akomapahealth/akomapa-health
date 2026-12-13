@@ -9,7 +9,6 @@ import {
   EditorialArrowLink,
   EditorialBand,
   EditorialButton,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -138,7 +137,6 @@ export default function Content() {
       </div>
 
       <ProgramDetailHero
-        eyebrow="The Akomapa Network"
         title="Connecting Clinics. Sharing Knowledge. Building the Future of Global Health."
         lead="A global community of student-powered clinics, universities, and mentors working together to reimagine how healthcare is delivered and taught."
         image="/highlights/Akomapa-40.jpg"
@@ -157,10 +155,7 @@ export default function Content() {
       >
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
           <FadeIn className="lg:col-span-7">
-            <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
-              About
-            </EditorialEyebrow>
-            <EditorialHeading id="network-about-heading" className="mt-4">
+            <EditorialHeading id="network-about-heading">
               About the Network
             </EditorialHeading>
             <div className="mt-6 space-y-5 text-base leading-relaxed text-ink/80 dark:text-mist/80 md:text-lg">
@@ -204,12 +199,9 @@ export default function Content() {
       >
         <FadeIn>
           <div className="max-w-4xl">
-            <EditorialEyebrow tone="gold" className="text-gold-light">
-              Vision
-            </EditorialEyebrow>
             <EditorialHeading
               id="network-vision-heading"
-              className="mt-4 text-paper"
+              className="text-paper"
             >
               Our Vision
             </EditorialHeading>
@@ -237,10 +229,7 @@ export default function Content() {
       >
         <FadeIn>
           <div className="max-w-3xl">
-            <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
-              Functions
-            </EditorialEyebrow>
-            <EditorialHeading id="network-does-heading" className="mt-4">
+            <EditorialHeading id="network-does-heading">
               What the Network Does
             </EditorialHeading>
             <EditorialLead className="mt-5">
@@ -282,12 +271,9 @@ export default function Content() {
       >
         <FadeIn>
           <div className="max-w-3xl">
-            <EditorialEyebrow tone="gold" className="text-gold-light">
-              Goals
-            </EditorialEyebrow>
             <EditorialHeading
               id="network-goals-heading"
-              className="mt-4 text-paper"
+              className="text-paper"
             >
               What We Hope to Accomplish
             </EditorialHeading>
@@ -343,10 +329,7 @@ export default function Content() {
       >
         <FadeIn>
           <div className="max-w-3xl">
-            <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
-              Partners
-            </EditorialEyebrow>
-            <EditorialHeading id="network-partners-heading" className="mt-4">
+            <EditorialHeading id="network-partners-heading">
               Founding & Partner Clinics
             </EditorialHeading>
             <EditorialLead className="mt-5">
@@ -411,12 +394,9 @@ export default function Content() {
       >
         <FadeIn>
           <div className="max-w-4xl">
-            <EditorialEyebrow tone="gold" className="text-gold-light">
-              Purpose
-            </EditorialEyebrow>
             <EditorialHeading
               id="network-matters-heading"
-              className="mt-4 text-paper"
+              className="text-paper"
             >
               Why It Matters
             </EditorialHeading>
@@ -448,10 +428,7 @@ export default function Content() {
       >
         <FadeIn>
           <div className="mx-auto max-w-3xl text-center">
-            <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
-              Get Involved
-            </EditorialEyebrow>
-            <EditorialHeading id="network-cta-heading" className="mt-4">
+            <EditorialHeading id="network-cta-heading">
               Join the Movement
             </EditorialHeading>
             <EditorialLead className="mx-auto mt-5 max-w-2xl">

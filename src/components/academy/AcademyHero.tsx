@@ -6,7 +6,6 @@ import OpenImmersionInterestCta from "@/components/immersion/OpenImmersionIntere
 import {
   EditorialBand,
   EditorialButton,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -47,13 +46,10 @@ export default function AcademyHero() {
     >
       <div className="grid gap-12 lg:grid-cols-12 lg:items-end lg:gap-16">
         <FadeIn className="lg:col-span-7 lg:pb-4">
-          <EditorialEyebrow tone="gold" className="text-gold-light">
-            Leadership Development
-          </EditorialEyebrow>
           <EditorialHeading
             as="h1"
             id="academy-hero-heading"
-            className="mt-5 max-w-4xl text-[2.35rem] text-paper sm:text-[3rem] md:text-[3.7rem] lg:text-[4.35rem]"
+            className="max-w-4xl text-[2.35rem] text-paper sm:text-[3rem] md:text-[3.7rem] lg:text-[4.35rem]"
           >
             Akomapa Academy
           </EditorialHeading>

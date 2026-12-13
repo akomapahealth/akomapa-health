@@ -19,7 +19,6 @@ describe("TransformationalImpactSection", () => {
         name: "Closing the Primary Care Gap. Building healthier communities. Preparing stronger health leaders.",
       }),
     ).toBeInTheDocument();
-    expect(within(section).getByText("Transformational Impact")).toBeVisible();
     expect(section).toHaveTextContent(
       "At Akomapa, we believe lasting improvements in health require more than one-day screenings.",
     );

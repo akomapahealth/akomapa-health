@@ -3,7 +3,6 @@ import Image from "@/components/common/Image";
 import {
   HomeArrowLink,
   HomeBand,
-  HomeEyebrow,
   HomeHeading,
   HomeLead,
 } from "@/components/home/_home-ui";
@@ -27,10 +26,9 @@ export default function AkomapaMeaningSection() {
       <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
         <FadeIn className="lg:col-span-7">
           <div data-values-copy>
-            <HomeEyebrow tone="gold">Our Values</HomeEyebrow>
             <HomeHeading
               id={headingId}
-              className="mt-4 max-w-3xl lg:text-[3.2rem]"
+              className="max-w-3xl lg:text-[3.2rem]"
             >
               Akomapa means &quot;A Good Heart.&quot;
             </HomeHeading>

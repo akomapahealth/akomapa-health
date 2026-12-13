@@ -37,7 +37,6 @@ describe("WhyAkomapaSection", () => {
 
     const section = screen.getByRole("region", { name: heading });
 
-    expect(within(section).getByText("Why Akomapa")).toBeVisible();
     expect(
       within(section).getByRole("heading", {
         level: 2,

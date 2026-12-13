@@ -13,7 +13,6 @@ import {
   IconBadge,
   PublicCta,
   PublicSection,
-  SectionEyebrow,
   SurfaceCard,
 } from "@/components/shared/PublicPagePrimitives";
 import { NKWAPA_URL } from "@/config/links";
@@ -105,7 +104,6 @@ export default function NkwapaSection() {
           viewport={{ once: true }}
         >
           <div className="flex max-w-3xl flex-col gap-6 md:gap-8">
-            <SectionEyebrow>Responsible Health Innovation</SectionEyebrow>
 
             <div className="inline-flex w-fit items-center rounded-full bg-teal/10 px-3 py-1 text-sm font-semibold text-teal dark:bg-teal-light/15 dark:text-teal-light">
               Akomapa-built · Now live

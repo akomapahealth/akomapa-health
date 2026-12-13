@@ -5,7 +5,6 @@ import { FadeIn } from "@/components/animations";
 import {
   EditorialBand,
   EditorialButton,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -26,13 +25,10 @@ export default function PartnershipsHero() {
     >
       <div className="grid gap-12 lg:grid-cols-12 lg:items-end lg:gap-16">
         <FadeIn className="lg:col-span-7 lg:pb-8">
-          <EditorialEyebrow tone="gold" className="text-gold-light">
-            {partnershipsHeroContent.eyebrow}
-          </EditorialEyebrow>
           <EditorialHeading
             as="h1"
             id="partnerships-hero-heading"
-            className="mt-5 max-w-4xl text-[2.35rem] text-paper sm:text-[3rem] md:text-[3.7rem] lg:text-[4.35rem]"
+            className="max-w-4xl text-[2.35rem] text-paper sm:text-[3rem] md:text-[3.7rem] lg:text-[4.35rem]"
           >
             {partnershipsHeroContent.heading}
           </EditorialHeading>

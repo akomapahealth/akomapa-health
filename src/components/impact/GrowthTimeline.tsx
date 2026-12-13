@@ -3,7 +3,6 @@
 import { FadeIn } from "@/components/animations";
 import {
   EditorialBand,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -19,8 +18,7 @@ export default function GrowthTimeline() {
     >
       <FadeIn>
         <div className="max-w-3xl">
-          <EditorialEyebrow>Our Journey</EditorialEyebrow>
-          <EditorialHeading id="growth-timeline-heading" className="mt-4">
+          <EditorialHeading id="growth-timeline-heading">
             A timeline of growth
           </EditorialHeading>
           <EditorialLead className="mt-5">

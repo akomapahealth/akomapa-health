@@ -2,7 +2,6 @@ import Image from "@/components/common/Image";
 import { FadeIn } from "@/components/animations";
 import {
   EditorialBand,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -19,12 +18,9 @@ export default function WhyStudentsMatter() {
     >
       <FadeIn>
         <div className="max-w-3xl">
-          <EditorialEyebrow tone="gold" className="text-gold-light">
-            {whyStudentsMatterContent.eyebrow}
-          </EditorialEyebrow>
           <EditorialHeading
             id="why-students-heading"
-            className="mt-4 text-paper"
+            className="text-paper"
           >
             {whyStudentsMatterContent.heading}
           </EditorialHeading>

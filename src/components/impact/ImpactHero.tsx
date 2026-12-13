@@ -9,7 +9,6 @@ import {
 import { AnimatedMetric } from "@/components/motion/AnimatedMetric";
 import {
   EditorialBand,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -37,13 +36,10 @@ export default function ImpactHero() {
     >
       <div className="grid gap-12 lg:grid-cols-12 lg:items-end lg:gap-16">
         <FadeIn className="lg:col-span-7 lg:pb-4">
-          <EditorialEyebrow tone="gold" className="text-gold-light">
-            Measuring Progress
-          </EditorialEyebrow>
           <EditorialHeading
             as="h1"
             id="impact-hero-heading"
-            className="mt-5 max-w-4xl text-[2.35rem] text-paper sm:text-[3rem] md:text-[3.7rem] lg:text-[4.35rem]"
+            className="max-w-4xl text-[2.35rem] text-paper sm:text-[3rem] md:text-[3.7rem] lg:text-[4.35rem]"
           >
             Our Impact
           </EditorialHeading>

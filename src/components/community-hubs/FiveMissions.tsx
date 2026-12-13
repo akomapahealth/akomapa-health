@@ -3,7 +3,6 @@
 import { FadeIn } from "@/components/animations";
 import {
   EditorialBand,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -19,10 +18,7 @@ export default function FiveMissions() {
     >
       <FadeIn>
         <div className="max-w-3xl">
-          <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
-            Every Hub, Five Missions
-          </EditorialEyebrow>
-          <EditorialHeading id="five-missions-heading" className="mt-4">
+          <EditorialHeading id="five-missions-heading">
             What Our Hubs Are Built to Do
           </EditorialHeading>
           <EditorialLead className="mt-5">

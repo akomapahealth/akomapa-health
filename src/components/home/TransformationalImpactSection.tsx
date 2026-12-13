@@ -9,7 +9,6 @@ import {
 } from "@/components/animations";
 import {
   HomeArrowLink,
-  HomeEyebrow,
   HomeHeading,
 } from "@/components/home/_home-ui";
 import { useAnimatedMetricValues } from "@/lib/motion/useAnimatedInteger";
@@ -74,12 +73,9 @@ export default function TransformationalImpactSection() {
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-16">
           <FadeIn className="lg:col-span-7">
             <div data-impact-copy>
-              <HomeEyebrow tone="light">
-                Transformational Impact
-              </HomeEyebrow>
               <HomeHeading
                 id={headingId}
-                className="mt-4 max-w-3xl text-paper lg:text-[3.2rem]"
+                className="max-w-3xl text-paper lg:text-[3.2rem]"
               >
                 Closing the Primary Care Gap. Building healthier communities.
                 Preparing stronger health leaders.

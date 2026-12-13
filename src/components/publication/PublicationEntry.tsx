@@ -57,15 +57,13 @@ export function PublicationEntry({
       ) : null}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        {eyebrow ? (
-          <div className="mb-2 text-sm font-semibold tracking-normal text-teal dark:text-teal-light">
-            {eyebrow}
-          </div>
-        ) : null}
-
         <h3 className="font-heading text-xl font-medium leading-snug tracking-tight text-night dark:text-paper md:text-[1.35rem]">
           {title}
         </h3>
+
+        {eyebrow ? (
+          <p className="mt-2 text-sm text-fg-muted">{eyebrow}</p>
+        ) : null}
 
         {meta && meta.length > 0 ? (
           <PublicationMeta items={meta} className="mt-3" />

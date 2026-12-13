@@ -1,7 +1,6 @@
 import { FadeIn } from "@/components/animations";
 import {
   HomeBand,
-  HomeEyebrow,
   HomeHeading,
   HomeLead,
 } from "@/components/home/_home-ui";
@@ -79,8 +78,7 @@ export default function CarePathwaySection() {
     >
       <FadeIn>
         <div className="max-w-3xl">
-          <HomeEyebrow tone="light">What We Measure</HomeEyebrow>
-          <HomeHeading id={headingId} className="mt-4">
+          <HomeHeading id={headingId}>
             From screening numbers to care outcomes.
           </HomeHeading>
           <HomeLead className="mt-6 text-paper/85 dark:text-paper/85">

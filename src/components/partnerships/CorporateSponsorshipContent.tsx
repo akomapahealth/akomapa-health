@@ -3,7 +3,6 @@ import {
   EditorialBand,
   EditorialButton,
   EditorialChevron,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -153,13 +152,10 @@ export default function CorporateSponsorshipContent() {
         </FadeIn>
 
         <FadeIn delay={0.08}>
-          <EditorialEyebrow tone="gold" className="text-gold-light">
-            Support Our Work
-          </EditorialEyebrow>
           <EditorialHeading
             as="h1"
             id="corporate-sponsorship-heading"
-            className="mt-5 max-w-4xl text-[2.1rem] text-paper sm:text-[2.75rem] md:text-[3.4rem] lg:text-[3.9rem]"
+            className="max-w-4xl text-[2.1rem] text-paper sm:text-[2.75rem] md:text-[3.4rem] lg:text-[3.9rem]"
           >
             Partner with Purpose. Build Health. Leave a Legacy.
           </EditorialHeading>
@@ -204,8 +200,7 @@ export default function CorporateSponsorshipContent() {
         aria-labelledby="sponsorship-pillars-heading"
       >
         <FadeIn>
-          <EditorialEyebrow>Where Sponsorship Goes</EditorialEyebrow>
-          <EditorialHeading id="sponsorship-pillars-heading" className="mt-4">
+          <EditorialHeading id="sponsorship-pillars-heading">
             Join leading organizations in supporting community-driven healthcare
           </EditorialHeading>
           <EditorialLead className="mt-5 max-w-3xl">
@@ -240,10 +235,7 @@ export default function CorporateSponsorshipContent() {
         aria-labelledby="sponsorship-options-heading"
       >
         <FadeIn>
-          <EditorialEyebrow tone="gold">
-            Ways to Sponsor Akomapa
-          </EditorialEyebrow>
-          <EditorialHeading id="sponsorship-options-heading" className="mt-4">
+          <EditorialHeading id="sponsorship-options-heading">
             Transform Lives Through Strategic Partnership
           </EditorialHeading>
           <EditorialLead className="mt-5 max-w-3xl">
@@ -299,8 +291,7 @@ export default function CorporateSponsorshipContent() {
         aria-labelledby="recognition-heading"
       >
         <FadeIn>
-          <EditorialEyebrow>Your Recognition Matters</EditorialEyebrow>
-          <EditorialHeading id="recognition-heading" className="mt-4">
+          <EditorialHeading id="recognition-heading">
             Celebrating Our Partners
           </EditorialHeading>
           <EditorialLead className="mt-5 max-w-3xl">
@@ -330,7 +321,6 @@ export default function CorporateSponsorshipContent() {
             aria-labelledby="major-sponsor-heading"
             className="mt-12 border border-teal/25 bg-white px-6 py-8 dark:border-teal-light/25 dark:bg-night sm:px-8 sm:py-10"
           >
-            <EditorialEyebrow tone="gold">Major Sponsors</EditorialEyebrow>
             <h3
               id="major-sponsor-heading"
               className="mt-3 font-heading text-xl font-medium text-night dark:text-paper md:text-2xl"
@@ -358,12 +348,9 @@ export default function CorporateSponsorshipContent() {
       >
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(18rem,0.8fr)] lg:items-end lg:gap-16">
           <FadeIn>
-            <EditorialEyebrow tone="gold" className="text-gold-light">
-              Let&apos;s Build a Healthier Future—Together
-            </EditorialEyebrow>
             <EditorialHeading
               id="sponsorship-cta-heading"
-              className="mt-4 text-paper"
+              className="text-paper"
             >
               Your Company&apos;s Generosity Can Change Lives
             </EditorialHeading>

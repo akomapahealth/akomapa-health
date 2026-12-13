@@ -271,8 +271,6 @@ export default function Gallery({ items }: GalleryProps = {}) {
   return (
     <PublicSection tone="cream" withTexture className="overflow-x-hidden">
       <PublicSectionHeader
-        eyebrow="Our Work in Action"
-        eyebrowTone="gold"
         title="Gallery"
         description="Highlight our students, community events, faculty supervisors, and pilot clinics in action offering a human view of our mission at work."
         className="mb-12"

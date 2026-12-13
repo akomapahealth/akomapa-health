@@ -2,7 +2,6 @@ import Image from "@/components/common/Image";
 import { FadeIn } from "@/components/animations";
 import {
   EditorialBand,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -36,10 +35,7 @@ export default function WhyEthicalLeadership() {
     >
       <FadeIn>
         <div className="max-w-3xl">
-          <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
-            Why It Matters
-          </EditorialEyebrow>
-          <EditorialHeading id="why-ethical-leadership-heading" className="mt-4">
+          <EditorialHeading id="why-ethical-leadership-heading">
             The Case for Ethical Leadership
           </EditorialHeading>
           <EditorialLead className="mt-5">

@@ -1,7 +1,6 @@
 import { FadeIn } from "@/components/animations";
 import {
   HomeBand,
-  HomeEyebrow,
   HomeHeading,
   HomeLead,
 } from "@/components/home/_home-ui";
@@ -49,8 +48,7 @@ export default function WhyAkomapaSection() {
     <HomeBand tone="white" marker="02" aria-labelledby={headingId}>
       <FadeIn>
         <div className="max-w-3xl">
-          <HomeEyebrow>Why Akomapa</HomeEyebrow>
-          <HomeHeading id={headingId} className="mt-4">
+          <HomeHeading id={headingId}>
             One model. Two challenges. Lasting impact.
           </HomeHeading>
           <HomeLead className="mt-6">

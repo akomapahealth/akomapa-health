@@ -14,7 +14,6 @@ import {
 import {
   EditorialBand,
   EditorialButton,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
   EditorialPlay,
@@ -124,16 +123,16 @@ export function BlogPost({ post, related, hasMoreByAuthor }: BlogPostProps) {
             Back to Thought Leadership
           </PublicationBackLink>
 
-          <EditorialEyebrow tone="gold" className="text-gold-light">
-            {getCategoryLabel(post.category)}
-          </EditorialEyebrow>
           <EditorialHeading
             as="h1"
             id="blog-post-heading"
-            className="mt-5 max-w-4xl text-[1.85rem] text-paper sm:text-[2.35rem] md:text-[2.85rem] lg:text-[3.25rem]"
+            className="max-w-4xl text-[1.85rem] text-paper sm:text-[2.35rem] md:text-[2.85rem] lg:text-[3.25rem]"
           >
             {post.title}
           </EditorialHeading>
+          <p className="mt-4 text-sm font-medium text-gold-light">
+            {getCategoryLabel(post.category)}
+          </p>
 
           <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-center">
             <div className="flex items-center gap-3">

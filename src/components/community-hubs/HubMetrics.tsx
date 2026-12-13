@@ -4,7 +4,6 @@ import { FadeIn } from "@/components/animations";
 import { AnimatedMetric } from "@/components/motion/AnimatedMetric";
 import {
   EditorialBand,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -44,10 +43,7 @@ export default function HubMetrics({ hub }: HubMetricsProps) {
     >
       <FadeIn>
         <div className="max-w-3xl">
-          <EditorialEyebrow tone="gold" className="text-gold-light">
-            Impact at a Glance
-          </EditorialEyebrow>
-          <EditorialHeading id="hub-metrics-heading" className="mt-4">
+          <EditorialHeading id="hub-metrics-heading">
             Hub Metrics
           </EditorialHeading>
           <EditorialLead className="mt-5 text-paper/80 dark:text-paper/80">

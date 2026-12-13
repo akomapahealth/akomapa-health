@@ -109,36 +109,6 @@ export function EditorialBand({
   );
 }
 
-export type EditorialEyebrowTone = "teal" | "gold" | "light";
-
-const eyebrowToneClasses: Record<EditorialEyebrowTone, string> = {
-  teal: "text-teal dark:text-teal-light",
-  gold: "text-gold-deep dark:text-gold-light",
-  light: "text-paper/80",
-};
-
-export function EditorialEyebrow({
-  children,
-  tone = "teal",
-  className,
-}: {
-  children: ReactNode;
-  tone?: EditorialEyebrowTone;
-  className?: string;
-}) {
-  return (
-    <p
-      className={cn(
-        "inline-flex items-center gap-2.5 font-subheading text-sm font-medium tracking-normal before:h-px before:w-6 before:bg-current before:opacity-60",
-        eyebrowToneClasses[tone],
-        className,
-      )}
-    >
-      {children}
-    </p>
-  );
-}
-
 export function EditorialHeading({
   as: Tag = "h2",
   children,

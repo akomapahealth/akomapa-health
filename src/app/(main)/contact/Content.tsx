@@ -4,7 +4,6 @@ import LocationMap from "@/components/contact/LocationMap";
 import { FadeIn } from "@/components/animations";
 import {
   EditorialBand,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -26,13 +25,10 @@ export default function Content() {
         containerClassName="py-14 sm:py-16 md:py-20 lg:py-24"
       >
         <FadeIn>
-          <EditorialEyebrow tone="gold" className="text-gold-light">
-            Contact
-          </EditorialEyebrow>
           <EditorialHeading
             as="h1"
             id="contact-hero-heading"
-            className="mt-5 max-w-4xl text-[2.35rem] text-paper sm:text-[3rem] md:text-[3.7rem] lg:text-[4.35rem]"
+            className="max-w-4xl text-[2.35rem] text-paper sm:text-[3rem] md:text-[3.7rem] lg:text-[4.35rem]"
           >
             Get in touch with us.
           </EditorialHeading>
@@ -51,8 +47,7 @@ export default function Content() {
       >
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
           <FadeIn>
-            <EditorialEyebrow>Write to Us</EditorialEyebrow>
-            <EditorialHeading id="contact-form-heading" className="mt-4">
+            <EditorialHeading id="contact-form-heading">
               Send us a message
             </EditorialHeading>
             <EditorialLead className="mt-4">
@@ -67,8 +62,7 @@ export default function Content() {
           </FadeIn>
 
           <FadeIn delay={0.1}>
-            <EditorialEyebrow tone="gold">Visit or Call</EditorialEyebrow>
-            <EditorialHeading id="contact-info-heading" className="mt-4">
+            <EditorialHeading id="contact-info-heading">
               Our Information
             </EditorialHeading>
 

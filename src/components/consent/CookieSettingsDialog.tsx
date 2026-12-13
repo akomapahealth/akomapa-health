@@ -10,7 +10,6 @@ import { useCookieConsent } from "@/components/consent/ConsentProvider";
 import {
   consentBodyClassName,
   consentChoiceButtonClassName,
-  consentEyebrowClassName,
   consentSurfaceClassName,
   consentTextButtonClassName,
 } from "@/components/consent/styles";
@@ -65,7 +64,6 @@ export default function CookieSettingsDialog({
         >
           <div className="flex items-start justify-between gap-4 px-5 pt-5 sm:px-6 sm:pt-6">
             <div className="space-y-2">
-              <p className={consentEyebrowClassName}>Your privacy</p>
               <Dialog.Title className="font-heading text-xl font-medium leading-snug text-night dark:text-paper sm:text-2xl">
                 Cookie settings
               </Dialog.Title>

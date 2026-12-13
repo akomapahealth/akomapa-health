@@ -8,7 +8,6 @@ import ResourceGrid from "@/components/resources/ResourceGrid";
 import ResourceFilter from "@/components/resources/ResourceFilter";
 import {
   EditorialBand,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -64,13 +63,10 @@ function ResourcesExplorerInner() {
         containerClassName="py-14 sm:py-16 md:py-20"
       >
         <FadeIn className="max-w-3xl">
-          <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
-            Knowledge Library
-          </EditorialEyebrow>
           <EditorialHeading
             as="h1"
             id="resources-hero-heading"
-            className="mt-4"
+           
           >
             Healthcare Resources
           </EditorialHeading>

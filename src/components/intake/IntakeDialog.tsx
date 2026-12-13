@@ -15,7 +15,6 @@ type IntakeDialogProps = {
   open: boolean;
   onClose: () => void;
   onAfterLeave?: () => void;
-  eyebrow: string;
   title: string;
   description: string;
   closeLabel?: string;
@@ -26,7 +25,6 @@ export default function IntakeDialog({
   open,
   onClose,
   onAfterLeave,
-  eyebrow,
   title,
   description,
   closeLabel = "Close form dialog",
@@ -74,12 +72,9 @@ export default function IntakeDialog({
                 </button>
 
                 <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-8">
-                  <p className="font-subheading text-sm font-semibold tracking-normal text-teal-deep dark:text-teal-light">
-                    {eyebrow}
-                  </p>
                   <DialogTitle
                     as="h2"
-                    className="mt-3 pr-12 font-heading text-2xl font-medium leading-tight sm:text-[1.75rem]"
+                    className="pr-12 font-heading text-2xl font-medium leading-tight sm:text-[1.75rem]"
                   >
                     {title}
                   </DialogTitle>

@@ -7,7 +7,6 @@ import {
 } from "@/components/publication";
 import {
   EditorialBand,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -39,16 +38,16 @@ export default function ResearchPaperContent({
           Back to Research
         </PublicationBackLink>
 
-        <EditorialEyebrow tone="gold" className="text-gold-light">
-          {paper.journal ?? "Research Paper"}
-        </EditorialEyebrow>
         <EditorialHeading
           as="h1"
           id="research-paper-heading"
-          className="mt-5 max-w-4xl text-[1.85rem] text-paper sm:text-[2.35rem] md:text-[2.85rem] lg:text-[3.25rem]"
+          className="max-w-4xl text-[1.85rem] text-paper sm:text-[2.35rem] md:text-[2.85rem] lg:text-[3.25rem]"
         >
           {paper.title}
         </EditorialHeading>
+        <p className="mt-4 text-sm font-medium text-gold-light">
+          {paper.journal ?? "Research Paper"}
+        </p>
         <PublicationMeta
           className="mt-5 text-paper/85 [&_dd]:text-paper"
           items={[
@@ -85,9 +84,6 @@ export default function ResearchPaperContent({
         containerClassName="py-12 md:py-16 lg:py-20"
       >
         <PublicationArticleMeasure className="max-w-3xl">
-          <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
-            Summary
-          </EditorialEyebrow>
           <EditorialHeading
             as="h2"
             id="research-abstract-heading"

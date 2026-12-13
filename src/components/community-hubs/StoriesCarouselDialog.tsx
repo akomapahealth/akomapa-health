@@ -131,18 +131,18 @@ export default function StoriesCarouselDialog({
               <DialogPanel className="relative flex w-full max-w-2xl flex-col overflow-hidden rounded-md bg-paper text-night shadow-2xl dark:bg-night dark:text-paper">
                 <div className="flex items-start justify-between gap-4 border-b border-night/12 p-6 dark:border-paper/15 sm:p-8">
                   <div className="min-w-0 pr-2">
-                    <p
-                      className={`font-subheading text-sm font-semibold tracking-normal ${accents.eyebrow}`}
-                    >
-                      {story.role}
-                    </p>
                     <DialogTitle
                       id={titleId}
                       as="h2"
-                      className="mt-2 font-heading text-2xl font-medium leading-tight sm:text-[1.75rem]"
+                      className="font-heading text-2xl font-medium leading-tight sm:text-[1.75rem]"
                     >
                       {story.title}
                     </DialogTitle>
+                    <p
+                      className={`mt-2 text-sm ${accents.eyebrow}`}
+                    >
+                      {story.role}
+                    </p>
                     <p className="mt-2 text-sm font-semibold text-ink/70 dark:text-mist/70">
                       {story.author}
                     </p>

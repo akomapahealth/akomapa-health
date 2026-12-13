@@ -2,7 +2,6 @@ import Link from "next/link";
 import {
   EditorialArrow,
   EditorialBand,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -19,10 +18,7 @@ export default function ExploreMoreSection() {
     >
       <div className="grid gap-8 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
-          <EditorialEyebrow tone="gold" className="text-gold-light">
-            Explore More
-          </EditorialEyebrow>
-          <EditorialHeading id="explore-more-heading" className="mt-4">
+          <EditorialHeading id="explore-more-heading">
             Learn About Our Foundation
           </EditorialHeading>
         </div>

@@ -9,7 +9,6 @@ import GivebutterCheckout from "@/components/donate/GivebutterCheckout";
 import {
   EditorialBand,
   EditorialButton,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -101,13 +100,10 @@ export default function DonatePageContent({
         containerClassName="py-14 sm:py-16 md:py-20 lg:py-24"
       >
         <FadeIn>
-          <EditorialEyebrow tone="gold" className="text-gold-light">
-            Give With Purpose
-          </EditorialEyebrow>
           <EditorialHeading
             as="h1"
             id="donate-hero-heading"
-            className="mt-5 max-w-4xl text-[2.35rem] text-paper sm:text-[3rem] md:text-[3.7rem] lg:text-[4.35rem]"
+            className="max-w-4xl text-[2.35rem] text-paper sm:text-[3rem] md:text-[3.7rem] lg:text-[4.35rem]"
           >
             Every act of generosity saves a life.
           </EditorialHeading>
@@ -127,8 +123,7 @@ export default function DonatePageContent({
         aria-labelledby="giving-options-heading"
       >
         <FadeIn className="mx-auto mb-10 max-w-2xl text-center">
-          <EditorialEyebrow>Ways to Give</EditorialEyebrow>
-          <EditorialHeading id="giving-options-heading" className="mt-4">
+          <EditorialHeading id="giving-options-heading">
             Choose how you want to support Akomapa
           </EditorialHeading>
         </FadeIn>
@@ -333,12 +328,9 @@ export default function DonatePageContent({
       >
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
           <FadeIn className="lg:col-span-6">
-            <EditorialEyebrow tone="gold" className="text-gold-light">
-              Corporate Partnerships
-            </EditorialEyebrow>
             <EditorialHeading
               id="corporate-giving-heading"
-              className="mt-4 text-paper"
+              className="text-paper"
             >
               Corporate Sponsorship Opportunities
             </EditorialHeading>

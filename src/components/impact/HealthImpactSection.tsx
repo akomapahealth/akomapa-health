@@ -8,7 +8,6 @@ import {
 import { AnimatedMetric } from "@/components/motion/AnimatedMetric";
 import {
   EditorialBand,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -33,11 +32,10 @@ export default function HealthImpactSection() {
     >
       <FadeIn>
         <div className="max-w-3xl">
-          <EditorialEyebrow>Health Impact</EditorialEyebrow>
           <p className="mt-3 font-subheading text-sm font-semibold tracking-normal text-teal-deep/70 dark:text-teal-light/80">
             Current results
           </p>
-          <EditorialHeading id="health-impact-heading" className="mt-4">
+          <EditorialHeading id="health-impact-heading">
             Community-rooted care in motion
           </EditorialHeading>
           <EditorialLead className="mt-5">

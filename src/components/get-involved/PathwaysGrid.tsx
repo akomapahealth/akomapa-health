@@ -7,7 +7,6 @@ import {
 } from "@/components/animations";
 import {
   EditorialBand,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -24,8 +23,7 @@ export default function PathwaysGrid() {
       aria-labelledby="pathways-heading"
     >
       <FadeIn className="mx-auto mb-12 max-w-3xl text-center">
-        <EditorialEyebrow>Engagement Pathways</EditorialEyebrow>
-        <EditorialHeading id="pathways-heading" className="mt-4">
+        <EditorialHeading id="pathways-heading">
           Find the way you want to contribute
         </EditorialHeading>
         <EditorialLead className="mx-auto mt-5 max-w-2xl">

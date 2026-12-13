@@ -57,47 +57,19 @@ export function PublicSection({
   );
 }
 
-export function SectionEyebrow({
-  children,
-  className,
-  tone = "teal",
-}: {
-  children: ReactNode;
-  className?: string;
-  tone?: "teal" | "gold" | "light";
-}) {
-  return (
-    <p
-      className={cn(
-        "inline-flex items-center gap-2.5 font-subheading text-sm font-medium tracking-normal before:h-px before:w-6 before:bg-current before:opacity-60",
-        tone === "teal" && "text-teal dark:text-teal-light",
-        tone === "gold" && "text-gold-deep dark:text-gold-light",
-        tone === "light" && "text-paper/80",
-        className,
-      )}
-    >
-      {children}
-    </p>
-  );
-}
-
 export function PublicSectionHeader({
-  eyebrow,
   title,
   description,
   alignment = "center",
   className,
-  eyebrowTone,
   titleClassName,
   descriptionClassName,
   titleId,
 }: {
-  eyebrow?: ReactNode;
   title: ReactNode;
   description?: ReactNode;
   alignment?: "left" | "center";
   className?: string;
-  eyebrowTone?: "teal" | "gold" | "light";
   titleClassName?: string;
   descriptionClassName?: string;
   titleId?: string;
@@ -110,14 +82,6 @@ export function PublicSectionHeader({
         className,
       )}
     >
-      {eyebrow ? (
-        <SectionEyebrow
-          tone={eyebrowTone}
-          className={cn(alignment === "center" && "mx-auto")}
-        >
-          {eyebrow}
-        </SectionEyebrow>
-      ) : null}
       <h2
         id={titleId}
         className={cn(

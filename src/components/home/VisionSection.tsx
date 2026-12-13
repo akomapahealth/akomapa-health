@@ -1,5 +1,5 @@
 import { FadeIn } from "@/components/animations";
-import { HomeBand, HomeEyebrow, HomeHeading } from "@/components/home/_home-ui";
+import { HomeBand, HomeHeading } from "@/components/home/_home-ui";
 
 const visionPriorities = [
   "Compassionate care",
@@ -21,10 +21,9 @@ export default function VisionSection() {
       <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-16">
         <FadeIn className="lg:col-span-8">
           <div data-vision-statement>
-            <HomeEyebrow>Our Vision</HomeEyebrow>
             <HomeHeading
               id={headingId}
-              className="mt-5 max-w-4xl text-[2.35rem] md:text-[3.5rem] lg:text-[4.35rem]"
+              className="max-w-4xl text-[2.35rem] md:text-[3.5rem] lg:text-[4.35rem]"
             >
               Every community deserves high-quality chronic disease care.
             </HomeHeading>

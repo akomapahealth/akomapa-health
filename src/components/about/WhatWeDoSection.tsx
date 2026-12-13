@@ -2,7 +2,6 @@ import Link from "next/link";
 import {
   EditorialArrow,
   EditorialBand,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -17,10 +16,7 @@ export default function WhatWeDoSection() {
       aria-labelledby="what-we-do-heading"
     >
       <div className="max-w-3xl">
-        <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
-          What We Do
-        </EditorialEyebrow>
-        <EditorialHeading id="what-we-do-heading" className="mt-4">
+        <EditorialHeading id="what-we-do-heading">
           Five Pillars of Our Work
         </EditorialHeading>
         <EditorialLead className="mt-5">

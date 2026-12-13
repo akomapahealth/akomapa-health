@@ -6,7 +6,6 @@ import { FadeIn } from "@/components/animations";
 import {
   EditorialBand,
   EditorialChevron,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -148,12 +147,9 @@ export default function CurriculumSection() {
     >
       <FadeIn>
         <div className="max-w-3xl">
-          <EditorialEyebrow tone="gold" className="text-gold-light">
-            Curriculum
-          </EditorialEyebrow>
           <EditorialHeading
             id="curriculum-heading"
-            className="mt-4 text-paper"
+            className="text-paper"
           >
             {academyCurriculum.modules.length} Modules. One Transformative
             Journey.

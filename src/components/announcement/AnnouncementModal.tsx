@@ -12,9 +12,7 @@ import AnnouncementConfetti from "@/components/announcement/AnnouncementConfetti
 import {
   EditorialArrowLink,
   EditorialButton,
-  EditorialEyebrow,
   EditorialPlay,
-  type EditorialEyebrowTone,
 } from "@/components/shared/EditorialPrimitives";
 import { getAnnouncementPosterSrc, parseVideoUrl } from "@/lib/video-utils";
 import { trackEvent } from "@/lib/analytics";
@@ -28,12 +26,6 @@ const mediaControlClassName =
 
 const slideCtaClassName =
   "min-w-0 flex-1 justify-center px-3 py-2.5 text-center leading-tight sm:flex-none sm:px-6 sm:py-3";
-
-function tagEyebrowTone(
-  tagColor: "lapis" | "amber" | "skobeloff" | undefined,
-): EditorialEyebrowTone {
-  return tagColor === "amber" ? "gold" : "teal";
-}
 
 type AnnouncementModalProps = {
   campaign: AnnouncementCampaign;
@@ -372,13 +364,16 @@ export default function AnnouncementModal({
                       {videoPlaying ? null : confetti}
 
                       {currentSlide.tag && !videoPlaying ? (
-                        <div className="absolute top-3 left-3 z-10 rounded-md bg-paper/95 px-3 py-2 dark:bg-night/95">
-                          <EditorialEyebrow
-                            tone={tagEyebrowTone(currentSlide.tagColor)}
-                          >
-                            {currentSlide.tag}
-                          </EditorialEyebrow>
-                        </div>
+                        <span
+                          className={cn(
+                            "absolute top-3 left-3 z-10 rounded-full bg-paper/95 px-3 py-1 text-sm font-medium dark:bg-night/95",
+                            currentSlide.tagColor === "amber"
+                              ? "text-gold-deep dark:text-gold-light"
+                              : "text-teal-deep dark:text-teal-light",
+                          )}
+                        >
+                          {currentSlide.tag}
+                        </span>
                       ) : null}
 
                       {showNavigation && !videoPlaying ? (
@@ -422,12 +417,16 @@ export default function AnnouncementModal({
                     {currentSlide.tag &&
                     !currentSlide.image &&
                     !currentSlide.videoUrl ? (
-                      <EditorialEyebrow
-                        tone={tagEyebrowTone(currentSlide.tagColor)}
-                        className="mb-3"
+                      <span
+                        className={cn(
+                          "mb-3 inline-flex rounded-full border border-hairline px-3 py-1 text-sm font-medium",
+                          currentSlide.tagColor === "amber"
+                            ? "text-gold-deep dark:text-gold-light"
+                            : "text-teal-deep dark:text-teal-light",
+                        )}
                       >
                         {currentSlide.tag}
-                      </EditorialEyebrow>
+                      </span>
                     ) : null}
 
                     <time

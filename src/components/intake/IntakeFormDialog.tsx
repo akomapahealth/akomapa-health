@@ -59,7 +59,6 @@ export default function IntakeFormDialog({
       open={open}
       onClose={onClose}
       onAfterLeave={onAfterLeave}
-      eyebrow="Global Health Immersion Program"
       title={intent.title}
       description={intent.description}
       closeLabel={`Close ${intent.title.toLowerCase()} form`}

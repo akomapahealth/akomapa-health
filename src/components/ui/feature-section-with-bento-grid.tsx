@@ -207,9 +207,6 @@ function FeatureSectionWithBentoGrid({
                         {String(index + 1).padStart(2, "0")}
                       </span>
                     )}
-                    <span className={cn("text-xs font-semibold tracking-normal", styles.eyebrow)}>
-                      {item.eyebrow ?? "Key point"}
-                    </span>
                   </div>
 
                   <div className="mt-5 md:mt-6">
@@ -315,11 +312,6 @@ function FeatureSectionWithBentoGrid({
                     <div className={cn("flex items-center justify-center rounded-xl border", compact ? "h-10 w-10" : "h-11 w-11", styles.iconWrap)}>
                       {item.icon}
                     </div>
-                    {item.eyebrow ? (
-                      <span className={cn("text-xs font-semibold tracking-normal", styles.eyebrow)}>
-                        {item.eyebrow}
-                      </span>
-                    ) : null}
                   </div>
 
                   <div className={cn(compact ? "mt-5" : "mt-8")}>
@@ -469,11 +461,6 @@ function BentoMetricsGroup({
                       {String(index + 2).padStart(2, "0")}
                     </span>
                   )}
-                  {item.icon && item.eyebrow ? (
-                    <span className={cn("text-xs font-semibold tracking-normal", styles.eyebrow)}>
-                      {item.eyebrow}
-                    </span>
-                  ) : null}
                 </div>
                 <div className="mt-6">
                   <p className="font-heading text-3xl font-medium tracking-tight text-night md:text-4xl dark:text-paper">

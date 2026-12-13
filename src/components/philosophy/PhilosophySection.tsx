@@ -2,7 +2,6 @@ import type { PhilosophySection as PhilosophySectionType } from "@/lib/types";
 import Image from "@/components/common/Image";
 import {
   EditorialBand,
-  EditorialEyebrow,
   EditorialHeading,
 } from "@/components/shared/EditorialPrimitives";
 import { cn } from "@/lib/utils";
@@ -76,16 +75,6 @@ export default function PhilosophySection({
             isImageFirstOnDesktop ? "md:order-2" : "md:order-1",
           )}
         >
-          <EditorialEyebrow
-            tone={isTeal ? "gold" : "teal"}
-            className={
-              isTeal
-                ? "text-gold-light"
-                : "text-teal-deep dark:text-teal-light"
-            }
-          >
-            Principle {section.order}
-          </EditorialEyebrow>
           <EditorialHeading
             id={headingId}
             className={cn("mt-4", isTeal && "text-paper")}

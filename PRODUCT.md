@@ -1,8 +1,10 @@
 # Product
 
-## Register
+<!-- impeccable:product-schema 1 -->
 
-brand
+## Platform
+
+web
 
 ## Users
 
@@ -21,6 +23,22 @@ visitors understand the foundation's impact and confidently support or join the
 work. Success means that public information is accurate, financial instructions
 are verified, calls to action are unambiguous, and the experience remains
 coherent and usable across mobile, tablet, laptop, and large desktop screens.
+
+## Positioning
+
+Student-powered community health hubs, built with universities and the Ghana
+Health Service, that pair longitudinal noncommunicable-disease primary care
+(screen early, link to care, follow up) with ethical leadership training for
+the next health workforce.
+
+## Operating Context
+
+Public Next.js site (App Router) with real integrations that must keep working:
+Givebutter and Mobile Money donation paths, Stripe checkout for the Global
+Health Immersion Program, MailerLite newsletter, contact and intake forms,
+cookie consent with Google Analytics, SEO/Open Graph/structured data, and
+light/dark themes. The Nkwapa clinical app and the Academy LMS are separate
+products and out of scope.
 
 ## Brand Personality
 
@@ -45,6 +63,18 @@ spectacle.
 3. Preserve Akomapa's established visual language while reducing inconsistency and duplication.
 4. Give stories, evidence, and calls to action enough space to remain readable at every viewport.
 5. Represent partners and communities accurately; omit a visual identity rather than invent one.
+
+## Evidence on Hand
+
+Verified and safe to feature:
+- Homepage impact metrics (canonical; other pages align to them): 3,000+
+  people screened, 600+ identified, 75%+ connected to ongoing care, 80%+
+  followed up, 4 community health hubs, 300+ students trained.
+- Field photography in `public/highlights/` and the ImageKit library.
+- Named team, faculty, hub leaders and blog authors in `src/data/`.
+- Partner names and logos in `src/data/`.
+
+Do not invent testimonials, metrics, partners or bios beyond these sources.
 
 ## Accessibility & Inclusion
 

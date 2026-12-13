@@ -42,7 +42,6 @@ describe("ChallengeSection", () => {
 
     const section = screen.getByRole("region", { name: heading });
 
-    expect(within(section).getByText("The Care Gap")).toBeVisible();
     expect(
       within(section).getByRole("heading", { level: 2, name: heading }),
     ).toBeVisible();

@@ -59,8 +59,6 @@ export default function Testimonials() {
     <section className="overflow-x-hidden bg-gradient-to-r from-teal to-teal-deep py-16 text-paper md:py-24 dark:from-night-deep dark:to-teal-deep">
       <div className="site-container mx-auto px-4">
         <PublicSectionHeader
-          eyebrow="Voices from the Field"
-          eyebrowTone="gold"
           title="Stories of Hope, Leadership, and Impact"
           description="Hear firsthand how our programs are making a difference in the lives of individuals and communities."
           className="mb-12"

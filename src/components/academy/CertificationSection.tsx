@@ -5,7 +5,6 @@ import { FadeIn } from "@/components/animations";
 import OpenImmersionInterestCta from "@/components/immersion/OpenImmersionInterestCta";
 import {
   EditorialBand,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -40,12 +39,9 @@ export default function CertificationSection() {
         </FadeIn>
 
         <FadeIn direction="up" delay={0.15} className="lg:col-span-7">
-          <EditorialEyebrow tone="gold" className="text-gold-light">
-            Certification
-          </EditorialEyebrow>
           <EditorialHeading
             id="certification-heading"
-            className="mt-4 text-paper"
+            className="text-paper"
           >
             {academyCurriculum.certificationName}
           </EditorialHeading>

@@ -6,7 +6,6 @@ import {
   EditorialBand,
   EditorialButton,
   EditorialChevron,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
   type EditorialButtonVariant,
@@ -20,7 +19,6 @@ export type ProgramDetailCta = {
 };
 
 type ProgramDetailHeroProps = {
-  eyebrow: string;
   title: string;
   titleId?: string;
   lead: string;
@@ -33,7 +31,6 @@ type ProgramDetailHeroProps = {
 };
 
 export default function ProgramDetailHero({
-  eyebrow,
   title,
   titleId = "program-detail-hero-heading",
   lead,
@@ -63,13 +60,10 @@ export default function ProgramDetailHero({
 
       <div className="grid gap-12 lg:grid-cols-12 lg:items-end lg:gap-16">
         <FadeIn className="lg:col-span-7 lg:pb-4">
-          <EditorialEyebrow tone="gold" className="text-gold-light">
-            {eyebrow}
-          </EditorialEyebrow>
           <EditorialHeading
             as="h1"
             id={titleId}
-            className="mt-5 max-w-4xl text-[2.1rem] text-paper sm:text-[2.75rem] md:text-[3.4rem] lg:text-[3.9rem]"
+            className="max-w-4xl text-[2.1rem] text-paper sm:text-[2.75rem] md:text-[3.4rem] lg:text-[3.9rem]"
           >
             {title}
           </EditorialHeading>

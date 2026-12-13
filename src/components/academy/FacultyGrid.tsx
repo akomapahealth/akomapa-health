@@ -3,7 +3,6 @@ import Image from "@/components/common/Image";
 import { FadeIn, FadeInStagger, FadeInStaggerItem } from "@/components/animations";
 import {
   EditorialBand,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -95,10 +94,7 @@ export default function FacultyGrid() {
     >
       <FadeIn>
         <div className="max-w-3xl">
-          <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
-            Faculty
-          </EditorialEyebrow>
-          <EditorialHeading id="faculty-heading" className="mt-4">
+          <EditorialHeading id="faculty-heading">
             Learn From Leaders in the Field
           </EditorialHeading>
           <EditorialLead className="mt-5">

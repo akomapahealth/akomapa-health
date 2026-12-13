@@ -1,7 +1,6 @@
 import { FadeIn } from "@/components/animations";
 import {
   EditorialBand,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -17,10 +16,7 @@ export default function RoadmapPhases() {
     >
       <FadeIn>
         <div className="max-w-3xl">
-          <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
-            Three Phases
-          </EditorialEyebrow>
-          <EditorialHeading id="roadmap-phases-heading" className="mt-4">
+          <EditorialHeading id="roadmap-phases-heading">
             Akomapa&apos;s 3-Year Roadmap
           </EditorialHeading>
           <EditorialLead className="mt-5">

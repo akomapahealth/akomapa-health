@@ -6,7 +6,6 @@ import {
   MediaFrame,
   PublicCta,
   PublicSection,
-  SectionEyebrow,
 } from "@/components/shared/PublicPagePrimitives";
 import { academyPreviewContent } from "@/data/homepage-narrative";
 
@@ -26,10 +25,9 @@ export default function AcademyPreviewSection() {
     >
       <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
         <FadeIn direction="up" className="lg:col-span-7">
-          <SectionEyebrow tone="gold">Akomapa Academy</SectionEyebrow>
           <h2
             id={headingId}
-            className="mt-4 font-heading text-4xl font-medium leading-tight text-paper md:text-5xl lg:text-6xl"
+            className="font-heading text-4xl font-medium leading-tight text-paper md:text-5xl lg:text-6xl"
           >
             {academyPreviewContent.heading}
           </h2>

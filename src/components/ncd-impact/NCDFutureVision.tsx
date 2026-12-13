@@ -2,7 +2,6 @@ import { FadeIn, FadeInStagger, FadeInStaggerItem } from "@/components/animation
 import {
   EditorialBand,
   EditorialButton,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -27,15 +26,12 @@ export default function NCDFutureVision() {
     >
       <FadeIn>
         <div className="max-w-3xl">
-          <EditorialEyebrow tone="gold" className="text-gold-light">
-            {ncdFutureVisionContent.eyebrow}
-          </EditorialEyebrow>
           <p className="mt-3 font-subheading text-sm font-semibold tracking-normal text-paper/65">
             Future targets — not yet achieved
           </p>
           <EditorialHeading
             id="ncd-future-heading"
-            className="mt-4 text-paper"
+            className="text-paper"
           >
             {ncdFutureVisionContent.heading}
           </EditorialHeading>

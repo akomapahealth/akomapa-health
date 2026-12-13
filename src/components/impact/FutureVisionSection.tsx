@@ -8,7 +8,6 @@ import {
 import { AnimatedMetric } from "@/components/motion/AnimatedMetric";
 import {
   EditorialBand,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -34,15 +33,12 @@ export default function FutureVisionSection() {
     >
       <FadeIn>
         <div className="max-w-3xl">
-          <EditorialEyebrow tone="gold" className="text-gold-light">
-            Future targets
-          </EditorialEyebrow>
           <p className="mt-3 font-subheading text-sm font-semibold tracking-normal text-paper/65">
             By 2028 — not yet achieved
           </p>
           <EditorialHeading
             id="future-vision-heading"
-            className="mt-4 text-paper"
+            className="text-paper"
           >
             Where we are headed
           </EditorialHeading>

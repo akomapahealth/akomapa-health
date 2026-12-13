@@ -1,6 +1,5 @@
 import {
   EditorialBand,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -15,10 +14,7 @@ export default function MissionVisionSection() {
       aria-labelledby="mission-vision-heading"
     >
       <div className="max-w-3xl">
-        <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
-          Purpose &amp; Direction
-        </EditorialEyebrow>
-        <EditorialHeading id="mission-vision-heading" className="mt-4">
+        <EditorialHeading id="mission-vision-heading">
           Mission &amp; Vision
         </EditorialHeading>
         <EditorialLead className="mt-5">

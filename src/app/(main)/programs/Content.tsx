@@ -5,7 +5,6 @@ import Breadcrumb from "@/components/layout/Breadcrumb";
 import {
   EditorialBand,
   EditorialButton,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -188,13 +187,10 @@ export default function Content() {
       >
         <div className="grid gap-12 lg:grid-cols-12 lg:items-end lg:gap-16">
           <FadeIn className="lg:col-span-7 lg:pb-4">
-            <EditorialEyebrow tone="gold" className="text-gold-light">
-              Programs
-            </EditorialEyebrow>
             <EditorialHeading
               as="h1"
               id="programs-hero-heading"
-              className="mt-5 max-w-4xl text-[2.35rem] text-paper sm:text-[3rem] md:text-[3.7rem] lg:text-[4.35rem]"
+              className="max-w-4xl text-[2.35rem] text-paper sm:text-[3rem] md:text-[3.7rem] lg:text-[4.35rem]"
             >
               Students. Communities. Partnerships. One Vision for Health.
             </EditorialHeading>
@@ -231,10 +227,7 @@ export default function Content() {
       >
         <FadeIn>
           <div className="max-w-3xl">
-            <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
-              Our Programs
-            </EditorialEyebrow>
-            <EditorialHeading id="programs-list-heading" className="mt-4">
+            <EditorialHeading id="programs-list-heading">
               Integrated Pathways for Impact
             </EditorialHeading>
             <EditorialLead className="mt-5">
@@ -337,12 +330,9 @@ export default function Content() {
       >
         <FadeIn>
           <div className="max-w-3xl">
-            <EditorialEyebrow tone="gold" className="text-gold-light">
-              Our Impact
-            </EditorialEyebrow>
             <EditorialHeading
               id="programs-impact-heading"
-              className="mt-4 text-paper"
+              className="text-paper"
             >
               Building a Movement, One Program at a Time
             </EditorialHeading>
@@ -390,12 +380,9 @@ export default function Content() {
       >
         <FadeIn>
           <div className="mx-auto max-w-3xl text-center">
-            <EditorialEyebrow tone="gold" className="text-gold-light">
-              Get Involved
-            </EditorialEyebrow>
             <EditorialHeading
               id="programs-cta-heading"
-              className="mt-4 text-paper"
+              className="text-paper"
             >
               Be Part of the Movement
             </EditorialHeading>

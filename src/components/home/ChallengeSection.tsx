@@ -1,7 +1,6 @@
 import { FadeIn } from "@/components/animations";
 import {
   HomeBand,
-  HomeEyebrow,
   HomeHeading,
   HomeLead,
 } from "@/components/home/_home-ui";
@@ -44,10 +43,7 @@ export default function ChallengeSection() {
     <HomeBand tone="cream" marker="01" aria-labelledby={headingId}>
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
         <FadeIn className="lg:col-span-7">
-          <HomeEyebrow className="text-teal-deep dark:text-teal-light">
-            The Care Gap
-          </HomeEyebrow>
-          <HomeHeading id={headingId} className="mt-4 max-w-2xl">
+          <HomeHeading id={headingId} className="max-w-2xl">
             The world&apos;s fastest-growing health crisis demands a better
             system of care.
           </HomeHeading>

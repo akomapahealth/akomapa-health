@@ -9,7 +9,6 @@ import {
 import {
   EditorialBand,
   EditorialButton,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -44,13 +43,10 @@ export default function TeamPageContent() {
           className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-6 xl:gap-8 2xl:gap-12"
         >
           <div className="lg:col-span-5">
-            <EditorialEyebrow tone="light">
-              A team of young leaders for young people
-            </EditorialEyebrow>
             <EditorialHeading
               as="h1"
               id="team-hero-heading"
-              className="mt-5 max-w-3xl text-[2.25rem] text-paper sm:text-[2.75rem] md:text-[3.1rem] lg:text-[2.5rem] xl:text-[2.75rem] 2xl:text-[3.1rem]"
+              className="max-w-3xl text-[2.25rem] text-paper sm:text-[2.75rem] md:text-[3.1rem] lg:text-[2.5rem] xl:text-[2.75rem] 2xl:text-[3.1rem]"
             >
               We are a youth-powered team reimagining healthcare with heart,
               science, and shared purpose.
@@ -112,12 +108,12 @@ export default function TeamPageContent() {
       >
         <FadeIn className="grid gap-8 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
-            <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
+            <EditorialHeading id="executive-team-heading">
               Executive Leadership
-            </EditorialEyebrow>
-            <EditorialHeading id="executive-team-heading" className="mt-4">
-              The builders behind the Akomapa model
             </EditorialHeading>
+            <p className="mt-3 font-serif text-xl italic text-fg-muted">
+              The builders behind the Akomapa model
+            </p>
           </div>
           <EditorialLead className="max-w-3xl lg:col-span-7 lg:pt-8">
             Each leader blends academic excellence, community credibility, and
@@ -145,12 +141,12 @@ export default function TeamPageContent() {
       >
         <FadeIn className="grid gap-8 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
-            <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
+            <EditorialHeading id="international-team-heading">
               International
-            </EditorialEyebrow>
-            <EditorialHeading id="international-team-heading" className="mt-4">
-              Country leadership connecting Ghana and global partners
             </EditorialHeading>
+            <p className="mt-3 font-serif text-xl italic text-fg-muted">
+              Country leadership connecting Ghana and global partners
+            </p>
           </div>
           <EditorialLead className="max-w-3xl lg:col-span-7 lg:pt-8">
             Our Country Managers in Ghana anchor local partnerships, student
@@ -176,12 +172,12 @@ export default function TeamPageContent() {
       >
         <FadeIn className="grid gap-8 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
-            <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
+            <EditorialHeading id="team-members-heading">
               Our Departments
-            </EditorialEyebrow>
-            <EditorialHeading id="team-members-heading" className="mt-4">
-              The people turning shared purpose into daily practice
             </EditorialHeading>
+            <p className="mt-3 font-serif text-xl italic text-fg-muted">
+              The people turning shared purpose into daily practice
+            </p>
           </div>
           <EditorialLead className="max-w-3xl lg:col-span-7 lg:pt-8">
             Organization-wide teams turn shared purpose into coordinated
@@ -227,12 +223,12 @@ export default function TeamPageContent() {
       >
         <FadeIn className="grid gap-8 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
-            <EditorialEyebrow tone="gold" className="text-gold-light">
+            <EditorialHeading id="advisory-board-heading">
               Advisory Board
-            </EditorialEyebrow>
-            <EditorialHeading id="advisory-board-heading" className="mt-4">
-              Global experts guiding our ethics, science, and scale
             </EditorialHeading>
+            <p className="mt-3 font-serif text-xl italic text-paper/80">
+              Global experts guiding our ethics, science, and scale
+            </p>
           </div>
           <EditorialLead className="max-w-3xl text-paper/78 dark:text-paper/78 lg:col-span-7 lg:pt-8">
             Learning from global leaders sits at the heart of our model. Faculty

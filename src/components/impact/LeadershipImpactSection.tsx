@@ -8,7 +8,6 @@ import {
 import { AnimatedMetric } from "@/components/motion/AnimatedMetric";
 import {
   EditorialBand,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -34,15 +33,12 @@ export default function LeadershipImpactSection() {
     >
       <FadeIn>
         <div className="max-w-3xl">
-          <EditorialEyebrow tone="gold" className="text-gold-light">
-            Leadership Impact
-          </EditorialEyebrow>
           <p className="mt-3 font-subheading text-sm font-semibold tracking-normal text-paper/65">
             Current results
           </p>
           <EditorialHeading
             id="leadership-impact-heading"
-            className="mt-4 text-paper"
+            className="text-paper"
           >
             Students trained to lead with a good heart
           </EditorialHeading>

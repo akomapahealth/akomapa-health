@@ -2,7 +2,6 @@ import Link from "next/link";
 import { FadeIn } from "@/components/animations";
 import {
   HomeBand,
-  HomeEyebrow,
   HomeHeading,
   HomeLead,
   InlineArrow,
@@ -48,8 +47,7 @@ export default function OurModelSection() {
     <HomeBand tone="cream" marker="05" aria-labelledby={headingId}>
       <FadeIn>
         <div className="max-w-3xl">
-          <HomeEyebrow>Our Model</HomeEyebrow>
-          <HomeHeading id={headingId} className="mt-4">
+          <HomeHeading id={headingId}>
             Five components, one connected system.
           </HomeHeading>
           <HomeLead className="mt-6">

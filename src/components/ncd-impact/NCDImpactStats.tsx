@@ -8,7 +8,6 @@ import {
 import { AnimatedMetric } from "@/components/motion/AnimatedMetric";
 import {
   EditorialBand,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -37,11 +36,10 @@ export default function NCDImpactStats() {
     >
       <FadeIn>
         <div className="max-w-3xl">
-          <EditorialEyebrow>Community Impact</EditorialEyebrow>
           <p className="mt-3 font-subheading text-sm font-semibold tracking-normal text-teal-deep/70 dark:text-teal-light/80">
             Akomapa current results
           </p>
-          <EditorialHeading id="ncd-impact-stats-heading" className="mt-4">
+          <EditorialHeading id="ncd-impact-stats-heading">
             Our Impact So Far
           </EditorialHeading>
           <EditorialLead className="mt-5">

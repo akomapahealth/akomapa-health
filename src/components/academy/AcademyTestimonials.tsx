@@ -7,7 +7,6 @@ import Image from "@/components/common/Image";
 import { FadeIn } from "@/components/animations";
 import {
   EditorialBand,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -56,10 +55,7 @@ export default function AcademyTestimonials() {
     >
       <FadeIn>
         <div className="max-w-3xl">
-          <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
-            Testimonials
-          </EditorialEyebrow>
-          <EditorialHeading id="academy-testimonials-heading" className="mt-4">
+          <EditorialHeading id="academy-testimonials-heading">
             Voices From Our Scholars
           </EditorialHeading>
           <EditorialLead className="mt-5">
