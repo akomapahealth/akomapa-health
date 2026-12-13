@@ -106,6 +106,7 @@ export default function HeroSlide({ content, isPrimary = false }: Props) {
         </ol>
         <svg
           aria-hidden="true"
+          data-motion="draw"
           viewBox="0 0 1440 96"
           preserveAspectRatio="none"
         >

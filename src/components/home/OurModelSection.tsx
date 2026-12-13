@@ -1,12 +1,13 @@
 import { NKWAPA_URL } from "@/config/links";
-import ModelIndex, { type ModelItem } from "@/components/home/ModelIndex";
+import Image from "@/components/common/Image";
+import Link from "next/link";
 import {
   HomeBand,
   HomeHeading,
   HomeLead,
 } from "@/components/home/_home-ui";
 
-const components: ModelItem[] = [
+const components = [
   {
     title: "Community Learning & Care Hubs",
     photo: 20,
@@ -42,7 +43,7 @@ const components: ModelItem[] = [
     href: "/partnerships",
     cta: "Build with us",
   },
-];
+] as const;
 
 export default function OurModelSection() {
   const headingId = "our-model-heading";
@@ -62,7 +63,29 @@ export default function OurModelSection() {
           sustain the work.
         </HomeLead>
       </div>
-      <ModelIndex items={components} />
+      {/* One hairline joins the five; it draws across as the row arrives. */}
+      <ol data-model-system className="model-system">
+        <span className="model-line" data-motion="line" aria-hidden="true" />
+        {components.map((item) => (
+          <li key={item.title} className="model-node">
+            <Link href={item.href} className="model-link group">
+              <span className="model-dot" aria-hidden="true" />
+              <span className="model-photo">
+                <Image
+                  src={`/highlights/Akomapa-${item.photo}.jpg`}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 18vw, (min-width: 640px) 40vw, 30vw"
+                  className="object-cover"
+                />
+              </span>
+              <h3 className="model-title font-heading">{item.title}</h3>
+              <p className="model-body">{item.body}</p>
+              <span className="model-cta">{item.cta}</span>
+            </Link>
+          </li>
+        ))}
+      </ol>
     </HomeBand>
   );
 }

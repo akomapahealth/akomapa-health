@@ -1,19 +1,19 @@
 # Motion system
 
-## GSAP layer (December 2026)
+## GSAP + Lenis layer (December 2026)
 
-GSAP 3.15 (ScrollTrigger, SplitText) sits on top of the CSS scroll timelines below. Scrolling is
-native: Lenis smoothing was removed at the owner's request (it felt like every other smooth-scroll
-site), and ScrollSmoother was rejected because its transformed content breaks `position: sticky`
-across the site. Motion responds to the reader's scrolling instead of taking it over. Under
+GSAP 3.15 (ScrollTrigger, SplitText) and Lenis sit on top of the CSS scroll timelines below.
+Lenis smooths wheel and trackpad input only (lerp 0.072, wheel 0.88) on GSAP's ticker; touch keeps
+native momentum, and dialogs, Radix scroll areas and `[data-lenis-prevent]` scroll natively. Hover
+motion stays minimal (colour only): hovers are seen dozens of times a visit. Under
 `prefers-reduced-motion`, none of the layer runs and the server markup is the finished state.
 
 | Piece | File | Behaviour |
 |---|---|---|
+| Smooth scroll | `src/components/motion/SmoothScroll.tsx` | Lenis; new routes start at the top |
 | Plugins and defaults | `src/lib/motion/gsap.ts` | `expo.out`, 1.1s default; `MOTION_OK` media query |
-| Scroll director | `src/components/motion/ScrollDirector.tsx` | Markup opt-in, re-scanned per route: `data-motion="lines"` (SplitText masked line rise), `"words"` (scrubbed word brightening for statements), `"rise"` (children in sequence), `"media"` (inset frame opens, image settles), `"reveal-under"` (footer contents drift up), `"tilt"` (a wide photo tips back in perspective and lies flat as it arrives), `data-speed` (image parallax); media frames, story panels and the panorama shear up to 3° with scroll velocity and settle when scrolling stops; `.comparison-bar` grows from the left |
+| Scroll director | `src/components/motion/ScrollDirector.tsx` | Markup opt-in, re-scanned per route: `data-motion="lines"` (SplitText masked line rise), `"words"` (scrubbed word brightening for statements), `"rise"` (children in sequence), `"media"` (inset frame opens, image settles), `"reveal-under"` (footer contents drift up), `"tilt"` (a wide photo tips back in perspective and lies flat as it arrives), `data-speed` (image parallax), `"draw"` (SVG path draws once), `"line"` (connector rule draws from its start); `.comparison-bar` grows from the left |
 | Care gap | `src/components/home/GapSequence.tsx` | Pinned scrollytelling: one figure at a time, photos wipe over each other, progress ticks |
-| Model index | `src/components/home/ModelIndex.tsx` | Fine pointers: a photo frame trails the cursor (`quickTo`, 0.65s) and wipes to the hovered row's photo; other rows dim. Touch: inline thumbnails. Keyboard focus parks the frame beside the row |
 | First-visit intro | `src/components/motion/SiteIntro.tsx`, `src/app/motion.css` | CSS only, once per session (inline script sets `html[data-intro-seen]`). The wordmark rises, a gold pulse line draws, and the midnight panel lifts with a bowed edge. `pointer-events: none` throughout; the hero entrance waits for it |
 | Route change | `src/app/(main)/template.tsx` | Client navigations only: a teal curtain lifts with the same bowed edge and the page rises in. Not on first load |
 | Hero recede | `src/components/home/HeroInteractive.tsx` | Scrubbed: the full-bleed opening clips to a rounded inset card while the photo drifts and the copy lifts away |

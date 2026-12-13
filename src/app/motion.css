@@ -1,5 +1,17 @@
-/* Motion layer: first-visit intro, route curtain, GSAP support. Scrolling stays native.
+/* Motion layer: first-visit intro, route curtain, GSAP/Lenis support.
    Everything here is gated on prefers-reduced-motion: no-preference. */
+
+html.lenis-on,
+html.lenis-on body {
+  height: auto;
+}
+.lenis-on.lenis-stopped {
+  overflow: clip;
+}
+/* Lenis animates scroll itself; native smoothing would fight it. */
+html.lenis-on {
+  scroll-behavior: auto !important;
+}
 
 /* SplitText line masks: give descenders and italic overhang room inside the clip. */
 .split-line {

@@ -95,3 +95,10 @@ Hubs, Impact/NCD, Academy, Research, Donate), replacing their `FadeIn` wrappers 
 - Lenis removed; native scroll. New scroll vocabulary: velocity shear on photo frames, container tilt on the research panorama.
 - Five components rebuilt as a large typographic index with a cursor-trailing photo frame (`ModelIndex`).
 - Pathway strip carries Phosphor Light icons (stethoscope, path, house, student) in the text colour, hidden under 48rem.
+
+## Sixth pass (2026-12-13)
+
+- Lenis restored (owner did not ask for it to go). Velocity shear and stacked-story dimming removed: too reactive.
+- Five components: a calm connected row (hairline + node per component, photo, title, body, link); hover is colour only. Mobile: vertical rail.
+- Stories: editorial spread, three ratios, text beside each photo, no overlays.
+- Pathway strip: icon stacked above each label, balanced wrapping; the care line draws once on entry instead of scrubbing (it no longer sits half-drawn).

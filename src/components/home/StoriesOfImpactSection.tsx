@@ -45,21 +45,23 @@ export default function StoriesOfImpactSection() {
         </div>
       </div>
 
-      <ol data-story-stack className="story-stack mt-12 md:mt-16">
+      <ol className="story-spread mt-12 md:mt-20">
         {stories.map((story) => (
-          <li key={story.kicker} className="story-panel">
-            <article className="story-card group">
-              <Image
-                src={story.image}
-                alt={story.alt}
-                fill
-                sizes="(min-width: 1280px) 1200px, 100vw"
-                className="object-cover"
-              />
-              <div className="story-copy">
-                <h3 className="font-heading text-paper">{story.kicker}</h3>
+          <li key={story.kicker} className="story-item">
+            <article className="group">
+              <div className="story-photo field-frame" data-motion="media">
+                <Image
+                  src={story.image}
+                  alt={story.alt}
+                  fill
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
+              <div className="story-text">
+                <h3 className="font-heading">{story.kicker}</h3>
                 <p>{story.title}</p>
-                <HomeArrowLink href={story.href} tone="light" className="mt-6">
+                <HomeArrowLink href={story.href} className="mt-5">
                   {story.action}
                 </HomeArrowLink>
               </div>

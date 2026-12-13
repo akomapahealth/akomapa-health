@@ -11,9 +11,10 @@ import { gsap, ScrollTrigger, SplitText, useGSAP, MOTION_OK } from "@/lib/motion
  *   data-motion="rise"   direct children rise in sequence
  *   data-motion="media"  a photo frame opens from an inset and the image settles from a zoom
  *   data-motion="reveal-under"  contents drift up from beneath the previous section (footer)
+ *   data-motion="draw"   an SVG's paths (pathLength="1") draw once on entry
+ *   data-motion="line"   a connector rule draws from its start
  *   data-motion="tilt"   a wide photo enters tipped back in 3D and lies flat as it arrives (scrubbed)
  *   data-speed="0.15"    the frame's image drifts against the scroll (parallax); frame must clip
- *   media frames also shear slightly with scroll velocity and settle when scrolling stops
  *
  * Everything is skipped under prefers-reduced-motion; the server markup is the finished state.
  */
@@ -37,21 +38,28 @@ export default function ScrollDirector() {
           });
         });
 
-        // Stacked story panels: as the next panel covers one, it sinks back and dims.
-        q("[data-story-stack]").forEach((stack) => {
-          const cards = gsap.utils.toArray<HTMLElement>(".story-card", stack);
-          cards.slice(0, -1).forEach((card, i) => {
-            gsap.to(card, {
-              scale: 0.92,
-              filter: "brightness(0.55)",
-              ease: "none",
-              scrollTrigger: {
-                trigger: cards[i + 1],
-                start: "top bottom",
-                end: "top 6rem",
-                scrub: true,
-              },
-            });
+        // The care line draws once, left to right, when it comes into view (never left half-drawn).
+        q("[data-motion='draw'] path").forEach((path) => {
+          gsap.fromTo(
+            path,
+            { strokeDasharray: 1, strokeDashoffset: 1 },
+            {
+              strokeDashoffset: 0,
+              duration: 2.4,
+              ease: "power2.inOut",
+              scrollTrigger: { trigger: path, start: "top 95%", toggleActions: "play none none none" },
+            },
+          );
+        });
+
+        // Connector lines draw from their start (top on mobile, left on desktop).
+        q("[data-motion='line']").forEach((line) => {
+          gsap.from(line, {
+            scale: 0,
+            transformOrigin: "0 0",
+            duration: 1.6,
+            ease: "expo.inOut",
+            scrollTrigger: { trigger: line.parentElement ?? line, start: "top 85%", toggleActions: "play none none none" },
           });
         });
 
@@ -70,29 +78,6 @@ export default function ScrollDirector() {
             },
           );
         });
-
-        // Inertia: photo frames shear with scroll velocity, then ease back when scrolling stops.
-        const sheared = q("[data-motion='media'], .story-card, .panorama");
-        if (sheared.length) {
-          const setSkew = gsap.quickSetter(sheared, "skewY", "deg");
-          const clampSkew = gsap.utils.clamp(-3, 3);
-          const proxy = { skew: 0 };
-          ScrollTrigger.create({
-            onUpdate: (self) => {
-              const skew = clampSkew(self.getVelocity() / -450);
-              if (Math.abs(skew) > Math.abs(proxy.skew)) {
-                proxy.skew = skew;
-                gsap.to(proxy, {
-                  skew: 0,
-                  duration: 0.9,
-                  ease: "power3",
-                  overwrite: true,
-                  onUpdate: () => setSkew(proxy.skew),
-                });
-              }
-            },
-          });
-        }
 
         q("[data-motion='rise']").forEach((el) => {
           gsap.from(el.children, {
