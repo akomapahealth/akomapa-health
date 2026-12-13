@@ -3,25 +3,7 @@
 Source of truth: `src/app/globals.css` (Tailwind v4 `@theme`). There is no `tailwind.config.ts`. The old one was never loaded under v4 and has been removed.
 
 ## Color
-
-**Layer 1, palette primitives** (theme-independent; legacy `bg-[#hex]` classes were codemodded onto these names, so retuning one value re-themes every page).
-
-| Token | Value | Role |
-|---|---|---|
-| `paper` / `paper-2` | `#FCFAEF` / `#F4EFE0` | Canvas / alternate band |
-| `ink` / `ink-muted` | `#2F3332` / `#5C625F` | Prose / secondary text (5.96:1 on paper) |
-| `night` / `night-deep` / `night-raised` | `#1C1F1E` / `#121514` / `#202423` | Dark grounds |
-| `mist` | `#E6E7E7` | Text on dark |
-| `teal` | `#00758C` | Links and controls (4.9:1 on paper, AA). Deepened from `#0097b2` (3.3:1, failed AA) |
-| `teal-bright` | `#0097B2` | Original brand teal, for large or decorative use only |
-| `teal-deep` | `#0F4C5C` | Brand field: hero panel, impact band, solid buttons |
-| `teal-light` / `teal-pale` | `#66C4DC` / `#8DD4E6` | Teal on dark |
-| `gold` / `gold-light` | `#EEBA2B` / `#F5C94D` | The one highlighted action; nodes; dark-mode accent |
-| `gold-deep` | `#8A6408` | Gold as text on paper (5.13:1). Was `#C9920F` (2.64:1, failed) |
-
-**Layer 2, semantic roles** (flip in `.dark`): `canvas`, `surface`, `surface-alt`, `surface-inverse`, `fg`, `fg-muted`, `fg-inverse`, `brand`, `brand-strong`, `brand-on`, `accent-on`, `hairline`, `focus`. New components use these (`bg-canvas text-fg border-hairline`). The shadcn names (`background`, `primary`, `border`…) now map onto them. Previously they held space-separated RGB triples that Tailwind v4 emitted as invalid colors.
-
-**Legacy aliases:** `floralwhite`, `lapis`, `skobeloff`, `amber`, `onyx*` resolve to the tokens above. Before, those classes produced nothing.
+Canonical: **`/DESIGN.md` › Colour** (2026-12 palette: ivory, sand, aqua-mist, white surfaces, slate-muted; teal-deep, teal, heritage teal-bright, gold, teal-soft, teal-midnight; status pairs; state rules; verified contrast table). Two layers in `globals.css`: palette primitives (established names such as `paper`, `night`, `teal-light` are aliases retuned onto the palette) and semantic roles (`canvas`, `surface`, `surface-alt`, `surface-tint`, `surface-inverse`, `fg`, `fg-muted`, `brand`, `brand-strong`, `brand-on`, `accent-on`, `hairline`, `focus`, `status-*`) that flip in `.dark`. The shadcn names map onto the roles. Legacy aliases (`floralwhite`, `lapis`, `skobeloff`, `amber`, `onyx*`) still resolve.
 
 ## Typography
 - **Display and headings:** Bricolage Grotesque (OFL, self-hosted, opsz+wght variable, 77 KB). Weight 500, tracking −0.016em (h1 −0.026em), `text-wrap: balance`.
@@ -33,14 +15,14 @@ Source of truth: `src/app/globals.css` (Tailwind v4 `@theme`). There is no `tail
 
 ## Shape, space, depth
 - Radius: buttons are pills (`rounded-full`); media and cards use `--radius-card` (1.25rem).
-- Structure comes from hairlines (`border-hairline`) rather than shadows. Shadows only on floating menus: offset with soft blur.
+- Structure comes from hairlines (`border-hairline`) rather than shadows. Shadows only on floating menus and the checkout card: neutral midnight at no more than 14–28% opacity, never a coloured glow.
 - Section rhythm: shared bands `py-20 md:py-28 lg:py-32`; container `.site-container` (max 90rem, fluid gutters).
-- Focus: 2px `--focus` (gold) outline, 3px offset. Controls are at least 44px.
+- Focus: 2px `--focus` outline, 3px offset: teal-deep on light grounds and gold-light on dark grounds (scoped automatically). Use `ring-focus`/`outline-focus`. Controls are at least 44px.
 
 ## Components (shared primitives)
 `src/components/shared/EditorialPrimitives.tsx` and `PublicPagePrimitives.tsx` own band tones, headings, lead text, arrow links and buttons for ~114 files. Change the system there, not per page.
 - Buttons: `solid` (deep teal), `amber` (gold, the one highlighted action), `outline`, `light`, `outline-light`.
-- Bands: `cream`→canvas, `white`→surface-alt, `teal`→teal-deep, `onyx`→night-deep. Section-number markers are no longer rendered (prop kept for compatibility).
+- Bands: `cream`→canvas (ivory), `white`→surface-alt (sand), `aqua`→surface-tint (aqua-mist, one per page at most), `teal`→teal-deep, `onyx`→teal-midnight. Section-number markers are no longer rendered (prop kept for compatibility).
 
 ## Motion
 Tokens in `globals.css`: easings `--ease-out-expo` (arrive), `--ease-ui` (hover/menus), `--ease-move` (travel); durations micro 160ms, ui 220ms, morph 450ms, enter 500ms; stagger 60ms; 16px entrance offset (mirrored in `src/lib/motion/tokens.ts`). Full table, rationale and reduced-motion behavior: `MOTION_AND_INTERACTION_RESEARCH.md`.

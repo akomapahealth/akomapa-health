@@ -52,8 +52,9 @@ export function AuthorAvatar({
       aria-hidden="true"
       className={cn(
         "inline-flex shrink-0 items-center justify-center rounded-full",
-        "bg-teal/12 font-heading text-sm font-medium text-[#036576]",
-        "dark:bg-teal/25 dark:text-teal-light",
+        // Opaque chip so contrast holds on any ground (light cards, teal hero).
+        "bg-aqua-mist font-heading text-sm font-medium text-teal-deep",
+        "dark:bg-night-raised dark:text-teal-soft",
         sizeClassName,
         className,
       )}

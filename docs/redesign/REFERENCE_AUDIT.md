@@ -2,7 +2,7 @@
 
 Extraction date: 2026-12-12. Source: the nine provided `references/DESIGN*.md` style studies.
 
-**Method and honesty note.** The `ui-ux-brand-extractor` skill is not installed in this environment, and no live-site extraction was run in this pass. Every observation below comes from the provided files, not from the live websites. Live comparison is open (see "Not yet done"). `DESIGN.md` and `DESIGN 3.md` are byte-identical (both Superhuman) and are weighted once, giving eight unique sources.
+**Method and honesty note.** At the time of this audit the `ui-ux-brand-extractor` skill was not installed. It has since been installed globally, but no extraction has been run yet. Every observation below comes from the provided files, not from the live websites. Live comparison is open (see "Not yet done"). `DESIGN.md` and `DESIGN 3.md` are byte-identical (both Superhuman) and are weighted once, giving eight unique sources.
 
 | File | Source | What we adopt | What we reject | Fit (1–5) |
 |---|---|---|---|---|
@@ -26,4 +26,4 @@ The eight sources, plus React Bits, Vanta and Barba, were visited with Playwrigh
 
 ## Not yet done
 - `styles.referro.design` did not resolve (DNS); Referro not reviewed.
-- Brand-extractor skill run (not installed).
+- Brand-extractor skill run. It is now installed globally (`~/.claude/skills`, `~/.agents/skills`), along with the official GSAP skills, but **no extraction has been run yet**.

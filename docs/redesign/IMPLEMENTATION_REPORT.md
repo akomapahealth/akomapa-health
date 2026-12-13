@@ -28,3 +28,38 @@ Branch `site/akomapa-2.0`. No deploys, pushes or merges.
 
 ## Regression checklist status
 Exercised: routes render (all 40 at 1440px, no horizontal overflow), dark mode, 390px mobile, unit tests, typecheck, lint, production build, Chromium e2e (includes cookie-consent, donate, contact, intake-dialog and newsletter-adjacent specs). Not exercised: real payment checkout and real form delivery to MailerLite/email.
+
+# Pass 2 (2026-12-12, continued)
+
+## What changed
+1. **Eyebrows removed site-wide.** The eyebrow primitives were deleted; labels that carry information (category, journal, status, role) now sit under their headings as plain metadata; decorative padStart numbers were deleted. The last kickers went too (contact form, 404, impact timeline, social cards).
+2. **Owner decisions applied** (see CONTENT_DECISIONS): canonical homepage metrics in `impact.ts`, the new two-line headline, a regenerated OG image.
+3. **Donate** rebuilt as a bespoke page (see PAGE_MATRIX). Dead donate components removed.
+4. **Social cards** use Bricolage Grotesque on flat teal; Chillax was removed from the repo.
+5. **Hydration.** The immersion hero media and every `useReducedMotion`-branched initial state are now server/client identical (carousels start with `initial={false}`; grids rely on the motion-reduce classes).
+6. **Colour system** (the brief "Updated Color System"). Implemented in `globals.css` and documented in `/DESIGN.md`:
+   - The palette was integrated by retuning established token names rather than adding a parallel system.
+   - Dark mode moved from neutral grey to teal-midnight.
+   - Status pairs were added.
+   - Focus was re-tokenized: teal-deep on light grounds, gold-light auto-scoped on dark grounds. 79 hardcoded gold rings were tokenized.
+   - Composition: the footer is midnight, the partners/evidence band is the one aqua-mist ground, and info labels on teal moved from gold to teal-soft.
+   - Coloured shadows and the heritage-teal glow were neutralized.
+   - Five dead homepage sections that held decorative blur glows were deleted.
+7. **Contrast debt cleared:**
+   - Faint numerals.
+   - Low-opacity meta text, now `fg-muted`.
+   - Curriculum labels.
+   - The Immersion Apply button, which had dark text on teal.
+   - The blog author avatar, which had a translucent chip on the teal hero.
+
+## Verification
+- Typecheck, lint and vitest (606/606) pass.
+- **axe-core `color-contrast`:** 28 routes × light/dark = 56 audits, **0 violations**.
+- Browser screenshots: `docs/redesign/palette-screenshots/`.
+- **Not run in this pass:** `next build` plus the Playwright e2e suite. Specs that pin removed eyebrows, the old donate structure or the old footer colour are expected to need updates. Lighthouse was not run either.
+
+## Known gaps
+- Bespoke passes for the about journey, hub pages, blog article typography and the remaining families.
+- Photo parallax and sticky storytelling.
+- ui-ux-brand-extractor run against the references (now installed, not yet run).
+- The NCD 41M vs 43M figure conflict.
