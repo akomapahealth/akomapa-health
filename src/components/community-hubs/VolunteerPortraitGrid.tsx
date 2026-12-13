@@ -10,7 +10,7 @@ import {
   Transition,
   TransitionChild,
 } from "@headlessui/react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import HubPortrait from "@/components/community-hubs/HubPortrait";
 import Image from "@/components/common/Image";
@@ -50,7 +50,6 @@ export default function VolunteerPortraitGrid({
   const [visibleCount, setVisibleCount] = useState(initialPortraitCount);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
-  const shouldReduceMotion = useReducedMotion();
   const displayedPortraits = portraits.slice(0, visibleCount);
   const selectedPortrait =
     selectedIndex === null ? null : portraits[selectedIndex];
@@ -83,7 +82,7 @@ export default function VolunteerPortraitGrid({
       <motion.ul
         data-hub-volunteer-grid
         className="mt-12 grid auto-rows-[7.5rem] grid-cols-2 grid-flow-dense gap-3 motion-reduce:!transform-none motion-reduce:!opacity-100 sm:auto-rows-[9rem] sm:grid-cols-3 sm:gap-4 lg:auto-rows-[10.5rem] lg:grid-cols-4"
-        initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+        initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45, ease: [...MOTION_EASE] }}
         // "some" fires on any intersection; a fractional amount can never be met

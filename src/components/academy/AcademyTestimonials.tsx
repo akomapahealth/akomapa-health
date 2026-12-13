@@ -81,7 +81,7 @@ export default function AcademyTestimonials() {
           aria-live="polite"
           aria-atomic="true"
         >
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={currentIndex}
               initial={shouldReduceMotion ? false : { opacity: 0 }}

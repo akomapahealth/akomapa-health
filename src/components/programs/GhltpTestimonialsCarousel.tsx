@@ -78,7 +78,7 @@ export default function GhltpTestimonialsCarousel() {
         aria-live="polite"
         aria-atomic="true"
       >
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           <MotionDiv
             key={currentIndex}
             initial={shouldReduceMotion ? false : { opacity: 0 }}

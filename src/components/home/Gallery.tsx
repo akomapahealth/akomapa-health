@@ -299,7 +299,7 @@ export default function Gallery({ items }: GalleryProps = {}) {
           className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"
           layout
         >
-          <AnimatePresence>
+          <AnimatePresence initial={false}>
             {displayedItems.map((item, index) => (
               <motion.div
                 key={item.id}
@@ -373,7 +373,7 @@ export default function Gallery({ items }: GalleryProps = {}) {
         )}
 
         {/* Lightbox */}
-        <AnimatePresence>
+        <AnimatePresence initial={false}>
           {selectedImage && (
             <motion.div
               initial={shouldReduceMotion ? false : { opacity: 0 }}
