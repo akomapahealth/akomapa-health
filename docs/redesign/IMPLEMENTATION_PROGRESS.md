@@ -102,3 +102,4 @@ Hubs, Impact/NCD, Academy, Research, Donate), replacing their `FadeIn` wrappers 
 - Five components: a calm connected row (hairline + node per component, photo, title, body, link); hover is colour only. Mobile: vertical rail.
 - Stories: editorial spread, three ratios, text beside each photo, no overlays.
 - Pathway strip: icon stacked above each label, balanced wrapping; the care line draws once on entry instead of scrubbing (it no longer sits half-drawn).
+- Five components replaced again: a winding vertical journey (alternating photo/text, scroll-drawn path, dots fill on arrival).

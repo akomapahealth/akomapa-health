@@ -1184,103 +1184,180 @@ html:has(.field-viewer[open]) {
   }
 }
 
-/* Five components as one connected system: a hairline with five nodes runs across the
-   top and each component hangs from its node. Mobile: a vertical rail on the left. */
-.model-system {
+/* Five components as a winding journey. Desktop: a curved path down the centre column
+   crosses the middle at every stop; stops alternate photo and text either side. The path
+   draws with scroll (ScrollDirector, data-journey) and a stop's dot fills when reached.
+   Mobile: a straight rail on the left. */
+.journey {
   position: relative;
-  display: grid;
-  gap: 2.5rem;
-  margin-top: clamp(3rem, 6vw, 5.5rem);
-  padding-left: 1.75rem;
+  margin-top: clamp(3rem, 6vw, 6rem);
 }
-.model-line {
+.journey-path {
+  display: none;
+}
+.journey-rail {
   position: absolute;
   left: 0.3rem;
-  top: 0.4rem;
+  top: 0.5rem;
   bottom: 0;
   width: 1px;
   background: var(--brand);
-  transform-origin: 0 0;
+  transform-origin: 50% 0;
 }
-.model-link {
-  position: relative;
+.journey-stops {
   display: grid;
-  grid-template-columns: 5.5rem minmax(0, 1fr);
-  column-gap: 1.25rem;
-  align-items: start;
-  color: var(--fg);
+  gap: 3.5rem;
 }
-.model-link:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 6px;
-  border-radius: 0.5rem;
+.journey-stop {
+  position: relative;
+  padding-left: 2rem;
 }
-.model-dot {
+.journey-dot {
   position: absolute;
-  left: -1.75rem;
-  top: 0.15rem;
+  left: 0;
+  top: 0.35rem;
   width: 0.65rem;
   height: 0.65rem;
   border-radius: 50%;
+  border: 1.5px solid var(--brand);
+  background: var(--surface, var(--color-paper));
+  transition: background-color 0.4s var(--ease-ui), transform 0.5s var(--ease-out-expo);
+}
+.journey-stop.is-reached .journey-dot,
+.journey:not(.is-journeying) .journey-dot {
   background: var(--brand);
 }
-.model-photo {
+.journey-link {
+  display: grid;
+  gap: 1.25rem;
+  color: var(--fg);
+}
+.journey-link:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 6px;
+  border-radius: 0.75rem;
+}
+.journey-photo {
   position: relative;
-  grid-row: span 3;
-  aspect-ratio: 4 / 5;
+  display: block;
+  aspect-ratio: 3 / 2;
   overflow: clip;
-  border-radius: 0.875rem;
+  border-radius: clamp(0.875rem, 1.4vw, 1.25rem);
   background: var(--surface-alt);
 }
-.model-title {
-  font-size: clamp(1.25rem, 1.6vw, 1.6rem);
-  font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  transition: color 0.2s var(--ease-ui);
+.journey-photo img {
+  transition: scale 0.9s var(--ease-out-expo);
 }
-.model-body {
-  margin-top: 0.6rem;
-  font-size: 0.95rem;
+.journey-title {
+  display: block;
+  font-size: clamp(1.75rem, 3vw, 3rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  transition: color 0.25s var(--ease-ui);
+}
+.journey-body {
+  margin-top: 0.9rem;
+  max-width: 38ch;
+  font-size: clamp(1rem, 1.15vw, 1.1rem);
   line-height: 1.55;
   color: var(--fg-muted);
 }
-.model-cta {
-  margin-top: 0.9rem;
-  font-size: 0.9rem;
+.journey-cta {
+  display: inline-block;
+  margin-top: 1.1rem;
+  font-size: 0.95rem;
   font-weight: 600;
   color: var(--brand-strong);
 }
+.journey-cta span {
+  display: inline-block;
+  transition: translate 0.35s var(--ease-out-expo);
+}
 @media (hover: hover) and (pointer: fine) {
-  .model-link:hover .model-title {
+  .journey-link:hover .journey-photo img {
+    scale: 1.035;
+  }
+  .journey-link:hover .journey-title {
     color: var(--brand-strong);
+  }
+  .journey-link:hover .journey-cta span {
+    translate: 0.25rem 0;
   }
 }
 @media (min-width: 64rem) {
-  .model-system {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: clamp(1.25rem, 2vw, 2.25rem);
-    padding-left: 0;
-    padding-top: 2.25rem;
+  .journey-rail {
+    display: none;
   }
-  .model-line {
-    left: 0;
-    right: 0;
-    top: 0.3rem;
-    bottom: auto;
-    width: auto;
-    height: 1px;
+  .journey-path {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 11rem;
+    height: 100%;
+    translate: -50% 0;
+    overflow: visible;
   }
-  .model-link {
-    display: flex;
-    flex-direction: column;
+  .journey-path path {
+    fill: none;
+    vector-effect: non-scaling-stroke;
   }
-  .model-dot {
-    left: 0;
-    top: -2.25rem;
+  .journey-track {
+    stroke: var(--hairline);
+    stroke-width: 1;
   }
-  .model-photo {
-    width: 100%;
-    margin-bottom: 1.4rem;
+  .journey-draw {
+    stroke: var(--brand);
+    stroke-width: 1.5;
+  }
+  .journey-stops {
+    grid-auto-rows: 1fr;
+    gap: 0;
+  }
+  .journey-stop {
+    padding: clamp(1.5rem, 3vw, 3rem) 0;
+  }
+  .journey-dot {
+    left: 50%;
+    top: 50%;
+    width: 0.9rem;
+    height: 0.9rem;
+    translate: -50% -50%;
+  }
+  .journey-stop.is-reached .journey-dot {
+    transform: scale(1.25);
+  }
+  .journey-link {
+    grid-template-columns: minmax(0, 1fr) 11rem minmax(0, 1fr);
+    gap: 0;
+    align-items: center;
+  }
+  .journey-photo {
+    grid-column: 1;
+    grid-row: 1;
+    aspect-ratio: 4 / 3;
+  }
+  .journey-text {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .journey-stop:nth-child(even) .journey-photo {
+    grid-column: 3;
+  }
+  .journey-stop:nth-child(even) .journey-text {
+    grid-column: 1;
+    justify-self: end;
+    text-align: right;
+  }
+  .journey-stop:nth-child(even) .journey-body {
+    margin-left: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .journey-photo img,
+  .journey-title,
+  .journey-cta span {
+    transition: none;
   }
 }

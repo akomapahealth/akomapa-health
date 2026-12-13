@@ -63,6 +63,24 @@ export default function ScrollDirector() {
           });
         });
 
+        // Journey: the winding path (or mobile rail) draws with scroll; each stop's dot fills when reached.
+        q("[data-journey]").forEach((journey) => {
+          journey.classList.add("is-journeying");
+          const draw = journey.querySelector<SVGPathElement>(".journey-draw");
+          const rail = journey.querySelector<HTMLElement>(".journey-rail");
+          const scrub = { trigger: journey, start: "top 65%", end: "bottom 65%", scrub: 0.6 };
+          if (draw) gsap.fromTo(draw, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, ease: "none", scrollTrigger: scrub });
+          if (rail) gsap.fromTo(rail, { scaleY: 0 }, { scaleY: 1, ease: "none", scrollTrigger: { ...scrub } });
+          journey.querySelectorAll<HTMLElement>(".journey-stop").forEach((stop) => {
+            ScrollTrigger.create({
+              trigger: stop.querySelector(".journey-dot") ?? stop,
+              start: "center 65%",
+              end: "max",
+              toggleClass: { targets: stop, className: "is-reached" },
+            });
+          });
+        });
+
         // Container tilt: the frame tips back in perspective, then lies flat by mid-viewport.
         q("[data-motion='tilt']").forEach((el) => {
           gsap.fromTo(
