@@ -48,8 +48,14 @@ export default function HeroSlide({ content, isPrimary = false }: Props) {
 
         <div className="order-2 flex items-end bg-teal-deep px-4 py-12 sm:px-6 md:px-8 lg:order-1 lg:px-10 lg:py-16 xl:px-12 2xl:pl-[max(4rem,calc((100vw-90rem)/2+4rem))]">
           <div className="hero-entrance w-full max-w-[36rem]">
-            <h1 className="font-heading text-display font-medium text-paper lg:text-[clamp(2.25rem,3.3vw,3.75rem)]">
-              {BRAND.heroHeadline}
+            {/* One sentence per line: care, then the leaders who carry it. */}
+            <h1 className="font-heading text-display font-medium text-paper lg:text-[clamp(2.5rem,3.6vw,5rem)] xl:text-[clamp(2.75rem,4.4vw,5rem)]">
+              {BRAND.heroHeadline.split(/(?<=\.) /).map((line, index) => (
+                <span key={line} className="block">
+                  {index > 0 ? " " : null}
+                  {line}
+                </span>
+              ))}
             </h1>
 
             <p className="mt-6 font-body text-lg leading-relaxed text-paper/80">

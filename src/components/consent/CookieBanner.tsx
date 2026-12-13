@@ -88,11 +88,6 @@ export default function CookieBanner() {
             "sm:inset-x-auto sm:bottom-4 sm:left-4 sm:max-h-[calc(100dvh-6rem)] sm:w-[min(32rem,calc(100vw-2rem))] sm:rounded-lg sm:border sm:p-6 lg:left-6",
           )}
         >
-          <span
-            aria-hidden="true"
-            className="absolute left-0 top-0 h-1 w-16 bg-gold sm:left-6 sm:w-20 sm:rounded-b-full dark:bg-gold-light"
-          />
-
           {phase === "prompt" ? (
             <div className="space-y-4">
               <div className="space-y-2">
