@@ -29,14 +29,14 @@ export default function AboutHero() {
         </div>
 
         <div className="relative lg:col-span-5">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-paper/25 bg-teal-deep lg:aspect-[4/5]">
+          <div className="relative aspect-[4/3] overflow-clip rounded-md border border-paper/25 bg-teal-deep lg:aspect-[4/5]">
             <Image
               src="/highlights/Akomapa-69.jpg"
               alt="Akomapa student leaders and community partners working together"
               fill
               priority
               sizes="(min-width: 1024px) 38vw, 100vw"
-              className="object-cover"
+              className="parallax-hero object-cover"
               style={{ objectPosition: "center" }}
             />
           </div>

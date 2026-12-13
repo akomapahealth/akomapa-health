@@ -27,7 +27,7 @@ export default function HubDetailHero({ hub }: HubDetailHeroProps) {
         data-hub-id={hub.id}
         data-hub-status={hub.status}
         data-hub-hero-presentation="background"
-        className="relative isolate flex min-h-[620px] items-center overflow-hidden border-b border-paper/20 bg-teal-deep text-paper sm:min-h-[680px] lg:min-h-[720px]"
+        className="relative isolate flex min-h-[620px] items-center overflow-clip border-b border-paper/20 bg-teal-deep text-paper sm:min-h-[680px] lg:min-h-[720px]"
       >
         <Image
           src={hub.image}
@@ -35,7 +35,7 @@ export default function HubDetailHero({ hub }: HubDetailHeroProps) {
           fill
           priority
           sizes="100vw"
-          className="-z-20 object-cover object-center"
+          className="parallax-hero -z-20 object-cover object-center"
           data-hub-hero-background
         />
         <div

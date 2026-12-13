@@ -544,3 +544,26 @@ html.dark {
     animation: none !important;
   }
 }
+
+/* Hero photo parallax: the photo trails the page by ~0.12x as the hero
+   scrolls away. CSS scroll-driven, so no JS, no hydration risk; browsers
+   without view timelines and reduced-motion users get the static image.
+   scale(1.24) overscans 12% per side, exactly the travel, so no edge shows
+   (more travel would crop faces in the field photos). The clipping
+   wrapper must use overflow: clip; overflow: hidden makes it a scroll
+   container and view() would bind to it and never progress. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .parallax-hero {
+      animation: parallax-hero linear both;
+      animation-timeline: view();
+      animation-range: exit;
+      will-change: transform;
+    }
+  }
+}
+
+@keyframes parallax-hero {
+  from { transform: translate3d(0, 0, 0) scale(1.24); }
+  to { transform: translate3d(0, 12%, 0) scale(1.24); }
+}
