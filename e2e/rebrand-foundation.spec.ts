@@ -334,7 +334,7 @@ test.describe("Akomapa rebrand foundation", () => {
           };
         });
 
-        const floralWhitePattern = /rgb\(252, 250, 239\)|oklab\(0\.9[6-9]/;
+        const floralWhitePattern = /rgb\(250, 249, 244\)|oklab\(0\.9[6-9]/;
         const softWhitePattern = /rgb\(230, 231, 231\)|oklab\(0\.92/;
 
         expect(darkStyles.footerBackground).toBe("rgb(6, 29, 35)");

@@ -51,15 +51,19 @@ Exercised: routes render (all 40 at 1440px, no horizontal overflow), dark mode, 
    - Curriculum labels.
    - The Immersion Apply button, which had dark text on teal.
    - The blog author avatar, which had a translucent chip on the teal hero.
+8. **Hero parallax** on the about and hub-detail photos: CSS scroll-driven (`.parallax-hero`, ~0.12×), no JS, static under reduced motion. Wrappers use `overflow: clip`, because `overflow: hidden` captures `view()`. Not applied to the `/community-hubs` portrait frame, where the overscan cropped faces.
+9. **Article typography** (pre-existing bug): `@tailwindcss/typography` was installed but never registered under Tailwind v4, so blog articles rendered unstyled. It is now registered, with token-bound colours, a 37em measure and serif pull quotes.
+10. **Side stripes removed** site-wide (16 places). Callouts are now full tinted boxes.
 
 ## Verification
 - Typecheck, lint and vitest (606/606) pass.
 - **axe-core `color-contrast`:** 28 routes × light/dark = 56 audits, **0 violations**.
 - Browser screenshots: `docs/redesign/palette-screenshots/`.
-- **Not run in this pass:** `next build` plus the Playwright e2e suite. Specs that pin removed eyebrows, the old donate structure or the old footer colour are expected to need updates. Lighthouse was not run either.
+- `next build` passes. Chromium e2e, first run after the palette: 860 passed and 48 failed. All 48 traced to specs pinning old palette RGB values, the old ivory footer, removed eyebrows, or metric targets that no longer exist. One real bug was found: the hero h1 `textContent` lost the space between its two lines. Specs and the bug were fixed. **Rerun after rebuild: 907 passed, 6 skipped, 1 failed.** The failure was one more stale escaped colour pattern; after fixing it, that spec passes (2/2).
+- Lighthouse: not run.
 
 ## Known gaps
-- Bespoke passes for the about journey, hub pages, blog article typography and the remaining families.
-- Photo parallax and sticky storytelling.
+- Bespoke passes for the about journey, hub pages and the remaining families. Blog article typography is done.
+- Sticky progressive storytelling (community-hubs "how a hub works", Academy curriculum).
 - ui-ux-brand-extractor run against the references (now installed, not yet run).
 - The NCD 41M vs 43M figure conflict.
