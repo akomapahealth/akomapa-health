@@ -99,14 +99,19 @@ export default function ImmersionHeroMedia({
     }
   }, [activeVideoSrc]);
 
+  // useReducedMotion is null on the server but resolved on the first client
+  // render; branching on it before hydration caused a markup mismatch. Until
+  // hydrated, render the server shape (video, CSS-hidden under reduced motion).
+  const showPoster = isHydrated && shouldReduceMotion === true;
+
   return (
     <div
       ref={mediaRef}
-      className="absolute inset-0 bg-[#0B0F0E]"
+      className="absolute inset-0 bg-night-deep"
       data-immersion-hero-hydrated={isHydrated ? "true" : "false"}
       data-immersion-hero-media
     >
-      {shouldReduceMotion === true ? (
+      {showPoster ? (
         <Image
           src={posterSrc}
           alt={posterAlt}
@@ -118,7 +123,7 @@ export default function ImmersionHeroMedia({
         />
       ) : null}
 
-      {shouldReduceMotion !== true ? (
+      {!showPoster ? (
         <video
           ref={videoRef}
           aria-hidden="true"
