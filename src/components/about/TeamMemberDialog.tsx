@@ -233,15 +233,15 @@ export default function TeamMemberDialog({
                     </div>
 
                     <div className="p-6 sm:p-8 md:p-10">
-                      <p className="font-subheading text-sm font-semibold tracking-normal text-teal-deep dark:text-teal-light">
-                        {member.affiliation}
-                      </p>
                       <DialogTitle
                         as="h2"
                         className="mt-3 pr-12 font-heading text-2xl font-medium sm:text-3xl"
                       >
                         {member.name}
                       </DialogTitle>
+                      <p className="mt-2 font-subheading text-sm font-semibold tracking-normal text-teal-deep dark:text-teal-light">
+                        {member.affiliation}
+                      </p>
                       <p className="mt-2 text-base font-semibold text-teal dark:text-teal-light sm:text-lg">
                         {member.title}
                       </p>

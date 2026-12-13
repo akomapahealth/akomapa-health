@@ -33,7 +33,6 @@ describe("RouteBoundaryPrimitives", () => {
     expect(
       screen.getByRole("heading", { level: 1, name: "We hit a snag" }),
     ).toBeInTheDocument();
-    expect(screen.getByText("Something went wrong")).toBeInTheDocument();
 
     const errorRoot = document.querySelector("[data-route-error-state]");
     expect(errorRoot?.innerHTML).toContain("bg-gold");

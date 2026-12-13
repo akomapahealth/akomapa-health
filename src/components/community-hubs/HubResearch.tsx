@@ -44,12 +44,12 @@ export default function HubResearch({ items = [], emptyState }: HubResearchProps
           {items.map((item) => (
             <FadeInStaggerItem key={item.id} direction="up">
               <article className="flex h-full flex-col border-b border-paper/20 px-1 py-7 md:border-r md:px-6 md:odd:border-r">
-                <p className="font-subheading text-sm font-semibold tracking-normal text-gold-light">
-                  {item.status}
-                </p>
                 <h3 className="mt-3 font-heading text-xl font-medium text-paper">
                   {item.title}
                 </h3>
+                <p className="mt-2 font-subheading text-sm font-semibold tracking-normal text-gold-light">
+                  {item.status}
+                </p>
                 <p className="mt-3 flex-1 text-sm leading-relaxed text-paper/80">
                   {item.description}
                 </p>

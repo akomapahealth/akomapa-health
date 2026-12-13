@@ -169,16 +169,16 @@ export default function GivebutterCheckout({
     return (
       <div
         role="status"
-        className="border border-night/12 bg-paper px-5 py-6 text-center dark:border-paper/15 dark:bg-night-deep sm:px-8 sm:py-8"
+        className="rounded-[var(--radius-card)] border border-hairline bg-surface px-5 py-6 text-center sm:px-8 sm:py-8"
         data-testid="donation-provider-unavailable"
       >
         <ShieldCheck
           aria-hidden="true"
           className="mx-auto h-7 w-7 text-teal dark:text-teal-light"
         />
-        <h4 className="mt-4 font-heading text-xl font-medium text-night dark:text-paper">
+        <h3 className="mt-4 font-heading text-xl font-medium">
           Secure online giving is being finalized
-        </h4>
+        </h3>
         <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-ink/80 dark:text-mist/80 sm:text-base">
           {provider.unavailableMessage}
         </p>
@@ -189,23 +189,23 @@ export default function GivebutterCheckout({
   return (
     <section
       aria-labelledby={`givebutter-checkout-${entryPoint.id}`}
-      className="border border-teal/25 bg-paper px-4 py-6 dark:border-teal-light/30 dark:bg-night-deep sm:px-6 sm:py-8 lg:px-10 lg:py-10"
+      className="rounded-[var(--radius-card)] border border-hairline bg-surface px-4 py-6 shadow-[0_24px_48px_-32px_rgb(15_76_92/0.35)] sm:px-6 sm:py-8"
       data-testid={`givebutter-checkout-${entryPoint.id}`}
     >
       {/* Wide bordered frame; content stays in a shared 560px column. */}
       <div className="mx-auto flex w-full max-w-[560px] flex-col items-stretch">
-        <div className="w-full text-center">
-          <ShieldCheck
-            aria-hidden="true"
-            className="mx-auto h-7 w-7 text-teal dark:text-teal-light"
-          />
-          <h4
+        <div className="w-full">
+          <h3
             id={`givebutter-checkout-${entryPoint.id}`}
-            className="mt-3 font-heading text-xl font-medium text-night dark:text-paper sm:text-2xl"
+            className="flex items-center gap-2 font-heading text-xl font-medium sm:text-2xl"
           >
+            <ShieldCheck
+              aria-hidden="true"
+              className="h-5 w-5 shrink-0 text-teal dark:text-teal-light"
+            />
             Complete your gift securely
-          </h4>
-          <p className="mt-2 text-sm leading-6 text-ink/80 dark:text-mist/80">
+          </h3>
+          <p className="mt-2 text-sm leading-6 text-fg-muted">
             Givebutter processes your payment and sends your receipt and thank-you
             email after a confirmed donation. Review the final amount and
             frequency in the secure form before submitting.
@@ -220,9 +220,9 @@ export default function GivebutterCheckout({
             <div
               role="status"
               aria-live="polite"
-              className="flex min-h-44 w-full flex-col items-center justify-center gap-3 text-sm text-ink/75 dark:text-mist/75"
+              className="flex min-h-44 w-full flex-col items-center justify-center gap-3 text-sm text-fg-muted"
             >
-              <Loader2 aria-hidden="true" className="h-6 w-6 animate-spin" />
+              <Loader2 aria-hidden="true" className="h-6 w-6 animate-spin motion-reduce:animate-none" />
               Loading secure donation form…
             </div>
           ) : null}
@@ -247,7 +247,7 @@ export default function GivebutterCheckout({
           {loadState === "error" ? (
             <div
               role="alert"
-              className="w-full border border-gold-deep/35 bg-gold-light/10 px-4 py-5 text-center"
+              className="w-full rounded-xl border border-gold-deep/35 bg-gold-light/10 px-4 py-5 text-center"
             >
               <p className="text-sm leading-6 text-ink dark:text-paper">
                 {provider.configurationErrorMessage}
@@ -268,13 +268,13 @@ export default function GivebutterCheckout({
           ) : null}
         </div>
 
-        <div className="mt-6 w-full border-t border-night/10 pt-5 text-center dark:border-paper/15">
+        <div className="mt-6 w-full border-t border-hairline pt-5">
           <a
             href={provider.campaignUrl}
             target="_blank"
             rel="noopener noreferrer"
             className={cn(
-              "inline-flex min-h-11 cursor-pointer items-center gap-2 px-1 font-semibold text-teal-strong underline decoration-teal-strong/35 underline-offset-4 transition-colors hover:text-[#005f70] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 dark:text-teal-light dark:hover:text-[#9ADCEB]",
+              "inline-flex min-h-11 cursor-pointer items-center gap-2 px-1 font-semibold text-teal-strong underline decoration-teal-strong/35 underline-offset-4 transition-colors hover:text-teal-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 dark:text-teal-light dark:hover:text-teal-pale",
             )}
             onClick={() =>
               trackEvent({
@@ -287,7 +287,7 @@ export default function GivebutterCheckout({
             <ExternalLink aria-hidden="true" className="h-4 w-4" />
             <span className="sr-only">(opens in a new tab)</span>
           </a>
-          <p className="mt-3 text-xs leading-5 text-ink/70 dark:text-mist/70">
+          <p className="mt-3 text-sm leading-6 text-fg-muted">
             By donating, you also agree to Givebutter&apos;s checkout terms. Read
             Akomapa&apos;s{" "}
             <Link

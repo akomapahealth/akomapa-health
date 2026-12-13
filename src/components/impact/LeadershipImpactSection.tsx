@@ -33,15 +33,15 @@ export default function LeadershipImpactSection() {
     >
       <FadeIn>
         <div className="max-w-3xl">
-          <p className="mt-3 font-subheading text-sm font-semibold tracking-normal text-paper/65">
-            Current results
-          </p>
           <EditorialHeading
             id="leadership-impact-heading"
             className="text-paper"
           >
             Students trained to lead with a good heart
           </EditorialHeading>
+          <p className="mt-2 font-subheading text-sm font-semibold tracking-normal text-paper/65">
+            Current results
+          </p>
           <EditorialLead className="mt-5 text-mist/80 dark:text-mist/80">
             Leadership development is not separate from care delivery. Students
             grow by serving alongside communities, faculty mentors, and partner

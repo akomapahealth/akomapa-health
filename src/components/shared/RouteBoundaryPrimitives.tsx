@@ -112,19 +112,12 @@ export function RouteErrorState({ error, onRetry }: RouteErrorStateProps) {
   return (
     <div
       data-route-error-state
-      className="flex flex-1 items-center justify-center bg-paper px-4 py-16 dark:bg-night-deep sm:py-24"
+      className="flex flex-1 items-center justify-center bg-canvas px-4 py-20 sm:py-28"
     >
-      <div className="mx-auto w-full max-w-xl border border-mist/70 bg-white px-6 py-10 dark:border-ink-soft/50 dark:bg-night sm:px-10 sm:py-12">
-        <div
-          className="mb-6 h-1 w-12 bg-gold"
-          aria-hidden="true"
-        />
-        <p className="font-subheading text-sm font-semibold tracking-normal text-gold-deep dark:text-gold-light">
-          Something went wrong
-        </p>
+      <div className="mx-auto w-full max-w-xl">
         <EditorialHeading
           as="h1"
-          className="mt-3 text-[1.85rem] md:text-[2.25rem] lg:text-[2.5rem]"
+          className="text-[1.85rem] md:text-[2.25rem] lg:text-[2.5rem]"
         >
           We hit a snag
         </EditorialHeading>

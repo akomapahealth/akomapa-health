@@ -82,14 +82,10 @@ export default function Newsletter() {
     <section
       data-newsletter
       aria-labelledby="footer-newsletter-heading"
-      className="relative mt-14 overflow-hidden border border-teal-light/45 bg-teal-deep p-5 text-paper sm:p-7 lg:p-9"
+      className="relative mt-14 overflow-hidden rounded-[var(--radius-card)] bg-teal-deep p-5 text-paper sm:p-7 lg:p-9"
     >
-
       <div className="grid gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center lg:gap-12">
         <div data-newsletter-copy>
-          <p className="mb-3 font-subheading text-sm font-semibold tracking-normal text-gold-light">
-            Stay Connected
-          </p>
           <h2
             id="footer-newsletter-heading"
             className="max-w-md font-heading text-3xl font-medium leading-tight tracking-tight text-paper md:text-4xl"

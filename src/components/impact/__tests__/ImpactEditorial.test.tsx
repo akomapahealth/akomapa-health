@@ -58,6 +58,7 @@ describe("Impact editorial system", () => {
 
     for (const metric of healthImpact.metrics) {
       expect(within(section).getByText(metric.label)).toBeVisible();
+      if (!metric.futureValue) continue;
       expect(
         within(section).getByText(`Target ${metric.futureValue}`, {
           exact: false,

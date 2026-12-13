@@ -22,8 +22,10 @@ export default function ImmersionPaymentTermsPage() {
     <main className="min-h-screen bg-paper text-night dark:bg-night-deep dark:text-paper">
       <div className="site-container mx-auto"><Breadcrumb /></div>
       <div className="site-container mx-auto max-w-4xl px-4 py-14 md:py-20">
-        <p className="text-sm font-semibold tracking-normal text-[#007C95] dark:text-teal-light">January 2–15, 2027 pilot cohort</p>
         <h1 className="mt-4 font-heading text-4xl font-medium leading-tight md:text-5xl">Immersion payment and refund terms</h1>
+        <p className="mt-2 text-sm font-semibold tracking-normal text-[#007C95] dark:text-teal-light">
+          January 2–15, 2027 pilot cohort
+        </p>
         <p className={paragraph}>These terms apply to payments for Akomapa&apos;s January 2027 Global Health Immersion Program. Version {IMMERSION_TERMS_VERSION}. Please read them before choosing a payment option.</p>
 
         <section className={section} aria-labelledby="immersion-terms-fee">

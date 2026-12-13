@@ -40,13 +40,12 @@ export default function HubCard({ hub }: HubCardProps) {
       </div>
 
       <div className="flex flex-1 flex-col px-5 py-6 sm:px-6">
-        <p className="font-subheading text-sm font-semibold tracking-normal text-teal-deep dark:text-teal-light">
-          {statusLabel}
-        </p>
-
         <h3 className="mt-3 font-heading text-2xl font-medium leading-tight text-night dark:text-paper">
           {hub.name}
         </h3>
+        <p className="mt-2 font-subheading text-sm font-semibold tracking-normal text-teal-deep dark:text-teal-light">
+          {statusLabel}
+        </p>
 
         <p className="mt-3 text-sm font-medium text-teal dark:text-teal-light">
           {hub.location}, {hub.country}

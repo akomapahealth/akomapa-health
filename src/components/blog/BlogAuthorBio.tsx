@@ -24,9 +24,6 @@ export function BlogAuthorBio({ post, hasMorePosts }: BlogAuthorBioProps) {
           className="text-lg"
         />
         <div className="flex-1">
-          <p className="text-sm font-semibold tracking-normal text-teal dark:text-teal-light">
-            About the author
-          </p>
           <h2 className="mt-1 font-heading text-xl font-medium text-night dark:text-paper">
             {post.author}
           </h2>

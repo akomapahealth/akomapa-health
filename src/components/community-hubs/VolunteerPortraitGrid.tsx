@@ -275,12 +275,12 @@ export default function VolunteerPortraitGrid({
                         </div>
 
                         <div className="flex flex-col justify-end p-6 sm:p-8 md:p-9">
-                          <p className="font-subheading text-sm font-semibold tracking-normal text-teal dark:text-teal-light">
-                            {hubName}
-                          </p>
                           <DialogTitle className="mt-3 pr-10 font-heading text-2xl font-medium leading-tight">
                             Our Volunteer Community
                           </DialogTitle>
+                          <p className="mt-2 font-subheading text-sm font-semibold tracking-normal text-teal dark:text-teal-light">
+                            {hubName}
+                          </p>
                           <DialogDescription className="mt-4 text-sm leading-relaxed text-ink/80 dark:text-mist/80">
                             {volunteerTribute}
                           </DialogDescription>

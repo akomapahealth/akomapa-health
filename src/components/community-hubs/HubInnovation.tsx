@@ -48,12 +48,12 @@ export default function HubInnovation({ items = [], emptyState }: HubInnovationP
           {items.map((item) => (
             <FadeInStaggerItem key={item.id} direction="up">
               <article className="flex h-full flex-col border-b border-night/15 px-1 py-7 md:border-r md:px-6 dark:border-paper/20">
-                <p className="font-subheading text-sm font-semibold tracking-normal text-teal dark:text-teal-light">
-                  {categoryLabels[item.category]}
-                </p>
                 <h3 className="mt-3 font-heading text-xl font-medium text-night dark:text-paper">
                   {item.title}
                 </h3>
+                <p className="mt-2 font-subheading text-sm font-semibold tracking-normal text-teal dark:text-teal-light">
+                  {categoryLabels[item.category]}
+                </p>
                 <p className="mt-3 text-sm leading-relaxed text-ink/80 dark:text-mist/80">
                   {item.description}
                 </p>

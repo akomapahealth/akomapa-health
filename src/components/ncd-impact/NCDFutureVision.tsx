@@ -26,15 +26,15 @@ export default function NCDFutureVision() {
     >
       <FadeIn>
         <div className="max-w-3xl">
-          <p className="mt-3 font-subheading text-sm font-semibold tracking-normal text-paper/65">
-            Future targets — not yet achieved
-          </p>
           <EditorialHeading
             id="ncd-future-heading"
             className="text-paper"
           >
             {ncdFutureVisionContent.heading}
           </EditorialHeading>
+          <p className="mt-2 font-subheading text-sm font-semibold tracking-normal text-paper/65">
+            Future targets — not yet achieved
+          </p>
           <EditorialLead className="mt-5 text-paper/85 dark:text-paper/85">
             {ncdFutureVisionContent.description}
           </EditorialLead>

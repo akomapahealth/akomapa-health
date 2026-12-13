@@ -105,16 +105,15 @@ export default function NkwapaSection() {
         >
           <div className="flex max-w-3xl flex-col gap-6 md:gap-8">
 
-            <div className="inline-flex w-fit items-center rounded-full bg-teal/10 px-3 py-1 text-sm font-semibold text-teal dark:bg-teal-light/15 dark:text-teal-light">
-              Akomapa-built · Now live
-            </div>
-
             <h2
               id={headingId}
               className="font-heading text-3xl font-medium leading-tight text-night dark:text-paper md:text-4xl lg:text-[2.5rem]"
             >
               Nkwapa connects care, learning, and evidence.
             </h2>
+            <p className="mt-2 inline-flex w-fit items-center rounded-full bg-teal/10 px-3 py-1 text-sm font-semibold text-teal dark:bg-teal-light/15 dark:text-teal-light">
+              Akomapa-built · Now live
+            </p>
 
             <p className="text-lg leading-relaxed text-ink/85 dark:text-mist/85">
               Nkwapa is Akomapa&apos;s offline-first patient management system,

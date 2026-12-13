@@ -214,9 +214,6 @@ export default function CorporateSponsorshipContent() {
           {programPillars.map((pillar, index) => (
             <FadeIn key={pillar.title} delay={0.06 * index}>
               <li className="border-t border-teal/25 pt-6">
-                <p className="font-subheading text-sm font-semibold tracking-normal text-gold-deep dark:text-gold-light">
-                  {String(index + 1).padStart(2, "0")}
-                </p>
                 <h3 className="mt-3 font-heading text-xl font-medium text-night dark:text-paper md:text-2xl">
                   {pillar.title}
                 </h3>

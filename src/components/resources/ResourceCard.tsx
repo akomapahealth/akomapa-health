@@ -25,12 +25,12 @@ export default function ResourceCard({ resource }: { resource: Resource }) {
       ) : null}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <p className="text-sm font-semibold tracking-normal text-teal dark:text-teal-light">
-          {resource.type}
-        </p>
         <h3 className="mt-2 font-heading text-xl font-medium leading-snug text-night dark:text-paper">
           {resource.title}
         </h3>
+        <p className="mt-2 text-sm font-semibold tracking-normal text-teal dark:text-teal-light">
+          {resource.type}
+        </p>
         <PublicationMeta
           className="mt-3"
           items={[

@@ -138,12 +138,12 @@ export default function NCDDataViz() {
     >
       <FadeIn>
         <div className="max-w-3xl">
-          <p className="mt-3 font-subheading text-sm font-semibold tracking-normal text-teal-deep/70 dark:text-teal-light/80">
-            External evidence
-          </p>
           <EditorialHeading id="ncd-data-heading">
             {ncdDataVizContent.heading}
           </EditorialHeading>
+          <p className="mt-2 font-subheading text-sm font-semibold tracking-normal text-teal-deep/70 dark:text-teal-light/80">
+            External evidence
+          </p>
           <EditorialLead className="mt-5">
             {ncdDataVizContent.description}
           </EditorialLead>

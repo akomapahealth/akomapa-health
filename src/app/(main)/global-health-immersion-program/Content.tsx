@@ -153,15 +153,15 @@ export default function Content() {
             data-immersion-hero-panel
             className="max-w-2xl border border-paper/22 bg-teal-night/32 p-5 shadow-2xl shadow-black/20 backdrop-blur-sm sm:p-6 lg:p-7"
           >
-            <p className="inline-flex border border-gold-light/55 bg-gold-light/12 px-3 py-2 text-sm font-semibold tracking-normal text-gold-light">
-              {applicationStatus}
-            </p>
             <h1
               id="immersion-title"
               className="max-w-3xl font-heading text-[2.15rem] font-medium leading-[1.06] tracking-[-0.025em] text-paper sm:text-[2.75rem] lg:text-[3.5rem]"
             >
               {title}
             </h1>
+            <p className="mt-2 inline-flex border border-gold-light/55 bg-gold-light/12 px-3 py-2 text-sm font-semibold tracking-normal text-gold-light">
+              {applicationStatus}
+            </p>
             <p className="mt-4 max-w-xl text-sm leading-6 text-paper/82 sm:text-base sm:leading-7">
               {introduction}
             </p>

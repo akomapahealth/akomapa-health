@@ -1,6 +1,5 @@
 "use client";
 
-import { DollarSign, Heart, ShieldCheck } from "lucide-react";
 import Image from "@/components/common/Image";
 import Breadcrumb from "@/components/layout/Breadcrumb";
 import { FadeIn } from "@/components/animations";
@@ -29,8 +28,7 @@ const partnerBenefits = [
   },
   {
     title: "Part of Something Bold",
-    description:
-      "Deep sense of knowing you're part of something lasting",
+    description: "Deep sense of knowing you're part of something lasting",
   },
 ];
 
@@ -60,306 +58,321 @@ const impactAreas = [
 const oneTimeBenefits = [
   {
     title: "Choose any amount",
-    icon: DollarSign,
     description:
       "Select a suggested amount here or choose another amount in the secure form",
   },
   {
     title: "Secure processor checkout",
-    icon: ShieldCheck,
     description:
       "Givebutter handles payment details, confirmation, and your receipt",
   },
   {
     title: "Support where it matters",
-    icon: Heart,
     description:
       "Your gift strengthens patient care, community programs, and clinic operations",
   },
 ] as const;
 
+// Canonical homepage figures (PRODUCT.md, Evidence on Hand).
+const proof = [
+  { value: "3,000+", label: "people screened for chronic disease risk" },
+  { value: "75%+", label: "connected to ongoing primary care" },
+  { value: "80%+", label: "followed through outreach and home visits" },
+] as const;
+
+const corporateWays = [
+  "Financial contributions",
+  "Donations of medications and medical supplies",
+  "Equipment or service support for our clinics",
+  "Collaboration on health education or outreach campaigns",
+];
+
 type DonatePageContentProps = {
   initialSection?: "partner" | "one-time";
 };
 
+function GiftOption({
+  href,
+  active,
+  title,
+  detail,
+}: {
+  href: string;
+  active: boolean;
+  title: string;
+  detail: string;
+}) {
+  return (
+    <a
+      href={href}
+      aria-current={active ? "page" : undefined}
+      className={cn(
+        "group flex min-h-16 flex-col justify-center rounded-2xl border px-5 py-3 transition-colors duration-[var(--duration-micro)] ease-[var(--ease-ui)]",
+        "focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-gold",
+        active
+          ? "border-paper bg-paper text-teal-deep"
+          : "border-paper/35 text-paper hover:border-paper/70 hover:bg-paper/8",
+      )}
+    >
+      <span className="font-heading text-lg font-medium">{title}</span>
+      <span
+        className={cn(
+          "text-sm",
+          active ? "text-teal-deep/75" : "text-paper/70",
+        )}
+      >
+        {detail}
+      </span>
+    </a>
+  );
+}
+
 export default function DonatePageContent({
   initialSection = "partner",
 }: DonatePageContentProps) {
-  const activeSection = initialSection;
+  const isPartner = initialSection === "partner";
 
   return (
-    <div data-rebrand-page className="bg-background text-foreground">
+    <div data-rebrand-page className="bg-canvas text-fg">
       <div className="site-container mx-auto">
         <Breadcrumb />
       </div>
 
-      <EditorialBand
-        tone="teal"
+      {/* Hero: the decision (how to give) and the proof sit in the first view. */}
+      <section
         aria-labelledby="donate-hero-heading"
-        className="border-b border-paper/20 bg-teal-deep"
-        containerClassName="py-14 sm:py-16 md:py-20 lg:py-24"
+        className="bg-teal-deep text-paper"
       >
-        <FadeIn>
-          <EditorialHeading
-            as="h1"
-            id="donate-hero-heading"
-            className="max-w-4xl text-[2.35rem] text-paper sm:text-[3rem] md:text-[3.7rem] lg:text-[4.35rem]"
-          >
-            Every act of generosity saves a life.
-          </EditorialHeading>
-          <EditorialLead className="mt-6 max-w-3xl text-paper/88 dark:text-paper/88">
-            At Akomapa, we believe that healing is a shared calling—and
-            transformation begins with bold hearts who dare to act. We are
-            building something rare: a student-powered, community-rooted, and
-            ethically led model of care for people who&apos;ve long been left
-            behind.
-          </EditorialLead>
-        </FadeIn>
-      </EditorialBand>
+        <div className="grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
+          <div className="px-4 py-12 sm:px-6 md:px-8 lg:px-10 lg:py-16 xl:px-12 2xl:pl-[max(4rem,calc((100vw-90rem)/2+4rem))]">
+            <h1
+              id="donate-hero-heading"
+              className="hero-entrance max-w-[16ch] font-heading text-display font-medium text-paper"
+            >
+              Every act of generosity saves a life.
+            </h1>
+            <p className="mt-6 max-w-[56ch] text-base leading-relaxed text-paper/85 md:text-lg">
+              At Akomapa, we believe that healing is a shared calling—and
+              transformation begins with bold hearts who dare to act. We are
+              building something rare: a student-powered, community-rooted, and
+              ethically led model of care for people who&apos;ve long been left
+              behind.
+            </p>
 
-      <EditorialBand
-        tone="cream"
-        marker="01"
-        aria-labelledby="giving-options-heading"
-      >
-        <FadeIn className="mx-auto mb-10 max-w-2xl text-center">
-          <EditorialHeading id="giving-options-heading">
-            Choose how you want to support Akomapa
-          </EditorialHeading>
-        </FadeIn>
+            {/* Native navigation intentionally resets Givebutter's iframe;
+                a fresh form is the safe way to restore its one-time default. */}
+            <div
+              role="group"
+              aria-label="Donation options"
+              className="mt-8 grid max-w-xl gap-3 sm:grid-cols-2"
+            >
+              <GiftOption
+                href="/donate?entry=partner&frequency=monthly#give"
+                active={isPartner}
+                title="Partners Program"
+                detail="Monthly, from $25"
+              />
+              <GiftOption
+                href="/donate?entry=one-time#give"
+                active={!isPartner}
+                title="One-Time Gift"
+                detail="Any amount, once"
+              />
+            </div>
+            <p className="mt-4 text-sm text-paper/70">
+              Secure checkout by Givebutter. Giving from Ghana? Use{" "}
+              <a
+                href="#mobile-money"
+                className="underline decoration-paper/40 underline-offset-4 hover:decoration-paper"
+              >
+                MTN Mobile Money
+              </a>
+              .
+            </p>
+          </div>
 
-        <div
-          role="group"
-          aria-label="Donation options"
-          className="mx-auto grid max-w-2xl grid-cols-1 gap-3 sm:grid-cols-2"
-        >
-          <a
-            href="/donate?entry=partner&frequency=monthly"
-            aria-current={activeSection === "partner" ? "page" : undefined}
-            className={cn(
-              "min-h-14 cursor-pointer border-2 px-4 py-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
-              activeSection === "partner"
-                ? "border-gold bg-white dark:bg-night"
-                : "border-night/12 bg-transparent hover:border-teal/40 dark:border-paper/15",
-            )}
-          >
-            <span className="flex items-center justify-between gap-2">
-              <span className="font-semibold text-night dark:text-paper">
-                Partners Program
-              </span>
-              <span className="font-subheading text-xs font-semibold tracking-normal text-gold-deep dark:text-gold-light">
-                Featured
-              </span>
-            </span>
-            {activeSection === "partner" ? (
-              <span className="mt-1 block text-xs text-ink/70 dark:text-mist/70">
-                Currently viewing
-              </span>
-            ) : null}
-          </a>
-          {/* A native document navigation intentionally resets Givebutter's
-              iframe. Givebutter documents recurring frequency values only;
-              a fresh form is the safe way to restore its one-time default. */}
-          <a
-            href="/donate?entry=one-time"
-            aria-current={activeSection === "one-time" ? "page" : undefined}
-            className={cn(
-              "min-h-14 cursor-pointer border-2 px-4 py-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
-              activeSection === "one-time"
-                ? "border-teal bg-white dark:bg-night"
-                : "border-night/12 bg-transparent hover:border-teal/40 dark:border-paper/15",
-            )}
-          >
-            <span className="font-semibold text-night dark:text-paper">
-              One-Time Gift
-            </span>
-            {activeSection === "one-time" ? (
-              <span className="mt-1 block text-xs text-ink/70 dark:text-mist/70">
-                Currently viewing
-              </span>
-            ) : null}
-          </a>
+          <div className="relative aspect-[4/3] sm:aspect-[16/9] lg:aspect-auto lg:min-h-[34rem]">
+            <Image
+              src="/highlights/Akomapa-66.jpg"
+              alt="Akomapa student clinicians delivering community care"
+              fill
+              priority
+              sizes="(min-width: 1024px) 45vw, 100vw"
+              className="object-cover"
+            />
+          </div>
         </div>
 
-        {activeSection === "partner" ? (
-          <div className="mt-12 space-y-12">
-            <FadeIn>
-              <div className="border-t-2 border-gold bg-white px-6 py-8 dark:bg-night sm:px-8 sm:py-10">
-                <div className="mx-auto max-w-3xl text-center">
-                  <h2 className="font-heading text-2xl font-medium text-night dark:text-paper sm:text-3xl md:text-4xl">
-                    The Akomapa Partners Program
-                  </h2>
-                  <p className="mt-5 text-base leading-relaxed text-ink/80 dark:text-mist/80 sm:text-lg">
-                    But we cannot do it alone. The Akomapa Partners Program is a
-                    growing community of monthly donors who believe in our
-                    mission and walk with us—month by month, life by life.
-                    Whether you give $25, $50, $100, or more, your partnership
-                    sustains free care, medication, NHIS enrollment, and student
-                    training in some of Ghana&apos;s most underserved
-                    communities.
-                  </p>
-                </div>
+        <div className="border-t border-paper/15">
+          <dl
+            aria-label="What your support has made possible"
+            className="site-container mx-auto grid gap-6 py-8 sm:grid-cols-3"
+          >
+            {proof.map((item) => (
+              <div key={item.label} className="flex items-baseline gap-3">
+                <dt className="sr-only">{item.label}</dt>
+                <dd className="font-heading text-3xl font-normal tabular-nums text-gold-light">
+                  {item.value}
+                </dd>
+                <dd className="text-sm leading-snug text-paper/80">
+                  {item.label}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
 
-                <dl className="mx-auto mt-10 grid max-w-md grid-cols-1 gap-6 sm:grid-cols-2">
-                  <div className="border-l-2 border-gold pl-4 text-left">
-                    <dt className="text-xs font-medium uppercase tracking-wide text-ink/70 dark:text-mist/70">
-                      Community Members Reached Monthly
+      {/* Gift: reasons on the left, checkout held in view on the right. */}
+      <EditorialBand
+        tone="cream"
+        id="give"
+        aria-labelledby="gift-heading"
+        className="scroll-mt-20"
+      >
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-x-16">
+          <FadeIn className="lg:col-span-6">
+            <EditorialHeading id="gift-heading" as="h2">
+              {isPartner
+                ? "The Akomapa Partners Program"
+                : "Make a One-Time Gift"}
+            </EditorialHeading>
+            <EditorialLead className="mt-5">
+              {isPartner ? (
+                <>
+                  But we cannot do it alone. The Akomapa Partners Program is a
+                  growing community of monthly donors who believe in our mission
+                  and walk with us—month by month, life by life. Whether you give
+                  $25, $50, $100, or more, your partnership sustains free care,
+                  medication, NHIS enrollment, and student training in some of
+                  Ghana&apos;s most underserved communities.
+                </>
+              ) : (
+                <>
+                  Give at your own pace through Givebutter&apos;s secure
+                  checkout. Every one-time contribution, large or small, fuels
+                  medications, labs, and care at our clinic sites.
+                </>
+              )}
+            </EditorialLead>
+          </FadeIn>
+
+          <div className="lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1">
+            <div className="lg:sticky lg:top-24">
+              <GivebutterCheckout
+                entryPointId={isPartner ? "partner" : "oneTime"}
+              />
+            </div>
+          </div>
+
+          <div className="lg:col-span-6">
+            {isPartner ? (
+              <>
+                <dl className="grid grid-cols-2 gap-6 border-y border-hairline py-6">
+                  <div>
+                    <dt className="text-sm text-fg-muted">
+                      Community members reached monthly
                     </dt>
-                    <dd className="mt-2 font-heading text-4xl font-medium text-night dark:text-paper">
+                    <dd className="mt-1 font-heading text-4xl font-normal tabular-nums">
                       50+
                     </dd>
                   </div>
-                  <div className="border-l-2 border-teal pl-4 text-left">
-                    <dt className="text-xs font-medium uppercase tracking-wide text-ink/70 dark:text-mist/70">
-                      Monthly Impact Starts
+                  <div>
+                    <dt className="text-sm text-fg-muted">
+                      Monthly impact starts at
                     </dt>
-                    <dd className="mt-2 font-heading text-4xl font-medium text-night dark:text-paper">
+                    <dd className="mt-1 font-heading text-4xl font-normal tabular-nums">
                       $25
                     </dd>
                   </div>
                 </dl>
 
-                <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-md border border-night/10 dark:border-paper/15">
-                  <Image
-                    src="/highlights/Akomapa-66.jpg"
-                    alt="Akomapa Partners Program - Community healthcare delivery"
-                    fill
-                    sizes="(min-width: 1024px) 80vw, 100vw"
-                    className="object-cover"
-                  />
-                </div>
-
-                <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
+                <h3 className="mt-12 font-heading text-2xl font-medium">
+                  Where your partnership goes
+                </h3>
+                <ul className="mt-2 divide-y divide-hairline">
                   {impactAreas.map((impact) => (
-                    <article
-                      key={impact.title}
-                      className="border-t border-teal/30 pt-5"
-                    >
-                      <h3 className="font-heading text-lg font-medium text-night dark:text-paper">
+                    <li key={impact.title} className="py-5">
+                      <h4 className="font-heading text-lg font-medium">
                         {impact.title}
-                      </h3>
-                      <p className="mt-3 text-sm leading-relaxed text-ink/80 dark:text-mist/80 sm:text-base">
+                      </h4>
+                      <p className="mt-2 max-w-[60ch] text-base leading-relaxed text-fg-muted">
                         {impact.description}
                       </p>
-                    </article>
+                    </li>
                   ))}
-                </div>
+                </ul>
 
-                <div className="mt-10 border border-gold/35 bg-paper px-5 py-6 dark:bg-night-deep sm:px-8 sm:py-8">
-                  <h3 className="text-center font-heading text-xl font-medium text-night dark:text-paper sm:text-2xl">
-                    As a Partner, you&apos;ll receive:
-                  </h3>
-                  <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
-                    {partnerBenefits.map((benefit) => (
-                      <div key={benefit.title}>
-                        <h4 className="font-semibold text-night dark:text-paper">
+                <h3 className="mt-12 font-heading text-2xl font-medium">
+                  As a Partner, you&apos;ll receive
+                </h3>
+                <ul className="mt-5 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+                  {partnerBenefits.map((benefit) => (
+                    <li key={benefit.title} className="flex gap-3">
+                      <span
+                        aria-hidden="true"
+                        className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-deep dark:bg-gold-light"
+                      />
+                      <span>
+                        <span className="block font-medium">
                           {benefit.title}
-                        </h4>
-                        <p className="mt-1 text-sm leading-relaxed text-ink/80 dark:text-mist/80">
+                        </span>
+                        <span className="mt-1 block text-sm leading-relaxed text-fg-muted">
                           {benefit.description}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </FadeIn>
-
-            <FadeIn delay={0.08} className="space-y-6">
-              <GivebutterCheckout entryPointId="partner" />
-              <GhanaMobileMoney journey="partner" />
-            </FadeIn>
+                        </span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <ul className="divide-y divide-hairline border-y border-hairline">
+                {oneTimeBenefits.map((benefit) => (
+                  <li key={benefit.title} className="py-5">
+                    <h3 className="font-heading text-lg font-medium">
+                      {benefit.title}
+                    </h3>
+                    <p className="mt-2 text-base leading-relaxed text-fg-muted">
+                      {benefit.description}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
-        ) : (
-          <div className="mt-12 space-y-12">
-            <FadeIn>
-              <div className="border-t-2 border-teal bg-white px-6 py-8 dark:bg-night sm:px-8 sm:py-10">
-                <div className="mx-auto max-w-3xl text-center">
-                  <h2 className="font-heading text-2xl font-medium text-night dark:text-paper sm:text-3xl md:text-4xl">
-                    Make a One-Time Gift
-                  </h2>
-                  <p className="mt-5 text-base leading-relaxed text-ink/80 dark:text-mist/80 sm:text-lg">
-                    Give at your own pace through Givebutter&apos;s secure checkout.
-                    Every one-time contribution, large or small, fuels
-                    medications, labs, and care at our clinic sites.
-                  </p>
-                </div>
+        </div>
+      </EditorialBand>
 
-                <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">
-                  {oneTimeBenefits.map((benefit) => {
-                    const IconComponent = benefit.icon;
-                    return (
-                      <article
-                        key={benefit.title}
-                        className="border-t border-teal/30 pt-5 text-left"
-                      >
-                        <div className="mb-3 inline-flex h-11 w-11 items-center justify-center border border-teal/30 text-teal dark:border-teal-light/40 dark:text-teal-light">
-                          <IconComponent
-                            className="h-5 w-5"
-                            aria-hidden="true"
-                          />
-                        </div>
-                        <h4 className="font-semibold text-night dark:text-paper">
-                          {benefit.title}
-                        </h4>
-                        <p className="mt-2 text-sm leading-relaxed text-ink/75 dark:text-mist/75">
-                          {benefit.description}
-                        </p>
-                      </article>
-                    );
-                  })}
-                </div>
-              </div>
-            </FadeIn>
-
-            <FadeIn delay={0.08} className="space-y-6">
-              <GivebutterCheckout entryPointId="oneTime" />
-              <GhanaMobileMoney journey="oneTime" />
-            </FadeIn>
-          </div>
-        )}
+      <EditorialBand
+        tone="white"
+        id="mobile-money"
+        aria-label="Giving from Ghana"
+        className="scroll-mt-20"
+      >
+        <GhanaMobileMoney journey={isPartner ? "partner" : "oneTime"} />
       </EditorialBand>
 
       <EditorialBand
         tone="teal"
-        marker="02"
         aria-labelledby="corporate-giving-heading"
-        className="border-t border-paper/15 bg-teal-deep"
       >
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
           <FadeIn className="lg:col-span-6">
-            <EditorialHeading
-              id="corporate-giving-heading"
-              className="text-paper"
-            >
+            <EditorialHeading id="corporate-giving-heading" className="text-paper">
               Corporate Sponsorship Opportunities
             </EditorialHeading>
             <EditorialLead className="mt-5 text-paper/85 dark:text-paper/85">
               We welcome corporate partnerships with mission-aligned businesses
-              and organizations seeking to invest in health equity.
-            </EditorialLead>
-            <h3 className="mt-8 font-heading text-xl font-medium text-paper sm:text-2xl">
-              Transform Lives Together
-            </h3>
-            <p className="mt-3 text-base leading-relaxed text-paper/85 sm:text-lg">
-              Your company&apos;s support can transform lives, and we&apos;re
-              happy to work with you to recognize your contribution, including
+              and organizations seeking to invest in health equity. Your
+              company&apos;s support can transform lives, and we&apos;re happy
+              to work with you to recognize your contribution, including
               co-branding opportunities, features in our updates, and
               involvement in community events.
-            </p>
-            <ul className="mt-6 space-y-3 text-base text-paper/85 sm:text-lg">
-              {[
-                "Financial contributions",
-                "Donations of medications and medical supplies",
-                "Equipment or service support for our clinics",
-                "Collaboration on health education or outreach campaigns",
-              ].map((item) => (
-                <li key={item} className="flex gap-3">
-                  <span
-                    aria-hidden="true"
-                    className="mt-2 h-1.5 w-1.5 shrink-0 bg-gold"
-                  />
-                  <span>{item}</span>
+            </EditorialLead>
+            <ul className="mt-8 divide-y divide-paper/15 border-y border-paper/15 text-base text-paper/90">
+              {corporateWays.map((item) => (
+                <li key={item} className="py-3">
+                  {item}
                 </li>
               ))}
             </ul>
@@ -373,8 +386,8 @@ export default function DonatePageContent({
             </div>
           </FadeIn>
 
-          <FadeIn delay={0.1} className="relative lg:col-span-6">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-paper/25">
+          <FadeIn delay={0.1} className="lg:col-span-6">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-card)]">
               <Image
                 src="/highlights/Akomapa-73.jpg"
                 alt="Corporate partnerships and collaboration"

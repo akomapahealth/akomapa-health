@@ -152,15 +152,15 @@ export default function HubLeaderDialog({
                     </div>
 
                     <div className="p-6 sm:p-8 md:p-9">
-                      <p className="font-subheading text-sm font-semibold tracking-normal text-teal-deep dark:text-teal-light">
-                        {leader.role}
-                      </p>
                       <DialogTitle
                         as="h2"
                         className="mt-3 pr-12 font-heading text-2xl font-medium leading-tight sm:text-[1.75rem]"
                       >
                         {leader.name}
                       </DialogTitle>
+                      <p className="mt-2 font-subheading text-sm font-semibold tracking-normal text-teal-deep dark:text-teal-light">
+                        {leader.role}
+                      </p>
                       <p className="mt-2 text-base font-semibold text-teal dark:text-teal-light">
                         {leader.affiliation}
                       </p>

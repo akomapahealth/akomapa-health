@@ -36,12 +36,12 @@ export default function NCDImpactStats() {
     >
       <FadeIn>
         <div className="max-w-3xl">
-          <p className="mt-3 font-subheading text-sm font-semibold tracking-normal text-teal-deep/70 dark:text-teal-light/80">
-            Akomapa current results
-          </p>
           <EditorialHeading id="ncd-impact-stats-heading">
             Our Impact So Far
           </EditorialHeading>
+          <p className="mt-2 font-subheading text-sm font-semibold tracking-normal text-teal-deep/70 dark:text-teal-light/80">
+            Akomapa current results
+          </p>
           <EditorialLead className="mt-5">
             Through community partnership and student leadership, Akomapa is
             making measurable progress in the fight against NCDs.

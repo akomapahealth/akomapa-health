@@ -33,15 +33,15 @@ export default function FutureVisionSection() {
     >
       <FadeIn>
         <div className="max-w-3xl">
-          <p className="mt-3 font-subheading text-sm font-semibold tracking-normal text-paper/65">
-            By 2028 — not yet achieved
-          </p>
           <EditorialHeading
             id="future-vision-heading"
             className="text-paper"
           >
             Where we are headed
           </EditorialHeading>
+          <p className="mt-2 font-subheading text-sm font-semibold tracking-normal text-paper/65">
+            By 2028 — not yet achieved
+          </p>
           <EditorialLead className="mt-5 text-paper/85 dark:text-paper/85">
             Our current progress is only the beginning. These are the goals we
             are building toward as Akomapa scales its network of ethical leaders

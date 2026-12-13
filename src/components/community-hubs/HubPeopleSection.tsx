@@ -75,12 +75,12 @@ function LeaderCard({
       />
 
       <div className="flex flex-1 flex-col pt-5">
-        <p className="font-subheading text-sm font-semibold tracking-normal text-teal-deep dark:text-teal-light">
-          {leader.role}
-        </p>
         <h3 className="mt-3 font-heading text-xl font-medium leading-tight text-night dark:text-paper lg:text-2xl">
           {leader.name}
         </h3>
+        <p className="mt-2 font-subheading text-sm font-semibold tracking-normal text-teal-deep dark:text-teal-light">
+          {leader.role}
+        </p>
         <p className="mt-2 text-sm font-medium leading-relaxed text-ink/75 dark:text-mist/75">
           {leader.affiliation}
         </p>

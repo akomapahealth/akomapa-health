@@ -32,12 +32,12 @@ export default function HealthImpactSection() {
     >
       <FadeIn>
         <div className="max-w-3xl">
-          <p className="mt-3 font-subheading text-sm font-semibold tracking-normal text-teal-deep/70 dark:text-teal-light/80">
-            Current results
-          </p>
           <EditorialHeading id="health-impact-heading">
             Community-rooted care in motion
           </EditorialHeading>
+          <p className="mt-2 font-subheading text-sm font-semibold tracking-normal text-teal-deep/70 dark:text-teal-light/80">
+            Current results
+          </p>
           <EditorialLead className="mt-5">
             Every screening, referral, follow-up, and education session
             strengthens prevention, continuity, and access in communities facing

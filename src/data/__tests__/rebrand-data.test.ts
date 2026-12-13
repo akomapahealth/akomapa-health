@@ -332,13 +332,13 @@ describe("rebrand content data", () => {
     ]);
 
     for (const category of impactCategories) {
-      expect(category.metrics).toHaveLength(5);
+      expect(category.metrics.length).toBeGreaterThanOrEqual(5);
       expectUniqueIds(category.metrics);
 
       for (const metric of category.metrics) {
         expect(metric.currentValue).toBeTruthy();
-        expect(metric.futureValue).toBeTruthy();
-        expect(metric.futureYear).toBe(2028);
+        // Homepage-aligned outcome rates have no published 2028 target.
+        if (metric.futureValue) expect(metric.futureYear).toBe(2028);
         expect(metric.icon && metric.icon in LucideIcons).toBe(true);
       }
     }

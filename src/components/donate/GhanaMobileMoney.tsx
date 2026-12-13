@@ -12,62 +12,49 @@ export default function GhanaMobileMoney({
   return (
     <section
       aria-labelledby={`ghana-mobile-money-${journey}`}
-      className="border border-night/12 bg-white px-5 py-6 dark:border-paper/15 dark:bg-night sm:px-8 sm:py-8 lg:px-10"
       data-testid="ghana-mobile-money"
+      className="grid gap-10 lg:grid-cols-12 lg:gap-16"
     >
-      <div className="mx-auto max-w-4xl">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-          <div className="max-w-2xl">
-            <p className="font-subheading text-sm font-semibold tracking-normal text-teal-strong dark:text-teal-light">
-              Ghana giving
-            </p>
-            <h4
-              id={`ghana-mobile-money-${journey}`}
-              className="mt-3 font-heading text-2xl font-medium text-night dark:text-paper sm:text-3xl"
-            >
-              Donate with {method.label}
-            </h4>
-            <p className="mt-3 text-sm leading-6 text-ink/80 dark:text-mist/80 sm:text-base">
-              {method.description} {method.instructions}
-            </p>
-          </div>
-          <span className="inline-flex w-fit items-center border border-gold/45 bg-gold-light/16 px-3 py-2 font-subheading text-sm font-semibold tracking-normal text-[#8A6508] dark:text-gold-light">
-            Available now
-          </span>
-        </div>
+      <div className="lg:col-span-5">
+        <h2
+          id={`ghana-mobile-money-${journey}`}
+          className="font-heading text-title font-medium"
+        >
+          Donate with {method.label}
+        </h2>
+        <p className="mt-4 max-w-[52ch] text-base leading-relaxed text-fg-muted md:text-lg">
+          {method.description} {method.instructions}
+        </p>
+        <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-hairline px-3 py-1 text-sm font-medium text-gold-deep dark:text-gold-light">
+          <span
+            aria-hidden="true"
+            className="h-1.5 w-1.5 rounded-full bg-current"
+          />
+          Available now
+        </p>
+      </div>
 
-        <dl className="mt-7 grid gap-px overflow-hidden border border-night/12 bg-night/12 dark:border-paper/15 dark:bg-paper/15 sm:grid-cols-3">
-          <div className="bg-paper px-4 py-4 dark:bg-night-deep sm:px-5">
-            <dt className="text-xs font-medium uppercase tracking-wide text-ink/65 dark:text-mist/65">
-              Account name
-            </dt>
-            <dd className="mt-2 font-semibold text-night dark:text-paper">
-              {method.accountName}
-            </dd>
+      <div className="lg:col-span-7">
+        <dl className="divide-y divide-hairline border-y border-hairline">
+          <div className="grid grid-cols-[minmax(0,10rem)_1fr] items-baseline gap-4 py-4">
+            <dt className="text-sm text-fg-muted">Account name</dt>
+            <dd className="font-medium">{method.accountName}</dd>
           </div>
-          <div className="bg-paper px-4 py-4 dark:bg-night-deep sm:px-5">
-            <dt className="text-xs font-medium uppercase tracking-wide text-ink/65 dark:text-mist/65">
-              Network
-            </dt>
-            <dd className="mt-2 font-semibold text-night dark:text-paper">
-              {method.network}
-            </dd>
+          <div className="grid grid-cols-[minmax(0,10rem)_1fr] items-baseline gap-4 py-4">
+            <dt className="text-sm text-fg-muted">Network</dt>
+            <dd className="font-medium">{method.network}</dd>
           </div>
-          <div className="bg-paper px-4 py-4 dark:bg-night-deep sm:px-5">
-            <dt className="text-xs font-medium uppercase tracking-wide text-ink/65 dark:text-mist/65">
-              Mobile Money number
-            </dt>
-            <dd className="mt-2 text-lg font-bold tabular-nums text-night dark:text-paper">
+          <div className="grid grid-cols-[minmax(0,10rem)_1fr] items-baseline gap-4 py-4">
+            <dt className="text-sm text-fg-muted">Mobile Money number</dt>
+            <dd className="font-heading text-2xl font-medium tabular-nums tracking-wide">
               {method.phone}
             </dd>
           </div>
         </dl>
 
-        <div className="mt-6 border border-gold/35 bg-gold-light/10 px-4 py-4 sm:px-5">
-          <p className="font-semibold leading-6 text-night dark:text-paper">
-            {method.verificationNote}
-          </p>
-          <p className="mt-2 text-sm leading-6 text-ink/75 dark:text-mist/75">
+        <div className="mt-6 rounded-xl border border-gold-deep/30 bg-gold-light/10 px-5 py-4">
+          <p className="font-medium leading-6">{method.verificationNote}</p>
+          <p className="mt-2 text-sm leading-6 text-fg-muted">
             {journey === "partner"
               ? "This is a manual transfer and does not create an automatic monthly plan. Repeat the transfer each month if you want to give monthly."
               : "This is a manual one-time transfer."}{" "}

@@ -44,7 +44,7 @@ export default function PartnershipPhilosophy() {
         className="mx-auto mt-12 grid max-w-4xl grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-10"
         staggerDelay={0.08}
       >
-        {partnershipPhilosophyContent.principles.map((principle, index) => {
+        {partnershipPhilosophyContent.principles.map((principle) => {
           const Icon = iconMap[principle.icon];
           return (
             <FadeInStaggerItem key={principle.title} direction="up">
@@ -57,9 +57,6 @@ export default function PartnershipPhilosophy() {
                     {Icon ? <Icon className="h-5 w-5" /> : null}
                   </span>
                   <div>
-                    <p className="font-subheading text-sm font-semibold tracking-normal text-gold-deep dark:text-gold-light">
-                      {String(index + 1).padStart(2, "0")}
-                    </p>
                     <h3 className="mt-2 font-heading text-lg font-medium text-night dark:text-paper md:text-xl">
                       {principle.title}
                     </h3>
