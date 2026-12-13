@@ -68,16 +68,8 @@ export default function TransformationalImpactSection() {
     <section
       aria-labelledby={headingId}
       data-transformational-impact
-      className="relative isolate overflow-hidden border-t border-paper/20 bg-teal text-paper"
+      className="relative isolate overflow-hidden bg-teal-deep text-paper"
     >
-      <span
-        aria-hidden="true"
-        data-home-band-marker
-        className="pointer-events-none absolute right-4 top-6 hidden select-none rounded px-2 py-1 font-subheading text-xs font-bold tracking-[0.2em] text-paper/70 ring-1 ring-paper/30 md:inline-block"
-      >
-        03
-      </span>
-
       <div className="site-container relative mx-auto px-4 py-20 md:py-24 lg:py-28">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-16">
           <FadeIn className="lg:col-span-7">
@@ -124,18 +116,12 @@ export default function TransformationalImpactSection() {
               {impactMetrics.map((metric, index) => (
                 <FadeInStaggerItem key={metric.label}>
                   <div
-                    className={`flex min-h-44 flex-col justify-between border-paper/30 px-0 py-7 sm:px-7 xl:min-h-52 xl:px-8 ${metricDividerClasses[index]}`}
+                    className={`flex min-h-40 flex-col justify-end border-paper/30 px-0 py-7 sm:px-7 xl:min-h-52 xl:px-8 ${metricDividerClasses[index]}`}
                   >
-                    <span
-                      aria-hidden="true"
-                      className="block font-subheading text-xs font-bold tracking-[0.2em] text-gold-light"
-                    >
-                      0{index + 1}
-                    </span>
                     <div>
                       <dt className="sr-only">{metric.label}</dt>
                       <dd>
-                        <span className="font-heading text-5xl font-medium tracking-tight text-paper md:text-6xl">
+                        <span className="font-heading text-5xl font-normal tabular-nums tracking-tight text-paper md:text-6xl">
                           {counts[index].toLocaleString()}
                           {metric.suffix}
                         </span>

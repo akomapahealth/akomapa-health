@@ -12,9 +12,9 @@ interface HeroSectionProps {
 }
 
 const heightClasses: Record<NonNullable<HeroSectionProps["height"]>, string> = {
-  full: "h-[100svh] min-h-[640px]",
-  large: "h-[80svh] min-h-[560px]",
-  medium: "h-[60svh] min-h-[480px]",
+  full: "lg:h-[calc(100svh-4.5rem)] lg:min-h-[640px] lg:max-h-[960px]",
+  large: "lg:h-[80svh] lg:min-h-[560px]",
+  medium: "lg:h-[60svh] lg:min-h-[480px]",
 };
 
 export default function HeroSection({ height = "full" }: HeroSectionProps) {
@@ -24,7 +24,7 @@ export default function HeroSection({ height = "full" }: HeroSectionProps) {
       aria-label="Akomapa homepage hero"
       data-testid="hero-slider"
     >
-      <div className="h-full w-full bg-night">
+      <div className="h-full w-full bg-teal-deep">
         <HeroSlide
           content={{
             variant: "brand",

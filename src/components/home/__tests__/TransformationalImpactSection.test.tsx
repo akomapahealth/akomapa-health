@@ -11,10 +11,8 @@ describe("TransformationalImpactSection", () => {
     });
 
     expect(section).toHaveAttribute("data-transformational-impact");
-    expect(section).toHaveClass("bg-teal");
-    expect(
-      section.querySelector("[data-home-band-marker]"),
-    ).toHaveTextContent("03");
+    expect(section).toHaveClass("bg-teal-deep");
+    expect(section.querySelector("[data-home-band-marker]")).toBeNull();
     expect(
       within(section).getByRole("heading", {
         level: 2,
@@ -51,6 +49,6 @@ describe("TransformationalImpactSection", () => {
     });
     expect(section.querySelectorAll("dt")).toHaveLength(6);
     expect(section.querySelectorAll("dd")).toHaveLength(6);
-    expect(within(section).getByText("06")).toBeVisible();
+    expect(within(section).queryByText("06")).toBeNull();
   });
 });

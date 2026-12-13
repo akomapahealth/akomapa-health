@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { InlineArrow } from "@/components/home/_home-ui";
 import Image from "@/components/common/Image";
-import { Button } from "@/components/ui/button";
 import { BRAND } from "@/config/brand";
 
 export type BrandSlideContent = {
@@ -18,73 +17,93 @@ type Props = {
   isPrimary?: boolean;
 };
 
-const ctaButtonClass =
-  "group bg-teal hover:bg-teal/80 text-paper px-8 py-6 h-auto text-lg font-medium rounded-half transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl";
+// The care pathway is Akomapa's signature motif: one continuous line from
+// screening to follow-up; the hollow node marks leadership training, the
+// parallel track that sustains it.
+const CARE_PATHWAY = [
+  "Screen early",
+  "Link to care",
+  "Follow up",
+  "Train ethical leaders",
+] as const;
 
-const secondaryCtaClass =
-  "group bg-gold hover:bg-gold/80 text-paper px-8 py-6 h-auto text-lg font-medium rounded-half transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl";
-
-function ScrimOverlay() {
-  return (
-    <div
-      className="pointer-events-none absolute inset-0 bg-[#0B0F0E]/55"
-      aria-hidden
-    />
-  );
-}
+const ctaBase =
+  "group inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-7 py-3 text-base font-semibold transition-[color,background-color,border-color,transform] duration-200 ease-out active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-light focus-visible:ring-offset-2 focus-visible:ring-offset-night-deep motion-reduce:active:scale-100";
 
 export default function HeroSlide({ content, isPrimary = false }: Props) {
   return (
-    <div className="relative h-full w-full">
-      <div className="absolute inset-0 brightness-[0.96] contrast-[1.03]">
-        <Image
-          src={content.backgroundImage}
-          alt={content.backgroundAlt}
-          fill
-          priority={isPrimary}
-          loading={isPrimary ? "eager" : "lazy"}
-          sizes="100vw"
-          className="object-cover"
-        />
-      </div>
-      <ScrimOverlay />
+    <div className="flex h-full w-full flex-col">
+      <div className="grid flex-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+        <div className="relative order-1 aspect-[4/3] w-full sm:aspect-[16/9] lg:order-2 lg:aspect-auto lg:h-full">
+          <Image
+            src={content.backgroundImage}
+            alt={content.backgroundAlt}
+            fill
+            priority={isPrimary}
+            loading={isPrimary ? "eager" : "lazy"}
+            sizes="(min-width: 1024px) 55vw, 100vw"
+            className="object-cover object-[30%_center]"
+          />
+        </div>
 
-      <div className="relative z-10 mx-auto flex h-full max-w-[var(--container-max,80rem)] items-center px-4 sm:px-6 lg:px-8">
-        <div className="hero-entrance max-w-4xl py-16 text-left md:py-24">
-          <h1 className="font-heading hero-heading-shadow mb-6 text-4xl font-medium tracking-tight text-balance text-paper md:text-5xl lg:text-6xl leading-[1.04]">
-            Advancing{" "}
-            <span className="text-gold">Noncommunicable Disease</span>{" "}
-            <span className="text-teal-pale dark:text-[#B0E8F5]">
-              Prevention & Care
-            </span>
-          </h1>
+        <div className="order-2 flex items-end bg-teal-deep px-4 py-12 sm:px-6 md:px-8 lg:order-1 lg:px-10 lg:py-16 xl:px-12 2xl:pl-[max(4rem,calc((100vw-90rem)/2+4rem))]">
+          <div className="hero-entrance w-full max-w-[36rem]">
+            <h1 className="font-heading text-display font-medium text-paper lg:text-[clamp(2.5rem,4vw,4.5rem)]">
+              {BRAND.heroHeadline}
+            </h1>
 
-          <p className="font-body hero-body-shadow mb-8 max-w-2xl text-lg font-medium leading-relaxed text-paper md:text-xl">
-            {BRAND.heroSubheadline}
-          </p>
+            <p className="mt-6 font-body text-lg leading-relaxed text-paper/80">
+              {BRAND.heroSubheadline}.
+            </p>
 
-          <div className="flex flex-col flex-wrap gap-4 sm:flex-row">
-            <Button asChild size="lg" className={ctaButtonClass}>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
               <Link
                 href={BRAND.heroPrimaryCTA.href}
-                className="flex items-center space-x-2"
+                className={`${ctaBase} bg-gold text-night hover:bg-gold-light`}
               >
-                <span>{BRAND.heroPrimaryCTA.label}</span>
-                <InlineArrow className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
+                {BRAND.heroPrimaryCTA.label}
+                <InlineArrow className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
               </Link>
-            </Button>
-
-            <Button asChild size="lg" className={secondaryCtaClass}>
               <Link
                 href={BRAND.heroSecondaryCTA.href}
-                className="flex items-center space-x-2"
+                className={`${ctaBase} border border-paper/40 text-paper hover:border-paper hover:bg-paper/10`}
               >
-                <span>{BRAND.heroSecondaryCTA.label}</span>
-                <InlineArrow className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
+                {BRAND.heroSecondaryCTA.label}
+                <InlineArrow className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
               </Link>
-            </Button>
+            </div>
           </div>
         </div>
+      </div>
+
+      <div className="border-t border-paper/15 bg-teal-deep">
+        <ol
+          aria-label="The Akomapa model of care"
+          className="site-container mx-auto grid grid-cols-2 gap-y-5 py-6 md:grid-cols-4"
+        >
+          {CARE_PATHWAY.map((step, index) => (
+            <li
+              key={step}
+              className="flex items-center gap-3 font-body text-sm text-paper/80 md:text-[0.9375rem]"
+            >
+              <span
+                aria-hidden
+                className={`h-2 w-2 shrink-0 rounded-full ${
+                  index === CARE_PATHWAY.length - 1
+                    ? "border border-gold-light"
+                    : "bg-gold-light"
+                }`}
+              />
+              {step}
+              {index < CARE_PATHWAY.length - 1 ? (
+                <span
+                  aria-hidden
+                  className="hidden h-px flex-1 bg-paper/20 md:mr-6 md:block"
+                />
+              ) : null}
+            </li>
+          ))}
+        </ol>
       </div>
     </div>
   );

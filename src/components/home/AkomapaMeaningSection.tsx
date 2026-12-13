@@ -9,9 +9,9 @@ import {
 } from "@/components/home/_home-ui";
 
 const values = [
-  { name: "Empathy", number: "01" },
-  { name: "Equity", number: "02" },
-  { name: "Excellence", number: "03" },
+  { name: "Empathy" },
+  { name: "Equity" },
+  { name: "Excellence" },
 ] as const;
 
 export default function AkomapaMeaningSection() {
@@ -56,13 +56,10 @@ export default function AkomapaMeaningSection() {
               {values.map((value, index) => (
                 <li
                   key={value.name}
-                  className={`flex min-h-32 flex-col justify-between border-teal/25 py-5 sm:px-5 dark:border-teal-light/25 ${
+                  className={`flex min-h-24 flex-col justify-end border-teal/25 py-5 sm:px-5 dark:border-teal-light/25 ${
                     index > 0 ? "border-t sm:border-l sm:border-t-0" : ""
                   }`}
                 >
-                  <span className="font-subheading text-xs font-bold tracking-[0.2em] text-gold-deep dark:text-gold-light">
-                    {value.number}
-                  </span>
                   <span className="font-heading text-2xl font-medium text-teal dark:text-teal-light">
                     {value.name}
                   </span>
@@ -79,7 +76,7 @@ export default function AkomapaMeaningSection() {
         <FadeIn direction="left" className="lg:col-span-5">
           <div
             data-values-image
-            className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden border-l-[6px] border-gold bg-mist dark:bg-ink"
+            className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-[var(--radius-card)] bg-surface-alt"
           >
             <Image
               src="/highlights/Akomapa-48.jpg"
@@ -88,11 +85,11 @@ export default function AkomapaMeaningSection() {
               sizes="(min-width: 1024px) 40vw, 100vw"
               className="object-cover"
             />
-            <div className="absolute inset-x-0 bottom-0 border-t border-white/30 bg-teal-deep/95 px-5 py-4 text-paper backdrop-blur-sm">
-              <p className="font-heading text-base font-medium text-teal dark:text-teal-light">
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-night-deep/85 to-transparent px-5 pb-5 pt-16 text-paper">
+              <p className="font-heading text-lg font-medium text-gold-light">
                 Nya Akomapa
               </p>
-              <p className="text-xs text-paper/75">
+              <p className="font-serif text-base italic text-paper/85">
                 &ldquo;Have a good heart&rdquo;
               </p>
             </div>

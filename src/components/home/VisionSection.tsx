@@ -58,9 +58,7 @@ export default function VisionSection() {
                 index > 0 ? "border-t sm:border-l sm:border-t-0" : ""
               }`}
             >
-              <span className="font-subheading text-xs font-bold tracking-[0.2em] text-gold-deep dark:text-gold-light">
-                0{index + 1}
-              </span>
+              <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
               <span className="font-heading text-lg font-medium">
                 {priority}
               </span>
