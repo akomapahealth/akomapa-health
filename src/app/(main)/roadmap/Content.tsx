@@ -1,4 +1,3 @@
-import Image from "@/components/common/Image";
 import { FadeIn } from "@/components/animations";
 import Breadcrumb from "@/components/layout/Breadcrumb";
 import RoadmapPhases from "@/components/roadmap/RoadmapPhases";
@@ -25,17 +24,6 @@ export default function Content() {
         className="relative overflow-hidden border-b border-night/10 dark:border-paper/15"
         containerClassName="py-14 sm:py-16 md:py-20 lg:py-24"
       >
-        <div className="pointer-events-none absolute inset-0 opacity-[0.08]" aria-hidden>
-          <Image
-            src="/highlights/Akomapa-28.jpg"
-            alt=""
-            fill
-            sizes="100vw"
-            className="object-cover"
-            priority
-          />
-        </div>
-
         <FadeIn className="relative z-10 mx-auto max-w-4xl text-center">
           <EditorialEyebrow className="text-teal-deep dark:text-teal-light">
             Akomapa&apos;s 3-Year Roadmap

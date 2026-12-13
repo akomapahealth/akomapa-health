@@ -177,23 +177,19 @@ export function RouteNotFoundState({ media }: RouteNotFoundStateProps) {
   return (
     <div
       data-route-not-found-state
-      className="mx-auto w-full max-w-2xl border border-mist/70 bg-white dark:border-ink-soft/50 dark:bg-night"
+      className="mx-auto w-full max-w-2xl"
     >
       {media ? (
         <div
           data-route-not-found-media
-          className="border-b border-mist/50 bg-paper/80 px-6 pt-8 dark:border-ink-soft/40 dark:bg-night-deep/80 sm:px-10"
+          className="px-6 sm:px-10"
         >
           {media}
         </div>
       ) : null}
 
       <div className="px-6 py-10 text-center sm:px-10 sm:py-12">
-        <div
-          className="mx-auto mb-6 h-1 w-12 bg-gold"
-          aria-hidden="true"
-        />
-        <p className="font-subheading text-sm font-semibold tracking-normal text-gold-deep dark:text-gold-light">
+        <p className="font-heading text-[5rem] font-normal leading-none tracking-tight text-teal tabular-nums dark:text-teal-light md:text-[7rem]">
           404
         </p>
         <EditorialHeading

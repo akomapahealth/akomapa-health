@@ -160,6 +160,9 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-bricolage), var(--font-plus-jakarta-sans), ui-sans-serif, sans-serif;
   font-weight: 500;
   letter-spacing: -0.016em;
+  /* Arbitrary text-[size] utilities set no line-height; without this, headings
+     inherit the body's 1.5 and display lines drift apart. */
+  line-height: 1.12;
   text-wrap: balance;
   font-optical-sizing: auto;
 }

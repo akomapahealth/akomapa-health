@@ -123,12 +123,6 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div className="border-t border-ink/15 pt-5 md:border-t-0 md:pt-0 dark:border-paper/20">
-            <p
-              aria-hidden="true"
-              className="mb-4 font-subheading text-xs font-bold tracking-[0.2em] text-gold-deep dark:text-gold-light"
-            >
-              01
-            </p>
             <h3 className="mb-5 font-heading text-lg font-medium tracking-tight">
               Quick Links
             </h3>
@@ -163,12 +157,6 @@ export default function Footer() {
 
           {/* Initiatives */}
           <div className="border-t border-ink/15 pt-5 md:border-t-0 md:pt-0 dark:border-paper/20">
-            <p
-              aria-hidden="true"
-              className="mb-4 font-subheading text-xs font-bold tracking-[0.2em] text-gold-deep dark:text-gold-light"
-            >
-              02
-            </p>
             <h3 className="mb-5 font-heading text-lg font-medium tracking-tight">
               Our Initiatives
             </h3>
@@ -203,12 +191,6 @@ export default function Footer() {
 
           {/* Contact Information */}
           <div className="border-t border-ink/15 pt-5 md:border-t-0 md:pt-0 dark:border-paper/20">
-            <p
-              aria-hidden="true"
-              className="mb-4 font-subheading text-xs font-bold tracking-[0.2em] text-gold-deep dark:text-gold-light"
-            >
-              03
-            </p>
             <h3 className="mb-5 font-heading text-lg font-medium tracking-tight">
               Contact Us
             </h3>
