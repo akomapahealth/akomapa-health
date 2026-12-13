@@ -70,10 +70,8 @@ test.describe("editorial site footer", () => {
         await footer.scrollIntoViewIfNeeded();
         await expect(footer).toBeVisible();
         await expect(newsletter).toBeVisible();
-        await expect(footer).toHaveCSS(
-          "background-color",
-          theme === "light" ? "rgb(252, 250, 239)" : "rgb(18, 21, 20)",
-        );
+        // The footer closes every page on teal-midnight in both themes.
+        await expect(footer).toHaveCSS("background-color", "rgb(6, 29, 35)");
         await expect(newsletter).toHaveCSS(
           "background-color",
           "rgb(15, 76, 92)",

@@ -112,18 +112,17 @@ async function preparePage(
 async function getSectionColors(section: Locator) {
   return section.evaluate((element) => {
     const heading = element.querySelector("h2");
-    const eyebrow = heading?.previousElementSibling;
     const value = element.querySelector("dt");
     const body = element.querySelector("dd");
     const background = getComputedStyle(element).backgroundColor;
 
-    if (!eyebrow || !value || !body) {
+    if (!heading || !value || !body) {
       throw new Error("Care-gap contrast targets were not rendered");
     }
 
     return {
       background,
-      eyebrow: getComputedStyle(eyebrow).color,
+      heading: getComputedStyle(heading).color,
       value: getComputedStyle(value).color,
       body: getComputedStyle(body).color,
     };
@@ -209,7 +208,7 @@ test.describe("homepage care-gap evidence", () => {
         await expect
           .poll(async () => {
             const colors = await getSectionColors(section);
-            return contrastRatio(colors.eyebrow, colors.background);
+            return contrastRatio(colors.heading, colors.background);
           })
           .toBeGreaterThanOrEqual(4.5);
         await expect

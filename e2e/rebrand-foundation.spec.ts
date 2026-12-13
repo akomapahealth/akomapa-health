@@ -337,14 +337,14 @@ test.describe("Akomapa rebrand foundation", () => {
         const floralWhitePattern = /rgb\(252, 250, 239\)|oklab\(0\.9[6-9]/;
         const softWhitePattern = /rgb\(230, 231, 231\)|oklab\(0\.92/;
 
-        expect(darkStyles.footerBackground).toBe("rgb(18, 21, 20)");
+        expect(darkStyles.footerBackground).toBe("rgb(6, 29, 35)");
         expect(darkStyles.missionColor).toMatch(floralWhitePattern);
         expect(darkStyles.legalNoticeColor).toMatch(softWhitePattern);
         expect(darkStyles.quickLinkColor).toMatch(floralWhitePattern);
         expect(darkStyles.newsletterHeadingColor).toMatch(floralWhitePattern);
         expect(darkStyles.emailInputColor).toBe("rgb(47, 51, 50)");
         expect(darkStyles.emailInputBackground).toMatch(floralWhitePattern);
-        expect(darkStyles.submitColor).toBe("rgb(18, 21, 20)");
+        expect(darkStyles.submitColor).toBe("rgb(6, 29, 35)");
         expect(darkStyles.submitBackground).toBe("rgb(245, 201, 77)");
       }
       expect(await hasHorizontalOverflow(page)).toBe(false);

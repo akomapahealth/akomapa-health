@@ -72,7 +72,7 @@ export default function PartnershipPhilosophy() {
       </FadeInStagger>
 
       <FadeIn delay={0.15}>
-        <blockquote className="mx-auto mt-14 max-w-2xl border-l-2 border-gold py-2 pl-6">
+        <blockquote className="mx-auto mt-14 max-w-2xl py-2">
           <p className="font-heading text-xl font-medium italic text-night dark:text-paper sm:text-2xl">
             &ldquo;{partnershipPhilosophyContent.quote.text}&rdquo;
           </p>

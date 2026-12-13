@@ -148,9 +148,12 @@ test("/impact preserves verified metrics, tones, and future distinction", async 
     await expect(
       healthMetrics.getByText(metric.label, { exact: true }),
     ).toBeVisible();
-    await expect(
-      healthMetrics.getByText(`Target ${metric.futureValue}`),
-    ).toBeVisible();
+    // Canonical homepage metrics carry no target; only assert targets that exist.
+    if (metric.futureValue) {
+      await expect(
+        healthMetrics.getByText(`Target ${metric.futureValue}`),
+      ).toBeVisible();
+    }
   }
 
   const leadershipMetrics = page.locator("[data-leadership-impact-metrics]");
@@ -162,7 +165,7 @@ test("/impact preserves verified metrics, tones, and future distinction", async 
   }
 
   const futureTargets = page.locator("[data-future-vision-targets]");
-  await expect(page.getByText("Future targets")).toBeVisible();
+  await expect(page.getByText(/not yet achieved/i).first()).toBeVisible();
   await expect(page.getByText(/By 2028 — not yet achieved/i)).toBeVisible();
   for (const target of futureVision) {
     await expect(
@@ -296,7 +299,7 @@ test("supports reduced motion and 200% zoom-equivalent reflow", async ({
 
       if (route === "/impact") {
         await expect(page.getByText("Current results").first()).toBeVisible();
-        await expect(page.getByText("Future targets")).toBeVisible();
+        await expect(page.getByText(/not yet achieved/i).first()).toBeVisible();
       }
       if (route === "/ncd-impact") {
         await expect(page.getByText("External evidence").first()).toBeVisible();

@@ -272,7 +272,7 @@ export default function Content() {
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
-            <blockquote className="mt-9 border-l-4 border-gold pl-5">
+            <blockquote className="mt-9">
               <p className="font-heading text-xl font-medium leading-8 text-teal-deep dark:text-paper md:text-2xl">
                 {vision}
               </p>

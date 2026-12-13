@@ -96,12 +96,7 @@ export default function PhilosophySection({
 
           {section.quote ? (
             <blockquote
-              className={cn(
-                "mt-8 border-l-2 pl-5",
-                isTeal
-                  ? "border-gold-light"
-                  : "border-teal dark:border-teal-light",
-              )}
+              className="mt-8"
             >
               <p
                 className={cn(

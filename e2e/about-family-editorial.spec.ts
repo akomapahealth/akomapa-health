@@ -285,7 +285,7 @@ for (const theme of themes) {
       const expectedCreamHeading =
         theme === "dark" ? "rgb(230, 231, 231)" : "rgb(47, 51, 50)"; // fg role: mist / ink
       const expectedCreamBandBg =
-        theme === "dark" ? "rgb(18, 21, 20)" : "rgb(252, 250, 239)";
+        theme === "dark" ? "rgb(6, 29, 35)" : "rgb(250, 249, 244)";
       await expect
         .poll(() =>
           creamHeading.evaluate((element) => getComputedStyle(element).color),

@@ -163,7 +163,7 @@ export function NewsDetailContent({ item, relatedItems }: Props) {
             </FadeIn>
           ) : (
             <FadeIn duration={motionDurations.enter}>
-              <blockquote className="border-l-2 border-gold pl-6 sm:pl-8">
+              <blockquote className="">
                 <p className="font-heading text-lg leading-relaxed text-night dark:text-paper sm:text-xl md:text-2xl">
                   {item.content[0]}
                 </p>

@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@plugin "@tailwindcss/typography";
 
 @source "../**/*.{ts,tsx}";
 
@@ -566,4 +567,46 @@ html.dark {
 @keyframes parallax-hero {
   from { transform: translate3d(0, 0, 0) scale(1.24); }
   to { transform: translate3d(0, 12%, 0) scale(1.24); }
+}
+
+/* Long-form articles (@tailwindcss/typography). Colours bind to semantic
+   roles, so the same rules serve light and dark without prose-invert. */
+.prose {
+  --tw-prose-body: var(--fg);
+  --tw-prose-headings: var(--fg);
+  --tw-prose-lead: var(--fg-muted);
+  --tw-prose-links: var(--brand);
+  --tw-prose-bold: var(--fg);
+  --tw-prose-counters: var(--fg-muted);
+  --tw-prose-bullets: var(--color-teal-soft);
+  --tw-prose-hr: var(--hairline);
+  --tw-prose-quotes: var(--brand-strong);
+  --tw-prose-quote-borders: transparent;
+  --tw-prose-captions: var(--fg-muted);
+  --tw-prose-code: var(--fg);
+  --tw-prose-th-borders: var(--hairline-strong);
+  --tw-prose-td-borders: var(--hairline);
+  max-width: 37em; /* ~70 characters; ch is wide in Plus Jakarta Sans */
+}
+
+.prose :where(h2, h3, h4):not(:where(.not-prose *)) {
+  font-family: var(--font-bricolage), var(--font-plus-jakarta-sans), sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.016em;
+}
+
+.prose :where(a):not(:where(.not-prose *)) {
+  font-weight: 500;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: from-font;
+}
+
+/* Pull line, not a side-striped box */
+.prose :where(blockquote):not(:where(.not-prose *)) {
+  margin-block: 2.5em;
+  padding-inline-start: 0;
+  font-family: var(--font-source-serif), Georgia, serif;
+  font-size: 1.4em;
+  font-weight: 400;
+  line-height: 1.4;
 }

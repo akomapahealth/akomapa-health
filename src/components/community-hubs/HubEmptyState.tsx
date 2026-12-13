@@ -22,7 +22,7 @@ export default function HubEmptyState({
   return (
     <div
       data-hub-empty-state
-      className="max-w-2xl border-l-2 border-gold pl-6 sm:pl-8"
+      className="max-w-2xl"
     >
       <EditorialHeading
         as="h3"

@@ -78,7 +78,7 @@ export default function RoadmapPhases() {
                     </p>
                   </div>
 
-                  <div className="border-l-2 border-gold pl-5">
+                  <div className="">
                     <h4 className="font-subheading text-sm font-semibold tracking-normal text-gold-deep dark:text-gold-light">
                       Goal
                     </h4>

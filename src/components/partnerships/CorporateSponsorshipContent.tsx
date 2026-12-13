@@ -301,7 +301,7 @@ export default function CorporateSponsorshipContent() {
         <div className="mt-12 grid gap-8 md:grid-cols-2">
           {recognitionBenefits.map((benefit, index) => (
             <FadeIn key={benefit.title} delay={0.05 * index}>
-              <article className="border-l-2 border-gold pl-5 sm:pl-6">
+              <article>
                 <h3 className="font-heading text-lg font-medium text-night dark:text-paper md:text-xl">
                   {benefit.title}
                 </h3>

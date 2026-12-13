@@ -15,7 +15,7 @@ type BlogAuthorBioProps = {
  */
 export function BlogAuthorBio({ post, hasMorePosts }: BlogAuthorBioProps) {
   return (
-    <aside className="mx-auto mt-12 max-w-3xl border border-night/12 border-l-2 border-l-gold bg-transparent p-6 sm:p-8 dark:border-paper/15 dark:border-l-gold">
+    <aside className="mx-auto mt-12 max-w-3xl rounded-[var(--radius-card)] border border-hairline bg-transparent p-6 sm:p-8">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-5">
         <AuthorAvatar
           name={post.author}

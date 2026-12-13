@@ -98,7 +98,7 @@ export default function ResearchPaperContent({
           {paper.citation ? (
             <figure
               data-testid="research-citation"
-              className="mt-8 border-l-2 border-gold pl-5 sm:pl-6"
+              className="mt-8"
             >
               <figcaption className="font-subheading text-sm font-semibold tracking-normal text-teal-deep dark:text-teal-light">
                 Cite this paper

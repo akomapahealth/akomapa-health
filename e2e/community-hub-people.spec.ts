@@ -89,7 +89,7 @@ for (const scenario of [
       );
     }, alternatingSectionIds);
     const lightBackground =
-      scenario.theme === "dark" ? "rgb(18, 21, 20)" : "rgb(252, 250, 239)";
+      scenario.theme === "dark" ? "rgb(6, 29, 35)" : "rgb(250, 249, 244)";
     expect(backgrounds).toEqual([
       "rgb(15, 76, 92)",
       lightBackground,

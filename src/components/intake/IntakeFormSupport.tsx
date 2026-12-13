@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 
 export function IntakeSafetyNotice() {
   return (
-    <p className="border-l-4 border-gold bg-gold/10 p-3 text-sm leading-6 text-ink dark:text-mist">
+    <p className="rounded-md bg-gold/10 p-3 text-sm leading-6 text-ink dark:text-mist">
       Do not submit medical details, emergency information, payment data,
       government IDs, or files. For an emergency, contact local emergency
       services.

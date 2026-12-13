@@ -327,7 +327,7 @@ export default function PurposeSpecificIntakeForm({
           id="intake-error-summary"
           role="alert"
           tabIndex={-1}
-          className="border-l-4 border-destructive bg-destructive/10 p-4"
+          className="rounded-md border border-destructive/40 bg-destructive/10 p-4"
         >
           <p className="font-semibold text-destructive">
             Please correct the highlighted fields.

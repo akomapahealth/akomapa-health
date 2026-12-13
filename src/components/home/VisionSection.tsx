@@ -33,7 +33,7 @@ export default function VisionSection() {
         <FadeIn delay={0.12} className="lg:col-span-4">
           <p
             data-vision-copy
-            className="border-l-2 border-teal pl-6 text-base leading-relaxed text-ink/80 dark:border-teal-light dark:text-mist/80 md:text-lg"
+            className="text-base leading-relaxed text-fg-muted md:text-lg"
           >
             We envision a future where preventable complications from
             hypertension, diabetes, and other noncommunicable diseases become

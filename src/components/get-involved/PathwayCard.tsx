@@ -86,7 +86,7 @@ export default function PathwayCard({
         {description}
       </p>
 
-      <p className="mt-4 border-l-2 border-night/15 pl-3 text-sm leading-relaxed text-ink/70 dark:border-paper/20 dark:text-mist/65">
+      <p className="mt-4 border-t border-hairline pt-3 text-sm leading-relaxed text-ink/70 dark:border-paper/20 dark:text-mist/65">
         <span className="font-semibold text-night dark:text-paper">
           For:
         </span>{" "}

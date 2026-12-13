@@ -374,7 +374,7 @@ test.describe("Cookie banner layout", () => {
         }
 
         const surface = await region.evaluate((element) => getComputedStyle(element).backgroundColor);
-        expect(surface).toBe(theme === "dark" ? "rgb(28, 31, 30)" : "rgb(252, 250, 239)");
+        expect(surface).toBe(theme === "dark" ? "rgb(11, 37, 44)" : "rgb(250, 249, 244)");
       });
     }
   }

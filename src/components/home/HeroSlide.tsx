@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import { InlineArrow } from "@/components/home/_home-ui";
 import Image from "@/components/common/Image";
@@ -52,10 +53,14 @@ export default function HeroSlide({ content, isPrimary = false }: Props) {
             <h1
               aria-label={BRAND.heroHeadline}
               className="font-heading text-display font-medium text-paper lg:text-[clamp(2.5rem,3.6vw,5rem)] xl:text-[clamp(2.75rem,4.4vw,5rem)]">
-              {BRAND.heroHeadline.split(/(?<=\.) /).map((line) => (
-                <span key={line} className="block" aria-hidden="true">
-                  {line}
-                </span>
+              {BRAND.heroHeadline.split(/(?<=\.) /).map((line, index) => (
+                <Fragment key={line}>
+                  {/* Keeps textContent (copy, snippets) spaced between lines */}
+                  {index > 0 ? " " : null}
+                  <span className="block" aria-hidden="true">
+                    {line}
+                  </span>
+                </Fragment>
               ))}
             </h1>
 

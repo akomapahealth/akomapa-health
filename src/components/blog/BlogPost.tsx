@@ -214,10 +214,7 @@ export function BlogPost({ post, related, hasMoreByAuthor }: BlogPostProps) {
                             aria-hidden="true"
                           />
                           <div className="relative w-full bg-teal-deep/90 px-4 py-4 sm:bg-transparent sm:px-8 sm:py-8 sm:text-center">
-                            <p className="font-subheading text-xs font-semibold tracking-normal text-gold-light">
-                              Coming soon
-                            </p>
-                            <p className="mt-1.5 font-heading text-lg font-medium leading-tight text-balance text-paper sm:text-2xl">
+                            <p className="font-heading text-lg font-medium leading-tight text-balance text-paper sm:text-2xl">
                               Recording coming soon
                             </p>
                             <p className="mt-1.5 hidden text-pretty text-sm leading-relaxed text-paper/90 sm:block">
@@ -263,7 +260,7 @@ export function BlogPost({ post, related, hasMoreByAuthor }: BlogPostProps) {
           <PublicationArticleMeasure className="max-w-3xl">
             <FadeIn duration={motionDurations.enter}>
               <div
-                className="prose prose-lg max-w-none prose-headings:font-heading prose-headings:text-night prose-p:text-ink prose-a:text-teal prose-blockquote:border-gold prose-blockquote:text-night prose-strong:text-night dark:prose-invert dark:prose-p:text-mist/90 dark:prose-a:text-teal-light dark:prose-blockquote:border-gold dark:prose-headings:text-paper dark:prose-strong:text-paper"
+                className="prose prose-lg"
                 // Content is static, first-party authored HTML — no user input.
                 dangerouslySetInnerHTML={{ __html: post.content }}
               />

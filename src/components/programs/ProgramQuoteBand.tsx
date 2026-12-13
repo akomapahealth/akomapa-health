@@ -46,7 +46,7 @@ export default function ProgramQuoteBand({
         </h2>
 
         <blockquote
-          className={`mt-6 max-w-4xl border-l-2 border-gold pl-6 font-heading text-xl leading-relaxed md:text-2xl ${
+          className={`mt-6 max-w-4xl font-heading text-xl leading-relaxed md:text-2xl ${
             onDark
               ? "text-paper"
               : "text-night dark:text-paper"

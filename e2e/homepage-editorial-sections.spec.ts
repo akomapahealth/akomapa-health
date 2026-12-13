@@ -81,11 +81,11 @@ test.describe("homepage editorial impact, values, and vision sections", () => {
         await expect(impact).toHaveCSS("background-color", "rgb(15, 76, 92)");
         await expect(values).toHaveCSS(
           "background-color",
-          theme === "light" ? "rgb(252, 250, 239)" : "rgb(18, 21, 20)",
+          theme === "light" ? "rgb(250, 249, 244)" : "rgb(6, 29, 35)",
         );
         await expect(vision).toHaveCSS(
           "background-color",
-          theme === "light" ? "rgb(244, 239, 224)" : "rgb(32, 36, 35)", // surface-alt
+          theme === "light" ? "rgb(240, 238, 231)" : "rgb(16, 47, 55)", // surface-alt
         );
 
         const impactCopy = await impactCopyLocator.boundingBox();

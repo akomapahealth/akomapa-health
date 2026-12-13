@@ -71,7 +71,7 @@ export default function DeferredPdfViewer({ pdfUrl }: { pdfUrl: string }) {
       {shouldLoad ? (
         <PdfViewer pdfUrl={pdfUrl} />
       ) : (
-        <div className="flex min-h-80 flex-col items-start justify-center border border-night/12 border-l-2 border-l-gold bg-white px-6 py-12 dark:border-paper/15 dark:border-l-gold dark:bg-night sm:px-8">
+        <div className="flex min-h-80 flex-col items-start justify-center border border-night/12 bg-white px-6 py-12 dark:border-paper/15 dark:bg-night sm:px-8">
           <h3 className="font-heading text-xl font-medium text-night dark:text-paper">
             Read the full paper
           </h3>

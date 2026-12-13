@@ -239,7 +239,7 @@ function ContactFormContent() {
             <p
               role="alert"
               data-testid="contact-form-error"
-              className="border-l-4 border-destructive bg-destructive/10 p-4 text-sm text-destructive"
+              className="rounded-md border border-destructive/40 bg-destructive/10 p-4 text-sm text-destructive"
             >
               We could not submit your inquiry. Your draft remains on this
               device. Try again or email{" "}

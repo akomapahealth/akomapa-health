@@ -244,7 +244,7 @@ export default function Content() {
                   {thirdPartyServices.map((service) => (
                     <li
                       key={service.name}
-                      className="border-l-2 border-teal/40 pl-4 dark:border-teal-light/40"
+                      className="border-t border-hairline pt-4"
                     >
                       <p className="font-subheading text-base font-semibold text-night dark:text-paper">
                         {service.name}{" "}
