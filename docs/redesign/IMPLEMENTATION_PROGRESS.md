@@ -89,3 +89,9 @@ Hubs, Impact/NCD, Academy, Research, Donate), replacing their `FadeIn` wrappers 
 - Care gap: pinned scrollytelling (`GapSequence`). One figure at a time while field photographs wipe over each other; progress ticks. Static list on small screens and reduced motion.
 - Stories: full-bleed stacking panels; the covered story sinks and dims.
 - Impact rate bars: CSS view-timeline did not advance under the Lenis/GSAP layer, leaving bars at scaleX(0). Bars now grow via ScrollTrigger site-wide (`.comparison-bar`).
+
+## Fifth pass (2026-12-13)
+
+- Lenis removed; native scroll. New scroll vocabulary: velocity shear on photo frames, container tilt on the research panorama.
+- Five components rebuilt as a large typographic index with a cursor-trailing photo frame (`ModelIndex`).
+- Pathway strip carries Phosphor Light icons (stethoscope, path, house, student) in the text colour, hidden under 48rem.

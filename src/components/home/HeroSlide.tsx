@@ -4,6 +4,7 @@ import Link from "next/link";
 import { InlineArrow } from "@/components/home/_home-ui";
 import Image from "@/components/common/Image";
 import { BRAND } from "@/config/brand";
+import { PiHouseLineLight, PiPathLight, PiStethoscopeLight, PiStudentLight } from "react-icons/pi";
 
 export type BrandSlideContent = {
   variant: "brand";
@@ -20,11 +21,12 @@ type Props = {
 };
 
 // Clinical steps and the leadership track link into the same section.
+// Phosphor Light: thin strokes that match the pulse line, set in the text colour.
 const CARE_PATHWAY = [
-  { label: "Screen early", href: "#screening" },
-  { label: "Link to care", href: "#linkage" },
-  { label: "Follow up", href: "#follow-up" },
-  { label: "Train ethical leaders", href: "#training" },
+  { label: "Screen early", href: "#screening", Icon: PiStethoscopeLight },
+  { label: "Link to care", href: "#linkage", Icon: PiPathLight },
+  { label: "Follow up", href: "#follow-up", Icon: PiHouseLineLight },
+  { label: "Train ethical leaders", href: "#training", Icon: PiStudentLight },
 ] as const;
 
 const ctaBase =
@@ -96,6 +98,7 @@ export default function HeroSlide({ content, isPrimary = false }: Props) {
           {CARE_PATHWAY.map((step) => (
             <li key={step.href}>
               <a href={step.href} className="font-heading">
+                <step.Icon aria-hidden="true" className="opening-path-icon" />
                 {step.label}
               </a>
             </li>

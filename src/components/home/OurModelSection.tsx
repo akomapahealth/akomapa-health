@@ -1,14 +1,12 @@
-import Image from "@/components/common/Image";
 import { NKWAPA_URL } from "@/config/links";
-import Link from "next/link";
+import ModelIndex, { type ModelItem } from "@/components/home/ModelIndex";
 import {
   HomeBand,
   HomeHeading,
   HomeLead,
-  InlineArrow,
 } from "@/components/home/_home-ui";
 
-const components = [
+const components: ModelItem[] = [
   {
     title: "Community Learning & Care Hubs",
     photo: 20,
@@ -52,52 +50,19 @@ export default function OurModelSection() {
   return (
     <HomeBand
       tone="cream"
-      className="overflow-clip"
       marker="05"
       aria-labelledby={headingId}
     >
-      <div className="chapter-layout initiative-index">
-        <div>
-          <HomeHeading id={headingId} data-motion="lines">
-            Five components, one connected system.
-          </HomeHeading>
-          <HomeLead className="mt-6 max-w-md">
-            The hubs connect care, training, and research. Local partners help
-            sustain the work.
-          </HomeLead>
-          <div className="initiative-images" aria-hidden="true" data-motion="media">
-            {components.map((item) => (
-              <Image
-                key={item.title}
-                src={`/highlights/Akomapa-${item.photo}.jpg`}
-                alt=""
-                fill
-                sizes="(min-width:1024px) 32vw, 1px"
-                className="object-cover"
-              />
-            ))}
-          </div>
-        </div>
-        <ul data-motion="rise" className="divide-y divide-hairline border-y border-hairline">
-          {components.map((item) => (
-            <li key={item.title}>
-              <Link
-                href={item.href}
-                className="initiative group grid grid-cols-[1fr_auto] items-center gap-x-5 py-6 focus-visible:outline-2 focus-visible:outline-focus"
-              >
-                <h3 className="font-heading text-2xl font-medium leading-snug text-fg group-hover:text-brand">
-                  {item.title}
-                </h3>
-                <InlineArrow className="h-6 w-6 text-brand" />
-                <p className="mt-2 max-w-xl text-base leading-relaxed text-fg-muted">
-                  {item.body}
-                </p>
-                <span className="sr-only">{item.cta}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+      <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-16">
+        <HomeHeading id={headingId} className="lg:col-span-7" data-motion="lines">
+          Five components, one connected system.
+        </HomeHeading>
+        <HomeLead className="max-w-md lg:col-span-5">
+          The hubs connect care, training, and research. Local partners help
+          sustain the work.
+        </HomeLead>
       </div>
+      <ModelIndex items={components} />
     </HomeBand>
   );
 }

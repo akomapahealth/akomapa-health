@@ -17,7 +17,7 @@ export default function BuiltOnEvidenceSection() {
       containerClassName="pt-0 md:pt-0 lg:pt-0"
       aria-labelledby={headingId}
     >
-      <div className="panorama field-frame">
+      <div className="panorama field-frame" data-motion="tilt">
         <Image
           src="/highlights/Akomapa-66.jpg"
           alt="Akomapa team members gathered outdoors"

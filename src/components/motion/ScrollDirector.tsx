@@ -11,7 +11,9 @@ import { gsap, ScrollTrigger, SplitText, useGSAP, MOTION_OK } from "@/lib/motion
  *   data-motion="rise"   direct children rise in sequence
  *   data-motion="media"  a photo frame opens from an inset and the image settles from a zoom
  *   data-motion="reveal-under"  contents drift up from beneath the previous section (footer)
+ *   data-motion="tilt"   a wide photo enters tipped back in 3D and lies flat as it arrives (scrubbed)
  *   data-speed="0.15"    the frame's image drifts against the scroll (parallax); frame must clip
+ *   media frames also shear slightly with scroll velocity and settle when scrolling stops
  *
  * Everything is skipped under prefers-reduced-motion; the server markup is the finished state.
  */
@@ -52,6 +54,45 @@ export default function ScrollDirector() {
             });
           });
         });
+
+        // Container tilt: the frame tips back in perspective, then lies flat by mid-viewport.
+        q("[data-motion='tilt']").forEach((el) => {
+          gsap.fromTo(
+            el,
+            { rotateX: 26, scale: 0.8, yPercent: 8, borderRadius: "3rem", transformPerspective: 1400, transformOrigin: "50% 100%" },
+            {
+              rotateX: 0,
+              scale: 1,
+              yPercent: 0,
+              borderRadius: "0rem",
+              ease: "none",
+              scrollTrigger: { trigger: el, start: "top bottom", end: "top 18%", scrub: 0.4 },
+            },
+          );
+        });
+
+        // Inertia: photo frames shear with scroll velocity, then ease back when scrolling stops.
+        const sheared = q("[data-motion='media'], .story-card, .panorama");
+        if (sheared.length) {
+          const setSkew = gsap.quickSetter(sheared, "skewY", "deg");
+          const clampSkew = gsap.utils.clamp(-3, 3);
+          const proxy = { skew: 0 };
+          ScrollTrigger.create({
+            onUpdate: (self) => {
+              const skew = clampSkew(self.getVelocity() / -450);
+              if (Math.abs(skew) > Math.abs(proxy.skew)) {
+                proxy.skew = skew;
+                gsap.to(proxy, {
+                  skew: 0,
+                  duration: 0.9,
+                  ease: "power3",
+                  overwrite: true,
+                  onUpdate: () => setSkew(proxy.skew),
+                });
+              }
+            },
+          });
+        }
 
         q("[data-motion='rise']").forEach((el) => {
           gsap.from(el.children, {
