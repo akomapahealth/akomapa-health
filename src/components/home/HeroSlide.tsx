@@ -88,7 +88,8 @@ export default function HeroSlide({ content, isPrimary = false }: Props) {
             >
               <span
                 aria-hidden
-                className={`h-2 w-2 shrink-0 rounded-full ${
+                style={{ "--step": index } as React.CSSProperties}
+                className={`pathway-node h-2 w-2 shrink-0 rounded-full ${
                   index === CARE_PATHWAY.length - 1
                     ? "border border-gold-light"
                     : "bg-gold-light"
@@ -98,7 +99,8 @@ export default function HeroSlide({ content, isPrimary = false }: Props) {
               {index < CARE_PATHWAY.length - 1 ? (
                 <span
                   aria-hidden
-                  className="hidden h-px flex-1 bg-paper/20 md:mr-6 md:block"
+                  style={{ "--step": index } as React.CSSProperties}
+                  className="pathway-line hidden h-px flex-1 bg-paper/30 md:mr-6 md:block"
                 />
               ) : null}
             </li>

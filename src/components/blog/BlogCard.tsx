@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { ArrowRight, Play } from "lucide-react";
 import Image from "@/components/common/Image";
 import { cn, formatDate } from "@/lib/utils";
@@ -37,32 +38,42 @@ export function BlogCard({ post }: BlogCardProps) {
       >
         {/* Image */}
         {posterSrc && (
-          <div className="relative aspect-[16/10] overflow-hidden">
-            <Image
-              src={posterSrc}
-              alt={post.title}
-              fill
-              sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-              className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-            />
-            {playableVideo && (
-              <span className="absolute inset-0 flex items-center justify-center">
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white/90 shadow-lg transition-transform duration-300 group-hover:scale-110">
-                  <Play className="ml-0.5 h-5 w-5 text-teal" fill="currentColor" />
+          // Same name as the article's lead image: the photo morphs into place on navigation.
+          <ViewTransition
+            name={`blog-media-${post.slug}`}
+            share="media-morph"
+            default="none"
+          >
+            <div className="relative aspect-[16/10] overflow-hidden">
+              <Image
+                src={posterSrc}
+                alt={post.title}
+                fill
+                sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+              />
+              {playableVideo && (
+                <span className="absolute inset-0 flex items-center justify-center">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white/90 shadow-lg transition-transform duration-300 group-hover:scale-110">
+                    <Play
+                      className="ml-0.5 h-5 w-5 text-teal"
+                      fill="currentColor"
+                    />
+                  </span>
                 </span>
-              </span>
-            )}
-
-            <span
-              className={cn(
-                "absolute left-3 top-3 inline-block border border-white/30 px-3 py-1",
-                "text-xs font-semibold tracking-normal",
-                getCategoryBadgeClass(post.category),
               )}
-            >
-              {getCategoryLabel(post.category)}
-            </span>
-          </div>
+
+              <span
+                className={cn(
+                  "absolute left-3 top-3 inline-block border border-white/30 px-3 py-1",
+                  "text-xs font-semibold tracking-normal",
+                  getCategoryBadgeClass(post.category),
+                )}
+              >
+                {getCategoryLabel(post.category)}
+              </span>
+            </div>
+          </ViewTransition>
         )}
 
         {/* Content */}

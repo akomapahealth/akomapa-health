@@ -1,14 +1,9 @@
 "use client";
 
+import { ViewTransition } from "react";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import {
-  Check,
-  ChevronRight,
-  Home,
-  Link2,
-  Linkedin,
-} from "lucide-react";
+import { Check, ChevronRight, Home, Link2, Linkedin } from "lucide-react";
 import Image from "@/components/common/Image";
 import { FadeIn, motionDurations } from "@/components/animations";
 import {
@@ -149,9 +144,7 @@ export function BlogPost({ post, related, hasMoreByAuthor }: BlogPostProps) {
                 </p>
                 <p className="text-xs text-paper/75">
                   {post.authorRole}
-                  {post.authorInstitution
-                    ? ` · ${post.authorInstitution}`
-                    : ""}
+                  {post.authorInstitution ? ` · ${post.authorInstitution}` : ""}
                 </p>
               </div>
             </div>
@@ -178,78 +171,85 @@ export function BlogPost({ post, related, hasMoreByAuthor }: BlogPostProps) {
             aria-label="Article media"
             containerClassName="py-10 md:py-12"
           >
-            <FadeIn className="mx-auto max-w-4xl">
-              <div className="relative aspect-[16/9] overflow-hidden rounded-md border border-night/10 dark:border-paper/15">
-                {playableVideo && videoPlaying && post.videoUrl ? (
-                  <iframe
-                    src={parseVideoUrl(post.videoUrl)?.embedUrl}
-                    className="absolute inset-0 h-full w-full"
-                    allow="autoplay; encrypted-media; picture-in-picture"
-                    allowFullScreen
-                    title={post.title}
-                  />
-                ) : (
-                  <>
-                    {posterSrc ? (
-                      <Image
-                        src={posterSrc}
-                        alt={post.title}
-                        fill
-                        priority
-                        sizes="(min-width: 1024px) 56rem, 100vw"
-                        className="object-cover"
-                      />
-                    ) : (
-                      <div
-                        className="absolute inset-0 bg-teal-deep"
-                        aria-hidden="true"
-                      />
-                    )}
-                    {pendingVideo ? (
-                      <div
-                        data-blog-video-coming-soon
-                        role="status"
-                        className="absolute inset-0 flex items-end sm:items-center sm:justify-center"
-                      >
+            {/* No fade: this is the LCP image and the target of the card's morph. */}
+            <div className="mx-auto max-w-4xl">
+              <ViewTransition
+                name={`blog-media-${post.slug}`}
+                share="media-morph"
+                default="none"
+              >
+                <div className="relative aspect-[16/9] overflow-hidden rounded-[var(--radius-card)] border border-hairline">
+                  {playableVideo && videoPlaying && post.videoUrl ? (
+                    <iframe
+                      src={parseVideoUrl(post.videoUrl)?.embedUrl}
+                      className="absolute inset-0 h-full w-full"
+                      allow="autoplay; encrypted-media; picture-in-picture"
+                      allowFullScreen
+                      title={post.title}
+                    />
+                  ) : (
+                    <>
+                      {posterSrc ? (
+                        <Image
+                          src={posterSrc}
+                          alt={post.title}
+                          fill
+                          priority
+                          sizes="(min-width: 1024px) 56rem, 100vw"
+                          className="object-cover"
+                        />
+                      ) : (
                         <div
-                          className="pointer-events-none absolute inset-0 hidden bg-teal-deep/70 sm:block"
+                          className="absolute inset-0 bg-teal-deep"
                           aria-hidden="true"
                         />
-                        <div className="relative w-full bg-teal-deep/90 px-4 py-4 sm:bg-transparent sm:px-8 sm:py-8 sm:text-center">
-                          <p className="font-subheading text-xs font-semibold tracking-normal text-gold-light">
-                            Coming soon
-                          </p>
-                          <p className="mt-1.5 font-heading text-lg font-medium leading-tight text-balance text-paper sm:text-2xl">
-                            Recording coming soon
-                          </p>
-                          <p className="mt-1.5 hidden text-pretty text-sm leading-relaxed text-paper/90 sm:block">
-                            This conversation will be published here when the
-                            recording is available.
-                          </p>
+                      )}
+                      {pendingVideo ? (
+                        <div
+                          data-blog-video-coming-soon
+                          role="status"
+                          className="absolute inset-0 flex items-end sm:items-center sm:justify-center"
+                        >
+                          <div
+                            className="pointer-events-none absolute inset-0 hidden bg-teal-deep/70 sm:block"
+                            aria-hidden="true"
+                          />
+                          <div className="relative w-full bg-teal-deep/90 px-4 py-4 sm:bg-transparent sm:px-8 sm:py-8 sm:text-center">
+                            <p className="font-subheading text-xs font-semibold tracking-normal text-gold-light">
+                              Coming soon
+                            </p>
+                            <p className="mt-1.5 font-heading text-lg font-medium leading-tight text-balance text-paper sm:text-2xl">
+                              Recording coming soon
+                            </p>
+                            <p className="mt-1.5 hidden text-pretty text-sm leading-relaxed text-paper/90 sm:block">
+                              This conversation will be published here when the
+                              recording is available.
+                            </p>
+                          </div>
                         </div>
-                      </div>
-                    ) : playableVideo ? (
-                      <button
-                        type="button"
-                        onClick={() => setVideoPlaying(true)}
-                        className="absolute inset-0 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
-                        aria-label="Play video"
-                      >
-                        <span className="inline-flex h-16 w-16 items-center justify-center rounded-full border border-paper/40 bg-teal-deep/90 text-paper sm:h-20 sm:w-20">
-                          <EditorialPlay className="h-5 w-5 sm:h-6 sm:w-6" />
-                        </span>
-                      </button>
-                    ) : null}
-                  </>
-                )}
-              </div>
+                      ) : playableVideo ? (
+                        <button
+                          type="button"
+                          onClick={() => setVideoPlaying(true)}
+                          className="absolute inset-0 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+                          aria-label="Play video"
+                        >
+                          <span className="inline-flex h-16 w-16 items-center justify-center rounded-full border border-paper/40 bg-teal-deep/90 text-paper sm:h-20 sm:w-20">
+                            <EditorialPlay className="h-5 w-5 sm:h-6 sm:w-6" />
+                          </span>
+                        </button>
+                      ) : null}
+                    </>
+                  )}
+                </div>
+              </ViewTransition>
               {pendingVideo ? (
                 <p className="mt-3 text-sm leading-relaxed text-pretty text-ink/80 sm:hidden dark:text-mist/80">
                   This conversation will be published here when the recording is
                   available.
                 </p>
               ) : null}
-            </FadeIn>
+            </div>
           </EditorialBand>
         ) : null}
 

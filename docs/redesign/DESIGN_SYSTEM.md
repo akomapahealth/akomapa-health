@@ -43,7 +43,7 @@ Source of truth: `src/app/globals.css` (Tailwind v4 `@theme`). There is no `tail
 - Bands: `cream`→canvas, `white`→surface-alt, `teal`→teal-deep, `onyx`→night-deep. Section-number markers are no longer rendered (prop kept for compatibility).
 
 ## Motion
-Tokens are in `globals.css` (`--ease-out-expo`, `--duration-micro` 180ms, `--duration-enter` 600ms), mirrored in `src/lib/motion/tokens.ts` (16px entrance offset). See `MOTION_DECISIONS.md`.
+Tokens in `globals.css`: easings `--ease-out-expo` (arrive), `--ease-ui` (hover/menus), `--ease-move` (travel); durations micro 160ms, ui 220ms, morph 450ms, enter 500ms; stagger 60ms; 16px entrance offset (mirrored in `src/lib/motion/tokens.ts`). Full table, rationale and reduced-motion behavior: `MOTION_AND_INTERACTION_RESEARCH.md`.
 
 ## Migration rules
 1. No new hex literals in className; use a token.

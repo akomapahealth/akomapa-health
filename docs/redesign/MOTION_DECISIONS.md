@@ -16,6 +16,12 @@
 - **Hero:** one CSS entrance (900ms), no JS on the LCP path. The scroll cue (an infinite bounce, plus a focusable button inside `aria-hidden`) was removed.
 - **Header:** the nav underline grows from the left on hover and for open menus. No gold background flashes.
 
+## Pass 2 (after live-site research, see MOTION_AND_INTERACTION_RESEARCH.md)
+- No reference site smooth-scrolls; this confirms the decision against Lenis.
+- Tokens tightened to the measured range: 500ms entrances, 60ms stagger; added `--ease-ui`, `--ease-move`, `--duration-ui`, `--duration-morph`.
+- Signature moment built: the care pathway draws itself after the hero lands (CSS only).
+- **React `<ViewTransition>`** (built into React 19.3 / Next 16, no new dependency): blog card image morphs into the article lead image.
+
 ## Still to do
-- An authored signature moment: the care-pathway nodes filling in sequence as the strip enters the viewport (CSS or IntersectionObserver), with a static equivalent.
 - Audit per-page `motion.*` usages outside `FadeIn` for the same opacity-0 SSR issue.
+- Deferred patterns: photo parallax, sticky storytelling (see research doc table).

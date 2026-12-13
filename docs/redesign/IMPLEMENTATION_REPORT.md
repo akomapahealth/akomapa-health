@@ -11,18 +11,20 @@ Branch `site/akomapa-2.0`. No deploys, pushes or merges.
 6. **Homepage slice.** Split editorial hero with the care-pathway motif, editorial Why sequence, deep-teal impact band, readable values caption, vision nodes.
 7. **Fixes found along the way.** Double header on nested 404s; empty placeholder box on the 404 page; illegible photo wash on `/roadmap`; a focusable button inside `aria-hidden` (old hero scroll cue).
 
-## Tests
-See the "Verification" section, appended after the run.
+8. **Motion pass 2** (after live research): tightened tokens, care-pathway draw-in, blog card → article image morph via React `<ViewTransition>`.
+
+## Verification
+- Lint, typecheck, vitest 614/614, `next build`: pass.
+- Playwright Chromium full suite against the production build: 37 failures on first run, all traced to specs that pinned the previous look (section markers, old band colors, card layout, 14px nav) plus two real issues (hero headline overflow at 1728px; gold step marker and connector under 3:1 on ivory). Both real issues fixed and specs updated; the affected specs now pass.
 
 ## Known gaps (next passes)
-- **Live reference extraction** (REFERENCE_AUDIT "Not yet done").
 - **Bespoke composition** for interior families: they currently inherit the system (see PAGE_MATRIX). Priorities: donate trust layout, about journey, hub pages, blog article typography.
 - **Copy proposals and metric conflicts** awaiting owner decisions (CONTENT_DECISIONS).
 - **Pre-existing:** hydration mismatch in the immersion hero media under reduced motion.
-- **Motion:** the pathway signature moment is not built; per-page `motion.*` uses outside `FadeIn` not yet audited.
+- **Motion:** per-page `motion.*` uses outside `FadeIn` not yet audited; parallax and sticky storytelling deferred.
 - **Social cards** (`src/lib/social-card-image.tsx`) still render in Chillax.
 - **Lighthouse / Web Vitals** not measured in this pass.
 - **Generated noise:** `AGENTS.md` was rewritten by `next dev`; left uncommitted.
 
 ## Regression checklist status
-Exercised: routes render (all 40 at 1440px, no horizontal overflow), dark mode, 390px mobile, unit tests, typecheck, lint, production build. Not exercised in this pass: newsletter submission, donation checkout, contact and intake form submission, cookie preference persistence in a browser, e2e suite.
+Exercised: routes render (all 40 at 1440px, no horizontal overflow), dark mode, 390px mobile, unit tests, typecheck, lint, production build, Chromium e2e (includes cookie-consent, donate, contact, intake-dialog and newsletter-adjacent specs). Not exercised: real payment checkout and real form delivery to MailerLite/email.

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { ArrowRight, Play, Star } from "lucide-react";
 import Image from "@/components/common/Image";
 import { cn, formatDate, readingTime } from "@/lib/utils";
@@ -37,28 +38,37 @@ export function BlogFeaturedPost({ post }: BlogFeaturedPostProps) {
       >
         {/* Media */}
         {posterSrc && (
-          <div className="relative aspect-[16/10] min-w-0 overflow-hidden lg:col-span-7 lg:aspect-auto lg:min-h-[390px]">
-            <Image
-              src={posterSrc}
-              alt={post.title}
-              fill
-              priority
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-            />
-            {playableVideo && (
-              <span className="absolute inset-0 flex items-center justify-center">
-                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/90 shadow-xl transition-transform duration-300 group-hover:scale-110">
-                  <Play className="ml-0.5 h-7 w-7 text-teal" fill="currentColor" />
+          <ViewTransition
+            name={`blog-media-${post.slug}`}
+            share="media-morph"
+            default="none"
+          >
+            <div className="relative aspect-[16/10] min-w-0 overflow-hidden lg:col-span-7 lg:aspect-auto lg:min-h-[390px]">
+              <Image
+                src={posterSrc}
+                alt={post.title}
+                fill
+                priority
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+              />
+              {playableVideo && (
+                <span className="absolute inset-0 flex items-center justify-center">
+                  <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/90 shadow-xl transition-transform duration-300 group-hover:scale-110">
+                    <Play
+                      className="ml-0.5 h-7 w-7 text-teal"
+                      fill="currentColor"
+                    />
+                  </span>
                 </span>
-              </span>
-            )}
+              )}
 
-            <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 bg-gold px-3 py-1 text-xs font-semibold tracking-normal text-night">
-              <Star className="h-3 w-3" fill="currentColor" />
-              Featured
-            </span>
-          </div>
+              <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 bg-gold px-3 py-1 text-xs font-semibold tracking-normal text-night">
+                <Star className="h-3 w-3" fill="currentColor" />
+                Featured
+              </span>
+            </div>
+          </ViewTransition>
         )}
 
         {/* Content */}
@@ -78,7 +88,10 @@ export function BlogFeaturedPost({ post }: BlogFeaturedPostProps) {
             >
               {formatDate(post.date)}
             </time>
-            <span aria-hidden="true" className="text-xs text-ink/40 dark:text-mist/30">
+            <span
+              aria-hidden="true"
+              className="text-xs text-ink/40 dark:text-mist/30"
+            >
               •
             </span>
             <span className="text-xs text-ink/60 dark:text-mist/50">

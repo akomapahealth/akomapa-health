@@ -4,8 +4,8 @@ import type { Variants } from "framer-motion";
 export const MOTION_EASE = [0.16, 1, 0.3, 1] as const;
 
 export const motionDurations = {
-  enter: 0.6,
-  stagger: 0.08,
+  enter: 0.5,
+  stagger: 0.06,
   staggerContainer: 0.1,
 } as const;
 

@@ -62,8 +62,16 @@
   /* Motion tokens (mirrored in src/lib/motion/tokens.ts) */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
-  --duration-micro: 180ms;
-  --duration-enter: 600ms;
+  /* Motion system (docs/redesign/MOTION_AND_INTERACTION_RESEARCH.md).
+     ease-out-expo: things arriving. ease-ui: hover/press/menus (fast start,
+     soft landing). ease-move: things travelling on screen (morphs, lines). */
+  --ease-ui: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-move: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-micro: 160ms;
+  --duration-ui: 220ms;
+  --duration-morph: 450ms;
+  --duration-enter: 500ms;
+  --stagger-step: 60ms;
 
   --radius-pill: 9999px;
   --radius-card: 1.25rem;
@@ -441,5 +449,55 @@ html.dark {
 @media (prefers-reduced-motion: reduce) {
   .hero-entrance {
     animation: none;
+  }
+}
+
+/* Signature moment: the care pathway draws itself once the hero has landed,
+   node then connector, left to right, so the sequence reads as a flow.
+   Text never animates; only the marks do. */
+@keyframes pathway-node {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+@keyframes pathway-line {
+  from {
+    transform: scaleX(0);
+  }
+}
+.pathway-node {
+  animation: pathway-node var(--duration-enter) var(--ease-out-expo) both;
+  animation-delay: calc(900ms + var(--step, 0) * 180ms);
+}
+.pathway-line {
+  transform-origin: left center;
+  animation: pathway-line var(--duration-morph) var(--ease-move) both;
+  animation-delay: calc(1000ms + var(--step, 0) * 180ms);
+}
+
+/* Shared-element morph (blog card image → article lead image). */
+::view-transition-group(.media-morph) {
+  animation-duration: var(--duration-morph);
+  animation-timing-function: var(--ease-move);
+}
+/* Named images that have no partner on the next page (the other cards)
+   would otherwise linger as fading ghosts above the new page. */
+::view-transition-old(*):only-child {
+  display: none;
+}
+::view-transition-new(*):only-child {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pathway-node,
+  .pathway-line {
+    animation: none;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

@@ -21,6 +21,9 @@ Extraction date: 2026-12-12. Source: the nine provided `references/DESIGN*.md` s
 
 **Intake for future references.** Drop new `DESIGN*.md` files into `references/`. Each pass: identify the source, compare against the live site, add a row here (adopt / reject / fit), and change `src/app/globals.css` tokens only if the shared signal changes. Never paste a foreign token file into global CSS. Precedence: Akomapa brand and content truth > accessibility, performance and security > this direction > reference patterns.
 
+## Live-site pass (2026-12-12)
+The eight sources, plus React Bits, Vanta and Barba, were visited with Playwright: computed type, easing, hover, scroll, menus and navigation. Results are in `MOTION_AND_INTERACTION_RESEARCH.md`. Confirmed against the files: light display weights (Superhuman 440, ElevenLabs 300, Function 300, Seed 350) and serif reserved for accent clauses (Function).
+
 ## Not yet done
-- Live-site extraction and screenshots of the eight sources, with discrepancies against the files.
-- Referro Styles gallery review.
+- `styles.referro.design` did not resolve (DNS); Referro not reviewed.
+- Brand-extractor skill run (not installed).
