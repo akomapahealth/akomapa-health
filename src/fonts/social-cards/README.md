@@ -1,12 +1,24 @@
-# Social card fonts
+# Fonts for generated social cards
 
-Static TTF instances for the `next/og` (Satori) social cards, which cannot read
-WOFF2 or variable fonts. Generated from the upstream variable fonts with
-fontTools `varLib.instancer`:
+TTF copies of the site's web fonts, used only by the `/og/*` image routes.
+`next/og` (Satori) cannot read WOFF2, so these are converted from the
+`../plus-jakarta-sans` source with fontTools (instanced at the two weights the
+cards use). Bricolage Grotesque Medium is the static TTF Google Fonts serves.
 
-- **Newsreader** (Production Type, SIL OFL 1.1, https://github.com/productiontype/Newsreader):
-  `Newsreader-Display-Regular.ttf` = `opsz=72, wght=400`.
-- **Instrument Sans** (Instrument, SIL OFL 1.1, https://github.com/Instrument/instrument-sans):
-  `InstrumentSans-Regular.ttf` = `wdth=100, wght=400`; `InstrumentSans-SemiBold.ttf` = `wdth=100, wght=600`.
+- **Bricolage Grotesque** — Mathieu Triay, SIL Open Font License 1.1
+  (see `../bricolage-grotesque/LICENSE`). Static Medium (500) instance from
+  `https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@96,500`.
+- **Plus Jakarta Sans** — Tokotype, SIL Open Font License 1.1.
+  https://github.com/tokotype/PlusJakartaSans
 
-Licence texts: `src/fonts/newsreader/OFL.txt`, `src/fonts/instrument-sans/OFL.txt`.
+Regenerate (requires `pip install "fonttools[woff]" brotli`):
+
+```py
+from fontTools.ttLib import TTFont
+from fontTools.varLib.instancer import instantiateVariableFont
+
+pj = "src/fonts/plus-jakarta-sans/PlusJakartaSans-Latin.woff2"
+for weight, name in [(400, "Regular"), (600, "SemiBold")]:
+    instantiateVariableFont(TTFont(pj), {"wght": weight}).save(
+        f"src/fonts/social-cards/PlusJakartaSans-{name}.ttf")
+```

@@ -19,7 +19,7 @@ export default function JoinTheMovementSection() {
             data-motion="lines"
             className="join-statement max-w-[16ch] text-paper"
           >
-            Build healthier communities and stronger health leaders <em>with us.</em>
+            Build healthier communities and stronger health leaders with us.
           </HomeHeading>
         </div>
         <div className="mt-14 grid gap-10 border-t border-paper/20 pt-10 lg:mt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-start lg:gap-16">

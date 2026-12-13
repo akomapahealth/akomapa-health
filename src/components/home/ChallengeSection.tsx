@@ -1,4 +1,4 @@
-import Image from "@/components/common/Image";
+import GapSequence from "@/components/home/GapSequence";
 import { HomeBand, HomeHeading, HomeLead } from "@/components/home/_home-ui";
 
 export type CareGapMetric = {
@@ -31,6 +31,13 @@ export const careGapMetrics = [
   },
 ] satisfies readonly CareGapMetric[];
 
+const gapImages = [
+  { src: "/highlights/Akomapa-19.jpg", position: "center 55%" },
+  { src: "/highlights/Akomapa-28.jpg", position: "40% center" },
+  { src: "/highlights/Akomapa-47.jpg", position: "center 30%" },
+  { src: "/highlights/Akomapa-61.jpg", position: "center" },
+] as const;
+
 export default function ChallengeSection() {
   const headingId = "challenge-heading";
 
@@ -38,29 +45,19 @@ export default function ChallengeSection() {
     <HomeBand
       className="care-gap"
       tone="cream"
-      marker="01"
       aria-labelledby={headingId}
     >
-      <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-        <div className="lg:col-span-7">
-          <HomeHeading id={headingId} className="max-w-2xl" data-motion="lines">
-            What happens after screening?
-          </HomeHeading>
-          <div className="field-frame gap-photo" data-motion="media">
-            <Image
-              src="/highlights/Akomapa-19.jpg"
-              alt="A blood pressure cuff on a visitor’s arm at a screening"
-              fill
-              sizes="(min-width:1024px) 42vw, 90vw"
-              className="object-cover"
-            />
-          </div>
-          <HomeLead className="mt-6 max-w-xl">
+      <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-16">
+        <HomeHeading id={headingId} className="lg:col-span-7" data-motion="lines">
+          What happens after screening?
+        </HomeHeading>
+        <div className="lg:col-span-5">
+          <HomeLead>
             Hypertension and diabetes can go undetected for years. Even after
             diagnosis, people can lose contact with care before treatment begins
             or when follow-up falls through.
           </HomeLead>
-          <details className="reading-note mt-6 max-w-xl border-y border-hairline">
+          <details className="reading-note mt-6 border-y border-hairline">
             <summary>Why continuity of care matters</summary>
             <div className="space-y-5 pb-6">
               <HomeLead>
@@ -91,31 +88,15 @@ export default function ChallengeSection() {
             </div>
           </details>
         </div>
-
-        <dl data-motion="rise" className="divide-y divide-paper-line border-y border-paper-line dark:divide-ink dark:border-ink lg:col-span-5">
-          {careGapMetrics.map((metric) => (
-            <div key={metric.value} className="min-w-0 py-6 first:pt-0 last:pb-0">
-              <dt
-                className={
-                  metric.kind === "statement"
-                    ? "max-w-xl font-heading text-2xl font-medium leading-tight text-teal dark:text-teal-light md:text-3xl"
-                    : "font-heading text-5xl font-medium tracking-tight text-teal dark:text-teal-light md:text-6xl"
-                }
-              >
-                {metric.value}
-              </dt>
-              <dd className="mt-2 min-w-0 text-sm font-semibold leading-relaxed text-ink/80 dark:text-mist md:text-base">
-                {metric.label}
-              </dd>
-            </div>
-          ))}
-        </dl>
       </div>
+
+      <GapSequence metrics={careGapMetrics} images={gapImages} />
+
       <p
         data-motion="words"
         className="care-gap-close mt-20 max-w-5xl font-heading text-fg md:mt-28"
       >
-        That&apos;s the gap Akomapa was created to <em>close.</em>
+        That&apos;s the gap Akomapa was created to close.
       </p>
     </HomeBand>
   );

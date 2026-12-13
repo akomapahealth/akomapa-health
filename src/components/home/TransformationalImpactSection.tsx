@@ -65,7 +65,7 @@ export default function TransformationalImpactSection() {
             className="text-paper text-[length:var(--text-title)]"
             data-motion="lines"
           >
-            Care beyond <em>screening day.</em>
+            Care beyond screening day.
           </HomeHeading>
           <p className="mt-6 max-w-md text-base leading-relaxed text-paper/85 md:text-lg">
             Akomapa tracks who gets screened, who reaches care, and how teams

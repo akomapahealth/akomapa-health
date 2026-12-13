@@ -28,7 +28,7 @@ export default function BuiltOnEvidenceSection() {
       </div>
       <div className="grid gap-8 lg:grid-cols-2 lg:gap-20">
         <HomeHeading id={headingId} data-motion="lines">
-          Research <em>before</em> implementation.
+          Research before implementation.
         </HomeHeading>
         <div data-motion="rise" className="max-w-2xl space-y-5">
           <HomeLead>

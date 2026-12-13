@@ -78,3 +78,14 @@ Builds on the second pass above without reverting it.
 
 Next: carry `data-motion` and the italic headline accent into the interior families (About,
 Hubs, Impact/NCD, Academy, Research, Donate), replacing their `FadeIn` wrappers the same way.
+
+## Fourth pass (2026-12-13)
+
+- Fonts reverted to Bricolage Grotesque + Plus Jakarta Sans (owner preference); Akan Noto Sans supplement kept.
+- All italic headline accents removed; the training line and Akan gloss are upright.
+- Intro lengthened to ~4.2s (slow wordmark rise, 2.1s pulse draw, hold, lift); hero entrance retimed after it.
+- Lenis glide softened (lerp 0.072, wheel 0.88).
+- Pathway strip ("Screen early, Link to care...") has no arrows.
+- Care gap: pinned scrollytelling (`GapSequence`). One figure at a time while field photographs wipe over each other; progress ticks. Static list on small screens and reduced motion.
+- Stories: full-bleed stacking panels; the covered story sinks and dims.
+- Impact rate bars: CSS view-timeline did not advance under the Lenis/GSAP layer, leaving bars at scaleX(0). Bars now grow via ScrollTrigger site-wide (`.comparison-bar`).

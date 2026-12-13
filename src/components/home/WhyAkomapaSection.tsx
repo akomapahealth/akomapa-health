@@ -50,7 +50,7 @@ export default function WhyAkomapaSection() {
     >
       <div className="grid gap-6 lg:grid-cols-2 lg:gap-16">
         <HomeHeading id={headingId} data-motion="lines">
-          How care <em>continues.</em>
+          How care continues.
         </HomeHeading>
         <HomeLead>
           At our Community Learning &amp; Care Hubs, students learn ethical
@@ -107,7 +107,7 @@ export default function WhyAkomapaSection() {
           ))}
         </ol>
       </div>
-      <p id="training" data-motion="words" className="mt-16 scroll-mt-[36svh] max-w-4xl font-serif text-[clamp(1.75rem,3.2vw,3rem)] italic leading-[1.15] text-fg">
+      <p id="training" data-motion="words" className="mt-16 scroll-mt-[36svh] max-w-5xl font-heading text-[clamp(1.9rem,3.6vw,3.6rem)] font-medium leading-[1.08] tracking-[-0.035em] text-fg">
         Students practise listening, patient advocacy, and culturally respectful
         care throughout the journey.
       </p>

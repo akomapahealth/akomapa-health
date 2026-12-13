@@ -101,12 +101,12 @@
 @theme inline {
   /* Type families: inline because next/font defines its variables on <body>, not :root */
   /* Akan supplements lead each stack; unicode-range limits them to ɛ ɔ Ɛ Ɔ */
-  --font-sans: var(--font-akan-sans), var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-body: var(--font-akan-sans), var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-subheading: var(--font-akan-sans), var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-akan-serif), var(--font-newsreader), Georgia, serif;
-  --font-accent: var(--font-akan-serif), var(--font-newsreader), Georgia, serif;
-  --font-serif: var(--font-akan-serif), var(--font-newsreader-italic), Georgia, serif;
+  --font-sans: var(--font-akan-sans), var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-akan-sans), var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-subheading: var(--font-akan-sans), var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-akan-sans), var(--font-bricolage), var(--font-plus-jakarta-sans), ui-sans-serif, sans-serif;
+  --font-accent: var(--font-akan-sans), var(--font-bricolage), var(--font-plus-jakarta-sans), ui-sans-serif, sans-serif;
+  --font-serif: var(--font-source-serif), Georgia, "Times New Roman", serif;
 
   /* Semantic roles */
   --color-canvas: var(--canvas);
@@ -204,11 +204,11 @@
 
 /* Base type lives in @layer base so font/leading/tracking utilities can override it. */
 @layer base {
-/* Type: Newsreader display at a light weight, Instrument Sans for everything else */
+/* Type: Bricolage Grotesque display, Plus Jakarta Sans for everything else */
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-akan-serif), var(--font-newsreader), Georgia, serif;
-  font-weight: 400;
-  letter-spacing: -0.012em;
+  font-family: var(--font-akan-sans), var(--font-bricolage), var(--font-plus-jakarta-sans), ui-sans-serif, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.016em;
   /* Arbitrary text-[size] utilities set no line-height; without this, headings
      inherit the body's 1.5 and display lines drift apart. */
   line-height: 1.12;
@@ -216,27 +216,18 @@ h1, h2, h3, h4, h5, h6 {
   font-optical-sizing: auto;
 }
 
-h1 { letter-spacing: -0.02em; line-height: 1.04; }
-h2 { line-height: 1.08; }
+h1 { letter-spacing: -0.026em; }
 
-:is(h1, h2, h3, h4, blockquote) :is(em, i) {
-  font-family: var(--font-akan-serif), var(--font-newsreader-italic), Georgia, serif;
-  font-style: italic;
-  letter-spacing: -0.01em;
-}
+
 }
 
-/* The serif carries weight on its own: heading weight utilities written for the
-   old grotesque resolve to the display weight. */
-:is(h1, h2, h3, h4):is([class*="font-light"], [class*="font-medium"], [class*="font-semibold"], [class*="font-bold"]):not([class*="font-body"], [class*="font-sans"], [class*="font-subheading"]) {
+:is(h1, h2, h3, h4)[class*="font-light"] {
   font-weight: 400;
 }
 
-/* Numerals in display type: lining figures that line up in stat columns */
-.font-heading { font-variant-numeric: lining-nums proportional-nums; }
 
 body {
-  font-family: var(--font-akan-sans), var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-akan-sans), var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
   font-weight: 400;
 }
 
@@ -245,7 +236,7 @@ p, li, dd, blockquote {
 }
 
 .accent-text {
-  font-family: var(--font-akan-serif), var(--font-newsreader), Georgia, serif;
+  font-family: var(--font-akan-sans), var(--font-bricolage), var(--font-plus-jakarta-sans), ui-sans-serif, sans-serif;
 }
 
 /* Reduced motion: scroll reveals (FadeIn & co.) are present immediately.
@@ -576,13 +567,13 @@ html.dark {
   --tw-prose-code: var(--fg);
   --tw-prose-th-borders: var(--hairline-strong);
   --tw-prose-td-borders: var(--hairline);
-  max-width: 38em; /* ~70 characters */
+  max-width: 37em; /* ~70 characters; ch is wide in Plus Jakarta Sans */
 }
 
 .prose :where(h2, h3, h4):not(:where(.not-prose *)) {
-  font-family: var(--font-akan-serif), var(--font-newsreader), Georgia, serif;
-  font-weight: 400;
-  letter-spacing: -0.012em;
+  font-family: var(--font-akan-sans), var(--font-bricolage), var(--font-plus-jakarta-sans), ui-sans-serif, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.016em;
 }
 
 .prose :where(a):not(:where(.not-prose *)) {
@@ -595,7 +586,7 @@ html.dark {
 .prose :where(blockquote):not(:where(.not-prose *)) {
   margin-block: 2.5em;
   padding-inline-start: 0;
-  font-family: var(--font-akan-serif), var(--font-newsreader-italic), Georgia, serif;
+  font-family: var(--font-source-serif), Georgia, "Times New Roman", serif;
   font-style: italic;
   font-size: 1.4em;
   font-weight: 400;

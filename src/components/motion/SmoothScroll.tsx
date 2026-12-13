@@ -18,8 +18,10 @@ export default function SmoothScroll() {
     if (!media.matches) return;
 
     const instance = new Lenis({
-      lerp: 0.11,
-      wheelMultiplier: 0.95,
+      // Low lerp = long, soft glide per wheel step; multiplier slightly under 1 slows travel.
+      lerp: 0.072,
+      wheelMultiplier: 0.88,
+      touchMultiplier: 1,
       anchors: { offset: -112 },
       // Dialogs, menus and scrollable panels keep their own native scrolling.
       prevent: (node) =>

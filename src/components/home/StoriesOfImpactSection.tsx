@@ -40,44 +40,33 @@ export default function StoriesOfImpactSection() {
       <div>
         <div className="max-w-3xl">
           <HomeHeading id={headingId} data-motion="lines">
-            Care, leadership, and partnership — <em>one story at a time.</em>
+            Care, leadership, and partnership — one story at a time.
           </HomeHeading>
         </div>
       </div>
 
-      <div data-motion="rise" className="mt-12 grid gap-10 md:grid-cols-[1.45fr_1fr] md:gap-x-14">
-        {stories.map((story, index) => (
-          <div key={story.kicker} className={index === 0 ? "md:row-span-2" : ""}>
-            <article className="group flex h-full flex-col">
-              <div
-                data-motion="media"
-                className={`field-frame relative aspect-[3/2] overflow-clip bg-surface-alt ${index === 0 ? "md:aspect-auto md:flex-1" : "md:aspect-[2/1]"}`}
-              >
-                <Image
-                  src={story.image}
-                  alt={story.alt}
-                  fill
-                  sizes={
-                    index === 0
-                      ? "(min-width: 768px) 55vw, 100vw"
-                      : "(min-width: 768px) 36vw, 100vw"
-                  }
-                  className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
-                />
-                <span className="absolute left-4 top-4 rounded-full bg-paper px-3 py-1 text-sm font-semibold tracking-normal text-teal shadow-sm">
-                  {story.kicker}
-                </span>
+      <ol data-story-stack className="story-stack mt-12 md:mt-16">
+        {stories.map((story) => (
+          <li key={story.kicker} className="story-panel">
+            <article className="story-card group">
+              <Image
+                src={story.image}
+                alt={story.alt}
+                fill
+                sizes="(min-width: 1280px) 1200px, 100vw"
+                className="object-cover"
+              />
+              <div className="story-copy">
+                <h3 className="font-heading text-paper">{story.kicker}</h3>
+                <p>{story.title}</p>
+                <HomeArrowLink href={story.href} tone="light" className="mt-6">
+                  {story.action}
+                </HomeArrowLink>
               </div>
-              <h3 className="mt-5 font-heading text-2xl font-medium leading-snug text-night dark:text-paper">
-                {story.title}
-              </h3>
-              <HomeArrowLink href={story.href} className="mt-4">
-                {story.action}
-              </HomeArrowLink>
             </article>
-          </div>
+          </li>
         ))}
-      </div>
+      </ol>
     </HomeBand>
   );
 }

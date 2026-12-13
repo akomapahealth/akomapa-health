@@ -36,20 +36,20 @@ let fontsPromise: Promise<
 
 function loadFonts() {
   fontsPromise ??= Promise.all([
-    readFile(join(FONT_DIR, "Newsreader-Display-Regular.ttf")).then((data) => ({
-      name: "Newsreader",
+    readFile(join(FONT_DIR, "BricolageGrotesque-Medium.ttf")).then((data) => ({
+      name: "Bricolage Grotesque",
+      data,
+      weight: 500 as const,
+      style: "normal" as const,
+    })),
+    readFile(join(FONT_DIR, "PlusJakartaSans-Regular.ttf")).then((data) => ({
+      name: "Plus Jakarta Sans",
       data,
       weight: 400 as const,
       style: "normal" as const,
     })),
-    readFile(join(FONT_DIR, "InstrumentSans-Regular.ttf")).then((data) => ({
-      name: "Instrument Sans",
-      data,
-      weight: 400 as const,
-      style: "normal" as const,
-    })),
-    readFile(join(FONT_DIR, "InstrumentSans-SemiBold.ttf")).then((data) => ({
-      name: "Instrument Sans",
+    readFile(join(FONT_DIR, "PlusJakartaSans-SemiBold.ttf")).then((data) => ({
+      name: "Plus Jakarta Sans",
       data,
       weight: 600 as const,
       style: "normal" as const,
@@ -89,17 +89,17 @@ export async function renderSocialCard(spec: SocialCardSpec) {
           padding: "64px 72px",
           background: palette.teal,
           color: palette.cream,
-          fontFamily: "Instrument Sans",
+          fontFamily: "Plus Jakarta Sans",
         }}
       >
         <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
           <div
             style={{
-              fontFamily: "Newsreader",
-              fontWeight: 400,
+              fontFamily: "Bricolage Grotesque",
+              fontWeight: 500,
               fontSize: titleSize(title),
-              lineHeight: 1.04,
-              letterSpacing: "-0.015em",
+              lineHeight: 1.08,
+              letterSpacing: "-0.02em",
               textWrap: "balance",
               maxWidth: 1000,
             }}

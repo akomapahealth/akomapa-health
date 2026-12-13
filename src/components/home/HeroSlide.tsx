@@ -57,10 +57,7 @@ export default function HeroSlide({ content, isPrimary = false }: Props) {
                   {/* Keeps textContent (copy, snippets) spaced between lines */}
                   {index > 0 ? " " : null}
                   <span className="block" aria-hidden="true">
-                    {/* One italic word carries the longitudinal-care idea */}
-                    {line.split(/(continues)/).map((part) =>
-                      part === "continues" ? <em key={part}>{part}</em> : part,
-                    )}
+                    {line}
                   </span>
                 </Fragment>
               ))}
@@ -100,7 +97,6 @@ export default function HeroSlide({ content, isPrimary = false }: Props) {
             <li key={step.href}>
               <a href={step.href} className="font-heading">
                 {step.label}
-                <InlineArrow aria-hidden="true" />
               </a>
             </li>
           ))}

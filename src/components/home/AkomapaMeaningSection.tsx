@@ -30,7 +30,7 @@ export default function AkomapaMeaningSection() {
               className="akomapa-meaning max-w-3xl"
               data-motion="lines"
             >
-              Akomapa means <em>&quot;A Good Heart.&quot;</em>
+              Akomapa means &quot;A Good Heart.&quot;
             </HomeHeading>
             <div className="mt-6 max-w-2xl space-y-5">
               <HomeLead>
@@ -83,7 +83,7 @@ export default function AkomapaMeaningSection() {
               <p className="font-heading text-lg font-medium text-gold-light">
                 Nya Akomapa
               </p>
-              <p className="font-serif text-base italic text-paper/85">
+              <p className="text-base text-paper/85">
                 &ldquo;Have a good heart&rdquo;
               </p>
             </div>

@@ -24,6 +24,35 @@ export default function ScrollDirector() {
       mm.add(MOTION_OK, () => {
         const q = <T extends Element = HTMLElement>(s: string) => gsap.utils.toArray<T>(s);
 
+        // Chart bars grow from the left to their rendered width.
+        q(".comparison-bar").forEach((el) => {
+          gsap.from(el, {
+            scaleX: 0,
+            transformOrigin: "left center",
+            duration: 1.6,
+            ease: "expo.inOut",
+            scrollTrigger: { trigger: el, start: "top 90%", toggleActions: "play none none none" },
+          });
+        });
+
+        // Stacked story panels: as the next panel covers one, it sinks back and dims.
+        q("[data-story-stack]").forEach((stack) => {
+          const cards = gsap.utils.toArray<HTMLElement>(".story-card", stack);
+          cards.slice(0, -1).forEach((card, i) => {
+            gsap.to(card, {
+              scale: 0.92,
+              filter: "brightness(0.55)",
+              ease: "none",
+              scrollTrigger: {
+                trigger: cards[i + 1],
+                start: "top bottom",
+                end: "top 6rem",
+                scrub: true,
+              },
+            });
+          });
+        });
+
         q("[data-motion='rise']").forEach((el) => {
           gsap.from(el.children, {
             y: 48,

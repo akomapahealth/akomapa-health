@@ -59,7 +59,7 @@ export default function OurModelSection() {
       <div className="chapter-layout initiative-index">
         <div>
           <HomeHeading id={headingId} data-motion="lines">
-            Five components, <em>one</em> connected system.
+            Five components, one connected system.
           </HomeHeading>
           <HomeLead className="mt-6 max-w-md">
             The hubs connect care, training, and research. Local partners help

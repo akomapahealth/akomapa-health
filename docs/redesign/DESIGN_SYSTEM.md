@@ -6,9 +6,11 @@ Source of truth: `src/app/globals.css` (Tailwind v4 `@theme`). There is no `tail
 Canonical: **`/DESIGN.md` › Colour** (2026-12 palette: ivory, sand, aqua-mist, white surfaces, slate-muted; teal-deep, teal, heritage teal-bright, gold, teal-soft, teal-midnight; status pairs; state rules; verified contrast table). Two layers in `globals.css`: palette primitives (established names such as `paper`, `night`, `teal-light` are aliases retuned onto the palette) and semantic roles (`canvas`, `surface`, `surface-alt`, `surface-tint`, `surface-inverse`, `fg`, `fg-muted`, `brand`, `brand-strong`, `brand-on`, `accent-on`, `hairline`, `focus`, `status-*`) that flip in `.dark`. The shadcn names map onto the roles. Legacy aliases (`floralwhite`, `lapis`, `skobeloff`, `amber`, `onyx*`) still resolve.
 
 ## Typography
-- **Display, headings, quotes, stat numerals:** Newsreader (OFL, self-hosted variable, wght 300–500 + opsz 16–72, 111 KB, preloaded). Weight 400; h1 tracking −0.02em, others −0.012em; `text-wrap: balance`.
-- **Italic:** Newsreader Italic, opsz pinned at 48 (60 KB, not preloaded). Used for one emphasised word or phrase in a headline (`<em>` inside h1–h4 picks it up automatically), pull quotes and the Akan gloss.
-- **Body and UI:** Instrument Sans (OFL, variable wght 400–600, 29 KB, preloaded).
+- **Display, headings, stat numerals:** Bricolage Grotesque (OFL, self-hosted variable, wght 200–800 + opsz). Weight 500; h1 tracking −0.026em, others −0.016em; `text-wrap: balance`.
+- **Body and UI:** Plus Jakarta Sans (OFL, variable wght 300–700).
+- **Pull quotes in long-form articles only:** Source Serif 4 italic (not preloaded).
+- **Akan vowels:** a Noto Sans subset with `unicode-range` U+0186, U+0190, U+0254, U+025B leads each stack and downloads only where ɛ ɔ Ɛ Ɔ appear.
+- **No italic accents.** Headlines and statements stay in one style; never italicise one word or phrase for emphasis. Emphasis comes from size, colour, layout or motion.
 - **Ghanaian characters:** Noto Serif/Sans subsets (3–4 KB) lead each stack with `unicode-range: U+0186, U+0190, U+0254, U+025B`; downloaded only on pages that use ɛ ɔ Ɛ Ɔ. Macron vowels, ŋ and ₵ are in the primary subsets.
 - Base heading rules live in `@layer base`, so `font-*`, `leading-*` and `tracking-*` utilities override them. Heading weight utilities (`font-medium` etc.) resolve to 400 on serif headings.
 - Licenses: `src/fonts/*/OFL.txt`. Rationale and rendered comparison: [TYPOGRAPHY_EXPLORATION.md](TYPOGRAPHY_EXPLORATION.md).

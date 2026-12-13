@@ -77,7 +77,7 @@
 .footer-mission {
   font-size: clamp(1.9rem, 3.3vw, 3.35rem);
   line-height: 1.12;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.025em;
   max-width: 22ch;
   text-wrap: balance;
 }
@@ -196,12 +196,6 @@
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .comparison-bar {
-      transform-origin: left;
-      animation: chart-grow linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 22%;
-    }
     [data-publication-article-measure] {
       position: relative;
       view-timeline-name: --reading;
@@ -317,7 +311,7 @@
 .opening-composition h1 {
   font-size: clamp(2.4rem, 10.9cqi, 7.4rem);
   line-height: 1.02;
-  letter-spacing: -0.022em;
+  letter-spacing: -0.04em;
 }
 .opening-intro {
   margin-top: 1.4rem;
@@ -564,14 +558,7 @@ html:has(.field-viewer[open]) {
   justify-content: center;
   gap: 0.45em;
   min-height: 3.25rem;
-  letter-spacing: -0.015em;
-}
-.opening-path a svg {
-  rotate: 45deg;
-  color: var(--color-gold-light);
-  width: 0.9em;
-  height: 0.9em;
-  flex-shrink: 0;
+  letter-spacing: -0.03em;
 }
 .opening-path a:is(:hover, :focus-visible) {
   color: var(--color-gold-light);
@@ -597,14 +584,7 @@ html:has(.field-viewer[open]) {
     height: 2rem;
   }
 }
-.gap-photo {
-  position: relative;
-  margin-top: 2rem;
-  width: min(100%, 33rem);
-  aspect-ratio: 2.4;
-  border-radius: 100vw;
-  overflow: clip;
-}
+
 #challenge-heading,
 #built-on-evidence-heading,
 #why-akomapa-heading,
@@ -612,30 +592,14 @@ html:has(.field-viewer[open]) {
 #transformational-impact-heading {
   font-size: clamp(2.6rem, 5vw, 5.3rem);
   line-height: 1.025;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.04em;
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
 #transformational-impact-heading {
   font-size: clamp(2.55rem, 4.45vw, 5rem);
 }
-.care-gap dl > div {
-  padding-block: 1.8rem;
-}
-.care-gap dl > div:first-child {
-  padding-top: 0;
-}
-.care-gap dl > div:not(:last-child) dt {
-  font-size: clamp(4.5rem, 7.5vw, 8rem);
-  line-height: 0.98;
-  letter-spacing: -0.028em;
-}
-.care-gap dl {
-  border-block: 0;
-}
-.care-gap dl dd {
-  max-width: 45ch;
-}
+
 .care-film,
 [data-values-image],
 [aria-labelledby="stories-heading"] .field-frame {
@@ -706,7 +670,7 @@ html:has(.field-viewer[open]) {
   }
   .initiative h3 {
     font-size: clamp(1.7rem, 2.45vw, 2.9rem);
-    letter-spacing: -0.015em;
+    letter-spacing: -0.03em;
   }
   .initiative {
     padding-block: 2.2rem;
@@ -723,15 +687,11 @@ html:has(.field-viewer[open]) {
   .initiative-images img {
     transition: opacity 0.55s ease;
   }
-  .initiative h3,
-  .opening-path a svg {
+  .initiative h3 {
     transition: transform 0.42s var(--ease-out-expo);
   }
   .initiative:is(:hover, :focus-visible) h3 {
     transform: translateX(0.5rem);
-  }
-  .opening-path a:is(:hover, :focus-visible) svg {
-    transform: translateX(0.35em);
   }
   @supports (animation-timeline: view()) {
     .opening-path > svg path {
@@ -828,7 +788,7 @@ html:has(.field-viewer[open]) {
 #partnerships-hero-heading {
   font-size: clamp(3.1rem, 6.6vw, 7.5rem);
   line-height: 1;
-  letter-spacing: -0.024em;
+  letter-spacing: -0.047em;
   text-wrap: balance;
 }
 .documentary-copy p {
@@ -880,7 +840,7 @@ html:has(.field-viewer[open]) {
   width: min(100%, 22rem);
   aspect-ratio: 1;
   font-size: clamp(3.5rem, 5.4vw, 5.6rem);
-  letter-spacing: -0.025em;
+  letter-spacing: -0.05em;
 }
 .study-ring > * {
   grid-area: 1 / 1;
@@ -906,7 +866,7 @@ html:has(.field-viewer[open]) {
 ) {
   font-size: clamp(2.7rem, 6vw, 6.5rem);
   line-height: 1.025;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.04em;
 }
 [aria-labelledby="news-hero-heading"] .field-frame {
   border-radius: 10rem 0 0 10rem;
@@ -1081,23 +1041,180 @@ html:has(.field-viewer[open]) {
 .care-gap-close {
   font-size: clamp(2.1rem, 4.6vw, 4.75rem);
   line-height: 1.06;
-  letter-spacing: -0.02em;
-}
-.care-gap-close em,
-.join-statement em,
-.akomapa-meaning em {
-  color: var(--brand-strong);
-}
-.join-statement em {
-  color: var(--color-gold-light);
+  letter-spacing: -0.035em;
 }
 .join-statement {
   font-size: clamp(2.75rem, 6.6vw, 7.25rem);
   line-height: 1;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.04em;
 }
 .akomapa-meaning {
   font-size: clamp(2.6rem, 5vw, 5.3rem);
   line-height: 1.02;
-  letter-spacing: -0.022em;
+  letter-spacing: -0.04em;
+}
+
+/* Care-gap scrollytelling. Static: photo beside a ruled list of figures. Sequenced (GSAP,
+   wide screens, motion allowed): the stage pins at full height, figures and photos stack
+   in one cell and the timeline hands the stage from one to the next. */
+.gap-sequence {
+  margin-top: clamp(3.5rem, 7vw, 7rem);
+}
+.gap-stage {
+  display: grid;
+  gap: 2.5rem;
+}
+.gap-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: clip;
+  border-radius: clamp(1rem, 2vw, 2rem);
+  background: var(--surface-alt);
+}
+.gap-photo-layer {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+.gap-photo-layer + .gap-photo-layer {
+  display: none;
+}
+.gap-facts > div {
+  padding-block: 1.75rem;
+  border-top: 1px solid var(--hairline);
+}
+.gap-fact dt {
+  font-family: var(--font-akan-sans), var(--font-bricolage), var(--font-plus-jakarta-sans), sans-serif;
+  font-weight: 500;
+  color: var(--brand-strong);
+  font-size: clamp(4.25rem, 8vw, 9.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+}
+.gap-fact[data-kind="statement"] dt {
+  font-size: clamp(1.9rem, 3.2vw, 3.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  max-width: 18ch;
+}
+.gap-fact dd {
+  margin-top: 1rem;
+  max-width: 40ch;
+  font-size: clamp(1rem, 1.25vw, 1.2rem);
+  line-height: 1.55;
+  color: var(--fg-muted);
+}
+.gap-ticks {
+  display: none;
+}
+@media (min-width: 64rem) {
+  .gap-stage {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(3rem, 6vw, 7rem);
+    align-items: start;
+  }
+  .gap-media {
+    aspect-ratio: 4 / 5;
+    position: sticky;
+    top: 7rem;
+  }
+}
+.gap-sequence.is-sequenced {
+  margin-top: 0;
+}
+.is-sequenced .gap-stage {
+  height: 100svh;
+  align-items: center;
+  padding-block: 6.5rem 3rem;
+}
+.is-sequenced .gap-media {
+  position: relative;
+  top: 0;
+  height: 100%;
+  aspect-ratio: auto;
+}
+.is-sequenced .gap-photo-layer + .gap-photo-layer {
+  display: block;
+}
+.is-sequenced .gap-copy {
+  display: grid;
+  gap: 3rem;
+}
+.is-sequenced .gap-facts {
+  display: grid;
+}
+.is-sequenced .gap-facts > div {
+  grid-area: 1 / 1;
+  border-top: 0;
+  padding: 0;
+}
+.is-sequenced .gap-ticks {
+  display: grid;
+  grid-auto-flow: column;
+  gap: 0.5rem;
+  max-width: 16rem;
+}
+.gap-tick {
+  height: 2px;
+  background: var(--hairline);
+  overflow: hidden;
+  position: relative;
+}
+.gap-tick::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-gold);
+  transform: scaleX(var(--tick, 0));
+  transform-origin: left;
+}
+
+/* Stories: full-bleed panels that stick and stack; each new story slides over the last.
+   GSAP (ScrollDirector, data-story-stack) sinks the covered panel. */
+.story-stack {
+  display: grid;
+  gap: 1.25rem;
+}
+.story-panel {
+  position: sticky;
+  top: 6rem;
+}
+.story-card {
+  position: relative;
+  height: min(78svh, 46rem);
+  min-height: 26rem;
+  overflow: clip;
+  border-radius: clamp(1rem, 2vw, 2rem);
+  background: var(--color-teal-midnight);
+  transform-origin: 50% 0%;
+}
+.story-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(6 29 35 / 0.82), rgb(6 29 35 / 0.2) 55%, transparent);
+}
+.story-copy {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 0 0;
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  color: var(--color-paper);
+}
+.story-copy h3 {
+  font-size: clamp(3rem, 8vw, 8.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+}
+.story-copy p {
+  margin-top: 1rem;
+  max-width: 30ch;
+  font-size: clamp(1.15rem, 1.8vw, 1.6rem);
+  line-height: 1.3;
+  color: rgb(250 249 244 / 0.88);
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-panel {
+    position: static;
+  }
 }

@@ -92,7 +92,7 @@ Automated check: axe-core `color-contrast` on 28 public routes in light and dark
 
 ## Type, shape, motion
 
-See `docs/redesign/DESIGN_SYSTEM.md`: Newsreader display (400, optical sizes, one italic word per headline at most), Instrument Sans for body and UI, a Noto unicode-range supplement for ɛ ɔ Ɛ Ɔ; pills for buttons, 1.25rem card radius. Motion tokens are `--ease-out-expo`, `--ease-ui` and `--ease-move`, durations from 160 to 500ms, with a 60ms stagger. There are no eyebrows/kickers or decorative section numbers.
+See `docs/redesign/DESIGN_SYSTEM.md`: Bricolage Grotesque display (500, optical sizes), Plus Jakarta Sans for body and UI, Source Serif 4 italic only for long-form pull quotes, a Noto Sans unicode-range supplement for ɛ ɔ Ɛ Ɔ. Headlines never italicise a single word or phrase for emphasis; pills for buttons, 1.25rem card radius. Motion tokens are `--ease-out-expo`, `--ease-ui` and `--ease-move`, durations from 160 to 500ms, with a 60ms stagger. There are no eyebrows/kickers or decorative section numbers.
 
 ## Screenshots
 

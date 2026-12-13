@@ -102,7 +102,9 @@ The +47 KB comes from Newsreader's optical-size axis. Fixing opsz at 72 would cu
 
 ## 6. Recommendation
 
-**Option 1: Newsreader (display, quotes, stat numerals) + Instrument Sans (nav, body, UI, labels), with the Akan supplement, and hero variant F.**
+**Status (2026-12-13): implemented, then reverted at the owner's request. Production is back on option 0, Bricolage Grotesque + Plus Jakarta Sans, with the Noto Sans Akan supplement kept.**
+
+**Original recommendation, option 1: Newsreader (display, quotes, stat numerals) + Instrument Sans (nav, body, UI, labels), with the Akan supplement, and hero variant F.**
 
 - It meets the two-family limit by retiring Source Serif: Newsreader italic covers quotes.
 - Display weight drops to about 400, with leading around 1.02–1.05, in line with the references.

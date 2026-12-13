@@ -12,7 +12,7 @@ export default function PartnersSection() {
     <HomeBand tone="aqua" aria-labelledby={headingId}>
       <div className="mx-auto max-w-2xl text-center">
         <HomeHeading id={headingId} data-motion="lines">
-          Designed with evidence. <em>Driven by collaboration.</em>
+          Designed with evidence. Driven by collaboration.
         </HomeHeading>
         <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-ink/80 dark:text-mist/80 md:text-lg">
           We work with leading universities, ministries of health, and
