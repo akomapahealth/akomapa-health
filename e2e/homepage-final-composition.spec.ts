@@ -95,16 +95,7 @@ test.describe("final homepage composition", () => {
         narrativeHeadingOrder.indexOf("Research before implementation."),
       );
 
-      await expect(page.locator("[data-home-band-marker]")).toHaveText([
-        "01",
-        "02",
-        "03",
-        "04",
-        "05",
-        "06",
-        "07",
-        "08",
-      ]);
+      await expect(page.locator("[data-home-band-marker]")).toHaveCount(0);
       await expect(
         page.getByRole("heading", {
           name: "Nkwapa connects care, learning, and evidence.",

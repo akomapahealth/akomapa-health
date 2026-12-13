@@ -283,7 +283,7 @@ for (const theme of themes) {
         .locator("[data-editorial-band][data-editorial-tone='cream']")
         .first();
       const expectedCreamHeading =
-        theme === "dark" ? "rgb(252, 250, 239)" : "rgb(28, 31, 30)";
+        theme === "dark" ? "rgb(230, 231, 231)" : "rgb(47, 51, 50)"; // fg role: mist / ink
       const expectedCreamBandBg =
         theme === "dark" ? "rgb(18, 21, 20)" : "rgb(252, 250, 239)";
       await expect

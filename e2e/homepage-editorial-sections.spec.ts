@@ -78,14 +78,14 @@ test.describe("homepage editorial impact, values, and vision sections", () => {
           expect(visionStatementLocator).toBeVisible({ timeout: 15_000 }),
         ]);
 
-        await expect(impact).toHaveCSS("background-color", "rgb(0, 151, 178)");
+        await expect(impact).toHaveCSS("background-color", "rgb(15, 76, 92)");
         await expect(values).toHaveCSS(
           "background-color",
           theme === "light" ? "rgb(252, 250, 239)" : "rgb(18, 21, 20)",
         );
         await expect(vision).toHaveCSS(
           "background-color",
-          theme === "light" ? "rgb(255, 255, 255)" : "rgb(28, 31, 30)",
+          theme === "light" ? "rgb(244, 239, 224)" : "rgb(32, 36, 35)", // surface-alt
         );
 
         const impactCopy = await impactCopyLocator.boundingBox();

@@ -71,9 +71,10 @@ test.describe("temporarily hidden homepage care pathway", () => {
           exact: true,
         });
         await expect(impactSection).toBeVisible();
+        // Section-number markers were retired in the redesign.
         await expect(
           impactSection.locator("[data-home-band-marker]"),
-        ).toHaveText("03");
+        ).toHaveCount(0);
 
         expect(
           await page.evaluate(

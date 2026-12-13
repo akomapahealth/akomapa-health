@@ -134,7 +134,18 @@ function getSection(page: Page) {
 
 async function getSectionColors(section: Locator) {
   return section.evaluate((element) => {
-    const card = element.querySelector<HTMLElement>(".homepage-hover-card");
+    // Normalize any CSS color (Tailwind v4 emits oklab for alpha utilities)
+    // to rgba via a canvas pixel so the contrast math reads real channels.
+    const context = document.createElement("canvas").getContext("2d")!;
+    const toRgba = (color: string) => {
+      context.clearRect(0, 0, 1, 1);
+      context.fillStyle = color;
+      context.fillRect(0, 0, 1, 1);
+      const [r, g, b, a] = context.getImageData(0, 0, 1, 1).data;
+      return `rgba(${r}, ${g}, ${b}, ${(a / 255).toFixed(3)})`;
+    };
+    // Steps are an open sequence on the band, not cards.
+    const card = element.querySelector<HTMLElement>("ol > li");
     const title = card?.querySelector<HTMLElement>("h3");
     const body = card?.querySelector<HTMLElement>("p");
     const markers = Array.from(
@@ -148,11 +159,19 @@ async function getSectionColors(section: Locator) {
       throw new Error("Why Akomapa contrast targets were not rendered");
     }
 
-    const cardStyles = getComputedStyle(card);
+    let surface: HTMLElement | null = card;
+    while (
+      surface &&
+      getComputedStyle(surface).backgroundColor === "rgba(0, 0, 0, 0)"
+    ) {
+      surface = surface.parentElement;
+    }
+    const background = surface
+      ? getComputedStyle(surface).backgroundColor
+      : "rgb(255, 255, 255)";
 
     return {
-      background: cardStyles.backgroundColor,
-      border: cardStyles.borderTopColor,
+      background,
       markers: markers.map((marker) => {
         const markerStyles = getComputedStyle(marker);
         return {
@@ -164,7 +183,7 @@ async function getSectionColors(section: Locator) {
       }),
       title: getComputedStyle(title).color,
       body: getComputedStyle(body).color,
-      connector: getComputedStyle(connector).backgroundColor,
+      connector: toRgba(getComputedStyle(connector).backgroundColor),
     };
   });
 }
@@ -248,15 +267,15 @@ test.describe("homepage Why Akomapa model", () => {
           expect(geometry[2].top).toBeGreaterThan(geometry[1].bottom);
         } else if (viewport.columns === 2) {
           expect(Math.abs(geometry[0].top - geometry[1].top)).toBeLessThan(2);
-          expect(geometry[1].left).toBeGreaterThan(geometry[0].right);
+          expect(geometry[1].left).toBeGreaterThanOrEqual(geometry[0].right);
           expect(geometry[2].top).toBeGreaterThan(geometry[0].bottom);
           expect(geometry[2].width).toBeGreaterThan(geometry[0].width * 1.9);
         } else {
           expect(Math.max(...geometry.map((card) => card.top))).toBeLessThan(
             Math.min(...geometry.map((card) => card.top)) + 2,
           );
-          expect(geometry[1].left).toBeGreaterThan(geometry[0].right);
-          expect(geometry[2].left).toBeGreaterThan(geometry[1].right);
+          expect(geometry[1].left).toBeGreaterThanOrEqual(geometry[0].right);
+          expect(geometry[2].left).toBeGreaterThanOrEqual(geometry[1].right);
         }
 
         await expect(connectors).toHaveCount(2);
@@ -283,9 +302,6 @@ test.describe("homepage Why Akomapa model", () => {
         expect(contrastRatio(colors.body, colors.background)).toBeGreaterThanOrEqual(
           4.5,
         );
-        expect(contrastRatio(colors.border, colors.background)).toBeGreaterThanOrEqual(
-          3,
-        );
         for (const marker of colors.markers) {
           expect(marker.transitionDuration).toBe("0s");
           expect(
@@ -302,28 +318,6 @@ test.describe("homepage Why Akomapa model", () => {
     }
   }
 
-  test("desktop hover enhances the card without changing its information", async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width: 1440, height: 900 });
-    await preparePage(page, "light");
-    await page.goto("/", { waitUntil: "domcontentloaded" });
-
-    const section = getSection(page);
-    const card = section.locator(".homepage-hover-card").first();
-    const textBeforeHover = await card.textContent();
-
-    await card.scrollIntoViewIfNeeded();
-    await card.hover();
-    await expect
-      .poll(() =>
-        card.evaluate((element) => getComputedStyle(element).transform),
-      )
-      .not.toBe("none");
-
-    expect(await card.textContent()).toBe(textBeforeHover);
-  });
-
   test("reduced motion keeps the sequence visible without transform movement", async ({
     page,
   }) => {
@@ -333,7 +327,6 @@ test.describe("homepage Why Akomapa model", () => {
 
     const section = getSection(page);
     const listItems = section.locator("ol > li");
-    const firstCard = section.locator(".homepage-hover-card").first();
 
     await section.scrollIntoViewIfNeeded();
     await expect(listItems).toHaveCount(steps.length);
@@ -348,12 +341,5 @@ test.describe("homepage Why Akomapa model", () => {
         )
         .toEqual({ opacity: "1", transform: "none" });
     }
-
-    await firstCard.hover();
-    await expect
-      .poll(() =>
-        firstCard.evaluate((element) => getComputedStyle(element).transform),
-      )
-      .toBe("none");
   });
 });

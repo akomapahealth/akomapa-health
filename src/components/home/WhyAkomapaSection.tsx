@@ -39,7 +39,7 @@ const markerAccentClasses: Record<WhyAkomapaStep["accent"], string> = {
   teal:
     "border-teal-deep bg-teal-deep text-paper dark:border-teal-light dark:bg-teal-light dark:text-night-deep",
   gold:
-    "border-gold bg-gold text-night dark:border-gold-light dark:bg-gold-light dark:text-night-deep",
+    "border-gold-deep bg-gold text-night dark:border-gold-light dark:bg-gold-light dark:text-night-deep",
 };
 
 export default function WhyAkomapaSection() {
@@ -91,7 +91,7 @@ export default function WhyAkomapaSection() {
                 <span
                   aria-hidden="true"
                   data-testid="why-akomapa-connector"
-                  className="absolute left-14 top-[1.9rem] z-0 hidden h-px bg-fg/25 lg:block lg:-right-2"
+                  className="absolute left-14 top-[1.9rem] z-0 hidden h-px bg-fg/60 lg:block lg:-right-2"
                 />
               ) : null}
               <h3 className="mt-6 font-heading text-2xl font-medium leading-snug text-fg">
