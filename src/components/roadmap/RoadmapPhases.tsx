@@ -12,6 +12,7 @@ export default function RoadmapPhases() {
       tone="cream"
       marker="01"
       id="roadmap-phases"
+      className="overflow-clip"
       aria-labelledby="roadmap-phases-heading"
     >
       <FadeIn>
@@ -26,7 +27,7 @@ export default function RoadmapPhases() {
         </div>
       </FadeIn>
 
-      <nav aria-label="Roadmap phases" className="mt-10">
+      <nav aria-label="Roadmap phases" className="mt-10 bg-canvas py-3 lg:sticky lg:top-16 lg:z-10">
         <ol className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
           {phases.map((phase) => (
             <li key={phase.id}>
@@ -49,7 +50,7 @@ export default function RoadmapPhases() {
           <li
             key={phase.id}
             id={`phase-${phase.id}`}
-            className="scroll-mt-28 border-b border-night/15 py-12 dark:border-paper/20 lg:py-16"
+            className="scroll-mt-28 lg:scroll-mt-52 border-b border-night/15 py-12 dark:border-paper/20 lg:py-16"
           >
             <FadeIn>
               <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">

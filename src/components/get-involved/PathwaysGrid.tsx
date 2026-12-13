@@ -19,14 +19,15 @@ export default function PathwaysGrid() {
       id="pathways"
       tone="cream"
       marker="01"
-      className="scroll-mt-20"
+      className="overflow-clip scroll-mt-20"
       aria-labelledby="pathways-heading"
+      containerClassName="chapter-layout"
     >
-      <FadeIn className="mx-auto mb-12 max-w-3xl text-center">
+      <FadeIn className="max-w-md">
         <EditorialHeading id="pathways-heading">
           Find the way you want to contribute
         </EditorialHeading>
-        <EditorialLead className="mx-auto mt-5 max-w-2xl">
+        <EditorialLead className="mt-5 max-w-2xl">
           Six distinct pathways for different audiences and interest levels.
           Choose the one that fits your goals — every path strengthens ethical
           global health leadership.
@@ -34,7 +35,7 @@ export default function PathwaysGrid() {
       </FadeIn>
 
       <FadeInStagger
-        className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10"
+        className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:gap-10"
         staggerDelay={0.08}
       >
         {getInvolvedPathways.map((pathway) => (

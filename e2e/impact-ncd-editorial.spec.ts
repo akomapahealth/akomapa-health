@@ -258,7 +258,7 @@ test("/ncd-impact preserves burden evidence, current results, and future targets
     page.getByText(/Future targets — not yet achieved/i),
   ).toBeVisible();
   for (const target of ncdFutureVisionContent.targets) {
-    await expect(page.getByText(target.futureValue, { exact: true })).toBeVisible();
+    await expect(page.locator("[data-ncd-future-targets]").getByText(target.futureValue, { exact: true })).toBeVisible();
     await expect(
       page.getByText(`Target by ${target.futureYear}`).first(),
     ).toBeVisible();
@@ -333,4 +333,22 @@ test("preserves visible keyboard focus on impact CTA links", async ({
   expect(
     focusStyle.boxShadow !== "none" || focusStyle.outlineStyle !== "none",
   ).toBe(true);
+});
+
+test("chart and table expose the same evidence", async ({ page }) => {
+  await page.goto("/ncd-impact");
+  const group = page.getByRole("group", { name: "Comparison format" });
+  await group.getByRole("button", { name: "Table" }).press("Enter");
+  const table = page.getByRole("table", { name: ncdDataVizContent.heading });
+  for (const item of ncdDataVizContent.comparisons) {
+    const row = table.getByRole("row").filter({ hasText: item.label });
+    await expect(row.getByRole("cell")).toHaveText([
+      `${item.ghana}${item.unit}`,
+      `${item.global}${item.unit}`,
+    ]);
+  }
+  await group.getByRole("button", { name: "Chart" }).press("Space");
+  await expect(page.locator("[data-ncd-comparison-viz] [role=img]")).toHaveCount(
+    ncdDataVizContent.comparisons.length * 2,
+  );
 });

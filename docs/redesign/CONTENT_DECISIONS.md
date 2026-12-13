@@ -1,5 +1,7 @@
 # Content decisions
 
+Historical record. [Current copy and verification notes](CONTENT_REFINEMENT.md) supersede the proposal and pre-alignment flags below.
+
 ## Owner decisions applied (2026-12-12)
 - **Homepage metrics are canonical.** `src/data/impact.ts` now matches the homepage: 3,000+ screened, 600+ identified, 75%+ connected to care, 80%+ followed up, 4 hubs, 300+ students. The old "Referrals Completed 200+" and "Follow-ups Delivered 150+" entries were replaced, and the future-vision baseline for hubs went from 3 to 4. Definitions and denominators are still not published on the site. [VERIFY]
 - **Homepage headline** is now "Care that continues. Leaders who serve.", set as two lines. The OG image `public/images/og-homepage.jpg` was regenerated from the redesigned page, and the OG alt text was updated in `seo.ts`, `seo-routes.ts` and the e2e spec.

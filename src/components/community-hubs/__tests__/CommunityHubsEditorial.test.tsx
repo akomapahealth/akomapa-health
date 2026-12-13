@@ -127,7 +127,7 @@ describe("Community hub detail editorial system", () => {
       "",
     );
     expect(uccHero?.querySelector("[data-hub-hero-panel]")).toHaveClass(
-      "bg-teal-night/30",
+      "bg-teal-midnight/90",
     );
 
     rerender(<CommunityHubDetailPage hub={ugHub} />);

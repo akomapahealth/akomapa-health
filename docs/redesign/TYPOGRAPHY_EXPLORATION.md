@@ -1,6 +1,6 @@
 # Typography exploration
 
-Status: **comparison ready for review. Production typography is unchanged.** Nothing in `src/` loads a candidate font, and no specimen route exists in the app. The specimen ran as a Playwright harness against the local dev server: it injected each candidate into the real routes and kept the content identical.
+Status: **approved and implemented** (option 1, hero variant F). The italic ships with opsz pinned at 48 (60 KB, not preloaded) instead of the full-axis 129 KB file. No specimen route exists in the app. The specimen ran as a Playwright harness against the local dev server: it injected each candidate into the real routes and kept the content identical.
 
 Sheets live in [`typography-exploration/`](typography-exploration/). Each one shows the seven options side by side on the same section.
 

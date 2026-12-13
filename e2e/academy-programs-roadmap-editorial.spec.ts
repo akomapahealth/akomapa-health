@@ -132,11 +132,13 @@ test("academy preserves curriculum order, certification, and apply destination",
   const moduleListBox = await page.locator("#curriculum ol").boundingBox();
   expect(curriculumHeadingBox).not.toBeNull();
   expect(moduleListBox).not.toBeNull();
-  // Modules share the heading's left edge instead of floating centered.
-  expect(
-    Math.abs(moduleListBox!.x - curriculumHeadingBox!.x),
-  ).toBeLessThanOrEqual(2);
-  // ...and stretch to the band's right content edge like the rest of the page.
+  if (page.viewportSize()!.width >= 1024) {
+    expect(moduleListBox!.x).toBeGreaterThanOrEqual(
+      curriculumHeadingBox!.x + curriculumHeadingBox!.width,
+    );
+  } else {
+    expect(moduleListBox!.y).toBeGreaterThan(curriculumHeadingBox!.y);
+  }
   const containerContentRight = await page
     .locator("#curriculum > .site-container")
     .evaluate((element) => {

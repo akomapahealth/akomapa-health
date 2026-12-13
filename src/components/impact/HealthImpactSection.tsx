@@ -20,6 +20,7 @@ const metricDividerClasses = [
   "border-t lg:border-l lg:border-t-0",
   "border-t sm:border-l lg:border-l",
   "border-t lg:border-l",
+  "border-t sm:border-l",
 ] as const;
 
 export default function HealthImpactSection() {
@@ -56,41 +57,30 @@ export default function HealthImpactSection() {
               metric.currentValue,
             );
             return (
-              <FadeInStaggerItem key={metric.id} direction="up">
-                <div
-                  className={`flex min-h-44 flex-col justify-between border-night/15 px-1 py-7 sm:px-6 dark:border-paper/20 ${metricDividerClasses[index]}`}
-                >
-                  <span
-                    aria-hidden="true"
-                    className="block font-subheading text-xs font-bold tracking-[0.2em] text-teal dark:text-teal-light"
-                  >
-                    0{index + 1}
-                  </span>
-                  <div className="mt-6">
-                    <dt className="font-subheading text-sm font-semibold tracking-normal text-ink/70 dark:text-mist/70">
-                      {metric.label}
-                    </dt>
-                    <dd className="mt-4">
-                      <AnimatedMetric
-                        value={value}
-                        prefix={prefix}
-                        suffix={suffix}
-                        durationMs={2000}
-                        className="font-heading text-4xl font-medium tracking-tight text-teal md:text-5xl dark:text-teal-light"
-                      />
-                      {metric.futureValue ? (
-                        <p className="mt-3 text-sm leading-relaxed text-ink/70 dark:text-mist/70">
-                          <span className="font-semibold text-night dark:text-paper">
-                            Target {metric.futureValue}
-                          </span>
-                          {metric.futureYear
-                            ? ` by ${metric.futureYear}`
-                            : null}
-                        </p>
-                      ) : null}
-                    </dd>
-                  </div>
-                </div>
+              <FadeInStaggerItem
+                key={metric.id}
+                direction="up"
+                className={`flex min-h-44 flex-col justify-between border-night/15 px-1 py-7 sm:px-6 dark:border-paper/20 ${metricDividerClasses[index]}`}
+              >
+                <dt className="font-subheading text-sm font-semibold tracking-normal text-ink/70 dark:text-mist/70">
+                  {metric.label}
+                </dt>
+                <dd className="mt-4">
+                  <AnimatedMetric
+                    value={value}
+                    prefix={prefix}
+                    suffix={suffix}
+                    className="font-heading text-4xl font-medium tracking-tight text-teal md:text-5xl dark:text-teal-light"
+                  />
+                  {metric.futureValue ? (
+                    <p className="mt-3 text-sm leading-relaxed text-ink/70 dark:text-mist/70">
+                      <span className="font-semibold text-night dark:text-paper">
+                        Target {metric.futureValue}
+                      </span>
+                      {metric.futureYear ? ` by ${metric.futureYear}` : null}
+                    </p>
+                  ) : null}
+                </dd>
               </FadeInStaggerItem>
             );
           })}

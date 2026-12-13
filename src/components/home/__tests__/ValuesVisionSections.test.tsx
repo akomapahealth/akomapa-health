@@ -15,7 +15,7 @@ describe("AkomapaMeaningSection", () => {
     expect(section).toHaveClass("bg-canvas");
     expect(
       within(section).getByRole("img", {
-        name: /health professionals offering compassionate community care/i,
+        name: /volunteer wearing a yellow Akomapa shirt/i,
       }),
     ).toBeVisible();
     expect(

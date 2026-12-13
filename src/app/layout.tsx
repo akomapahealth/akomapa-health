@@ -1,4 +1,5 @@
 import localFont from "next/font/local";
+import { SITE_INTRO_SCRIPT } from "@/components/motion/SiteIntro";
 import './globals.css';
 import type { Metadata } from 'next';
 import { cn } from "@/lib/utils";
@@ -23,45 +24,49 @@ import {
 
 const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
-// Display voice: Bricolage Grotesque (OFL, opsz+wght variable) replaces the
-// heavy rounded Chillax headings. Source Serif 4 italic is a rare editorial accent.
-const bricolage = localFont({
-  src: [
-    {
-      path: "../fonts/bricolage-grotesque/BricolageGrotesque-Latin-Variable.woff2",
-      weight: "200 800",
-      style: "normal",
-    },
-  ],
-  variable: "--font-bricolage",
+// Two families (see docs/redesign/TYPOGRAPHY_EXPLORATION.md):
+// Newsreader (opsz+wght) for display, quotes and numerals; Instrument Sans for UI and body.
+const newsreader = localFont({
+  src: [{ path: "../fonts/newsreader/Newsreader-Variable.woff2", weight: "300 500", style: "normal" }],
+  variable: "--font-newsreader",
   display: "swap",
-  adjustFontFallback: "Arial",
+  adjustFontFallback: "Times New Roman",
 });
 
-const sourceSerif = localFont({
-  src: [
-    {
-      path: "../fonts/source-serif-4/SourceSerif4-Latin-Italic-Variable.woff2",
-      weight: "200 900",
-      style: "italic",
-    },
-  ],
-  variable: "--font-source-serif",
+// Italic is a separate family so it can skip preload; opsz is pinned at 48.
+const newsreaderItalic = localFont({
+  src: [{ path: "../fonts/newsreader/Newsreader-Italic-Display.woff2", weight: "300 500", style: "italic" }],
+  variable: "--font-newsreader-italic",
   display: "swap",
   preload: false,
   adjustFontFallback: "Times New Roman",
 });
 
-const plusJakartaSans = localFont({
-  src: [
-    {
-      path: "../fonts/plus-jakarta-sans/PlusJakartaSans-Latin.woff2",
-      weight: "300 700",
-      style: "normal",
-    },
-  ],
-  variable: "--font-plus-jakarta-sans",
+const instrumentSans = localFont({
+  src: [{ path: "../fonts/instrument-sans/InstrumentSans-Variable.woff2", weight: "400 600", style: "normal" }],
+  variable: "--font-instrument-sans",
   display: "swap",
+  adjustFontFallback: "Arial",
+});
+
+// Neither family draws the Akan open vowels. These tiny Noto subsets sit first in
+// each stack and only claim (and only download for) ɛ ɔ Ɛ Ɔ. Literals: next/font requires them.
+const akanSerif = localFont({
+  src: [
+    { path: "../fonts/akan-supplement/NotoSerif-Akan.woff2", weight: "100 900", style: "normal" },
+    { path: "../fonts/akan-supplement/NotoSerif-Italic-Akan.woff2", weight: "100 900", style: "italic" },
+  ],
+  variable: "--font-akan-serif",
+  declarations: [{ prop: "unicode-range", value: "U+0186, U+0190, U+0254, U+025B" }],
+  preload: false,
+  adjustFontFallback: false,
+});
+const akanSans = localFont({
+  src: [{ path: "../fonts/akan-supplement/NotoSans-Akan.woff2", weight: "100 900", style: "normal" }],
+  variable: "--font-akan-sans",
+  declarations: [{ prop: "unicode-range", value: "U+0186, U+0190, U+0254, U+025B" }],
+  preload: false,
+  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {
@@ -128,6 +133,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: SITE_INTRO_SCRIPT }} />
         {/* framer-motion server-renders entrance states as inline opacity:0;
             without JS that content would never appear. */}
         <noscript
@@ -147,9 +153,11 @@ export default function RootLayout({
         suppressHydrationWarning
         className={cn(
           "min-h-screen bg-background font-sans antialiased",
-          bricolage.variable,
-          sourceSerif.variable,
-          plusJakartaSans.variable
+          newsreader.variable,
+          newsreaderItalic.variable,
+          instrumentSans.variable,
+          akanSerif.variable,
+          akanSans.variable
         )}
       >
         <ThemeProvider defaultTheme="system" storageKey={THEME_STORAGE_KEY}>

@@ -23,8 +23,8 @@ export default function PartnershipsHero() {
       className="border-b border-paper/20 bg-teal-deep"
       containerClassName="py-14 sm:py-16 md:py-20 lg:py-24"
     >
-      <div className="grid gap-12 lg:grid-cols-12 lg:items-end lg:gap-16">
-        <FadeIn className="lg:col-span-7 lg:pb-8">
+      <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+        <FadeIn className="lg:col-span-6">
           <EditorialHeading
             as="h1"
             id="partnerships-hero-heading"
@@ -51,16 +51,25 @@ export default function PartnershipsHero() {
           </div>
         </FadeIn>
 
-        <FadeIn delay={0.12} className="relative lg:col-span-5">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-paper/25 bg-teal-deep lg:aspect-[4/5]">
+        <FadeIn delay={0.12} className="relative lg:col-span-6">
+          <div className="field-frame study-photo relative aspect-[4/3] overflow-clip">
             <Image
               src={partnershipsHeroContent.image.src}
               alt={partnershipsHeroContent.image.alt}
               fill
               priority
-              sizes="(min-width: 1024px) 38vw, 100vw"
+              sizes="(min-width: 1024px) 46vw, 100vw"
               className="object-cover"
               style={{ objectPosition: "center" }}
+            />
+          </div>
+          <div className="study-print" aria-hidden="true">
+            <Image
+              src="/highlights/Akomapa-2.jpg"
+              alt=""
+              fill
+              sizes="200px"
+              className="object-cover"
             />
           </div>
         </FadeIn>

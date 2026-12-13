@@ -92,8 +92,19 @@ Automated check: axe-core `color-contrast` on 28 public routes in light and dark
 
 ## Type, shape, motion
 
-See `docs/redesign/DESIGN_SYSTEM.md`: Bricolage Grotesque display (500), Plus Jakarta Sans body, Source Serif 4 italic accent; pills for buttons, 1.25rem card radius. Motion tokens are `--ease-out-expo`, `--ease-ui` and `--ease-move`, durations from 160 to 500ms, with a 60ms stagger. There are no eyebrows/kickers or decorative section numbers.
+See `docs/redesign/DESIGN_SYSTEM.md`: Newsreader display (400, optical sizes, one italic word per headline at most), Instrument Sans for body and UI, a Noto unicode-range supplement for ɛ ɔ Ɛ Ɔ; pills for buttons, 1.25rem card radius. Motion tokens are `--ease-out-expo`, `--ease-ui` and `--ease-move`, durations from 160 to 500ms, with a 60ms stagger. There are no eyebrows/kickers or decorative section numbers.
 
 ## Screenshots
 
 `docs/redesign/palette-screenshots/`: full homepage (light and dark), interior pages (light vs dark), community hubs, mobile homepage, the evidence/CTA/footer close, and focus rings on dark grounds.
+
+## Field photography and reading rhythm
+
+Use a full-screen clinic photograph with a floating masthead for the central promise, a wide field photograph for place,
+and a narrow reading column for testimony. Treat a change of scale as a change of
+subject. Keep faces clear of labels. At chapter breaks a short introduction may
+stay beside the evidence while the list scrolls. Collapse to source order on phones.
+
+Reserve the tonal relief for the closing mark. Its mask follows the approved PNG.
+Navigation precedes it. Legal links follow it. See the [motion rules](docs/redesign/MOTION_SYSTEM.md)
+and [implementation inventory](docs/redesign/PAGE_INVENTORY.md). Typography decision: [TYPOGRAPHY_EXPLORATION.md](docs/redesign/TYPOGRAPHY_EXPLORATION.md). Motion layer: [MOTION_SYSTEM.md](docs/redesign/MOTION_SYSTEM.md).

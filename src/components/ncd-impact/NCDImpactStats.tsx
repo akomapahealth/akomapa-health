@@ -22,6 +22,7 @@ const healthDividerClasses = [
   "border-t lg:border-l lg:border-t-0",
   "border-t sm:border-l lg:border-l",
   "border-t lg:border-l",
+  "border-t sm:border-l",
 ] as const;
 
 const leadershipDividerClasses = healthDividerClasses;
@@ -61,22 +62,21 @@ export default function NCDImpactStats() {
             className="grid border-y border-night/15 sm:grid-cols-2 lg:grid-cols-3 dark:border-paper/20"
           >
             {parsedHealthMetrics.map((metric, index) => (
-              <FadeInStaggerItem key={metric.id} direction="up">
-                <div
-                  className={`flex min-h-40 flex-col justify-between border-night/15 px-1 py-7 sm:px-6 dark:border-paper/20 ${healthDividerClasses[index]}`}
-                >
-                  <dt className="font-subheading text-sm font-semibold tracking-normal text-ink/70 dark:text-mist/70">
-                    {metric.label}
-                  </dt>
-                  <dd className="mt-4">
-                    <AnimatedMetric
-                      value={metric.numericValue}
-                      suffix={metric.suffix}
-                      className="font-heading text-3xl font-medium tracking-tight text-teal md:text-4xl dark:text-teal-light"
-                      durationMs={2000}
-                    />
-                  </dd>
-                </div>
+              <FadeInStaggerItem
+                key={metric.id}
+                direction="up"
+                className={`flex min-h-40 flex-col justify-between border-night/15 px-1 py-7 sm:px-6 dark:border-paper/20 ${healthDividerClasses[index]}`}
+              >
+                <dt className="font-subheading text-sm font-semibold tracking-normal text-ink/70 dark:text-mist/70">
+                  {metric.label}
+                </dt>
+                <dd className="mt-4">
+                  <AnimatedMetric
+                    value={metric.numericValue}
+                    suffix={metric.suffix}
+                    className="font-heading text-3xl font-medium tracking-tight text-teal md:text-4xl dark:text-teal-light"
+                  />
+                </dd>
               </FadeInStaggerItem>
             ))}
           </dl>
@@ -95,22 +95,21 @@ export default function NCDImpactStats() {
             className="grid border-y border-night/15 sm:grid-cols-2 lg:grid-cols-3 dark:border-paper/20"
           >
             {parsedLeadershipMetrics.map((metric, index) => (
-              <FadeInStaggerItem key={metric.id} direction="up">
-                <div
-                  className={`flex min-h-40 flex-col justify-between border-night/15 px-1 py-7 sm:px-6 dark:border-paper/20 ${leadershipDividerClasses[index]}`}
-                >
-                  <dt className="font-subheading text-sm font-semibold tracking-normal text-ink/70 dark:text-mist/70">
-                    {metric.label}
-                  </dt>
-                  <dd className="mt-4">
-                    <AnimatedMetric
-                      value={metric.numericValue}
-                      suffix={metric.suffix}
-                      className="font-heading text-3xl font-medium tracking-tight text-gold-deep md:text-4xl dark:text-gold-light"
-                      durationMs={2200}
-                    />
-                  </dd>
-                </div>
+              <FadeInStaggerItem
+                key={metric.id}
+                direction="up"
+                className={`flex min-h-40 flex-col justify-between border-night/15 px-1 py-7 sm:px-6 dark:border-paper/20 ${leadershipDividerClasses[index]}`}
+              >
+                <dt className="font-subheading text-sm font-semibold tracking-normal text-ink/70 dark:text-mist/70">
+                  {metric.label}
+                </dt>
+                <dd className="mt-4">
+                  <AnimatedMetric
+                    value={metric.numericValue}
+                    suffix={metric.suffix}
+                    className="font-heading text-3xl font-medium tracking-tight text-gold-deep md:text-4xl dark:text-gold-light"
+                  />
+                </dd>
               </FadeInStaggerItem>
             ))}
           </dl>

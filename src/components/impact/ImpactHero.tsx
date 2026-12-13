@@ -17,7 +17,7 @@ import { parseMetricDisplayValue } from "@/lib/impact/parseMetricValue";
 const heroStats = [
   { id: "screened", value: "3,000+", label: "Community members screened" },
   { id: "leaders", value: "300+", label: "Student leaders trained" },
-  { id: "hubs", value: "3", label: "Community health hubs" },
+  { id: "hubs", value: "4", label: "Community health hubs" },
 ] as const;
 
 const metricDividerClasses = [
@@ -58,22 +58,22 @@ export default function ImpactHero() {
                   stat.value,
                 );
                 return (
-                  <FadeInStaggerItem key={stat.id} direction="up">
-                    <div
-                      className={`flex min-h-28 flex-col justify-between border-paper/25 px-1 py-6 sm:px-5 ${metricDividerClasses[index]}`}
-                    >
-                      <dt className="font-subheading text-sm font-semibold tracking-normal text-paper/70">
-                        {stat.label}
-                      </dt>
-                      <dd className="mt-4">
-                        <AnimatedMetric
-                          value={value}
-                          prefix={prefix}
-                          suffix={suffix}
-                          className="font-heading text-2xl font-medium tracking-tight text-gold-light sm:text-3xl"
-                        />
-                      </dd>
-                    </div>
+                  <FadeInStaggerItem
+                    key={stat.id}
+                    direction="up"
+                    className={`flex min-h-28 flex-col justify-between border-paper/25 px-1 py-6 sm:px-5 ${metricDividerClasses[index]}`}
+                  >
+                    <dt className="font-subheading text-sm font-semibold tracking-normal text-paper/70">
+                      {stat.label}
+                    </dt>
+                    <dd className="mt-4">
+                      <AnimatedMetric
+                        value={value}
+                        prefix={prefix}
+                        suffix={suffix}
+                        className="font-heading text-2xl font-medium tracking-tight text-gold-light sm:text-3xl"
+                      />
+                    </dd>
                   </FadeInStaggerItem>
                 );
               })}
@@ -81,8 +81,12 @@ export default function ImpactHero() {
           </FadeInStagger>
         </FadeIn>
 
-        <FadeIn direction="left" delay={0.15} className="relative lg:col-span-5">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-paper/25 bg-teal-deep lg:aspect-[4/5]">
+        <FadeIn
+          direction="left"
+          delay={0.15}
+          className="relative lg:col-span-5"
+        >
+          <div className="field-frame portrait-frame relative aspect-[4/3] overflow-clip lg:aspect-[4/5]">
             <Image
               src="/highlights/Akomapa-20.jpg"
               alt="Akomapa community health outreach in progress"

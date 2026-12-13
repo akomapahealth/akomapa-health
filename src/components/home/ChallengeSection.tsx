@@ -1,10 +1,5 @@
-import { FadeIn } from "@/components/animations";
-import {
-  HomeBand,
-  HomeHeading,
-  HomeLead,
-} from "@/components/home/_home-ui";
-import { motionDurations } from "@/lib/motion/tokens";
+import Image from "@/components/common/Image";
+import { HomeBand, HomeHeading, HomeLead } from "@/components/home/_home-ui";
 
 export type CareGapMetric = {
   value: string;
@@ -40,54 +35,66 @@ export default function ChallengeSection() {
   const headingId = "challenge-heading";
 
   return (
-    <HomeBand tone="cream" marker="01" aria-labelledby={headingId}>
+    <HomeBand
+      className="care-gap"
+      tone="cream"
+      marker="01"
+      aria-labelledby={headingId}
+    >
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-        <FadeIn className="lg:col-span-7">
-          <HomeHeading id={headingId} className="max-w-2xl">
-            The world&apos;s fastest-growing health crisis demands a better
-            system of care.
+        <div className="lg:col-span-7">
+          <HomeHeading id={headingId} className="max-w-2xl" data-motion="lines">
+            What happens after screening?
           </HomeHeading>
-          <div className="mt-6 max-w-2xl space-y-5">
-            <HomeLead>
-              Noncommunicable diseases—including hypertension, diabetes,
-              cardiovascular disease, and chronic kidney disease—are
-              responsible for 74% of deaths worldwide. Their burden is rising
-              fastest in low- and middle-income countries, where communities
-              face growing rates of chronic illness but often lack reliable
-              access to prevention, early diagnosis, and continuous primary
-              care.
-            </HomeLead>
-            <HomeLead>
-              Hypertension and diabetes have become silent epidemics. Millions
-              of people remain undiagnosed until preventable complications such
-              as stroke, heart failure, kidney disease, or blindness occur.{" "}
-              Even after diagnosis, too many patients never begin treatment or
-              are lost during follow-up, allowing preventable diseases to
-              become life-threatening.
-            </HomeLead>
-            <HomeLead>
-              But the challenge extends beyond access to care. Health systems
-              need stronger community-based models that guide people from
-              screening to diagnosis, treatment, and lifelong care. They also
-              need a new generation of health professionals equipped to lead
-              that transformation through ethical, interprofessional, and
-              community-centred practice.
-            </HomeLead>
+          <div className="field-frame gap-photo" data-motion="media">
+            <Image
+              src="/highlights/Akomapa-19.jpg"
+              alt="A blood pressure cuff on a visitor’s arm at a screening"
+              fill
+              sizes="(min-width:1024px) 42vw, 90vw"
+              className="object-cover"
+            />
           </div>
-          <p className="mt-7 max-w-2xl font-heading text-xl font-medium leading-snug text-teal dark:text-teal-light md:text-2xl">
-            That&apos;s the gap Akomapa was created to close.
-          </p>
-        </FadeIn>
+          <HomeLead className="mt-6 max-w-xl">
+            Hypertension and diabetes can go undetected for years. Even after
+            diagnosis, people can lose contact with care before treatment begins
+            or when follow-up falls through.
+          </HomeLead>
+          <details className="reading-note mt-6 max-w-xl border-y border-hairline">
+            <summary>Why continuity of care matters</summary>
+            <div className="space-y-5 pb-6">
+              <HomeLead>
+                Noncommunicable diseases—including hypertension, diabetes,
+                cardiovascular disease, and chronic kidney disease—are
+                responsible for 74% of deaths worldwide. Their burden is rising
+                fastest in low- and middle-income countries, where communities
+                face growing rates of chronic illness but often lack reliable
+                access to prevention, early diagnosis, and continuous primary
+                care.
+              </HomeLead>
+              <HomeLead>
+                Hypertension and diabetes have become silent epidemics. Millions
+                of people remain undiagnosed until preventable complications
+                such as stroke, heart failure, kidney disease, or blindness
+                occur. Even after diagnosis, too many patients never begin
+                treatment or are lost during follow-up, allowing preventable
+                diseases to become life-threatening.
+              </HomeLead>
+              <HomeLead>
+                But the challenge extends beyond access to care. Health systems
+                need stronger community-based models that guide people from
+                screening to diagnosis, treatment, and lifelong care. They also
+                need a new generation of health professionals equipped to lead
+                that transformation through ethical, interprofessional, and
+                community-centred practice.
+              </HomeLead>
+            </div>
+          </details>
+        </div>
 
-        <dl className="divide-y divide-paper-line border-y border-paper-line dark:divide-ink dark:border-ink lg:col-span-5">
-          {careGapMetrics.map((metric, index) => (
-            <FadeIn
-              key={metric.value}
-              as="div"
-              direction="left"
-              delay={index * motionDurations.stagger}
-              className="min-w-0 py-6 first:pt-0 last:pb-0"
-            >
+        <dl data-motion="rise" className="divide-y divide-paper-line border-y border-paper-line dark:divide-ink dark:border-ink lg:col-span-5">
+          {careGapMetrics.map((metric) => (
+            <div key={metric.value} className="min-w-0 py-6 first:pt-0 last:pb-0">
               <dt
                 className={
                   metric.kind === "statement"
@@ -100,10 +107,16 @@ export default function ChallengeSection() {
               <dd className="mt-2 min-w-0 text-sm font-semibold leading-relaxed text-ink/80 dark:text-mist md:text-base">
                 {metric.label}
               </dd>
-            </FadeIn>
+            </div>
           ))}
         </dl>
       </div>
+      <p
+        data-motion="words"
+        className="care-gap-close mt-20 max-w-5xl font-heading text-fg md:mt-28"
+      >
+        That&apos;s the gap Akomapa was created to <em>close.</em>
+      </p>
     </HomeBand>
   );
 }

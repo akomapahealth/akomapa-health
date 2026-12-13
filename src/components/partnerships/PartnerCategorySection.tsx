@@ -215,7 +215,7 @@ export default function PartnerCategorySection({
         isTeal && "bg-teal-deep",
       )}
     >
-      <FadeIn className="mx-auto mb-12 max-w-3xl space-y-4 text-center md:mb-16">
+      <FadeIn className="mb-12 grid items-end gap-6 md:mb-16 lg:grid-cols-[2fr_3fr] lg:gap-16">
         <EditorialHeading
           id={`partners-${category}-heading`}
           className={isTeal ? "text-paper" : undefined}
@@ -235,7 +235,7 @@ export default function PartnerCategorySection({
 
       {isMultiPartner ? (
         <FadeInStagger
-          className="mx-auto grid max-w-6xl grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4"
+          className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4"
           staggerDelay={0.08}
         >
           {partners.map((partner) => (

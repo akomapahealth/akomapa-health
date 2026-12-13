@@ -79,14 +79,15 @@ export default function NewsCategoryListing() {
       ) : (
         <FadeInStagger
           key={activeCategory}
-          className="mt-10 flex max-w-5xl flex-col"
+          className="mt-10 flex flex-col"
           staggerDelay={motionDurations.staggerContainer}
         >
-          {filtered.map((item) => {
+          {filtered.map((item, index) => {
             const poster = getAnnouncementPosterSrc(item);
             return (
               <FadeInStaggerItem key={item.id} direction="up">
                 <PublicationEntry
+                  className={index === 0 ? "lead-story" : "max-w-5xl"}
                   href={`/news/${item.id}`}
                   title={item.title}
                   description={item.excerpt}

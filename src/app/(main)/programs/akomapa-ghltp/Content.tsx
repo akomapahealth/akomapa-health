@@ -466,22 +466,20 @@ export default function Content() {
         <FadeInStagger className="mt-12">
           <dl className="grid border-y border-night/15 md:grid-cols-3 dark:border-paper/20">
             {impactGoals.map((goal, index) => (
-              <FadeInStaggerItem key={goal.description} direction="up">
-                <div
-                  className={`flex min-h-40 flex-col justify-between px-1 py-7 sm:px-6 ${metricDividerClasses[index]} border-night/15 dark:border-paper/20`}
-                >
-                  <dt className="sr-only">{goal.description}</dt>
-                  <dd>
-                    <AnimatedMetric
-                      value={goal.value}
-                      suffix={goal.suffix}
-                      className="font-heading text-4xl font-medium tracking-tight text-teal md:text-5xl dark:text-teal-light"
-                    />
-                    <p className="mt-4 text-sm leading-relaxed text-ink/80 dark:text-mist/80 md:text-base">
-                      {goal.description}
-                    </p>
-                  </dd>
-                </div>
+              <FadeInStaggerItem key={goal.description} direction="up"
+                className={`flex min-h-40 flex-col justify-between px-1 py-7 sm:px-6 ${metricDividerClasses[index]} border-night/15 dark:border-paper/20`}
+              >
+                <dt className="sr-only">{goal.description}</dt>
+                <dd>
+                  <AnimatedMetric
+                    value={goal.value}
+                    suffix={goal.suffix}
+                    className="font-heading text-4xl font-medium tracking-tight text-teal md:text-5xl dark:text-teal-light"
+                  />
+                  <p className="mt-4 text-sm leading-relaxed text-ink/80 dark:text-mist/80 md:text-base">
+                    {goal.description}
+                  </p>
+                </dd>
               </FadeInStaggerItem>
             ))}
           </dl>

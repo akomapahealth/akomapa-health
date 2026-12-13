@@ -1,5 +1,7 @@
 # Page matrix
 
+Historical first pass. See [current coverage](PAGE_INVENTORY.md) for the December 13 rollout.
+
 Route inventory comes from `src/app/**/page.tsx` (40 routes). Every listed route was rendered at 1440px light; key routes were also checked in dark mode and at 390px. "System" means the route inherits the new tokens, type, primitives, header and footer. "Bespoke" means its own composition was redesigned beyond that.
 
 | Route | Visitor intent | Status | Notes / next |

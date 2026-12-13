@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { trackEvent } from "@/lib/analytics";
+import { gsap, useGSAP, MOTION_OK } from "@/lib/motion/gsap";
 
 /**
  * Set a YouTube/Vimeo URL to enable a "Watch video" control that opens
@@ -31,6 +32,29 @@ export default function HeroInteractive() {
       slide_index: 0,
     });
   }, []);
+
+  // Scroll recede: the full-bleed opening settles into an inset card as the evidence begins.
+  useGSAP(() => {
+    const stage = document.querySelector<HTMLElement>(".home-opening .opening-stage");
+    if (!stage) return;
+    const mm = gsap.matchMedia();
+    mm.add(MOTION_OK, () => {
+      gsap
+        .timeline({
+          defaults: { ease: "none" },
+          scrollTrigger: { trigger: stage, start: "top top", end: "bottom top", scrub: true },
+        })
+        .fromTo(
+          stage,
+          { clipPath: "inset(0% 0% 0% 0% round 0rem)" },
+          { clipPath: "inset(0% 3% 7% 3% round 2.25rem)" },
+          0,
+        )
+        .to(stage.querySelector(".opening-photo"), { yPercent: 18 }, 0)
+        .to(stage.querySelector(".opening-composition"), { yPercent: -14, opacity: 0.25 }, 0);
+    });
+    return () => mm.revert();
+  });
 
   return (
     <>

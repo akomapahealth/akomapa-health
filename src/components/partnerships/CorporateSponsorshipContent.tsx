@@ -212,15 +212,13 @@ export default function CorporateSponsorshipContent() {
 
         <ol className="mt-12 grid list-none gap-8 md:grid-cols-3 md:gap-10">
           {programPillars.map((pillar, index) => (
-            <FadeIn key={pillar.title} delay={0.06 * index}>
-              <li className="border-t border-teal/25 pt-6">
-                <h3 className="mt-3 font-heading text-xl font-medium text-night dark:text-paper md:text-2xl">
-                  {pillar.title}
-                </h3>
-                <p className="mt-3 text-base leading-relaxed text-ink/80 dark:text-mist/80">
-                  {pillar.description}
-                </p>
-              </li>
+            <FadeIn as="li" key={pillar.title} delay={0.06 * index} className="border-t border-teal/25 pt-6">
+              <h3 className="mt-3 font-heading text-xl font-medium text-night dark:text-paper md:text-2xl">
+                {pillar.title}
+              </h3>
+              <p className="mt-3 text-base leading-relaxed text-ink/80 dark:text-mist/80">
+                {pillar.description}
+              </p>
             </FadeIn>
           ))}
         </ol>

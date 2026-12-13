@@ -84,7 +84,7 @@ test.describe("Akomapa rebrand foundation", () => {
 
     const narrativeHeadings = [
       BRAND.heroHeadline,
-      "One model. Two challenges. Lasting impact.",
+      "How care continues.",
       "Research before implementation.",
       "Five components, one connected system.",
       'Akomapa means "A Good Heart."',
@@ -248,9 +248,10 @@ test.describe("Akomapa rebrand foundation", () => {
     );
   });
 
+  // The directory pairs columns on phones and spreads to four from tablet up.
   const layouts = [
-    { name: "mobile", width: 375, height: 812, columns: 1 },
-    { name: "tablet", width: 768, height: 1024, columns: 2 },
+    { name: "mobile", width: 375, height: 812, columns: 2 },
+    { name: "tablet", width: 768, height: 1024, columns: 4 },
     { name: "desktop", width: 1440, height: 900, columns: 4 },
   ] as const;
 
@@ -305,7 +306,9 @@ test.describe("Akomapa rebrand foundation", () => {
       if (theme === "dark") {
         const darkStyles = await footer.evaluate((footerElement) => {
           const mission = footerElement.querySelector("p");
-          const legalNotice = footerElement.querySelectorAll("p")[1];
+          const legalNotice = Array.from(footerElement.querySelectorAll("p")).find(
+            (p) => p.textContent?.includes("501(c)(3)"),
+          );
           const quickLink = footerElement.querySelector("a[href='/philosophy']");
           const newsletterHeading = footerElement.querySelector(
             "#footer-newsletter-heading",
@@ -342,10 +345,11 @@ test.describe("Akomapa rebrand foundation", () => {
         expect(darkStyles.legalNoticeColor).toMatch(softWhitePattern);
         expect(darkStyles.quickLinkColor).toMatch(floralWhitePattern);
         expect(darkStyles.newsletterHeadingColor).toMatch(floralWhitePattern);
-        expect(darkStyles.emailInputColor).toBe("rgb(47, 51, 50)");
-        expect(darkStyles.emailInputBackground).toMatch(floralWhitePattern);
+        // The field is a translucent pill on midnight: ivory text, faint ivory fill.
+        expect(darkStyles.emailInputColor).toMatch(floralWhitePattern);
+        expect(darkStyles.emailInputBackground).toMatch(/rgba\(250, 249, 244, 0\.06\)|oklab\(0\.9[6-9][^)]*\/ 0\.06\)/);
         expect(darkStyles.submitColor).toBe("rgb(6, 29, 35)");
-        expect(darkStyles.submitBackground).toBe("rgb(245, 201, 77)");
+        expect(darkStyles.submitBackground).toBe("rgb(238, 186, 43)");
       }
       expect(await hasHorizontalOverflow(page)).toBe(false);
     });

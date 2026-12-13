@@ -32,7 +32,6 @@ describe("JoinTheMovementSection", () => {
         name: heading,
       }),
     ).toHaveAttribute("id", "join-heading");
-    expect(within(section).getByText("Choose how to take part")).toBeVisible();
 
     const supportLink = within(section).getByRole("link", {
       name: "Support Our Work",

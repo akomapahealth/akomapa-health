@@ -94,10 +94,10 @@ function MobileNavContent({ isOpen, onClose, navigation }: MobileNavProps) {
         {/* Backdrop */}
         <TransitionChild 
           as={Fragment}
-          enter="transition-opacity ease-out duration-500"
+          enter="transition-opacity ease-out duration-[var(--duration-ui)] motion-reduce:transition-none"
           enterFrom="opacity-0"
           enterTo="opacity-100"
-          leave="transition-opacity ease-in duration-500"
+          leave="transition-opacity ease-in duration-[var(--duration-ui)] motion-reduce:transition-none"
           leaveFrom="opacity-100"
           leaveTo="opacity-0"
         >
@@ -110,12 +110,12 @@ function MobileNavContent({ isOpen, onClose, navigation }: MobileNavProps) {
           {/* Sidebar */}
           <TransitionChild 
             as={Fragment}
-            enter="transform transition ease-out duration-500"
-            enterFrom="translate-x-full opacity-0"
+            enter="transform transition ease-out duration-[var(--duration-ui)] motion-reduce:transition-none"
+            enterFrom="motion-safe:translate-x-full opacity-0"
             enterTo="translate-x-0 opacity-100"
-            leave="transform transition ease-in duration-500"
+            leave="transform transition ease-in duration-[var(--duration-ui)] motion-reduce:transition-none"
             leaveFrom="translate-x-0 opacity-100"
-            leaveTo="translate-x-full opacity-0"
+            leaveTo="motion-safe:translate-x-full opacity-0"
           >
             <DialogPanel 
               className="relative ml-auto flex h-full w-full max-w-[22rem] flex-col overflow-hidden border-l border-hairline bg-canvas shadow-[-16px_0_40px_rgba(6,29,35,0.14)]"

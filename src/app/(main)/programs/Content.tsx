@@ -205,7 +205,7 @@ export default function Content() {
           </FadeIn>
 
           <FadeIn direction="left" delay={0.15} className="relative lg:col-span-5">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-paper/25 bg-teal-deep lg:aspect-[4/5]">
+            <div className="field-frame portrait-frame relative aspect-[4/3] overflow-clip lg:aspect-[4/5]">
               <Image
                 src="/highlights/Akomapa-47.jpg"
                 alt="Akomapa programs and initiatives"
@@ -347,24 +347,22 @@ export default function Content() {
         <FadeInStagger className="mt-12">
           <dl className="grid border-y border-paper/25 sm:grid-cols-2 lg:grid-cols-4">
             {impactMetrics.map((metric, index) => (
-              <FadeInStaggerItem key={metric.label} direction="up">
-                <div
-                  className={`flex min-h-40 flex-col justify-between px-1 py-7 sm:px-6 ${metricDividerClasses[index]} border-paper/25`}
-                >
-                  <dt className="font-subheading text-sm font-semibold tracking-normal text-paper/70">
-                    {metric.label}
-                  </dt>
-                  <dd className="mt-6">
-                    <AnimatedMetric
-                      value={metric.value}
-                      suffix={"suffix" in metric ? metric.suffix : ""}
-                      className="font-heading text-4xl font-medium tracking-tight text-paper md:text-5xl"
-                    />
-                    <p className="mt-3 text-sm leading-relaxed text-paper/80">
-                      {metric.description}
-                    </p>
-                  </dd>
-                </div>
+              <FadeInStaggerItem key={metric.label} direction="up"
+                className={`flex min-h-40 flex-col justify-between px-1 py-7 sm:px-6 ${metricDividerClasses[index]} border-paper/25`}
+              >
+                <dt className="font-subheading text-sm font-semibold tracking-normal text-paper/70">
+                  {metric.label}
+                </dt>
+                <dd className="mt-6">
+                  <AnimatedMetric
+                    value={metric.value}
+                    suffix={"suffix" in metric ? metric.suffix : ""}
+                    className="font-heading text-4xl font-medium tracking-tight text-paper md:text-5xl"
+                  />
+                  <p className="mt-3 text-sm leading-relaxed text-paper/80">
+                    {metric.description}
+                  </p>
+                </dd>
               </FadeInStaggerItem>
             ))}
           </dl>

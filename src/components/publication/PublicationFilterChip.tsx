@@ -25,7 +25,7 @@ export function PublicationFilterChip({
       aria-pressed={selected}
       onClick={onClick}
       className={cn(
-        "inline-flex min-h-11 items-center justify-center border px-4 py-2 text-sm font-semibold transition-colors",
+        "inline-flex min-h-11 items-center justify-center rounded-full border px-4 py-2 text-sm font-semibold transition-colors",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2",
         selected
           ? "border-teal-deep bg-teal-deep font-bold text-paper dark:border-teal-light dark:bg-teal-light dark:text-night-deep"

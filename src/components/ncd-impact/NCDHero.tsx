@@ -44,23 +44,23 @@ export default function NCDHero() {
               data-ncd-hero-key-stat
               className="max-w-xl border-y border-paper/25"
             >
-              <FadeInStaggerItem direction="up">
-                <div className="flex flex-col justify-between gap-3 px-1 py-6 sm:flex-row sm:items-end sm:px-5">
-                  <dt className="font-subheading text-sm font-semibold tracking-normal text-paper/70">
-                    External evidence · Annual burden
-                  </dt>
-                  <dd className="flex flex-wrap items-baseline gap-3">
-                    <AnimatedMetric
-                      value={ncdHeroContent.keyStat.value}
-                      suffix={ncdHeroContent.keyStat.suffix}
-                      className="font-heading text-4xl font-medium tracking-tight text-gold-light sm:text-5xl md:text-6xl"
-                      durationMs={2000}
-                    />
-                    <span className="max-w-xs text-sm leading-snug text-paper/75 sm:text-base">
-                      {ncdHeroContent.keyStat.label}
-                    </span>
-                  </dd>
-                </div>
+              <FadeInStaggerItem
+                direction="up"
+                className="flex flex-col justify-between gap-3 px-1 py-6 sm:flex-row sm:items-end sm:px-5"
+              >
+                <dt className="font-subheading text-sm font-semibold tracking-normal text-paper/70">
+                  External evidence · Annual burden
+                </dt>
+                <dd className="flex flex-wrap items-baseline gap-3">
+                  <AnimatedMetric
+                    value={ncdHeroContent.keyStat.value}
+                    suffix={ncdHeroContent.keyStat.suffix}
+                    className="font-heading text-4xl font-medium tracking-tight text-gold-light sm:text-5xl md:text-6xl"
+                  />
+                  <span className="max-w-xs text-sm leading-snug text-paper/75 sm:text-base">
+                    {ncdHeroContent.keyStat.label}
+                  </span>
+                </dd>
               </FadeInStaggerItem>
             </dl>
           </FadeInStagger>
@@ -78,8 +78,12 @@ export default function NCDHero() {
           </div>
         </FadeIn>
 
-        <FadeIn direction="left" delay={0.15} className="relative lg:col-span-5">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-paper/25 bg-teal-deep lg:aspect-[4/5]">
+        <FadeIn
+          direction="left"
+          delay={0.15}
+          className="relative lg:col-span-5"
+        >
+          <div className="field-frame portrait-frame relative aspect-[4/3] overflow-clip lg:aspect-[4/5]">
             <Image
               src={ncdHeroContent.image.src}
               alt={ncdHeroContent.image.alt}

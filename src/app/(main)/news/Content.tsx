@@ -25,8 +25,8 @@ export default function Content() {
         className="border-b border-paper/20 bg-teal-deep"
         containerClassName="py-14 sm:py-16 md:py-20 lg:py-24"
       >
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-end lg:gap-16">
-          <FadeIn className="lg:col-span-7 lg:pb-4">
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+          <FadeIn className="lg:col-span-5">
             <EditorialHeading
               as="h1"
               id="news-hero-heading"
@@ -35,9 +35,7 @@ export default function Content() {
               News from the frontlines
             </EditorialHeading>
             <EditorialLead className="mt-6 max-w-3xl text-paper/88 dark:text-paper/88">
-              Awards, partnerships, program launches, and milestones — stay
-              connected with everything shaping the future of student-powered
-              healthcare.
+              Updates from our teams, students, and community partners.
             </EditorialLead>
             <div className="mt-8 flex flex-wrap gap-3 sm:gap-4">
               <EditorialButton href="/get-involved" variant="amber">
@@ -49,22 +47,22 @@ export default function Content() {
             </div>
           </FadeIn>
 
-          <FadeIn direction="left" delay={0.15} className="relative lg:col-span-5">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-paper/25 bg-teal-deep lg:aspect-[4/5]">
+          <FadeIn direction="left" delay={0.15} className="relative lg:col-span-7">
+            <div className="field-frame relative aspect-[16/9] overflow-clip">
               <Image
                 src="/highlights/Akomapa-2.jpg"
                 alt="Akomapa community health activities"
                 fill
                 priority
-                sizes="(min-width: 1024px) 38vw, 100vw"
+                sizes="(min-width: 1024px) 55vw, 100vw"
                 className="object-cover object-center"
               />
             </div>
-            <div className="mt-5 border-t border-teal-light/55 pt-5">
+            <div className="mt-4 flex items-center gap-4">
               <p className="font-heading text-4xl font-medium text-gold-light md:text-5xl">
                 {allItems.length}
               </p>
-              <p className="mt-2 max-w-xs text-sm font-semibold tracking-normal text-paper/75">
+              <p className="max-w-xs text-sm font-semibold tracking-normal text-paper/75">
                 {allItems.length === 1 ? "story" : "stories"} — field notes,
                 wins, and program news
               </p>

@@ -77,7 +77,7 @@ export default function PhilosophyHero() {
         </div>
 
         <figure className="lg:col-span-5">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-md border border-paper/25 bg-teal-deep">
+          <div className="field-frame portrait-frame relative aspect-[4/5] overflow-clip">
             <Image
               src="/highlights/Akomapa-73.jpg"
               alt="Akomapa student leaders and community partners gathered together"

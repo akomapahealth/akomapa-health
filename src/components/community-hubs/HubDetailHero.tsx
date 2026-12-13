@@ -27,7 +27,7 @@ export default function HubDetailHero({ hub }: HubDetailHeroProps) {
         data-hub-id={hub.id}
         data-hub-status={hub.status}
         data-hub-hero-presentation="background"
-        className="relative isolate flex min-h-[620px] items-center overflow-clip border-b border-paper/20 bg-teal-deep text-paper sm:min-h-[680px] lg:min-h-[720px]"
+        className="relative isolate flex min-h-[620px] items-end overflow-clip border-b border-paper/20 bg-teal-deep text-paper sm:min-h-[680px] lg:min-h-[720px]"
       >
         <Image
           src={hub.image}
@@ -40,18 +40,18 @@ export default function HubDetailHero({ hub }: HubDetailHeroProps) {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-teal-night/50"
+          className="absolute inset-0 -z-10 bg-teal-midnight/10"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-gradient-to-r from-teal-night/45 via-transparent to-teal-night/20"
+          className="absolute inset-0 -z-10 bg-gradient-to-t from-teal-midnight via-transparent to-transparent"
         />
 
-        <div className="site-container mx-auto w-full px-4 py-16 md:py-20 lg:py-24">
+        <div className="site-container mx-auto w-full px-4 pt-56 pb-8 md:pt-64 lg:pb-14">
           <FadeIn className="max-w-3xl">
             <div
               data-hub-hero-panel
-              className="border border-paper/20 bg-teal-night/30 p-6 shadow-2xl shadow-black/20 backdrop-blur-sm sm:p-8 lg:p-10"
+              className="bg-teal-midnight/90 p-6 sm:p-8 lg:p-10"
             >
               <EditorialHeading
                 as="h1"

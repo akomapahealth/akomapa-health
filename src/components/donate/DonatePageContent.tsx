@@ -191,10 +191,10 @@ export default function DonatePageContent({
             </p>
           </div>
 
-          <div className="relative aspect-[4/3] sm:aspect-[16/9] lg:aspect-auto lg:min-h-[34rem]">
+          <div className="field-frame giving-photo relative overflow-clip aspect-[4/3] sm:aspect-[16/9] lg:aspect-auto lg:min-h-[34rem]">
             <Image
               src="/highlights/Akomapa-66.jpg"
-              alt="Akomapa student clinicians delivering community care"
+              alt="Akomapa team members gathered outdoors"
               fill
               priority
               sizes="(min-width: 1024px) 45vw, 100vw"
@@ -228,7 +228,7 @@ export default function DonatePageContent({
         tone="cream"
         id="give"
         aria-labelledby="gift-heading"
-        className="scroll-mt-20"
+        className="scroll-mt-20 overflow-clip"
       >
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-x-16">
           <FadeIn className="lg:col-span-6">
@@ -347,7 +347,7 @@ export default function DonatePageContent({
         tone="white"
         id="mobile-money"
         aria-label="Giving from Ghana"
-        className="scroll-mt-20"
+        className="scroll-mt-20 overflow-clip"
       >
         <GhanaMobileMoney journey={isPartner ? "partner" : "oneTime"} />
       </EditorialBand>

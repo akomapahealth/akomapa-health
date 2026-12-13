@@ -109,3 +109,23 @@ Easing values are the computed `transition-timing-function` most used on the pag
 - Never hide text that carries content behind a delay.
 - No animation on the LCP element.
 - One signature moment per page at most.
+
+## Repeat observations on 13 December 2026
+
+Chromium, 1440 × 900 and 390 × 844. Used the UI/UX Brand Extractor DOM probe,
+hovered navigation, then compared initial and scrolled frames after a 650px wheel
+gesture. These are landing page samples. Site updates can differ from gallery captures.
+
+| Live sample | Observation and decision |
+|---|---|
+| [Function Health](https://www.functionhealth.com/) | Floating navigation holds its position as film gives way to ordered steps. Akomapa links each opening label to a care step and lets photographs change beside the text. |
+| [Superhuman](https://superhuman.com/) | A restrained 200ms link darkening sits above a large change of scene. Keep the drawer quick and leave the large movements to imagery. |
+| [ElevenLabs](https://elevenlabs.io/) | Light demo controls change background in 150ms. The chart and table share a compact switch, with persistent units and a visible selected state. |
+| [Mollie](https://www.mollie.com/), [Phantom](https://phantom.com/) | Media yields to proof and navigation stays findable. Use a stable partner grid. The extracted 2px Mollie heading was unrepresentative. |
+| [Tedy](https://tedy.app/), [Caldera](https://caldera.xyz/) | Tedy moves from large editorial imagery to a numerical argument. Keep that shift in scale but avoid dense tile groupings around health outcomes. |
+| [M&C Saatchi Abel](https://www.mcsaatchiabel.co.za/), [ALNF](https://alnf.org/) | Mobile page ends showed contact photography and a donation action above a blue closing panel respectively. The supplied giant mark belongs to a separate capture. Place actions before the imprint so visitors can leave without passing through decoration. |
+
+Seed and Ada served access challenges. Referro did not resolve and Chat for Impact
+failed certificate validation. No live interaction claims for those sites. The
+[gallery index](references/visual-inspiration/README.md) distinguishes still-image
+inspiration from these observations. No reference media ships with the app.

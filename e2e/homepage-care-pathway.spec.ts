@@ -4,7 +4,7 @@ import { announcementCampaign } from "../src/data/announcements";
 
 const carePathwayHeading = "From screening numbers to care outcomes.";
 const impactHeading =
-  "Closing the Primary Care Gap. Building healthier communities. Preparing stronger health leaders.";
+  "Care beyond screening day.";
 
 const viewports = [
   { name: "mobile", width: 390, height: 844 },

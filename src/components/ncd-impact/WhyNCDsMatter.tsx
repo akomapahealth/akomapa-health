@@ -1,7 +1,5 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
 import {
   FadeIn,
   FadeInStagger,
@@ -13,7 +11,6 @@ import {
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
-import { MOTION_EASE } from "@/lib/motion/tokens";
 import { whyNCDsMatterContent } from "@/data/ncd-impact";
 
 const metricDividerClasses = [
@@ -23,10 +20,6 @@ const metricDividerClasses = [
 ] as const;
 
 export default function WhyNCDsMatter() {
-  const barChartRef = useRef<HTMLDivElement>(null);
-  const barChartInView = useInView(barChartRef, { once: true, amount: 0.3 });
-  const reducedMotion = useReducedMotion();
-
   return (
     <EditorialBand
       tone="cream"
@@ -55,22 +48,21 @@ export default function WhyNCDsMatter() {
             className="grid border-y border-night/15 sm:grid-cols-1 dark:border-paper/20"
           >
             {whyNCDsMatterContent.globalStats.map((stat, index) => (
-              <FadeInStaggerItem key={stat.id} direction="up">
-                <div
-                  className={`flex min-h-32 flex-col justify-between border-night/15 px-1 py-6 sm:px-5 dark:border-paper/20 ${metricDividerClasses[index] ?? "border-t"}`}
-                >
-                  <dt className="font-subheading text-sm font-semibold tracking-normal text-ink/70 dark:text-mist/70">
-                    {stat.label}
-                  </dt>
-                  <dd className="mt-4">
-                    <AnimatedMetric
-                      value={stat.value}
-                      suffix={stat.suffix}
-                      className="font-heading text-3xl font-medium tracking-tight text-teal sm:text-4xl dark:text-teal-light"
-                      durationMs={2000}
-                    />
-                  </dd>
-                </div>
+              <FadeInStaggerItem
+                key={stat.id}
+                direction="up"
+                className={`flex min-h-32 flex-col justify-between border-night/15 px-1 py-6 sm:px-5 dark:border-paper/20 ${metricDividerClasses[index] ?? "border-t"}`}
+              >
+                <dt className="font-subheading text-sm font-semibold tracking-normal text-ink/70 dark:text-mist/70">
+                  {stat.label}
+                </dt>
+                <dd className="mt-4">
+                  <AnimatedMetric
+                    value={stat.value}
+                    suffix={stat.suffix}
+                    className="font-heading text-3xl font-medium tracking-tight text-teal sm:text-4xl dark:text-teal-light"
+                  />
+                </dd>
               </FadeInStaggerItem>
             ))}
           </dl>
@@ -78,7 +70,6 @@ export default function WhyNCDsMatter() {
 
         <FadeIn direction="up" delay={0.1}>
           <div
-            ref={barChartRef}
             data-ncd-burden-chart
             className="border-y border-night/15 py-6 dark:border-paper/20"
           >
@@ -86,9 +77,8 @@ export default function WhyNCDsMatter() {
               {whyNCDsMatterContent.barChart.title}
             </h3>
             <ul className="mt-6 space-y-4">
-              {whyNCDsMatterContent.barChart.items.map((bar, index) => {
+              {whyNCDsMatterContent.barChart.items.map((bar) => {
                 const width = `${bar.percentage}%`;
-                const showFinal = Boolean(reducedMotion) || barChartInView;
 
                 return (
                   <li key={bar.label}>
@@ -105,25 +95,15 @@ export default function WhyNCDsMatter() {
                       role="img"
                       aria-label={`${bar.label}: ${bar.percentage}% of global NCD deaths`}
                     >
-                      <motion.div
-                        className="h-full"
+                      <div
+                        className="comparison-bar h-full"
                         style={{
+                          width,
                           backgroundColor: bar.color,
                           // Hatch via repeating linear gradient overlay for non-color cue
                           backgroundImage:
                             "repeating-linear-gradient(135deg, transparent, transparent 3px, rgba(255,255,255,0.18) 3px, rgba(255,255,255,0.18) 5px)",
                         }}
-                        initial={false}
-                        animate={{ width: showFinal ? width : "0%" }}
-                        transition={
-                          reducedMotion
-                            ? { duration: 0 }
-                            : {
-                                duration: 0.8,
-                                delay: index * 0.12,
-                                ease: MOTION_EASE,
-                              }
-                        }
                       />
                     </div>
                   </li>

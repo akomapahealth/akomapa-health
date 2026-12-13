@@ -3,8 +3,8 @@ import HeroInteractive from "@/components/home/HeroInteractive";
 import { cn } from "@/lib/utils";
 
 const BRAND_BACKGROUND = {
-  src: "/highlights/Akomapa-28.jpg",
-  alt: "Akomapa healthcare professionals working in a community clinic",
+  src: "/highlights/Akomapa-10.jpg",
+  alt: "Akomapa volunteers and clinicians smiling together at a community screening",
 };
 
 interface HeroSectionProps {
@@ -12,19 +12,22 @@ interface HeroSectionProps {
 }
 
 const heightClasses: Record<NonNullable<HeroSectionProps["height"]>, string> = {
-  full: "lg:h-[calc(100svh-4.5rem)] lg:min-h-[640px] lg:max-h-[960px]",
-  large: "lg:h-[80svh] lg:min-h-[560px]",
-  medium: "lg:h-[60svh] lg:min-h-[480px]",
+  full: "[--opening-height:100svh]",
+  large: "[--opening-height:80svh]",
+  medium: "[--opening-height:60svh]",
 };
 
 export default function HeroSection({ height = "full" }: HeroSectionProps) {
   return (
     <section
-      className={cn("relative overflow-hidden", heightClasses[height])}
+      className={cn(
+        "home-opening relative overflow-clip",
+        heightClasses[height],
+      )}
       aria-label="Akomapa homepage hero"
       data-testid="hero-slider"
     >
-      <div className="h-full w-full bg-teal-deep">
+      <div className="h-full w-full bg-night-deep">
         <HeroSlide
           content={{
             variant: "brand",

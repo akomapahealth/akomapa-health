@@ -16,8 +16,8 @@ export const getInvolvedHero = {
   subtitle:
     "Choose a pathway that matches your goals — student leadership, Academy training, faculty mentorship, research, partnerships, or financial support.",
   image: {
-    src: "/highlights/Akomapa-62.jpg",
-    alt: "Akomapa student leaders and clinicians serving community members",
+    src: "/highlights/Akomapa-73.jpg",
+    alt: "Akomapa volunteers in yellow shirts gathered outdoors",
   },
 } as const;
 

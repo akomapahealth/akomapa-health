@@ -45,13 +45,13 @@ export function PublicationEntry({
       )}
     >
       {image ? (
-        <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden sm:aspect-[4/3] sm:w-44 md:w-52">
+        <div className="relative aspect-[16/10] w-full shrink-0 overflow-clip rounded-xl sm:aspect-[4/3] sm:w-44 md:w-52">
           <Image
             src={image}
             alt={imageAlt ?? title}
             fill
             sizes="(min-width: 640px) 208px, 100vw"
-            className="object-cover"
+            className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.03] motion-safe:group-focus-within:scale-[1.03]"
           />
         </div>
       ) : null}

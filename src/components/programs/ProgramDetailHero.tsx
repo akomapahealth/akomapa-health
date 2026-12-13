@@ -58,7 +58,7 @@ export default function ProgramDetailHero({
         </Link>
       </FadeIn>
 
-      <div className="grid gap-12 lg:grid-cols-12 lg:items-end lg:gap-16">
+      <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
         <FadeIn className="lg:col-span-7 lg:pb-4">
           <EditorialHeading
             as="h1"
@@ -88,7 +88,7 @@ export default function ProgramDetailHero({
         </FadeIn>
 
         <FadeIn direction="left" delay={0.15} className="relative lg:col-span-5">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-paper/25 bg-teal-deep lg:aspect-[4/5]">
+          <div className="field-frame portrait-frame relative aspect-[4/3] overflow-clip lg:aspect-[4/5]">
             <Image
               src={image}
               alt={imageAlt}

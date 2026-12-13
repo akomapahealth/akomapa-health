@@ -60,41 +60,30 @@ export default function LeadershipImpactSection() {
               metric.currentValue,
             );
             return (
-              <FadeInStaggerItem key={metric.id} direction="up">
-                <div
-                  className={`flex min-h-44 flex-col justify-between border-paper/25 px-1 py-7 sm:px-6 ${metricDividerClasses[index]}`}
-                >
-                  <span
-                    aria-hidden="true"
-                    className="block font-subheading text-xs font-bold tracking-[0.2em] text-gold-light"
-                  >
-                    0{index + 1}
-                  </span>
-                  <div className="mt-6">
-                    <dt className="font-subheading text-sm font-semibold tracking-normal text-paper/70">
-                      {metric.label}
-                    </dt>
-                    <dd className="mt-4">
-                      <AnimatedMetric
-                        value={value}
-                        prefix={prefix}
-                        suffix={suffix}
-                        durationMs={2200}
-                        className="font-heading text-4xl font-medium tracking-tight text-gold-light md:text-5xl"
-                      />
-                      {metric.futureValue ? (
-                        <p className="mt-3 text-sm leading-relaxed text-mist/70">
-                          <span className="font-semibold text-paper">
-                            Target {metric.futureValue}
-                          </span>
-                          {metric.futureYear
-                            ? ` by ${metric.futureYear}`
-                            : null}
-                        </p>
-                      ) : null}
-                    </dd>
-                  </div>
-                </div>
+              <FadeInStaggerItem
+                key={metric.id}
+                direction="up"
+                className={`flex min-h-44 flex-col justify-between border-paper/25 px-1 py-7 sm:px-6 ${metricDividerClasses[index]}`}
+              >
+                <dt className="font-subheading text-sm font-semibold tracking-normal text-paper/70">
+                  {metric.label}
+                </dt>
+                <dd className="mt-4">
+                  <AnimatedMetric
+                    value={value}
+                    prefix={prefix}
+                    suffix={suffix}
+                    className="font-heading text-4xl font-medium tracking-tight text-gold-light md:text-5xl"
+                  />
+                  {metric.futureValue ? (
+                    <p className="mt-3 text-sm leading-relaxed text-mist/70">
+                      <span className="font-semibold text-paper">
+                        Target {metric.futureValue}
+                      </span>
+                      {metric.futureYear ? ` by ${metric.futureYear}` : null}
+                    </p>
+                  ) : null}
+                </dd>
               </FadeInStaggerItem>
             );
           })}

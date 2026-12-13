@@ -14,10 +14,20 @@ export default function HubsHero() {
     <EditorialBand
       tone="teal"
       aria-labelledby="community-hubs-hero-heading"
-      className="border-b border-paper/20 bg-teal-deep"
-      containerClassName="py-14 sm:py-16 md:py-20 lg:py-24"
+      className="documentary-cover bg-teal-deep"
+      containerClassName="documentary-layout"
     >
-      <div className="grid gap-12 lg:grid-cols-12 lg:items-end lg:gap-16">
+      <div className="documentary-image">
+        <Image
+          src="/highlights/Akomapa-62.jpg"
+          alt="Akomapa community health hub volunteers serving community members"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+        />
+      </div>
+      <div className="documentary-copy">
         <FadeIn className="lg:col-span-7 lg:pb-8">
           <EditorialHeading
             as="h1"
@@ -29,19 +39,6 @@ export default function HubsHero() {
           <EditorialLead className="mt-7 max-w-3xl text-paper/88 dark:text-paper/88">
             {communityHubsListing.subheadline}
           </EditorialLead>
-        </FadeIn>
-
-        <FadeIn direction="left" delay={0.15} className="relative lg:col-span-5">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-paper/25 bg-teal-deep lg:aspect-[4/5]">
-            <Image
-              src="/highlights/Akomapa-62.jpg"
-              alt="Akomapa community health hub volunteers serving community members"
-              fill
-              priority
-              sizes="(min-width: 1024px) 38vw, 100vw"
-              className="object-cover"
-            />
-          </div>
         </FadeIn>
       </div>
     </EditorialBand>

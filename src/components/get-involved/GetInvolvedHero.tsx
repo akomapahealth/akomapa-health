@@ -16,10 +16,20 @@ export default function GetInvolvedHero() {
     <EditorialBand
       tone="teal"
       aria-labelledby="get-involved-hero-heading"
-      className="border-b border-paper/20 bg-teal-deep"
-      containerClassName="py-14 sm:py-16 md:py-20 lg:py-24"
+      className="documentary-cover bg-teal-deep"
+      containerClassName="documentary-layout"
     >
-      <div className="grid gap-12 lg:grid-cols-12 lg:items-end lg:gap-16">
+      <div className="documentary-image">
+        <Image
+          src={getInvolvedHero.image.src}
+          alt={getInvolvedHero.image.alt}
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+      </div>
+      <div className="documentary-copy">
         <FadeIn className="lg:col-span-7 lg:pb-8">
           <EditorialHeading
             as="h1"
@@ -43,19 +53,6 @@ export default function GetInvolvedHero() {
             {getInvolvedPathways.length} ways to contribute — for students,
             clinicians, researchers, partners, and supporters.
           </p>
-        </FadeIn>
-
-        <FadeIn delay={0.12} className="relative lg:col-span-5">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-paper/25 bg-teal-deep lg:aspect-[4/5]">
-            <Image
-              src={getInvolvedHero.image.src}
-              alt={getInvolvedHero.image.alt}
-              fill
-              priority
-              sizes="(min-width: 1024px) 38vw, 100vw"
-              className="object-cover object-center"
-            />
-          </div>
         </FadeIn>
       </div>
     </EditorialBand>

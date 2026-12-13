@@ -11,10 +11,12 @@ import { hubActivities } from "@/data/community-hubs";
 export default function HubActivities() {
   return (
     <EditorialBand
+      className="overflow-clip"
       tone="white"
       marker="02"
       id="hub-activities"
       aria-labelledby="hub-activities-heading"
+      containerClassName="chapter-layout"
     >
       <FadeIn>
         <div className="max-w-3xl">
@@ -29,22 +31,16 @@ export default function HubActivities() {
         </div>
       </FadeIn>
 
-      <ol className="mt-12 grid border-t border-night/15 sm:grid-cols-2 dark:border-paper/20">
-        {hubActivities.map((activity, index) => (
+      <ol className="grid border-t border-night/15 dark:border-paper/20">
+        {hubActivities.map((activity) => (
           <li
             key={activity.id}
-            className="border-b border-night/15 px-1 py-7 sm:odd:border-r sm:px-6 dark:border-paper/20"
+            className="border-b border-night/15 grid gap-3 py-7 sm:grid-cols-[2fr_3fr] sm:gap-8 dark:border-paper/20"
           >
-            <span
-              aria-hidden="true"
-              className="font-subheading text-xs font-bold tracking-[0.2em] text-teal dark:text-teal-light"
-            >
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            <h3 className="mt-4 font-heading text-lg font-medium text-night dark:text-paper">
+            <h3 className="font-heading text-lg font-medium text-night dark:text-paper">
               {activity.title}
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-ink/80 dark:text-mist/80">
+            <p className="text-sm leading-relaxed text-ink/80 dark:text-mist/80">
               {activity.description}
             </p>
           </li>

@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "./editorial.css";
+@import "./motion.css";
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
 
@@ -98,12 +100,13 @@
 
 @theme inline {
   /* Type families: inline because next/font defines its variables on <body>, not :root */
-  --font-sans: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-body: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-subheading: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-bricolage), var(--font-plus-jakarta-sans), ui-sans-serif, sans-serif;
-  --font-accent: var(--font-bricolage), var(--font-plus-jakarta-sans), ui-sans-serif, sans-serif;
-  --font-serif: var(--font-source-serif), Georgia, "Times New Roman", serif;
+  /* Akan supplements lead each stack; unicode-range limits them to ɛ ɔ Ɛ Ɔ */
+  --font-sans: var(--font-akan-sans), var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-akan-sans), var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-subheading: var(--font-akan-sans), var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-akan-serif), var(--font-newsreader), Georgia, serif;
+  --font-accent: var(--font-akan-serif), var(--font-newsreader), Georgia, serif;
+  --font-serif: var(--font-akan-serif), var(--font-newsreader-italic), Georgia, serif;
 
   /* Semantic roles */
   --color-canvas: var(--canvas);
@@ -199,11 +202,13 @@
   --status-info: var(--color-info-soft);
 }
 
-/* Type: lighter, tighter display voice replaces the heavy rounded headings */
+/* Base type lives in @layer base so font/leading/tracking utilities can override it. */
+@layer base {
+/* Type: Newsreader display at a light weight, Instrument Sans for everything else */
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-bricolage), var(--font-plus-jakarta-sans), ui-sans-serif, sans-serif;
-  font-weight: 500;
-  letter-spacing: -0.016em;
+  font-family: var(--font-akan-serif), var(--font-newsreader), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.012em;
   /* Arbitrary text-[size] utilities set no line-height; without this, headings
      inherit the body's 1.5 and display lines drift apart. */
   line-height: 1.12;
@@ -211,14 +216,27 @@ h1, h2, h3, h4, h5, h6 {
   font-optical-sizing: auto;
 }
 
-h1 { letter-spacing: -0.026em; }
+h1 { letter-spacing: -0.02em; line-height: 1.04; }
+h2 { line-height: 1.08; }
 
-:is(h1, h2, h3, h4)[class*="font-light"] {
+:is(h1, h2, h3, h4, blockquote) :is(em, i) {
+  font-family: var(--font-akan-serif), var(--font-newsreader-italic), Georgia, serif;
+  font-style: italic;
+  letter-spacing: -0.01em;
+}
+}
+
+/* The serif carries weight on its own: heading weight utilities written for the
+   old grotesque resolve to the display weight. */
+:is(h1, h2, h3, h4):is([class*="font-light"], [class*="font-medium"], [class*="font-semibold"], [class*="font-bold"]):not([class*="font-body"], [class*="font-sans"], [class*="font-subheading"]) {
   font-weight: 400;
 }
 
+/* Numerals in display type: lining figures that line up in stat columns */
+.font-heading { font-variant-numeric: lining-nums proportional-nums; }
+
 body {
-  font-family: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-akan-sans), var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
   font-weight: 400;
 }
 
@@ -227,7 +245,7 @@ p, li, dd, blockquote {
 }
 
 .accent-text {
-  font-family: var(--font-bricolage), var(--font-plus-jakarta-sans), sans-serif;
+  font-family: var(--font-akan-serif), var(--font-newsreader), Georgia, serif;
 }
 
 /* Reduced motion: scroll reveals (FadeIn & co.) are present immediately.
@@ -496,30 +514,6 @@ html.dark {
   }
 }
 
-/* Signature moment: the care pathway draws itself once the hero has landed,
-   node then connector, left to right, so the sequence reads as a flow.
-   Text never animates; only the marks do. */
-@keyframes pathway-node {
-  from {
-    opacity: 0;
-    transform: scale(0.3);
-  }
-}
-@keyframes pathway-line {
-  from {
-    transform: scaleX(0);
-  }
-}
-.pathway-node {
-  animation: pathway-node var(--duration-enter) var(--ease-out-expo) both;
-  animation-delay: calc(900ms + var(--step, 0) * 180ms);
-}
-.pathway-line {
-  transform-origin: left center;
-  animation: pathway-line var(--duration-morph) var(--ease-move) both;
-  animation-delay: calc(1000ms + var(--step, 0) * 180ms);
-}
-
 /* Shared-element morph (blog card image → article lead image). */
 ::view-transition-group(.media-morph) {
   animation-duration: var(--duration-morph);
@@ -535,10 +529,6 @@ html.dark {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pathway-node,
-  .pathway-line {
-    animation: none;
-  }
   ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) {
@@ -586,13 +576,13 @@ html.dark {
   --tw-prose-code: var(--fg);
   --tw-prose-th-borders: var(--hairline-strong);
   --tw-prose-td-borders: var(--hairline);
-  max-width: 37em; /* ~70 characters; ch is wide in Plus Jakarta Sans */
+  max-width: 38em; /* ~70 characters */
 }
 
 .prose :where(h2, h3, h4):not(:where(.not-prose *)) {
-  font-family: var(--font-bricolage), var(--font-plus-jakarta-sans), sans-serif;
-  font-weight: 500;
-  letter-spacing: -0.016em;
+  font-family: var(--font-akan-serif), var(--font-newsreader), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.012em;
 }
 
 .prose :where(a):not(:where(.not-prose *)) {
@@ -605,7 +595,8 @@ html.dark {
 .prose :where(blockquote):not(:where(.not-prose *)) {
   margin-block: 2.5em;
   padding-inline-start: 0;
-  font-family: var(--font-source-serif), Georgia, serif;
+  font-family: var(--font-akan-serif), var(--font-newsreader-italic), Georgia, serif;
+  font-style: italic;
   font-size: 1.4em;
   font-weight: 400;
   line-height: 1.4;

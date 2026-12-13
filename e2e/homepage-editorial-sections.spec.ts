@@ -6,7 +6,7 @@ const viewports = [
   { name: "mobile", width: 390, height: 844, impactColumns: 1 },
   { name: "tablet", width: 768, height: 1024, impactColumns: 2 },
   { name: "ipad-pro", width: 1024, height: 1366, impactColumns: 2 },
-  { name: "desktop", width: 1440, height: 900, impactColumns: 3 },
+  { name: "desktop", width: 1440, height: 900, impactColumns: 2 },
 ] as const;
 
 const themes = ["light", "dark"] as const;
@@ -185,4 +185,27 @@ test.describe("homepage editorial impact, values, and vision sections", () => {
       });
     }
   }
+});
+
+test("impact notes and care context work by keyboard", async ({ page }) => {
+  await preparePage(page, "light");
+  await page.goto("/");
+  for (const selector of ["#challenge-heading", "#transformational-impact-heading"]) {
+    const summary = page.locator(`section:has(> div ${selector}) summary`).first();
+    await summary.press("Enter");
+    await expect(summary.locator("..")).toHaveAttribute("open", "");
+    await summary.press("Space");
+    await expect(summary.locator("..")).not.toHaveAttribute("open", "");
+  }
+});
+
+test.describe("server-rendered homepage", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("impact counts remain available without JavaScript", async ({ page }) => {
+    await page.goto("/");
+    const metrics = page.locator("[data-impact-metrics] dd [aria-hidden]");
+    await expect(metrics).toHaveText(["3,000+", "600+", "75%+", "80%+", "4", "300+"]);
+    await expect(metrics.first()).toBeVisible();
+  });
 });

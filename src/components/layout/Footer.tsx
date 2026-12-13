@@ -1,16 +1,32 @@
 import Link from "next/link";
-import { Mail } from "lucide-react";
 import Newsletter from "@/components/shared/NewsLetter";
 import { BRAND } from "@/config/brand";
-import BrandLogo from "@/components/shared/BrandLogo";
 import { CONTACT } from "@/config/contact";
 import CookieSettingsButton from "@/components/consent/CookieSettingsButton";
 
 const footerLinkClass =
-  "inline-flex min-h-7 items-center text-ink/75 transition-colors hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 focus-visible:ring-offset-paper dark:text-paper/85 dark:hover:text-gold-light dark:focus-visible:ring-gold-light dark:focus-visible:ring-offset-night-deep";
+  "footer-link inline-flex min-h-8 items-center text-paper/80 transition-colors hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-light focus-visible:ring-offset-2 focus-visible:ring-offset-teal-midnight";
 
 const footerSocialLinkClass =
-  "inline-flex h-10 w-10 items-center justify-center border border-ink/15 text-ink transition-colors hover:border-teal hover:bg-teal hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 focus-visible:ring-offset-paper dark:border-paper/20 dark:text-paper dark:hover:border-gold-light dark:hover:bg-gold-light dark:hover:text-night-deep dark:focus-visible:ring-gold-light dark:focus-visible:ring-offset-night-deep";
+  "footer-link inline-flex min-h-10 items-center gap-3 text-paper/80 transition-colors hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-light focus-visible:ring-offset-2 focus-visible:ring-offset-teal-midnight [&_svg]:h-4 [&_svg]:w-4";
+
+const quickLinks = [
+  { href: "/philosophy", label: "Our Philosophy" },
+  { href: "/academy", label: "Academy" },
+  { href: "/ncd-impact", label: "NCD Impact" },
+  { href: "/partnerships", label: "Partnerships" },
+  { href: "/impact", label: "Impact" },
+] as const;
+
+const initiativeLinks = [
+  { href: "/community-hubs", label: "Community Health Hubs" },
+  { href: "/academy", label: "Academy" },
+  { href: "/research", label: "Research & Innovation" },
+  { href: "/blog", label: "Thought Leadership" },
+  { href: "/get-involved", label: "Get Involved" },
+] as const;
+
+const columnHeading = "mb-5 font-body text-sm font-medium text-paper/55";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -18,38 +34,85 @@ export default function Footer() {
   return (
     <footer
       data-site-footer
+      data-motion="reveal-under"
       // Always the night ground: the page closes on teal-midnight in both
       // themes. The class scopes the dark tokens and dark: variants here.
-      className="dark relative overflow-hidden border-t border-paper/10 bg-teal-midnight text-paper"
+      className="dark relative overflow-hidden bg-teal-midnight text-paper"
     >
+      <div className="site-container mx-auto px-4 pt-20 pb-[max(3.5rem,calc(5rem+env(safe-area-inset-bottom)))] md:pt-28 md:pb-[max(4rem,calc(5.5rem+env(safe-area-inset-bottom)))]">
+        {/* Mission and newsletter */}
+        <div className="grid gap-14 border-b border-paper/15 pb-16 lg:grid-cols-12 lg:gap-16 lg:pb-20">
+          <p
+            data-motion="lines"
+            className="footer-mission font-heading text-paper lg:col-span-7"
+          >
+            {BRAND.footerMission}
+          </p>
+          <div className="lg:col-span-5 lg:pt-2">
+            <Newsletter />
+          </div>
+        </div>
 
-      <div className="site-container mx-auto px-4 pt-14 pb-[max(3.5rem,calc(5rem+env(safe-area-inset-bottom)))] md:pt-16 md:pb-[max(4rem,calc(5.5rem+env(safe-area-inset-bottom)))] lg:pt-20">
+        {/* Directory */}
         <div
           data-footer-grid
-          className="grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,0.8fr)_minmax(0,0.9fr)_minmax(0,0.9fr)] lg:gap-x-10"
+          className="grid grid-cols-2 gap-x-8 gap-y-12 py-14 md:grid-cols-4 lg:py-16"
         >
-          {/* Logo and mission */}
-          <div
-            data-footer-brand
-            className="border-b border-ink/15 pb-9 md:border-b-0 md:pb-0 dark:border-paper/20"
-          >
-            <BrandLogo width={220} height={60} />
-            <p className="mt-6 max-w-sm font-body text-lg leading-relaxed text-ink/85 dark:text-paper">
-              {BRAND.footerMission}
-            </p>
-            <p className="mt-5 max-w-sm font-body text-sm leading-relaxed text-ink/65 dark:text-mist/80">
-              {BRAND.legalNotice}
-            </p>
-            <div
-              aria-label="Follow Akomapa Health"
-              className="mt-7 flex flex-wrap gap-2"
-            >
+          <div>
+            <h3 className={columnHeading}>Quick Links</h3>
+            <ul className="space-y-1.5 font-body text-base">
+              {quickLinks.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className={footerLinkClass}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3 className={columnHeading}>Our Initiatives</h3>
+            <ul className="space-y-1.5 font-body text-base">
+              {initiativeLinks.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className={footerLinkClass}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3 className={columnHeading}>Contact Us</h3>
+            <ul className="space-y-1.5 font-body text-base">
+              <li>
+                <Link href="/contact" className={footerLinkClass}>
+                  Send us a message
+                </Link>
+              </li>
+              <li>
+                <Link href="/news" className={footerLinkClass}>
+                  News
+                </Link>
+              </li>
+              <li>
+                <a
+                  href={CONTACT.email.href}
+                  className={`min-w-0 break-all ${footerLinkClass}`}
+                >
+                  {CONTACT.email.display}
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3 className={columnHeading}>Follow</h3>
+            <div aria-label="Follow Akomapa Health" className="grid gap-0.5 font-body text-base">
               <a
                 href="https://www.facebook.com/people/Akomapa-health/100070235658941/"
                 target="_blank"
                 rel="noreferrer"
                 className={footerSocialLinkClass}
-                aria-label="Facebook"
               >
                 <svg
                   className="h-5 w-5"
@@ -63,13 +126,13 @@ export default function Footer() {
                     clipRule="evenodd"
                   />
                 </svg>
+                <span>Facebook</span>
               </a>
               <a
                 href="https://www.tiktok.com/@akomapahealth"
                 target="_blank"
                 rel="noreferrer"
                 className={footerSocialLinkClass}
-                aria-label="TikTok"
               >
                 <svg
                   className="h-5 w-5"
@@ -79,13 +142,13 @@ export default function Footer() {
                 >
                   <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.89 2.89 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
                 </svg>
+                <span>TikTok</span>
               </a>
               <a
                 href="https://www.instagram.com/akomapahealth/"
                 target="_blank"
                 rel="noreferrer"
                 className={footerSocialLinkClass}
-                aria-label="Instagram"
               >
                 <svg
                   className="h-5 w-5"
@@ -99,13 +162,13 @@ export default function Footer() {
                     clipRule="evenodd"
                   />
                 </svg>
+                <span>Instagram</span>
               </a>
               <a
                 href="https://www.linkedin.com/company/akomapahealth/posts/?feedView=all"
                 target="_blank"
                 rel="noreferrer"
                 className={footerSocialLinkClass}
-                aria-label="LinkedIn"
               >
                 <svg
                   className="h-5 w-5"
@@ -119,141 +182,40 @@ export default function Footer() {
                     clipRule="evenodd"
                   />
                 </svg>
+                <span>LinkedIn</span>
               </a>
             </div>
           </div>
-
-          {/* Quick Links */}
-          <div className="border-t border-ink/15 pt-5 md:border-t-0 md:pt-0 dark:border-paper/20">
-            <h3 className="mb-5 font-heading text-lg font-medium tracking-tight">
-              Quick Links
-            </h3>
-            <ul className="space-y-2 font-body text-sm leading-relaxed md:text-base">
-              <li>
-                <Link href="/philosophy" className={footerLinkClass}>
-                  Our Philosophy
-                </Link>
-              </li>
-              <li>
-                <Link href="/academy" className={footerLinkClass}>
-                  Academy
-                </Link>
-              </li>
-              <li>
-                <Link href="/ncd-impact" className={footerLinkClass}>
-                  NCD Impact
-                </Link>
-              </li>
-              <li>
-                <Link href="/partnerships" className={footerLinkClass}>
-                  Partnerships
-                </Link>
-              </li>
-              <li>
-                <Link href="/impact" className={footerLinkClass}>
-                  Impact
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Initiatives */}
-          <div className="border-t border-ink/15 pt-5 md:border-t-0 md:pt-0 dark:border-paper/20">
-            <h3 className="mb-5 font-heading text-lg font-medium tracking-tight">
-              Our Initiatives
-            </h3>
-            <ul className="space-y-2 font-body text-sm leading-relaxed md:text-base">
-              <li>
-                <Link href="/community-hubs" className={footerLinkClass}>
-                  Community Health Hubs
-                </Link>
-              </li>
-              <li>
-                <Link href="/academy" className={footerLinkClass}>
-                  Academy
-                </Link>
-              </li>
-              <li>
-                <Link href="/research" className={footerLinkClass}>
-                  Research &amp; Innovation
-                </Link>
-              </li>
-              <li>
-                <Link href="/blog" className={footerLinkClass}>
-                  Thought Leadership
-                </Link>
-              </li>
-              <li>
-                <Link href="/get-involved" className={footerLinkClass}>
-                  Get Involved
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Contact Information */}
-          <div className="border-t border-ink/15 pt-5 md:border-t-0 md:pt-0 dark:border-paper/20">
-            <h3 className="mb-5 font-heading text-lg font-medium tracking-tight">
-              Contact Us
-            </h3>
-            <ul className="space-y-2 font-body text-sm leading-relaxed md:text-base">
-              <li>
-                <Link href="/contact" className={footerLinkClass}>
-                  Send us a message
-                </Link>
-              </li>
-              <li>
-                <Link href="/news" className={footerLinkClass}>
-                  News
-                </Link>
-              </li>
-              <li className="flex items-center gap-2">
-                <Mail
-                  className="h-4 w-4 flex-shrink-0 text-gold-deep dark:text-gold-light"
-                  aria-hidden="true"
-                />
-                <a
-                  href={CONTACT.email.href}
-                  className={`min-w-0 break-all ${footerLinkClass}`}
-                >
-                  {CONTACT.email.display}
-                </a>
-              </li>
-            </ul>
-          </div>
         </div>
 
-        <Newsletter />
+        {/* The wordmark closes the page: a flat tonal relief cut from the approved logo. */}
+        <div className="footer-imprint" aria-hidden="true">
+          <div className="footer-relief" />
+        </div>
 
         <div
           data-footer-legal
-          className="mt-10 flex flex-col gap-4 border-t border-ink/15 pt-6 pe-20 dark:border-paper/20 sm:flex-row sm:items-center sm:justify-between sm:pe-[5.5rem]"
+          className="mt-8 grid gap-5 border-t border-paper/15 pt-6 pe-20 text-sm sm:pe-[5.5rem] lg:grid-cols-[1fr_auto] lg:items-center"
         >
-          <p className="font-body text-sm text-ink/70 dark:text-mist">
-            &copy; {currentYear} Akomapa Health. All rights reserved.
-          </p>
-          <div className="flex flex-wrap gap-x-6 gap-y-2">
-            <Link
-              href="/privacy"
-              className={`font-body text-sm ${footerLinkClass}`}
-            >
+          <div className="space-y-1 font-body text-mist/80">
+            <p>&copy; {currentYear} Akomapa Health. All rights reserved.</p>
+            <p>{BRAND.legalNotice}</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <Link href="/privacy" className={`font-body text-sm ${footerLinkClass}`}>
               Privacy Policy
             </Link>
-            <Link
-              href="/terms"
-              className={`font-body text-sm ${footerLinkClass}`}
-            >
+            <Link href="/terms" className={`font-body text-sm ${footerLinkClass}`}>
               Terms of Service
             </Link>
-            <Link
-              href="/cookie-policy"
-              className={`font-body text-sm ${footerLinkClass}`}
-            >
+            <Link href="/cookie-policy" className={`font-body text-sm ${footerLinkClass}`}>
               Cookie Policy
             </Link>
-            <CookieSettingsButton
-              className={`font-body text-sm ${footerLinkClass}`}
-            />
+            <CookieSettingsButton className={`font-body text-sm ${footerLinkClass}`} />
+            <a href="#main-content" className={`font-body text-sm ${footerLinkClass} gap-2`}>
+              Back to top
+              <span aria-hidden="true">↑</span>
+            </a>
           </div>
         </div>
       </div>

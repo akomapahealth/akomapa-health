@@ -2,34 +2,34 @@ import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import WhyAkomapaSection from "@/components/home/WhyAkomapaSection";
 
-const heading = "One model. Two challenges. Lasting impact.";
+const heading = "How care continues.";
 
 const introduction =
-  "Most interventions focus on either community care or professional training. Akomapa brings both together. Through Community Learning & Care Hubs, we support early NCD detection, referral, follow-up, and health education while training student leaders and health professionals to serve with clinical competence, cultural humility, and ethical leadership.";
+  "At our Community Learning & Care Hubs, students learn ethical leadership alongside health professionals at every step of care.";
 
 const steps = [
   {
     marker: "01",
     accent: "teal",
-    title: "Catch cases earlier",
-    body: "We screen for hypertension, diabetes, and related risk factors so communities can identify preventable complications before they become emergencies.",
+    title: "Screen for risk",
+    body: "Teams check for hypertension, diabetes, and related risks. A screening result can signal the need for further assessment.",
   },
   {
     marker: "02",
     accent: "gold",
-    title: "Close the loop to care",
-    body: "We track referrals, linkage to care, and follow-up so outreach does not end at screening day.",
+    title: "Connect people to care",
+    body: "Teams make referrals and track whether people reach ongoing primary care.",
   },
   {
     marker: "03",
     accent: "teal",
-    title: "Train ethical health leaders",
-    body: "We prepare students and professionals to lead community-centered NCD prevention, education, data collection, referral support, and patient advocacy.",
+    title: "Follow up",
+    body: "Community outreach and home visits help teams stay in touch with patients after screening day.",
   },
 ] as const;
 
 const closingStatement =
-  "Akomapa is building healthier communities by caring for today's patients and preparing tomorrow's NCD-ready health leaders.";
+  "Students practise listening, patient advocacy, and culturally respectful care throughout the journey.";
 
 describe("WhyAkomapaSection", () => {
   it("renders the approved care-and-leadership narrative as a semantic sequence", () => {

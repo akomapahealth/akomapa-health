@@ -13,9 +13,11 @@ import {
 export default function ResearchPaperList() {
   return (
     <EditorialBand
+      className="overflow-clip"
       tone="cream"
       marker="01"
       aria-labelledby="research-publications-heading"
+      containerClassName="chapter-layout"
     >
       <FadeIn>
         <EditorialHeading
@@ -25,13 +27,11 @@ export default function ResearchPaperList() {
           Research Publications
         </EditorialHeading>
         <EditorialLead className="mt-5 max-w-3xl">
-          Explore our latest research findings and contributions to healthcare
-          innovation, student-powered care models, and community health
-          outcomes.
+          Read the studies behind our approach to student-led community care.
         </EditorialLead>
       </FadeIn>
 
-      <div className="mt-12 max-w-5xl">
+      <div className="max-w-5xl">
         {researchPapers.map((paper, index) => (
           <FadeIn key={paper.id} delay={index * 0.05}>
             <PublicationEntry

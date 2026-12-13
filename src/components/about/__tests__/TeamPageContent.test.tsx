@@ -33,7 +33,7 @@ describe("TeamPageContent", () => {
     ).toHaveClass("lg:col-span-7");
     expect(container.querySelector("[data-team-node-scroll-hint]")).toBeInTheDocument();
     expect(screen.getByText("Executive Leadership")).toBeInTheDocument();
-    expect(screen.getByText("International")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "International" })).toBeInTheDocument();
     expect(screen.getByText("Our Departments")).toBeInTheDocument();
     expect(screen.getByText("Advisory Board")).toBeInTheDocument();
     expect(

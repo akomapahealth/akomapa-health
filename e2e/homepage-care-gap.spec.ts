@@ -3,7 +3,7 @@ import { test } from "./media/playwright";
 import { announcementCampaign } from "../src/data/announcements";
 
 const careGapHeading =
-  "The world's fastest-growing health crisis demands a better system of care.";
+  "What happens after screening?";
 
 const viewports = [
   { name: "mobile", width: 390, height: 844, layout: "stacked" },

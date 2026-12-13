@@ -99,20 +99,18 @@ export default function CookieInventoryTable({
             <p className="mt-0.5 text-xs text-ink/75 dark:text-mist/75">
               {item.provider}
             </p>
-            <dl className="mt-3 grid gap-2.5 text-sm leading-relaxed text-ink dark:text-mist">
-              <div>
+            <dl className="mt-3 grid grid-cols-2 gap-2.5 text-sm leading-relaxed text-ink dark:text-mist">
+              <div className="col-span-2">
                 <dt className={termClassName}>Purpose</dt>
                 <dd className="mt-0.5">{item.purpose}</dd>
               </div>
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <dt className={termClassName}>Type</dt>
-                  <dd className="mt-0.5">{item.storage}</dd>
-                </div>
-                <div>
-                  <dt className={termClassName}>Duration</dt>
-                  <dd className="mt-0.5">{item.duration}</dd>
-                </div>
+              <div>
+                <dt className={termClassName}>Type</dt>
+                <dd className="mt-0.5">{item.storage}</dd>
+              </div>
+              <div>
+                <dt className={termClassName}>Duration</dt>
+                <dd className="mt-0.5">{item.duration}</dd>
               </div>
             </dl>
           </li>

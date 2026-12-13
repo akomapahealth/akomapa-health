@@ -100,6 +100,19 @@ export default function TeamPageContent() {
         </div>
       </EditorialBand>
 
+      <nav aria-label="Team directory" className="site-container mx-auto flex flex-wrap gap-x-8 border-b border-hairline px-4 py-4">
+        {[
+          ["executive-team-heading", "Leadership"],
+          ["international-team-heading", "International"],
+          ["team-members-heading", "Departments"],
+          ["advisory-board-heading", "Advisory board"],
+        ].map(([id, label]) => (
+          <a key={id} href={`#${id}`} className="inline-flex min-h-11 items-center text-brand underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-focus">
+            {label}
+          </a>
+        ))}
+      </nav>
+
       <EditorialBand
         tone="cream"
         marker="02"

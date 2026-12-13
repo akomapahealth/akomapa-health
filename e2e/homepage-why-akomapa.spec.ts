@@ -2,40 +2,40 @@ import { expect, type Locator, type Page } from "@playwright/test";
 import { test } from "./media/playwright";
 import { announcementCampaign } from "../src/data/announcements";
 
-const heading = "One model. Two challenges. Lasting impact.";
+const heading = "How care continues.";
 
 const introduction =
-  "Most interventions focus on either community care or professional training. Akomapa brings both together. Through Community Learning & Care Hubs, we support early NCD detection, referral, follow-up, and health education while training student leaders and health professionals to serve with clinical competence, cultural humility, and ethical leadership.";
+  "At our Community Learning & Care Hubs, students learn ethical leadership alongside health professionals at every step of care.";
 
 const steps = [
   {
     marker: "01",
     accent: "teal",
-    title: "Catch cases earlier",
-    body: "We screen for hypertension, diabetes, and related risk factors so communities can identify preventable complications before they become emergencies.",
+    title: "Screen for risk",
+    body: "Teams check for hypertension, diabetes, and related risks. A screening result can signal the need for further assessment.",
   },
   {
     marker: "02",
     accent: "gold",
-    title: "Close the loop to care",
-    body: "We track referrals, linkage to care, and follow-up so outreach does not end at screening day.",
+    title: "Connect people to care",
+    body: "Teams make referrals and track whether people reach ongoing primary care.",
   },
   {
     marker: "03",
     accent: "teal",
-    title: "Train ethical health leaders",
-    body: "We prepare students and professionals to lead community-centered NCD prevention, education, data collection, referral support, and patient advocacy.",
+    title: "Follow up",
+    body: "Community outreach and home visits help teams stay in touch with patients after screening day.",
   },
 ] as const;
 
 const closingStatement =
-  "Akomapa is building healthier communities by caring for today's patients and preparing tomorrow's NCD-ready health leaders.";
+  "Students practise listening, patient advocacy, and culturally respectful care throughout the journey.";
 
 const viewports = [
-  { name: "mobile", width: 390, height: 844, columns: 1 },
-  { name: "tablet", width: 768, height: 1024, columns: 2 },
-  { name: "ipad-pro", width: 1024, height: 1366, columns: 3 },
-  { name: "desktop", width: 1440, height: 900, columns: 3 },
+  { name: "mobile", width: 390, height: 844 },
+  { name: "tablet", width: 768, height: 1024 },
+  { name: "ipad-pro", width: 1024, height: 1366 },
+  { name: "desktop", width: 1440, height: 900 },
 ] as const;
 
 const themes = ["light", "dark"] as const;
@@ -261,21 +261,17 @@ test.describe("homepage Why Akomapa model", () => {
 
         expect(geometry.every((card) => !card.contentClips)).toBe(true);
 
-        if (viewport.columns === 1) {
-          expect(Math.abs(geometry[0].left - geometry[1].left)).toBeLessThan(2);
-          expect(geometry[1].top).toBeGreaterThan(geometry[0].bottom);
-          expect(geometry[2].top).toBeGreaterThan(geometry[1].bottom);
-        } else if (viewport.columns === 2) {
-          expect(Math.abs(geometry[0].top - geometry[1].top)).toBeLessThan(2);
-          expect(geometry[1].left).toBeGreaterThanOrEqual(geometry[0].right);
-          expect(geometry[2].top).toBeGreaterThan(geometry[0].bottom);
-          expect(geometry[2].width).toBeGreaterThan(geometry[0].width * 1.9);
-        } else {
-          expect(Math.max(...geometry.map((card) => card.top))).toBeLessThan(
-            Math.min(...geometry.map((card) => card.top)) + 2,
-          );
-          expect(geometry[1].left).toBeGreaterThanOrEqual(geometry[0].right);
-          expect(geometry[2].left).toBeGreaterThanOrEqual(geometry[1].right);
+        expect(Math.abs(geometry[0].left - geometry[1].left)).toBeLessThan(2);
+        expect(geometry[1].top).toBeGreaterThan(geometry[0].bottom);
+        expect(geometry[2].top).toBeGreaterThan(geometry[1].bottom);
+        const film = section.locator(".care-film");
+        await expect(film.locator("img")).toHaveCount(3);
+        const frame = await film.boundingBox();
+        expect(frame).not.toBeNull();
+        if (frame && viewport.width >= 1024) {
+          expect(frame.x + frame.width).toBeLessThan(geometry[0].left);
+        } else if (frame) {
+          expect(frame.y + frame.height).toBeLessThan(geometry[0].top);
         }
 
         await expect(connectors).toHaveCount(2);
@@ -285,7 +281,7 @@ test.describe("homepage Why Akomapa model", () => {
             (element) => getComputedStyle(element).display,
           );
 
-          expect(display).toBe(viewport.columns === 3 ? "block" : "none");
+          expect(display).toBe("block");
         }
 
         expect(
@@ -342,4 +338,38 @@ test.describe("homepage Why Akomapa model", () => {
         .toEqual({ opacity: "1", transform: "none" });
     }
   });
+});
+
+test("care photography follows the reader in both directions and respects reduced motion", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await preparePage(page, "light");
+  await page.goto("/");
+  const frames = page.locator(".care-film img");
+  const referral = frames.nth(1);
+  const supportsTimeline = await page.evaluate(() =>
+    CSS.supports("(timeline-scope: --referral) and (animation-timeline: view())"),
+  );
+
+  if (supportsTimeline) {
+    const step = page.locator("#linkage");
+    for (const y of [750, 300, 750]) {
+      await step.evaluate((el, target) => {
+        window.scrollBy({
+          top: el.getBoundingClientRect().top - target,
+          behavior: "instant",
+        });
+      }, y);
+      await expect.poll(() =>
+        referral.evaluate((el) => parseFloat(getComputedStyle(el).clipPath.slice(6))),
+      ).toBe(y === 300 ? 0 : 100);
+    }
+  }
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(frames.first()).toBeVisible();
+  await expect(referral).toBeHidden();
+  await expect(frames.last()).toBeHidden();
+  await expect(page.locator("#follow-up")).toBeVisible();
 });

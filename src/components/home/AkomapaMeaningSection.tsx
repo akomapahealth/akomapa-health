@@ -1,4 +1,3 @@
-import { FadeIn } from "@/components/animations";
 import Image from "@/components/common/Image";
 import {
   HomeArrowLink,
@@ -24,31 +23,27 @@ export default function AkomapaMeaningSection() {
       data-values-section
     >
       <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-        <FadeIn className="lg:col-span-7">
+        <div className="lg:col-span-7">
           <div data-values-copy>
             <HomeHeading
               id={headingId}
-              className="max-w-3xl lg:text-[3.2rem]"
+              className="akomapa-meaning max-w-3xl"
+              data-motion="lines"
             >
-              Akomapa means &quot;A Good Heart.&quot;
+              Akomapa means <em>&quot;A Good Heart.&quot;</em>
             </HomeHeading>
             <div className="mt-6 max-w-2xl space-y-5">
               <HomeLead>
-                In Akan, Akomapa represents more than compassion. It reflects our
-                belief that meaningful healthcare begins with both clinical
-                excellence and moral leadership.
-              </HomeLead>
-              <HomeLead>
-                We believe every person deserves compassionate care, every
-                community deserves equitable access to high-quality healthcare,
-                and every health professional has a responsibility to lead with
-                humility, integrity, and service.
+                We put our Akan name into practice by
+                listening to patients, widening access to care, and holding
+                ourselves to high clinical and ethical standards.
               </HomeLead>
             </div>
 
             <ul
               aria-label="Akomapa values"
               data-values-list
+              data-motion="rise"
               className="mt-9 grid border-y border-teal/25 sm:grid-cols-3 dark:border-teal-light/25"
             >
               {values.map((value, index) => (
@@ -69,16 +64,17 @@ export default function AkomapaMeaningSection() {
               Our story
             </HomeArrowLink>
           </div>
-        </FadeIn>
+        </div>
 
-        <FadeIn direction="left" className="lg:col-span-5">
+        <div className="lg:col-span-5">
           <div
             data-values-image
+            data-motion="media"
             className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-[var(--radius-card)] bg-surface-alt"
           >
             <Image
               src="/highlights/Akomapa-48.jpg"
-              alt="Akomapa health professionals offering compassionate community care"
+              alt="A volunteer wearing a yellow Akomapa shirt"
               fill
               sizes="(min-width: 1024px) 40vw, 100vw"
               className="object-cover"
@@ -92,7 +88,7 @@ export default function AkomapaMeaningSection() {
               </p>
             </div>
           </div>
-        </FadeIn>
+        </div>
       </div>
     </HomeBand>
   );

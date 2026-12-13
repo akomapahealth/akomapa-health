@@ -11,10 +11,12 @@ import { timeline } from "@/data/timeline";
 export default function GrowthTimeline() {
   return (
     <EditorialBand
+      className="overflow-clip"
       tone="white"
       marker="04"
       id="growth-timeline"
       aria-labelledby="growth-timeline-heading"
+      containerClassName="chapter-layout"
     >
       <FadeIn>
         <div className="max-w-3xl">
@@ -30,7 +32,7 @@ export default function GrowthTimeline() {
 
       <ol
         data-growth-timeline
-        className="mt-14 space-y-0 border-t border-night/15 dark:border-paper/20"
+        className="space-y-0 border-t border-night/15 dark:border-paper/20"
       >
         {timeline.map((event) => (
           <li

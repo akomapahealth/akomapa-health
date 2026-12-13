@@ -1,5 +1,5 @@
 import Image from "@/components/common/Image";
-import { FadeIn, FadeInStagger, FadeInStaggerItem } from "@/components/animations";
+import { FadeIn } from "@/components/animations";
 import { AnimatedMetric } from "@/components/motion/AnimatedMetric";
 import Breadcrumb from "@/components/layout/Breadcrumb";
 import ProgramDetailHero from "@/components/programs/ProgramDetailHero";
@@ -283,42 +283,40 @@ export default function Content() {
           </div>
         </FadeIn>
 
-        <FadeInStagger className="mt-12">
+        <FadeIn className="mt-12" amount="some">
           <ol className="grid border-t border-paper/25 md:grid-cols-2 lg:grid-cols-3">
             {goals.map((goal, index) => (
-              <FadeInStaggerItem key={goal.id} direction="up">
-                <li className="flex h-full flex-col border-b border-paper/25 px-1 py-7 md:px-6 lg:border-r lg:[&:nth-child(3n)]:border-r-0">
-                  <span
-                    aria-hidden="true"
-                    className="font-heading text-3xl font-medium tracking-[-0.06em] text-teal-soft"
-                  >
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  {goal.value !== null ? (
-                    <div className="mt-4">
-                      <AnimatedMetric
-                        value={goal.value}
-                        suffix={goal.suffix ?? ""}
-                        className="font-heading text-4xl font-medium tracking-tight text-gold md:text-5xl"
-                      />
-                      {goal.label ? (
-                        <p className="mt-2 font-subheading text-sm font-semibold tracking-normal text-paper/65">
-                          {goal.label}
-                        </p>
-                      ) : null}
-                    </div>
-                  ) : null}
-                  <h3 className="mt-4 font-heading text-lg font-medium text-paper md:text-xl">
-                    {goal.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-paper/85 md:text-base">
-                    {goal.description}
-                  </p>
-                </li>
-              </FadeInStaggerItem>
+              <li key={goal.id} className="flex h-full flex-col border-b border-paper/25 px-1 py-7 md:px-6 lg:border-r lg:[&:nth-child(3n)]:border-r-0">
+                <span
+                  aria-hidden="true"
+                  className="font-heading text-3xl font-medium tracking-[-0.06em] text-teal-soft"
+                >
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                {goal.value !== null ? (
+                  <div className="mt-4">
+                    <AnimatedMetric
+                      value={goal.value}
+                      suffix={goal.suffix ?? ""}
+                      className="font-heading text-4xl font-medium tracking-tight text-gold md:text-5xl"
+                    />
+                    {goal.label ? (
+                      <p className="mt-2 font-subheading text-sm font-semibold tracking-normal text-paper/65">
+                        {goal.label}
+                      </p>
+                    ) : null}
+                  </div>
+                ) : null}
+                <h3 className="mt-4 font-heading text-lg font-medium text-paper md:text-xl">
+                  {goal.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-paper/85 md:text-base">
+                  {goal.description}
+                </p>
+              </li>
             ))}
           </ol>
-        </FadeInStagger>
+        </FadeIn>
       </EditorialBand>
 
       <EditorialBand

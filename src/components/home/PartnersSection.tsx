@@ -1,8 +1,4 @@
-"use client";
-
-import { useEffect, type CSSProperties } from "react";
 import NextImage from "next/image";
-import { motion, useAnimation, useReducedMotion } from "framer-motion";
 import {
   HomeArrowLink,
   HomeBand,
@@ -10,43 +6,13 @@ import {
 } from "@/components/home/_home-ui";
 import { academicAndResearchPartnerLogos } from "@/data/partnerships";
 
-// Duplicated for a seamless looping marquee.
-const marquee = [
-  ...academicAndResearchPartnerLogos,
-  ...academicAndResearchPartnerLogos,
-];
-
-// Fallback edge-fade colours (used only when CSS masks are unsupported) match
-// the white band so the carousel blends into the section.
-const carouselFadeVars = {
-  "--partner-carousel-left-rgb": "255 255 255",
-  "--partner-carousel-right-rgb": "255 255 255",
-} as CSSProperties;
-
 export default function PartnersSection() {
   const headingId = "partners-heading";
-  const controls = useAnimation();
-  const shouldReduceMotion = useReducedMotion();
-
-  useEffect(() => {
-    if (shouldReduceMotion) {
-      controls.set({ x: "0%" });
-      return;
-    }
-
-    controls.start({
-      x: ["0%", "-50%"],
-      transition: {
-        x: { repeat: Infinity, repeatType: "loop", duration: 32, ease: "linear" },
-      },
-    });
-  }, [controls, shouldReduceMotion]);
-
   return (
     <HomeBand tone="aqua" aria-labelledby={headingId}>
       <div className="mx-auto max-w-2xl text-center">
-        <HomeHeading id={headingId}>
-          Designed with evidence. Driven by collaboration.
+        <HomeHeading id={headingId} data-motion="lines">
+          Designed with evidence. <em>Driven by collaboration.</em>
         </HomeHeading>
         <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-ink/80 dark:text-mist/80 md:text-lg">
           We work with leading universities, ministries of health, and
@@ -59,34 +25,24 @@ export default function PartnersSection() {
         In collaboration with
       </p>
 
-      <div
-        data-testid="partner-logos"
-        className="partner-carousel-fade mt-8 w-full"
-        style={carouselFadeVars}
-      >
-        <motion.ul
-          className="flex w-max items-center gap-x-12 sm:gap-x-16"
-          animate={controls}
+      <div data-testid="partner-logos" className="mt-8">
+        <ul
+          data-motion="rise"
+          className="grid grid-cols-2 items-center gap-x-6 gap-y-4 sm:grid-cols-3 lg:grid-cols-4"
           aria-label="Partner and collaborator logos"
         >
-          {marquee.map((partner, index) => (
-            <li key={`${partner.name}-${index}`} className="shrink-0">
-              {/* Light mode: logos sit directly on the band in natural colours.
-                  Dark mode: a white tile keeps them legible on the dark band. */}
-              <div className="flex h-24 w-56 items-center justify-center rounded-xl transition-colors dark:bg-white dark:p-4 dark:shadow-sm">
-                <div className="relative h-full w-full opacity-80 transition-opacity duration-300 hover:opacity-100">
-                  <NextImage
-                    src={partner.logo}
-                    alt={`${partner.name} logo`}
-                    fill
-                    sizes="224px"
-                    className="object-contain object-center"
-                  />
-                </div>
-              </div>
+          {academicAndResearchPartnerLogos.map((partner) => (
+            <li key={partner.name} className="relative h-24 dark:rounded-xl dark:bg-white">
+              <NextImage
+                src={partner.logo}
+                alt={`${partner.name} logo`}
+                fill
+                sizes="(min-width: 768px) 224px, 45vw"
+                className="object-contain p-4"
+              />
             </li>
           ))}
-        </motion.ul>
+        </ul>
       </div>
 
       <div className="mt-12 text-center">

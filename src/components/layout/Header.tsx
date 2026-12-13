@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, Suspense } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, ChevronDown } from "lucide-react";
@@ -123,7 +123,7 @@ function NavDropdown({
   );
 }
 
-function HeaderContent() {
+export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const pathname = usePathname();
@@ -137,21 +137,19 @@ function HeaderContent() {
       }
     };
 
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full border-b transition-[padding,background-color,border-color] duration-300 ${
-        isScrolled
-          ? "border-hairline bg-canvas/95 py-2 backdrop-blur-md"
-          : "border-transparent bg-canvas py-3.5"
-      }`}
+      data-masthead={isScrolled ? "compact" : "open"}
+      className="sticky top-0 z-50 w-full"
     >
       <div className="site-container mx-auto px-4">
         <div className="grid grid-cols-[auto_1fr_auto] items-center gap-6 2xl:gap-10">
-          <BrandLogo className="flex-shrink-0" priority />
+          <BrandLogo className="flex-shrink-0" imageClassName="h-auto w-[clamp(8rem,39vw,12rem)]" priority />
 
           <nav
             className="hidden items-center justify-self-center gap-x-1 xl:flex 2xl:gap-x-3"
@@ -208,26 +206,5 @@ function HeaderContent() {
         navigation={mainNavigation}
       />
     </header>
-  );
-}
-
-export default function Header() {
-  return (
-    <Suspense
-      fallback={
-        <header className="sticky top-0 z-50 w-full bg-canvas py-3.5">
-          <div className="site-container mx-auto px-4">
-            <div className="flex items-center">
-              <div className="h-11 w-44 rounded-full bg-surface-alt"></div>
-              <div className="ml-auto hidden items-center space-x-4 xl:flex">
-                <div className="h-11 w-28 rounded-full bg-surface-alt"></div>
-              </div>
-            </div>
-          </div>
-        </header>
-      }
-    >
-      <HeaderContent />
-    </Suspense>
   );
 }

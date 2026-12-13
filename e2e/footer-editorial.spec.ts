@@ -3,8 +3,8 @@ import { test } from "./media/playwright";
 import { announcementCampaign } from "../src/data/announcements";
 
 const viewports = [
-  { name: "mobile", width: 375, height: 812, columns: 1 },
-  { name: "tablet", width: 768, height: 1024, columns: 2 },
+  { name: "mobile", width: 375, height: 812, columns: 2 },
+  { name: "tablet", width: 768, height: 1024, columns: 4 },
   { name: "ipad-pro", width: 1024, height: 1366, columns: 4 },
   { name: "desktop", width: 1440, height: 900, columns: 4 },
 ] as const;
@@ -72,10 +72,8 @@ test.describe("editorial site footer", () => {
         await expect(newsletter).toBeVisible();
         // The footer closes every page on teal-midnight in both themes.
         await expect(footer).toHaveCSS("background-color", "rgb(6, 29, 35)");
-        await expect(newsletter).toHaveCSS(
-          "background-color",
-          "rgb(15, 76, 92)",
-        );
+        // The newsletter sits on the footer's own ground, not in a card.
+        await expect(newsletter).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
 
         const columnCount = await grid.evaluate(
           (element) =>
@@ -85,9 +83,7 @@ test.describe("editorial site footer", () => {
 
         const gridBoxes = await boxesFor(grid.locator(":scope > div"));
         expect(gridBoxes).toHaveLength(4);
-        if (viewport.columns === 1) {
-          expect(gridBoxes[1].y).toBeGreaterThan(gridBoxes[0].y);
-        } else if (viewport.columns === 2) {
+        if (viewport.columns === 2) {
           expect(Math.abs(gridBoxes[0].y - gridBoxes[1].y)).toBeLessThan(2);
           expect(gridBoxes[2].y).toBeGreaterThan(gridBoxes[0].y);
         } else {
@@ -110,15 +106,11 @@ test.describe("editorial site footer", () => {
           throw new Error("Footer geometry was not rendered");
         }
 
-        if (viewport.width < 1024) {
-          expect(newsletterFormBox.y).toBeGreaterThanOrEqual(
-            newsletterCopyBox.y + newsletterCopyBox.height,
-          );
-        } else {
-          expect(newsletterFormBox.x).toBeGreaterThanOrEqual(
-            newsletterCopyBox.x + newsletterCopyBox.width,
-          );
-        }
+        // Copy above form at every width; legal closes the footer below both.
+        expect(newsletterFormBox.y).toBeGreaterThanOrEqual(
+          newsletterCopyBox.y + newsletterCopyBox.height,
+        );
+        expect(legalBox.y).toBeGreaterThan(newsletterFormBox.y);
 
         const socialLinks = footer.locator(
           "[aria-label='Follow Akomapa Health'] > a",

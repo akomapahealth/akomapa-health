@@ -7,7 +7,7 @@ describe("TransformationalImpactSection", () => {
     render(<TransformationalImpactSection />);
 
     const section = screen.getByRole("region", {
-      name: "Closing the Primary Care Gap. Building healthier communities. Preparing stronger health leaders.",
+      name: "Care beyond screening day.",
     });
 
     expect(section).toHaveAttribute("data-transformational-impact");
@@ -16,11 +16,11 @@ describe("TransformationalImpactSection", () => {
     expect(
       within(section).getByRole("heading", {
         level: 2,
-        name: "Closing the Primary Care Gap. Building healthier communities. Preparing stronger health leaders.",
+        name: "Care beyond screening day.",
       }),
     ).toBeInTheDocument();
     expect(section).toHaveTextContent(
-      "At Akomapa, we believe lasting improvements in health require more than one-day screenings.",
+      "Akomapa tracks who gets screened, who reaches care, and how teams stay in touch.",
     );
     expect(
       within(section).getByRole("link", { name: /explore our impact/i }),
@@ -44,7 +44,7 @@ describe("TransformationalImpactSection", () => {
     }
 
     const section = screen.getByRole("region", {
-      name: "Closing the Primary Care Gap. Building healthier communities. Preparing stronger health leaders.",
+      name: "Care beyond screening day.",
     });
     expect(section.querySelectorAll("dt")).toHaveLength(6);
     expect(section.querySelectorAll("dd")).toHaveLength(6);

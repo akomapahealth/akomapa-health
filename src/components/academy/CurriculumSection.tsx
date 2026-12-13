@@ -143,7 +143,8 @@ export default function CurriculumSection() {
       marker="02"
       id="curriculum"
       aria-labelledby="curriculum-heading"
-      className="scroll-mt-20 border-y border-paper/15 bg-teal-deep"
+      className="overflow-clip scroll-mt-20 border-y border-paper/15 bg-teal-deep"
+      containerClassName="chapter-layout"
     >
       <FadeIn>
         <div className="max-w-3xl">
@@ -162,7 +163,7 @@ export default function CurriculumSection() {
         </div>
       </FadeIn>
 
-      <div className="mt-12">
+      <div>
         <ModuleAccordion modules={academyCurriculum.modules} />
       </div>
     </EditorialBand>

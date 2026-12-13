@@ -80,10 +80,11 @@ function ResourcesExplorerInner() {
       <EditorialBand
         tone="white"
         aria-label="Browse and filter resources"
+        className="overflow-clip"
         containerClassName="py-12 md:py-16 lg:py-20"
       >
         <div className="flex flex-col gap-10 lg:flex-row lg:gap-12">
-          <FadeIn className="w-full lg:w-80 lg:shrink-0" delay={0.05}>
+          <FadeIn className="w-full lg:w-80 lg:shrink-0 lg:self-start lg:[@media(min-height:55rem)]:sticky lg:top-28" delay={0.05}>
             <ResourceFilter
               filters={filters}
               setFilters={setFilters}

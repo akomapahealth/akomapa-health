@@ -45,7 +45,9 @@ export default function ResourceCard({ resource }: { resource: Resource }) {
         </p>
 
         <div className="mt-5 flex flex-wrap items-center gap-3">
-          {isExternal ? (
+          {resource.catalogOnly ? (
+            <p className="text-sm text-fg-muted">Currently unavailable online</p>
+          ) : isExternal ? (
             <a
               href={resource.url}
               target="_blank"
@@ -58,7 +60,7 @@ export default function ResourceCard({ resource }: { resource: Resource }) {
             </a>
           ) : (
             <Link
-              href={`/resources/${resource.id}`}
+              href={resource.url}
               aria-label={`View details for ${resource.title}`}
               className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-md border border-teal/35 px-5 py-3 text-sm font-semibold text-teal transition-colors hover:border-teal hover:bg-teal/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 dark:border-teal-light/40 dark:text-teal-light"
             >
@@ -67,7 +69,7 @@ export default function ResourceCard({ resource }: { resource: Resource }) {
             </Link>
           )}
 
-          {resource.downloadUrl ? (
+          {!resource.catalogOnly && resource.downloadUrl ? (
             <a
               href={resource.downloadUrl}
               download

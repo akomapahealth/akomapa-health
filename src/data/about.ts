@@ -17,7 +17,7 @@ export const aboutHero = {
   eyebrow: "Our Story",
   headline: "A Student-Powered Movement for Ethical Global Health Leadership",
   openingParagraph:
-    "Akomapa was founded in response to the growing burden of non-communicable diseases and the urgent need for ethical, community-centered leadership in global health. We believe that students are not just the leaders of tomorrow — they are partners in creating change today. Through community-driven healthcare, leadership development, research, innovation, and equitable partnerships, we are building a new model for global health.",
+    "Akomapa was founded to address non-communicable diseases and develop ethical, community-centered leadership. Students are not just the leaders of tomorrow. Today, they work alongside communities in Ghana to deliver care and conduct research.",
 } as const;
 
 export const whatWeDoCategories: AboutCategory[] = [

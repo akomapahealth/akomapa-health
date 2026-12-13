@@ -1,14 +1,13 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { useState } from "react";
+import { PublicationFilterChip } from "@/components/publication";
 import { FadeIn } from "@/components/animations";
 import {
   EditorialBand,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
-import { MOTION_EASE } from "@/lib/motion/tokens";
 import { ncdDataVizContent } from "@/data/ncd-impact";
 
 function ComparisonRow({
@@ -17,28 +16,18 @@ function ComparisonRow({
   global,
   unit,
   maxValue,
-  index,
 }: {
   label: string;
   ghana: number;
   global: number;
   unit: string;
   maxValue: number;
-  index: number;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.4 });
-  const reducedMotion = useReducedMotion();
-  const showFinal = Boolean(reducedMotion) || inView;
-
   const ghanaWidth = `${(ghana / maxValue) * 100}%`;
   const globalWidth = `${(global / maxValue) * 100}%`;
 
   return (
-    <div
-      ref={ref}
-      className="border-b border-night/15 py-7 last:border-b-0 dark:border-paper/20"
-    >
+    <div className="border-b border-night/15 py-7 last:border-b-0 dark:border-paper/20">
       <h3 className="font-heading text-base font-medium text-night dark:text-paper md:text-lg">
         {label}
       </h3>
@@ -63,23 +52,13 @@ function ComparisonRow({
             role="img"
             aria-label={`Ghana: ${ghana}${unit}`}
           >
-            <motion.div
-              className="h-full bg-teal dark:bg-teal-light"
+            <div
+              className="comparison-bar h-full bg-teal dark:bg-teal-light"
               style={{
+                width: ghanaWidth,
                 backgroundImage:
                   "repeating-linear-gradient(90deg, transparent, transparent 4px, rgba(255,255,255,0.22) 4px, rgba(255,255,255,0.22) 6px)",
               }}
-              initial={false}
-              animate={{ width: showFinal ? ghanaWidth : "0%" }}
-              transition={
-                reducedMotion
-                  ? { duration: 0 }
-                  : {
-                      duration: 0.8,
-                      delay: index * 0.1,
-                      ease: MOTION_EASE,
-                    }
-              }
             />
           </div>
         </div>
@@ -103,23 +82,13 @@ function ComparisonRow({
             role="img"
             aria-label={`Global: ${global}${unit}`}
           >
-            <motion.div
-              className="h-full bg-gold"
+            <div
+              className="comparison-bar h-full bg-gold"
               style={{
+                width: globalWidth,
                 backgroundImage:
                   "repeating-linear-gradient(135deg, transparent, transparent 3px, rgba(6,29,35,0.18) 3px, rgba(6,29,35,0.18) 5px)",
               }}
-              initial={false}
-              animate={{ width: showFinal ? globalWidth : "0%" }}
-              transition={
-                reducedMotion
-                  ? { duration: 0 }
-                  : {
-                      duration: 0.8,
-                      delay: index * 0.1 + 0.1,
-                      ease: MOTION_EASE,
-                    }
-              }
             />
           </div>
         </div>
@@ -129,6 +98,7 @@ function ComparisonRow({
 }
 
 export default function NCDDataViz() {
+  const [table, setTable] = useState(false);
   return (
     <EditorialBand
       tone="white"
@@ -151,27 +121,77 @@ export default function NCDDataViz() {
       </FadeIn>
 
       <div
-        data-ncd-comparison-viz
-        className="mt-12 border-t border-night/15 dark:border-paper/20"
+        role="group"
+        aria-label="Comparison format"
+        className="mt-8 flex gap-3"
       >
-        {ncdDataVizContent.comparisons.map((comparison, index) => (
-          <ComparisonRow
-            key={comparison.label}
-            label={comparison.label}
-            ghana={comparison.ghana}
-            global={comparison.global}
-            unit={comparison.unit}
-            maxValue={comparison.maxValue}
-            index={index}
-          />
-        ))}
+        <PublicationFilterChip
+          label="Chart"
+          selected={!table}
+          onClick={() => setTable(false)}
+        />
+        <PublicationFilterChip
+          label="Table"
+          selected={table}
+          onClick={() => setTable(true)}
+        />
+      </div>
+
+      <div data-ncd-comparison-viz className="mt-8 border-t border-hairline">
+        {table ? (
+          <table className="w-full text-left text-sm tabular-nums sm:text-base">
+            <caption className="sr-only">{ncdDataVizContent.heading}</caption>
+            <thead>
+              <tr>
+                <th scope="col" className="py-5">
+                  Measure
+                </th>
+                <th scope="col" className="px-2 text-right">
+                  Ghana
+                </th>
+                <th scope="col" className="text-right">
+                  Global
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {ncdDataVizContent.comparisons.map(
+                ({ label, ghana, global, unit }) => (
+                  <tr key={label} className="border-t border-hairline">
+                    <th scope="row" className="py-5 font-medium">
+                      {label}
+                    </th>
+                    <td className="px-2 text-right">
+                      {ghana}
+                      {unit}
+                    </td>
+                    <td className="text-right">
+                      {global}
+                      {unit}
+                    </td>
+                  </tr>
+                ),
+              )}
+            </tbody>
+          </table>
+        ) : (
+          <div className="grid gap-x-16 lg:grid-cols-2">
+            {ncdDataVizContent.comparisons.map((comparison) => (
+              <ComparisonRow key={comparison.label} {...comparison} />
+            ))}
+          </div>
+        )}
       </div>
 
       <FadeIn direction="up" delay={0.15}>
         <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <ul
             data-ncd-comparison-legend
-            className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-ink/75 dark:text-mist/75"
+            className={
+              table
+                ? "hidden"
+                : "flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-ink/75 dark:text-mist/75"
+            }
           >
             <li className="inline-flex items-center gap-2">
               <span

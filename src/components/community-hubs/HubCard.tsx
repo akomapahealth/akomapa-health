@@ -21,7 +21,7 @@ export default function HubCard({ hub }: HubCardProps) {
       data-hub-id={hub.id}
       data-accent-color={hub.color}
       data-hub-status={hub.status}
-      className="flex h-full flex-col border border-night/15 bg-transparent dark:border-paper/20"
+      className="group flex h-full flex-col border border-night/15 bg-transparent dark:border-paper/20"
       style={
         {
           borderTopWidth: "3px",
@@ -35,7 +35,7 @@ export default function HubCard({ hub }: HubCardProps) {
           alt={`${hub.name} in ${hub.location}`}
           fill
           sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-          className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.02]"
+          className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.02] motion-safe:group-focus-within:scale-[1.02]"
         />
       </div>
 

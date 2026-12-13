@@ -82,17 +82,17 @@ export default function Newsletter() {
     <section
       data-newsletter
       aria-labelledby="footer-newsletter-heading"
-      className="relative mt-14 overflow-hidden rounded-[var(--radius-card)] bg-teal-deep p-5 text-paper sm:p-7 lg:p-9"
+      className="relative text-paper"
     >
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center lg:gap-12">
+      <div className="grid gap-7">
         <div data-newsletter-copy>
           <h2
             id="footer-newsletter-heading"
-            className="max-w-md font-heading text-3xl font-medium leading-tight tracking-tight text-paper md:text-4xl"
+            className="max-w-md font-heading text-3xl leading-tight text-paper md:text-[2.5rem]"
           >
             Join the Akomapa newsletter
           </h2>
-          <p className="mt-3 max-w-xl font-body text-sm leading-relaxed text-paper/75">
+          <p className="mt-3 max-w-md font-body text-base leading-relaxed text-paper/75">
             Receive updates on community care, research, leadership programs,
             and opportunities to get involved.
           </p>
@@ -159,7 +159,7 @@ export default function Newsletter() {
                           placeholder="Enter your email address"
                           {...field}
                           disabled={isLoading}
-                          className="h-12 border-paper/30 bg-paper text-ink placeholder:text-ink/60 focus-visible:border-gold focus-visible:ring-focus/40 dark:border-paper/30 dark:bg-paper dark:text-ink dark:placeholder:text-ink/60"
+                          className="h-14 rounded-full border-paper/25 bg-paper/[0.06] px-6 text-base text-paper placeholder:text-paper/55 focus-visible:border-gold-light focus-visible:ring-focus/40 dark:border-paper/25 dark:bg-paper/[0.06] dark:text-paper dark:placeholder:text-paper/55"
                         />
                       </FormControl>
                       <FormMessage
@@ -174,7 +174,7 @@ export default function Newsletter() {
                 <Button
                   type="submit"
                   disabled={isLoading}
-                  className="h-12 shrink-0 bg-gold-light px-6 font-semibold text-night-deep hover:bg-paper focus-visible:ring-gold-light disabled:cursor-not-allowed disabled:opacity-50 sm:px-8"
+                  className="h-14 shrink-0 rounded-full bg-gold px-7 font-semibold text-night-deep hover:bg-gold-light focus-visible:ring-gold-light disabled:cursor-not-allowed disabled:opacity-50 sm:px-8"
                 >
                   {isLoading ? (
                     <>

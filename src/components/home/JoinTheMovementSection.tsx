@@ -1,6 +1,5 @@
 "use client";
 
-import { FadeIn } from "@/components/animations";
 import { trackEvent } from "@/lib/analytics";
 import { HomeButton, HomeHeading } from "@/components/home/_home-ui";
 
@@ -11,68 +10,52 @@ export default function JoinTheMovementSection() {
     <section
       aria-labelledby={headingId}
       data-join-the-movement
-      className="relative overflow-hidden border-t border-teal-light/45 bg-teal-deep text-paper"
+      className="relative overflow-hidden bg-teal-deep text-paper"
     >
-
-      <div className="site-container relative mx-auto px-4 py-16 md:py-20 lg:py-24">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(20rem,0.85fr)] lg:items-end lg:gap-16">
-          <FadeIn>
-            <div data-join-copy className="max-w-3xl">
-              <HomeHeading id={headingId} className="text-paper">
-                Build healthier communities and stronger health leaders with
-                us.
-              </HomeHeading>
-              <p className="mt-6 max-w-2xl text-base leading-relaxed text-paper/85 md:text-lg">
-                Improving chronic disease care takes communities, universities,
-                healthcare institutions, policymakers, and supporters working
-                together. Join us as we care for today&rsquo;s patients and
-                prepare tomorrow&rsquo;s health leaders.
-              </p>
-            </div>
-          </FadeIn>
-
-          <FadeIn delay={0.12}>
-            <div
-              data-join-actions
-              className="border-t border-teal-light/65 pt-7 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0"
+      <div className="site-container relative mx-auto px-4 pt-24 pb-20 md:pt-32 md:pb-24 lg:pt-40 lg:pb-28">
+        <div data-join-copy>
+          <HomeHeading
+            id={headingId}
+            data-motion="lines"
+            className="join-statement max-w-[16ch] text-paper"
+          >
+            Build healthier communities and stronger health leaders <em>with us.</em>
+          </HomeHeading>
+        </div>
+        <div className="mt-14 grid gap-10 border-t border-paper/20 pt-10 lg:mt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-start lg:gap-16">
+          <p className="max-w-md text-base leading-relaxed text-paper/85 md:text-lg">
+            Fund community care, bring a hub to your institution, or volunteer
+            with a local team.
+          </p>
+          <div data-join-actions data-motion="rise" className="grid gap-3 sm:grid-cols-2">
+            <HomeButton
+              href="/donate"
+              variant="amber"
+              className="min-h-16 w-full justify-between bg-gold px-6 py-4 text-lg text-night hover:bg-gold-light sm:col-span-2"
+              onClick={() =>
+                trackEvent({
+                  name: "donation_cta_click",
+                  location: "home_join_the_movement",
+                })
+              }
             >
-              <p className="font-subheading text-sm font-semibold tracking-normal text-paper/75">
-                Choose how to take part
-              </p>
-
-              <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                <HomeButton
-                  href="/donate"
-                  variant="amber"
-                  className="min-h-14 w-full justify-between bg-gold px-5 py-4 text-night hover:bg-gold-light sm:col-span-2"
-                  onClick={() =>
-                    trackEvent({
-                      name: "donation_cta_click",
-                      location: "home_join_the_movement",
-                    })
-                  }
-                >
-                  Support Our Work
-                </HomeButton>
-
-                <HomeButton
-                  href="/partnerships"
-                  variant="light"
-                  className="min-h-14 w-full justify-between px-5 py-4 text-teal-deep hover:bg-gold-light hover:text-night"
-                >
-                  Partner With Us
-                </HomeButton>
-
-                <HomeButton
-                  href="/get-involved"
-                  variant="outline-light"
-                  className="min-h-14 w-full justify-between border-teal-light px-5 py-4 hover:border-paper hover:text-teal-deep"
-                >
-                  Join Akomapa
-                </HomeButton>
-              </div>
-            </div>
-          </FadeIn>
+              Support Our Work
+            </HomeButton>
+            <HomeButton
+              href="/partnerships"
+              variant="light"
+              className="min-h-14 w-full justify-between px-5 py-4 text-teal-deep hover:bg-gold-light hover:text-night"
+            >
+              Partner With Us
+            </HomeButton>
+            <HomeButton
+              href="/get-involved"
+              variant="outline-light"
+              className="min-h-14 w-full justify-between border-paper/45 px-5 py-4 hover:border-paper hover:bg-paper hover:text-teal-deep"
+            >
+              Join Akomapa
+            </HomeButton>
+          </div>
         </div>
       </div>
     </section>

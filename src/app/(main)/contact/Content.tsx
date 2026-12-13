@@ -45,16 +45,13 @@ export default function Content() {
         marker="01"
         aria-labelledby="contact-form-heading"
       >
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[3fr_2fr] lg:gap-20">
           <FadeIn>
             <EditorialHeading id="contact-form-heading">
               Send us a message
             </EditorialHeading>
             <EditorialLead className="mt-4">
-              Please fill out the form with your information and we&apos;ll get
-              back to you as soon as possible. Whether you have questions about
-              our programs, want to volunteer, or discuss potential partnerships,
-              we&apos;re here to help.
+              Ask about programs, volunteering, or partnerships. Include your contact details so our team can reply.
             </EditorialLead>
             <div className="mt-8">
               <ContactForm />
@@ -66,7 +63,7 @@ export default function Content() {
               Our Information
             </EditorialHeading>
 
-            <div className="mt-8 space-y-8 border-t-2 border-gold bg-white px-5 py-6 dark:bg-night sm:px-7 sm:py-8">
+            <div className="mt-8 space-y-8 border-y border-hairline py-6 sm:py-8">
               {CONTACT.offices.map((office, index) => (
                 <div
                   key={office.id}

@@ -6,12 +6,12 @@ Source of truth: `src/app/globals.css` (Tailwind v4 `@theme`). There is no `tail
 Canonical: **`/DESIGN.md` › Colour** (2026-12 palette: ivory, sand, aqua-mist, white surfaces, slate-muted; teal-deep, teal, heritage teal-bright, gold, teal-soft, teal-midnight; status pairs; state rules; verified contrast table). Two layers in `globals.css`: palette primitives (established names such as `paper`, `night`, `teal-light` are aliases retuned onto the palette) and semantic roles (`canvas`, `surface`, `surface-alt`, `surface-tint`, `surface-inverse`, `fg`, `fg-muted`, `brand`, `brand-strong`, `brand-on`, `accent-on`, `hairline`, `focus`, `status-*`) that flip in `.dark`. The shadcn names map onto the roles. Legacy aliases (`floralwhite`, `lapis`, `skobeloff`, `amber`, `onyx*`) still resolve.
 
 ## Typography
-- **Display and headings:** Bricolage Grotesque (OFL, self-hosted, opsz+wght variable, 77 KB). Weight 500, tracking −0.016em (h1 −0.026em), `text-wrap: balance`.
-- **Body and UI:** Plus Jakarta Sans (existing).
-- **Rare accent:** Source Serif 4 italic (`font-serif italic`), for pull lines, the Akan gloss and testimony only. Not preloaded.
-- **Fluid steps:** `text-display` clamp(2.5→4.5rem), `text-headline` clamp(2→3.75rem), `text-title` clamp(1.5→2.25rem).
-- **Numbers:** `tabular-nums` on metrics. Labels are sentence case (no wide-tracked caps).
-- Licenses: `src/fonts/*/LICENSE*`.
+- **Display, headings, quotes, stat numerals:** Newsreader (OFL, self-hosted variable, wght 300–500 + opsz 16–72, 111 KB, preloaded). Weight 400; h1 tracking −0.02em, others −0.012em; `text-wrap: balance`.
+- **Italic:** Newsreader Italic, opsz pinned at 48 (60 KB, not preloaded). Used for one emphasised word or phrase in a headline (`<em>` inside h1–h4 picks it up automatically), pull quotes and the Akan gloss.
+- **Body and UI:** Instrument Sans (OFL, variable wght 400–600, 29 KB, preloaded).
+- **Ghanaian characters:** Noto Serif/Sans subsets (3–4 KB) lead each stack with `unicode-range: U+0186, U+0190, U+0254, U+025B`; downloaded only on pages that use ɛ ɔ Ɛ Ɔ. Macron vowels, ŋ and ₵ are in the primary subsets.
+- Base heading rules live in `@layer base`, so `font-*`, `leading-*` and `tracking-*` utilities override them. Heading weight utilities (`font-medium` etc.) resolve to 400 on serif headings.
+- Licenses: `src/fonts/*/OFL.txt`. Rationale and rendered comparison: [TYPOGRAPHY_EXPLORATION.md](TYPOGRAPHY_EXPLORATION.md).
 
 ## Shape, space, depth
 - Radius: buttons are pills (`rounded-full`); media and cards use `--radius-card` (1.25rem).
@@ -31,3 +31,12 @@ Tokens in `globals.css`: easings `--ease-out-expo` (arrive), `--ease-ui` (hover/
 1. No new hex literals in className; use a token.
 2. Prefer semantic roles in new code; palette names are for brand-specific moments.
 3. A visual change that repeats across pages belongs in a primitive.
+
+## Editorial layouts, December 2026
+
+Use the existing type and palette tokens. The layout and motion rules in
+`src/app/editorial.css` extend globals.css. Use .chapter-layout for a compact
+introduction and a longer list (4:7 at 64rem), .reading-note for a native summary
+with a 3.5rem minimum hit area, and .field-frame for photography. Keep controls
+out of animated layers. Use the closing logo treatment only on the footer's
+midnight field. See [motion system](MOTION_SYSTEM.md).

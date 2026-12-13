@@ -1,4 +1,8 @@
-import { FadeIn, FadeInStagger, FadeInStaggerItem } from "@/components/animations";
+import {
+  FadeIn,
+  FadeInStagger,
+  FadeInStaggerItem,
+} from "@/components/animations";
 import {
   EditorialBand,
   EditorialButton,
@@ -26,10 +30,7 @@ export default function NCDFutureVision() {
     >
       <FadeIn>
         <div className="max-w-3xl">
-          <EditorialHeading
-            id="ncd-future-heading"
-            className="text-paper"
-          >
+          <EditorialHeading id="ncd-future-heading" className="text-paper">
             {ncdFutureVisionContent.heading}
           </EditorialHeading>
           <p className="mt-2 font-subheading text-sm font-semibold tracking-normal text-paper/65">
@@ -47,22 +48,22 @@ export default function NCDFutureVision() {
           className="grid border-y border-paper/25 sm:grid-cols-2 lg:grid-cols-3"
         >
           {ncdFutureVisionContent.targets.map((target, index) => (
-            <FadeInStaggerItem key={target.label} direction="up">
-              <div
-                className={`flex min-h-40 flex-col justify-between border-paper/25 px-1 py-7 sm:px-6 ${metricDividerClasses[index]}`}
-              >
-                <dt className="font-subheading text-sm font-semibold tracking-normal text-paper/70">
-                  {target.label}
-                </dt>
-                <dd className="mt-4">
-                  <p className="font-subheading text-xs font-semibold tracking-normal text-gold-light/90">
-                    Target by {target.futureYear}
-                  </p>
-                  <p className="mt-2 font-heading text-3xl font-medium tracking-tight text-gold-light md:text-4xl">
-                    {target.futureValue}
-                  </p>
-                </dd>
-              </div>
+            <FadeInStaggerItem
+              key={target.label}
+              direction="up"
+              className={`flex min-h-40 flex-col justify-between border-paper/25 px-1 py-7 sm:px-6 ${metricDividerClasses[index]}`}
+            >
+              <dt className="font-subheading text-sm font-semibold tracking-normal text-paper/70">
+                {target.label}
+              </dt>
+              <dd className="mt-4">
+                <p className="font-subheading text-xs font-semibold tracking-normal text-gold-light/90">
+                  Target by {target.futureYear}
+                </p>
+                <p className="mt-2 font-heading text-3xl font-medium tracking-tight text-gold-light md:text-4xl">
+                  {target.futureValue}
+                </p>
+              </dd>
             </FadeInStaggerItem>
           ))}
         </dl>

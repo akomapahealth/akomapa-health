@@ -21,7 +21,7 @@ export const legalListClassName = cn(
 );
 
 export const legalLinkClassName =
-  "font-medium text-teal underline-offset-2 transition-colors hover:text-gold hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 dark:text-teal-light dark:hover:text-gold-light";
+  "font-medium text-teal underline underline-offset-2 transition-colors hover:text-teal-deep hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 dark:text-teal-light dark:hover:text-gold-light";
 
 export const legalSectionClassName =
   "space-y-5 sm:space-y-6 border-t border-mist/55 py-8 first:border-t-0 first:pt-2 sm:py-10 dark:border-ink-soft/55";

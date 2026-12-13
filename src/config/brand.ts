@@ -15,7 +15,7 @@ export const BRAND = {
   // Hero content
   heroHeadline: "Care that continues. Leaders who serve.",
   heroSubheadline:
-    "Akomapa partners with underserved communities, universities, and health systems to deliver high-quality longitudinal primary care while preparing the next generation of ethical health leaders",
+    "In Ghana, Akomapa works with communities, universities, and health systems to prevent and manage chronic disease while training ethical health leaders",
 
   // Hero CTA buttons
   heroPrimaryCTA: { label: "Explore Our Academy", href: "/academy" },

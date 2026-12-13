@@ -33,10 +33,7 @@ export default function FutureVisionSection() {
     >
       <FadeIn>
         <div className="max-w-3xl">
-          <EditorialHeading
-            id="future-vision-heading"
-            className="text-paper"
-          >
+          <EditorialHeading id="future-vision-heading" className="text-paper">
             Where we are headed
           </EditorialHeading>
           <p className="mt-2 font-subheading text-sm font-semibold tracking-normal text-paper/65">
@@ -61,41 +58,32 @@ export default function FutureVisionSection() {
             );
 
             return (
-              <FadeInStaggerItem key={target.id} direction="up">
-                <div
-                  className={`flex min-h-44 flex-col justify-between border-paper/25 px-1 py-7 sm:px-6 ${metricDividerClasses[index]}`}
-                >
-                  <span
-                    aria-hidden="true"
-                    className="block font-subheading text-xs font-bold tracking-[0.2em] text-gold-light"
-                  >
-                    0{index + 1}
-                  </span>
-                  <div className="mt-6">
-                    <dt className="font-subheading text-sm font-semibold tracking-normal text-paper/70">
-                      {target.label}
-                    </dt>
-                    <dd className="mt-4">
-                      <p className="font-subheading text-xs font-semibold tracking-normal text-gold-light/90">
-                        Target by 2028
-                      </p>
-                      <AnimatedMetric
-                        value={value}
-                        prefix={prefix}
-                        suffix={suffix}
-                        durationMs={2200}
-                        className="mt-2 font-heading text-4xl font-medium tracking-tight text-gold-light sm:text-5xl"
-                      />
-                      {target.currentValue ? (
-                        <p className="mt-3 text-sm leading-relaxed text-paper/70">
-                          <span className="font-semibold text-paper">
-                            Today: {target.currentValue}
-                          </span>
-                        </p>
-                      ) : null}
-                    </dd>
-                  </div>
-                </div>
+              <FadeInStaggerItem
+                key={target.id}
+                direction="up"
+                className={`flex min-h-44 flex-col justify-between border-paper/25 px-1 py-7 sm:px-6 ${metricDividerClasses[index]}`}
+              >
+                <dt className="font-subheading text-sm font-semibold tracking-normal text-paper/70">
+                  {target.label}
+                </dt>
+                <dd className="mt-4">
+                  <p className="font-subheading text-xs font-semibold tracking-normal text-gold-light/90">
+                    Target by 2028
+                  </p>
+                  <AnimatedMetric
+                    value={value}
+                    prefix={prefix}
+                    suffix={suffix}
+                    className="mt-2 font-heading text-4xl font-medium tracking-tight text-gold-light sm:text-5xl"
+                  />
+                  {target.currentValue ? (
+                    <p className="mt-3 text-sm leading-relaxed text-paper/70">
+                      <span className="font-semibold text-paper">
+                        Today: {target.currentValue}
+                      </span>
+                    </p>
+                  ) : null}
+                </dd>
               </FadeInStaggerItem>
             );
           })}

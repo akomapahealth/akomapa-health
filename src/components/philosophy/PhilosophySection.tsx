@@ -48,7 +48,7 @@ export default function PhilosophySection({
         >
           <div
             className={cn(
-              "relative aspect-[4/3] overflow-hidden rounded-md border",
+              "field-frame relative aspect-[4/3] overflow-clip border",
               isTeal
                 ? "border-paper/25 bg-teal-deep"
                 : "border-night/15 bg-mist dark:border-paper/20 dark:bg-ink",
