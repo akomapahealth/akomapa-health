@@ -11,6 +11,8 @@ import { gsap, ScrollTrigger, SplitText, useGSAP, MOTION_OK } from "@/lib/motion
  *   data-motion="rise"   direct children rise in sequence
  *   data-motion="media"  a photo frame opens from an inset and the image settles from a zoom
  *   data-motion="reveal-under"  contents drift up from beneath the previous section (footer)
+ *   data-motion="fade"   FadeIn: rises into place once (data-direction, data-delay)
+ *   data-motion="stagger" FadeInStagger: its [data-motion-item] children rise in sequence
  *   data-motion="draw"   an SVG's paths (pathLength="1") draw once on entry
  *   data-motion="line"   a connector rule draws from its start
  *   data-motion="tilt"   a wide photo enters tipped back in 3D and lies flat as it arrives (scrubbed)
@@ -81,6 +83,30 @@ export default function ScrollDirector() {
           });
         });
 
+        // FadeIn / FadeInStagger (interior pages): a short rise into place, once, on entry.
+        const offset = { up: { y: 36 }, down: { y: -36 }, left: { x: -36 }, right: { x: 36 }, none: {} } as const;
+        q("[data-motion='fade']").forEach((el) => {
+          const dir = (el.dataset.direction ?? "up") as keyof typeof offset;
+          gsap.from(el, {
+            ...(offset[dir] ?? offset.up),
+            opacity: 0,
+            duration: 1,
+            delay: Number(el.dataset.delay ?? 0),
+            scrollTrigger: { trigger: el, start: "top 88%", toggleActions: "play none none none" },
+          });
+        });
+        q("[data-motion='stagger']").forEach((el) => {
+          const items = el.querySelectorAll<HTMLElement>("[data-motion-item]");
+          if (!items.length) return;
+          gsap.from(items, {
+            y: 32,
+            opacity: 0,
+            duration: 0.95,
+            stagger: 0.07,
+            scrollTrigger: { trigger: el, start: "top 86%", toggleActions: "play none none none" },
+          });
+        });
+
         // Container tilt: the frame tips back in perspective, then lies flat by mid-viewport.
         q("[data-motion='tilt']").forEach((el) => {
           gsap.fromTo(
@@ -107,7 +133,8 @@ export default function ScrollDirector() {
           });
         });
 
-        q("[data-motion='media']").forEach((el) => {
+        // Interior panoramas get the same opening as homepage media frames.
+        q("[data-motion='media'], .panorama:not([data-motion])").forEach((el) => {
           const img = el.querySelector("img");
           const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: "top 90%", toggleActions: "play none none none" } });
           tl.fromTo(
@@ -151,7 +178,7 @@ export default function ScrollDirector() {
         splitMedia = gsap.matchMedia();
         splitMedia.add(MOTION_OK, () => {
           gsap.utils.toArray<HTMLElement>("[data-motion='lines']").forEach((el) => {
-            const split = SplitText.create(el, { type: "lines", mask: "lines", linesClass: "split-line" });
+            const split = SplitText.create(el, { type: "lines", mask: "lines", linesClass: "split-line", aria: "none" });
             gsap.from(split.lines, {
               yPercent: 110,
               duration: 1.25,
@@ -162,7 +189,7 @@ export default function ScrollDirector() {
           });
 
           gsap.utils.toArray<HTMLElement>("[data-motion='words']").forEach((el) => {
-            const split = SplitText.create(el, { type: "words", wordsClass: "split-word" });
+            const split = SplitText.create(el, { type: "words", wordsClass: "split-word", aria: "none" });
             gsap.fromTo(
               split.words,
               { opacity: 0.16 },

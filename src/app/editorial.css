@@ -1354,10 +1354,86 @@ html:has(.field-viewer[open]) {
     margin-left: auto;
   }
 }
+/* Text-only journeys: each stop sits on alternating sides with the other side empty. */
+@media (min-width: 64rem) {
+  .journey--text .journey-stop {
+    padding-block: clamp(1.25rem, 2.4vw, 2.25rem);
+  }
+  .journey--text .journey-stop:nth-child(odd) .journey-text {
+    grid-column: 3;
+  }
+  .journey--text .journey-body {
+    max-width: 34ch;
+  }
+}
+/* On teal bands the path and dots switch to the light palette. */
+[data-editorial-tone="teal"] .journey-draw,
+[data-editorial-tone="teal"] .journey-rail {
+  stroke: var(--color-gold-light);
+  background: var(--color-gold-light);
+}
+[data-editorial-tone="teal"] .journey-track {
+  stroke: rgb(250 249 244 / 0.2);
+}
+[data-editorial-tone="teal"] .journey-dot {
+  border-color: var(--color-gold-light);
+  background: var(--color-teal-deep);
+}
+[data-editorial-tone="teal"] .journey-stop.is-reached .journey-dot,
+[data-editorial-tone="teal"] .journey:not(.is-journeying) .journey-dot {
+  background: var(--color-gold-light);
+}
+[data-editorial-tone="teal"] .journey-link,
+[data-editorial-tone="teal"] .journey-title {
+  color: var(--color-paper);
+}
+[data-editorial-tone="teal"] .journey-body {
+  color: rgb(250 249 244 / 0.78);
+}
 @media (prefers-reduced-motion: reduce) {
   .journey-photo img,
   .journey-title,
   .journey-cta span {
     transition: none;
   }
+}
+
+/* Ruled index: large titles on hairlines with the explanation alongside. No numbers. */
+.ruled-index {
+  border-top: 1px solid var(--hairline);
+}
+.ruled-row {
+  display: grid;
+  gap: 0.75rem;
+  padding-block: clamp(1.5rem, 3vw, 2.5rem);
+  border-bottom: 1px solid var(--hairline);
+}
+.ruled-title {
+  font-size: clamp(1.6rem, 3.4vw, 3.25rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.ruled-body {
+  max-width: 44ch;
+  font-size: clamp(1rem, 1.15vw, 1.1rem);
+  line-height: 1.55;
+  color: var(--fg-muted);
+}
+@media (min-width: 64rem) {
+  .ruled-row {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    column-gap: 4rem;
+    align-items: baseline;
+  }
+}
+[data-editorial-tone="teal"] .ruled-index,
+[data-editorial-tone="teal"] .ruled-row {
+  border-color: rgb(250 249 244 / 0.22);
+}
+[data-editorial-tone="teal"] .ruled-title {
+  color: var(--color-paper);
+}
+[data-editorial-tone="teal"] .ruled-body {
+  color: rgb(250 249 244 / 0.8);
 }

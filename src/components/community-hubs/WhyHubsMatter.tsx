@@ -1,5 +1,3 @@
-"use client";
-
 import { FadeIn } from "@/components/animations";
 import {
   EditorialBand,
@@ -31,24 +29,11 @@ export default function WhyHubsMatter() {
         </div>
       </FadeIn>
 
-      <ol className="mt-12 grid border-t border-paper/25 md:grid-cols-2 xl:grid-cols-5">
-        {whyHubsMatter.map((item, index) => (
-          <li
-            key={item.id}
-            className="border-b border-paper/25 px-1 py-7 md:odd:border-r md:px-6 xl:border-r xl:px-5 xl:last:border-r-0"
-          >
-            <span
-              aria-hidden="true"
-              className="font-heading text-4xl font-medium tracking-[-0.06em] text-teal-soft"
-            >
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            <h3 className="mt-5 font-heading text-lg font-medium text-paper">
-              {item.title}
-            </h3>
-            <p className="mt-3 text-sm leading-relaxed text-paper/85">
-              {item.description}
-            </p>
+      <ol data-motion="stagger" className="ruled-index mt-12 md:mt-16">
+        {whyHubsMatter.map((item) => (
+          <li key={item.id} data-motion-item className="ruled-row">
+            <h3 className="ruled-title font-heading">{item.title}</h3>
+            <p className="ruled-body">{item.description}</p>
           </li>
         ))}
       </ol>

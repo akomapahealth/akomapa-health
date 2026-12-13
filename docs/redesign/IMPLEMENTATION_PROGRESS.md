@@ -103,3 +103,12 @@ Hubs, Impact/NCD, Academy, Research, Donate), replacing their `FadeIn` wrappers 
 - Stories: editorial spread, three ratios, text beside each photo, no overlays.
 - Pathway strip: icon stacked above each label, balanced wrapping; the care line draws once on entry instead of scrubbing (it no longer sits half-drawn).
 - Five components replaced again: a winding vertical journey (alternating photo/text, scroll-drawn path, dots fill on arrival).
+
+## Interior pages, pass one (2026-12-13)
+
+- FadeIn/FadeInStagger rebuilt on the homepage motion system (server-rendered, GSAP-revealed); framer-motion `opacity: 0` SSR is gone.
+- EditorialHeading reveals by line site-wide (this also switches on the homepage headings, whose `data-motion` prop had never been forwarded).
+- Interior panoramas open like homepage media frames.
+- Numbered five-column grids replaced: About "Five Pillars" and Hub missions use the shared Journey; "More Than a Place to Receive Care" is a ruled index.
+- Italic subtitles on the team page and the partnership quote set upright.
+- Remaining `01`-style numbering is sequential content (roadmap phases, modules, program steps, legal sections) and stays for now.

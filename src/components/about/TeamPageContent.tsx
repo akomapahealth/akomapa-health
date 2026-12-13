@@ -124,7 +124,7 @@ export default function TeamPageContent() {
             <EditorialHeading id="executive-team-heading">
               Executive Leadership
             </EditorialHeading>
-            <p className="mt-3 font-serif text-xl italic text-fg-muted">
+            <p className="mt-3 text-xl text-fg-muted">
               The builders behind the Akomapa model
             </p>
           </div>
@@ -157,7 +157,7 @@ export default function TeamPageContent() {
             <EditorialHeading id="international-team-heading">
               International
             </EditorialHeading>
-            <p className="mt-3 font-serif text-xl italic text-fg-muted">
+            <p className="mt-3 text-xl text-fg-muted">
               Country leadership connecting Ghana and global partners
             </p>
           </div>
@@ -188,7 +188,7 @@ export default function TeamPageContent() {
             <EditorialHeading id="team-members-heading">
               Our Departments
             </EditorialHeading>
-            <p className="mt-3 font-serif text-xl italic text-fg-muted">
+            <p className="mt-3 text-xl text-fg-muted">
               The people turning shared purpose into daily practice
             </p>
           </div>
@@ -239,7 +239,7 @@ export default function TeamPageContent() {
             <EditorialHeading id="advisory-board-heading">
               Advisory Board
             </EditorialHeading>
-            <p className="mt-3 font-serif text-xl italic text-paper/80">
+            <p className="mt-3 text-xl text-paper/80">
               Global experts guiding our ethics, science, and scale
             </p>
           </div>

@@ -1,6 +1,5 @@
 import { NKWAPA_URL } from "@/config/links";
-import Image from "@/components/common/Image";
-import Link from "next/link";
+import Journey from "@/components/shared/Journey";
 import {
   HomeBand,
   HomeHeading,
@@ -63,37 +62,9 @@ export default function OurModelSection() {
           sustain the work.
         </HomeLead>
       </div>
-      {/* A winding path joins the five; it draws with scroll and each stop fills as it arrives. */}
-      <div data-journey className="journey">
-        <svg className="journey-path" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true">
-          <path className="journey-track" d="M50 0 L50 100 C92 170 92 230 50 300 C8 370 8 430 50 500 C92 570 92 630 50 700 C8 770 8 830 50 900 L50 1000" />
-          <path className="journey-draw" d="M50 0 L50 100 C92 170 92 230 50 300 C8 370 8 430 50 500 C92 570 92 630 50 700 C8 770 8 830 50 900 L50 1000" pathLength="1" />
-        </svg>
-        <span className="journey-rail" aria-hidden="true" />
-        <ol className="journey-stops">
-          {components.map((item) => (
-            <li key={item.title} className="journey-stop">
-              <span className="journey-dot" aria-hidden="true" />
-              <Link href={item.href} className="journey-link group">
-                <span className="journey-photo">
-                  <Image
-                    src={`/highlights/Akomapa-${item.photo}.jpg`}
-                    alt=""
-                    fill
-                    sizes="(min-width: 1024px) 34vw, 90vw"
-                    className="object-cover"
-                  />
-                </span>
-                <span className="journey-text">
-                  <h3 className="journey-title font-heading">{item.title}</h3>
-                  <p className="journey-body">{item.body}</p>
-                  <span className="journey-cta">{item.cta} <span aria-hidden="true">→</span></span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ol>
-      </div>
+      <Journey
+        stops={components.map((item) => ({ ...item, image: `/highlights/Akomapa-${item.photo}.jpg` }))}
+      />
     </HomeBand>
   );
 }

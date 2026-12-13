@@ -116,15 +116,19 @@ export function EditorialHeading({
   children,
   className,
   id,
+  motion = "lines",
 }: {
   as?: ElementType;
   children: ReactNode;
   className?: string;
   id?: string;
+  /** Scroll reveal from ScrollDirector; "none" opts out. */
+  motion?: "lines" | "none";
 }) {
   return (
     <Tag
       id={id}
+      data-motion={motion === "none" ? undefined : motion}
       className={cn(
         "font-heading text-title font-medium md:text-[2.5rem] md:leading-[1.08] lg:text-[2.85rem]",
         className,

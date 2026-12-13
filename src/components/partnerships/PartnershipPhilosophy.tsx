@@ -73,7 +73,7 @@ export default function PartnershipPhilosophy() {
 
       <FadeIn delay={0.15}>
         <blockquote className="mx-auto mt-14 max-w-2xl py-2">
-          <p className="font-heading text-xl font-medium italic text-night dark:text-paper sm:text-2xl">
+          <p className="font-heading text-xl font-medium text-night dark:text-paper sm:text-2xl">
             &ldquo;{partnershipPhilosophyContent.quote.text}&rdquo;
           </p>
           <cite className="mt-3 block text-sm font-medium not-italic text-fg-muted">
