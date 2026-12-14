@@ -1,11 +1,6 @@
-import { FadeIn } from "@/components/animations";
-import {
-  HomeBand,
-  HomeEyebrow,
-  HomeHeading,
-  HomeLead,
-} from "@/components/home/_home-ui";
-import { motionDurations } from "@/lib/motion/tokens";
+import { ugPhoto, uccPhoto } from "@/data/outreach";
+import GapSequence from "@/components/home/GapSequence";
+import { HomeBand, HomeHeading, HomeLead } from "@/components/home/_home-ui";
 
 export type CareGapMetric = {
   value: string;
@@ -37,77 +32,73 @@ export const careGapMetrics = [
   },
 ] satisfies readonly CareGapMetric[];
 
+const gapImages = [
+  { src: ugPhoto(44), position: "5% 55%" },
+  { src: uccPhoto(4), position: "40% center" },
+  { src: ugPhoto(2), position: "center 30%" },
+  { src: uccPhoto(11), position: "center" },
+] as const;
+
 export default function ChallengeSection() {
   const headingId = "challenge-heading";
 
   return (
-    <HomeBand tone="cream" marker="01" aria-labelledby={headingId}>
-      <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-        <FadeIn className="lg:col-span-7">
-          <HomeEyebrow className="text-[#0F4C5C] dark:text-[#66C4DC]">
-            The Care Gap
-          </HomeEyebrow>
-          <HomeHeading id={headingId} className="mt-4 max-w-2xl">
-            The world&apos;s fastest-growing health crisis demands a better
-            system of care.
-          </HomeHeading>
-          <div className="mt-6 max-w-2xl space-y-5">
-            <HomeLead>
-              Noncommunicable diseases—including hypertension, diabetes,
-              cardiovascular disease, and chronic kidney disease—are
-              responsible for 74% of deaths worldwide. Their burden is rising
-              fastest in low- and middle-income countries, where communities
-              face growing rates of chronic illness but often lack reliable
-              access to prevention, early diagnosis, and continuous primary
-              care.
-            </HomeLead>
-            <HomeLead>
-              Hypertension and diabetes have become silent epidemics. Millions
-              of people remain undiagnosed until preventable complications such
-              as stroke, heart failure, kidney disease, or blindness occur.{" "}
-              Even after diagnosis, too many patients never begin treatment or
-              are lost during follow-up, allowing preventable diseases to
-              become life-threatening.
-            </HomeLead>
-            <HomeLead>
-              But the challenge extends beyond access to care. Health systems
-              need stronger community-based models that guide people from
-              screening to diagnosis, treatment, and lifelong care. They also
-              need a new generation of health professionals equipped to lead
-              that transformation through ethical, interprofessional, and
-              community-centred practice.
-            </HomeLead>
-          </div>
-          <p className="mt-7 max-w-2xl font-heading text-xl font-semibold leading-snug text-[#0097b2] dark:text-[#66C4DC] md:text-2xl">
-            That&apos;s the gap Akomapa was created to close.
-          </p>
-        </FadeIn>
-
-        <dl className="divide-y divide-[#D8D6C8] border-y border-[#D8D6C8] dark:divide-[#2F3332] dark:border-[#2F3332] lg:col-span-5">
-          {careGapMetrics.map((metric, index) => (
-            <FadeIn
-              key={metric.value}
-              as="div"
-              direction="left"
-              delay={index * motionDurations.stagger}
-              className="min-w-0 py-6 first:pt-0 last:pb-0"
-            >
-              <dt
-                className={
-                  metric.kind === "statement"
-                    ? "max-w-xl font-heading text-2xl font-semibold leading-tight text-[#0097b2] dark:text-[#66C4DC] md:text-3xl"
-                    : "font-heading text-5xl font-semibold tracking-tight text-[#0097b2] dark:text-[#66C4DC] md:text-6xl"
-                }
-              >
-                {metric.value}
-              </dt>
-              <dd className="mt-2 min-w-0 text-sm font-semibold leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7] md:text-base">
-                {metric.label}
-              </dd>
-            </FadeIn>
-          ))}
-        </dl>
+    <HomeBand
+      className="care-gap overflow-clip"
+      tone="cream"
+      aria-labelledby={headingId}
+    >
+      <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-16">
+        <HomeHeading id={headingId} className="lg:col-span-7" data-motion="lines">
+          What happens after screening?
+        </HomeHeading>
+        <div className="lg:col-span-5">
+          <HomeLead>
+            Hypertension and diabetes can go undetected for years. Even after
+            diagnosis, people can lose contact with care before treatment begins
+            or when follow-up falls through.
+          </HomeLead>
+          <details className="reading-note mt-6 border-y border-hairline">
+            <summary>Why continuity of care matters</summary>
+            <div className="space-y-5 pb-6">
+              <HomeLead>
+                Noncommunicable diseases—including hypertension, diabetes,
+                cardiovascular disease, and chronic kidney disease—are
+                responsible for 74% of deaths worldwide. Their burden is rising
+                fastest in low- and middle-income countries, where communities
+                face growing rates of chronic illness but often lack reliable
+                access to prevention, early diagnosis, and continuous primary
+                care.
+              </HomeLead>
+              <HomeLead>
+                Hypertension and diabetes have become silent epidemics. Millions
+                of people remain undiagnosed until preventable complications
+                such as stroke, heart failure, kidney disease, or blindness
+                occur. Even after diagnosis, too many patients never begin
+                treatment or are lost during follow-up, allowing preventable
+                diseases to become life-threatening.
+              </HomeLead>
+              <HomeLead>
+                But the challenge extends beyond access to care. Health systems
+                need stronger community-based models that guide people from
+                screening to diagnosis, treatment, and lifelong care. They also
+                need a new generation of health professionals equipped to lead
+                that transformation through ethical, interprofessional, and
+                community-centred practice.
+              </HomeLead>
+            </div>
+          </details>
+        </div>
       </div>
+
+      <GapSequence metrics={careGapMetrics} images={gapImages} />
+
+      <p
+        data-motion="words"
+        className="care-gap-close mt-20 max-w-5xl font-heading text-fg md:mt-28"
+      >
+        That&apos;s the gap Akomapa was created to close.
+      </p>
     </HomeBand>
   );
 }

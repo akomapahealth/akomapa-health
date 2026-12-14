@@ -42,6 +42,6 @@ describe("site container layout contract", () => {
     expect(teamPage).toContain("<TeamHeroNetwork");
     expect(teamNetwork).toContain("data-team-node-network");
     expect(teamPage).toContain("site-container");
-    expect(teamPage).not.toContain("container mx-auto px-4");
+    expect(teamPage).not.toMatch(/(?<!site-)container mx-auto px-4/);
   });
 });

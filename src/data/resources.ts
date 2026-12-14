@@ -1,6 +1,9 @@
 import { Resource } from "@/lib/types";
 
-export const resources: Resource[] = [
+import { getResearchPaperSummary, researchPapers } from "./research-papers";
+
+// Keep catalog metadata searchable while the referenced files are unavailable.
+const catalogOnly: Resource[] = [
   {
     id: "resource-1",
     title: "Maternal Health Guidelines for Community Health Workers",
@@ -106,4 +109,21 @@ export const resources: Resource[] = [
     programs: ["health-education", "community-clinics"],
     date: "2023-06-05"
   }
+];
+
+
+export const resources: Resource[] = [
+  ...researchPapers.map((paper) => ({
+    id: paper.slug,
+    title: paper.title,
+    description: getResearchPaperSummary(paper),
+    category: "research",
+    type: "PDF",
+    image: paper.image,
+    url: paper.publisherUrl ?? `/research/${paper.slug}`,
+    downloadUrl: paper.pdfUrl,
+    programs: ["research", "community-clinics"],
+    date: paper.publishedAt ?? paper.date,
+  })),
+  ...catalogOnly.map((resource) => ({ ...resource, catalogOnly: true })),
 ];

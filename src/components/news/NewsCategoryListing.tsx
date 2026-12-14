@@ -13,7 +13,6 @@ import {
 } from "@/components/publication";
 import {
   EditorialBand,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -44,10 +43,7 @@ export default function NewsCategoryListing() {
       aria-labelledby="news-listing-heading"
     >
       <FadeIn duration={motionDurations.enter}>
-        <EditorialEyebrow className="text-[#0F4C5C] dark:text-[#66C4DC]">
-          All News
-        </EditorialEyebrow>
-        <EditorialHeading id="news-listing-heading" className="mt-4 max-w-3xl">
+        <EditorialHeading id="news-listing-heading" className="max-w-3xl">
           Everything You Need to Know
         </EditorialHeading>
         <EditorialLead className="mt-5 max-w-3xl">
@@ -83,14 +79,15 @@ export default function NewsCategoryListing() {
       ) : (
         <FadeInStagger
           key={activeCategory}
-          className="mt-10 flex max-w-5xl flex-col"
+          className="mt-10 flex flex-col"
           staggerDelay={motionDurations.staggerContainer}
         >
-          {filtered.map((item) => {
+          {filtered.map((item, index) => {
             const poster = getAnnouncementPosterSrc(item);
             return (
               <FadeInStaggerItem key={item.id} direction="up">
                 <PublicationEntry
+                  className={index === 0 ? "lead-story" : "max-w-5xl"}
                   href={`/news/${item.id}`}
                   title={item.title}
                   description={item.excerpt}

@@ -15,6 +15,7 @@ export interface Program {
 }
 
 export interface Resource {
+  catalogOnly?: boolean;
   id: string;
   title: string;
   description: string;

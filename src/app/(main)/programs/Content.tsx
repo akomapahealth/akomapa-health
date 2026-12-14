@@ -1,11 +1,12 @@
 import Image from "@/components/common/Image";
 import { FadeIn, FadeInStagger, FadeInStaggerItem } from "@/components/animations";
 import { AnimatedMetric } from "@/components/motion/AnimatedMetric";
-import Breadcrumb from "@/components/layout/Breadcrumb";
+import PageIntro from "@/components/shared/PageIntro";
+import SectionIntro from "@/components/shared/SectionIntro";
+import ClosingCall from "@/components/shared/ClosingCall";
 import {
   EditorialBand,
   EditorialButton,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -102,7 +103,7 @@ const programs: Program[] = [
       "Bridges education and action, empowering youth to become health champions in their communities",
     ],
     href: "/programs/akomapa-young-advocates",
-    image: "/highlights/Akomapa-40.jpg",
+    image: "/highlights/Akomapa-47.jpg",
     alt: "Young advocates participating in health education",
     features: [
       "Youth Empowerment",
@@ -176,97 +177,76 @@ const metricDividerClasses = [
 export default function Content() {
   return (
     <>
-      <div className="site-container mx-auto">
-        <Breadcrumb />
-      </div>
-
-      <EditorialBand
-        tone="teal"
-        aria-labelledby="programs-hero-heading"
-        className="border-b border-[#FCFAEF]/20 bg-[#0F4C5C]"
-        containerClassName="py-14 sm:py-16 md:py-20 lg:py-24"
-      >
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-end lg:gap-16">
-          <FadeIn className="lg:col-span-7 lg:pb-4">
-            <EditorialEyebrow tone="gold" className="text-[#F5C94D]">
-              Programs
-            </EditorialEyebrow>
-            <EditorialHeading
-              as="h1"
-              id="programs-hero-heading"
-              className="mt-5 max-w-4xl text-[2.35rem] text-[#FCFAEF] sm:text-[3rem] md:text-[3.7rem] lg:text-[4.35rem]"
-            >
-              Students. Communities. Partnerships. One Vision for Health.
-            </EditorialHeading>
-            <EditorialLead className="mt-7 max-w-3xl text-[#FCFAEF]/88 dark:text-[#FCFAEF]/88">
-              At Akomapa, we&apos;re reimagining how the next generation of
-              health professionals learn, lead, and serve. Through our
-              integrated programs, we build student-powered community health
-              hubs, leadership pathways, and global partnerships that make care
-              more accessible—while preparing students to transform the health
-              systems of tomorrow.
-            </EditorialLead>
-          </FadeIn>
-
-          <FadeIn direction="left" delay={0.15} className="relative lg:col-span-5">
-            <span
-              aria-hidden="true"
-              className="absolute -top-3 left-0 z-10 h-1 w-24 bg-[#eeba2b] md:w-36"
-            />
-            <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-[#FCFAEF]/25 bg-[#0F4C5C] lg:aspect-[4/5]">
-              <Image
-                src="/highlights/Akomapa-47.jpg"
-                alt="Akomapa programs and initiatives"
-                fill
-                priority
-                sizes="(min-width: 1024px) 38vw, 100vw"
-                className="object-cover"
-              />
-            </div>
-          </FadeIn>
-        </div>
-      </EditorialBand>
+      <PageIntro
+        id="programs-hero-heading"
+        rule={false}
+        className="page-intro--medium"
+        title="Students. Communities. Partnerships. One Vision for Health."
+        lead={
+          <p>
+            Student-powered hubs, leadership pathways and global partnerships
+            that widen access to care while preparing the health workforce of
+            tomorrow.
+          </p>
+        }
+        actions={
+          <EditorialButton href="#programs-list" variant="solid">
+            See the programs
+          </EditorialButton>
+        }
+        media={
+          <ul aria-label="Programs" className="grid grid-cols-2 gap-3 md:grid-cols-5 md:items-start">
+            {programs.map((program, index) => (
+              <li key={program.id} className={index % 2 === 1 ? "md:mt-16" : ""}>
+                <a
+                  href={`#program-${program.id}`}
+                  className="group relative block aspect-[3/4] overflow-hidden rounded-[1.5rem] bg-teal-midnight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
+                >
+                  <Image
+                    src={program.image}
+                    alt=""
+                    fill
+                    priority={index < 3}
+                    sizes="(min-width: 768px) 20vw, 50vw"
+                    className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] motion-safe:group-hover:scale-[1.04]"
+                  />
+                  <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-teal-midnight/90 via-teal-midnight/20 to-transparent" />
+                  <span className="absolute inset-x-4 bottom-4 font-heading text-base font-medium leading-tight text-paper md:text-lg">
+                    {program.title}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        }
+      />
 
       <EditorialBand
         tone="cream"
-        marker="01"
         id="programs-list"
         aria-labelledby="programs-list-heading"
       >
-        <FadeIn>
-          <div className="max-w-3xl">
-            <EditorialEyebrow className="text-[#0F4C5C] dark:text-[#66C4DC]">
-              Our Programs
-            </EditorialEyebrow>
-            <EditorialHeading id="programs-list-heading" className="mt-4">
-              Integrated Pathways for Impact
-            </EditorialHeading>
-            <EditorialLead className="mt-5">
-              Each program is designed to build upon the others, creating a
-              comprehensive ecosystem that prepares students, serves
-              communities, and transforms healthcare systems.
-            </EditorialLead>
-          </div>
-        </FadeIn>
+        <SectionIntro
+          id="programs-list-heading"
+          title="Integrated Pathways for Impact"
+          lead="Each program builds on the others: preparing students, serving communities and strengthening health systems."
+        />
 
-        <ol className="mt-12 space-y-0 border-t border-[#1C1F1E]/15 dark:border-[#FCFAEF]/20">
+        <ol className="mt-14 border-t border-hairline">
           {programs.map((program, index) => (
             <li
               key={program.id}
-              className="border-b border-[#1C1F1E]/15 py-12 dark:border-[#FCFAEF]/20 lg:py-16"
+              id={`program-${program.id}`}
+              className="scroll-mt-28 border-b border-hairline py-14 lg:py-20"
             >
               <FadeIn>
-                <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
+                <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-16">
                   <div
                     className={`relative lg:col-span-5 ${
                       index % 2 === 1 ? "lg:order-2" : "lg:order-1"
                     }`}
                   >
-                    <span
-                      aria-hidden="true"
-                      className="absolute -top-3 left-0 z-10 h-1 w-16 bg-[#eeba2b]"
-                    />
-                    <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-[#1C1F1E]/10 bg-[#E6E7E7] dark:border-[#FCFAEF]/15 dark:bg-[#2F3332]">
+                    <div data-motion="media" className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] bg-mist dark:bg-ink lg:aspect-[4/5]">
                       <Image
                         src={program.image}
                         alt={program.alt}
@@ -282,25 +262,19 @@ export default function Content() {
                       index % 2 === 1 ? "lg:order-1" : "lg:order-2"
                     }`}
                   >
-                    <span
-                      aria-hidden="true"
-                      className="font-heading text-3xl font-semibold tracking-[-0.06em] text-[#0097b2]/55 dark:text-[#66C4DC]/65"
-                    >
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <h3 className="mt-3 font-heading text-2xl font-semibold text-[#1C1F1E] dark:text-[#FCFAEF] md:text-3xl">
+                    <h3 data-motion="lines" className="font-heading text-[clamp(2.1rem,4.2vw,3.75rem)] font-medium leading-[1.02] tracking-[-0.035em] text-fg">
                       {program.title}
                     </h3>
-                    <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7]/80 md:text-base">
+                    <p className="mt-6 max-w-2xl text-base leading-relaxed text-fg-muted md:text-lg">
                       {program.description}
                     </p>
 
                     {program.features ? (
-                      <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-2">
+                      <ul className="mt-6 flex flex-wrap gap-2">
                         {program.features.map((feature) => (
                           <li
                             key={feature}
-                            className="font-subheading text-xs font-bold uppercase tracking-[0.15em] text-[#0F4C5C] dark:text-[#66C4DC]"
+                            className="inline-flex min-h-8 items-center rounded-full bg-teal-deep/[0.07] px-3 text-sm font-semibold text-teal-deep dark:bg-teal-light/10 dark:text-teal-light"
                           >
                             {feature}
                           </li>
@@ -308,11 +282,11 @@ export default function Content() {
                       </ul>
                     ) : null}
 
-                    <ul className="mt-6 max-w-2xl space-y-3 border-t border-[#1C1F1E]/10 pt-5 dark:border-[#FCFAEF]/15">
+                    <ul className="mt-7 max-w-2xl divide-y divide-hairline border-y border-hairline">
                       {program.details.slice(0, 2).map((detail) => (
                         <li
                           key={detail}
-                          className="text-sm leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7]/80 md:text-base"
+                          className="py-3.5 text-base leading-relaxed text-fg-muted"
                         >
                           {detail}
                         </li>
@@ -334,23 +308,19 @@ export default function Content() {
 
       <EditorialBand
         tone="teal"
-        marker="02"
         id="programs-impact"
         aria-labelledby="programs-impact-heading"
-        className="bg-[#0F4C5C]"
+        className="bg-teal-deep"
       >
         <FadeIn>
           <div className="max-w-3xl">
-            <EditorialEyebrow tone="gold" className="text-[#F5C94D]">
-              Our Impact
-            </EditorialEyebrow>
             <EditorialHeading
               id="programs-impact-heading"
-              className="mt-4 text-[#FCFAEF]"
+              className="text-paper"
             >
               Building a Movement, One Program at a Time
             </EditorialHeading>
-            <EditorialLead className="mt-5 text-[#FCFAEF]/85 dark:text-[#FCFAEF]/85">
+            <EditorialLead className="mt-5 text-paper/85 dark:text-paper/85">
               Our programs work together to create lasting change—training
               leaders, connecting communities, and transforming healthcare
               systems worldwide.
@@ -359,70 +329,40 @@ export default function Content() {
         </FadeIn>
 
         <FadeInStagger className="mt-12">
-          <dl className="grid border-y border-[#FCFAEF]/25 sm:grid-cols-2 lg:grid-cols-4">
+          <dl className="grid border-y border-paper/25 sm:grid-cols-2 lg:grid-cols-4">
             {impactMetrics.map((metric, index) => (
-              <FadeInStaggerItem key={metric.label} direction="up">
-                <div
-                  className={`flex min-h-40 flex-col justify-between px-1 py-7 sm:px-6 ${metricDividerClasses[index]} border-[#FCFAEF]/25`}
-                >
-                  <dt className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#FCFAEF]/70">
-                    {metric.label}
-                  </dt>
-                  <dd className="mt-6">
-                    <AnimatedMetric
-                      value={metric.value}
-                      suffix={"suffix" in metric ? metric.suffix : ""}
-                      className="font-heading text-4xl font-semibold tracking-tight text-[#FCFAEF] md:text-5xl"
-                    />
-                    <p className="mt-3 text-sm leading-relaxed text-[#FCFAEF]/80">
-                      {metric.description}
-                    </p>
-                  </dd>
-                </div>
+              <FadeInStaggerItem key={metric.label} direction="up"
+                className={`flex min-h-40 flex-col justify-between px-1 py-7 sm:px-6 ${metricDividerClasses[index]} border-paper/25`}
+              >
+                <dt className="font-subheading text-sm font-semibold tracking-normal text-paper/70">
+                  {metric.label}
+                </dt>
+                <dd className="mt-6">
+                  <AnimatedMetric
+                    value={metric.value}
+                    suffix={"suffix" in metric ? metric.suffix : ""}
+                    className="font-heading text-4xl font-medium tracking-tight text-paper md:text-5xl"
+                  />
+                  <p className="mt-3 text-sm leading-relaxed text-paper/80">
+                    {metric.description}
+                  </p>
+                </dd>
               </FadeInStaggerItem>
             ))}
           </dl>
         </FadeInStagger>
       </EditorialBand>
 
-      <EditorialBand
-        tone="teal"
-        marker="03"
-        id="programs-cta"
-        aria-labelledby="programs-cta-heading"
-        className="border-t border-[#FCFAEF]/15 bg-[#0F4C5C]"
-      >
-        <FadeIn>
-          <div className="mx-auto max-w-3xl text-center">
-            <EditorialEyebrow tone="gold" className="text-[#F5C94D]">
-              Get Involved
-            </EditorialEyebrow>
-            <EditorialHeading
-              id="programs-cta-heading"
-              className="mt-4 text-[#FCFAEF]"
-            >
-              Be Part of the Movement
-            </EditorialHeading>
-            <EditorialLead className="mx-auto mt-6 max-w-2xl text-[#FCFAEF]/85 dark:text-[#FCFAEF]/85">
-              Your support powers every program. Whether through financial
-              contributions, in-kind donations, or strategic partnerships—there&apos;s
-              a place for you at Akomapa.
-            </EditorialLead>
-            <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
-              <EditorialButton href="/partnerships" variant="light">
-                Partner with Us
-              </EditorialButton>
-              <EditorialButton
-                href={CONTACT.email.href}
-                variant="outline-light"
-                external
-              >
-                Contact Us
-              </EditorialButton>
-            </div>
-          </div>
-        </FadeIn>
-      </EditorialBand>
+      <ClosingCall
+        id="programs-cta-heading"
+        sectionId="programs-cta"
+        statement="Be part of the movement."
+        body="Your support powers every program, through giving, in-kind support or strategic partnership."
+        actions={[
+          { href: "/partnerships", label: "Partner with Us" },
+          { href: CONTACT.email.href, label: "Contact Us", external: true },
+        ]}
+      />
     </>
   );
 }

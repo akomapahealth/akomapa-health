@@ -1,91 +1,163 @@
-import { Fragment } from "react";
+"use client";
+
+import { useState } from "react";
 import Image from "@/components/common/Image";
-import type { PersonProfile } from "@/lib/types";
+import { cn } from "@/lib/utils";
 
-const connectorClassName =
-  "h-px w-3 shrink-0 border-t border-dotted border-[#FCFAEF]/40 sm:w-5 lg:w-6 xl:w-9 2xl:w-12";
+export type ConstellationPerson = {
+  id: string;
+  name: string;
+  title: string;
+  image: string;
+  /** "leadership" or a department name. */
+  group: string;
+};
 
-const rowCapacities = [2, 3, 4, 4, 4, 3, 2] as const;
+type PlacedNode = ConstellationPerson & { x: number; y: number; size: number; ring: 1 | 2 };
+type Arc = { group: string; d: string; spoke: string };
 
-const rowOffsetClassNames = [
-  "lg:pr-1 xl:pr-2 2xl:pr-4",
-  "lg:pr-4 xl:pr-8 2xl:pr-12",
-  "lg:pr-8 xl:pr-14 2xl:pr-20",
-  "lg:pr-12 xl:pr-20 2xl:pr-28",
-  "lg:pr-16 xl:pr-28 2xl:pr-36",
-  "lg:pr-20 xl:pr-36 2xl:pr-44",
-  "lg:pr-24 xl:pr-44 2xl:pr-52",
-] as const;
+const C = 50;
+const R1 = 21;
+const R2 = 42;
+const polar = (r: number, deg: number) => {
+  const a = (deg * Math.PI) / 180;
+  return { x: +(C + r * Math.cos(a)).toFixed(2), y: +(C + r * Math.sin(a)).toFixed(2) };
+};
 
-export function buildTeamHeroRows(people: readonly PersonProfile[]) {
-  const rows: PersonProfile[][] = [];
-  let cursor = 0;
+const LEADER_SIZE = 10.5;
+const MEMBER_SIZE = 8.2;
+const HEART_SIZE = 15;
 
-  for (const capacity of rowCapacities) {
-    if (cursor >= people.length) break;
-    rows.push(people.slice(cursor, cursor + capacity));
-    cursor += capacity;
+/** A straight line between two circles, trimmed so it starts and ends on their edges. */
+const link = (from: { x: number; y: number }, r0: number, to: { x: number; y: number }, r1: number) => {
+  const dx = to.x - from.x;
+  const dy = to.y - from.y;
+  const len = Math.hypot(dx, dy) || 1;
+  const ux = dx / len;
+  const uy = dy / len;
+  const f = (n: number) => +n.toFixed(2);
+  return `M${f(from.x + ux * r0)} ${f(from.y + uy * r0)}L${f(to.x - ux * r1)} ${f(to.y - uy * r1)}`;
+};
+
+/**
+ * Lays the directory out as rings of care: leadership evenly on the inner ring, every member evenly
+ * on the outer ring, grouped by department. Each department is an arc through its members and one
+ * spoke from its middle member to the nearest leader. Coordinates are in a 100×100 box.
+ */
+export function buildConstellation(people: readonly ConstellationPerson[]) {
+  const leaders = people.filter((p) => p.group === "leadership");
+  const members = people.filter((p) => p.group !== "leadership");
+  const groups = [...new Set(members.map((p) => p.group))];
+
+  const nodes: PlacedNode[] = leaders.map((p, i) => ({
+    ...p,
+    ...polar(R1, -90 + (360 / Math.max(leaders.length, 1)) * i),
+    size: LEADER_SIZE,
+    ring: 1,
+  }));
+  const leaderNodes = [...nodes];
+
+  const step = 360 / Math.max(members.length, 1);
+  // Centre the first department on the top so the ring reads symmetric.
+  const firstGroupSize = members.filter((p) => p.group === groups[0]).length;
+  let angle = -90 - ((firstGroupSize - 1) * step) / 2;
+  const arcs: Arc[] = [];
+  for (const group of groups) {
+    const placed = members
+      .filter((p) => p.group === group)
+      .map((p, i) => ({ ...p, ...polar(R2, angle + i * step), size: MEMBER_SIZE, ring: 2 as const }));
+    nodes.push(...placed);
+    const first = angle;
+    const last = angle + (placed.length - 1) * step;
+    angle = last + step;
+
+    const a = polar(R2, first);
+    const b = polar(R2, last);
+    const sweep = last - first > 180 ? 1 : 0;
+    const middle = placed[Math.floor((placed.length - 1) / 2)];
+    const leader = leaderNodes.reduce<PlacedNode | undefined>(
+      (best, n) => (!best || Math.hypot(n.x - middle.x, n.y - middle.y) < Math.hypot(best.x - middle.x, best.y - middle.y) ? n : best),
+      undefined,
+    );
+    arcs.push({
+      group,
+      d: placed.length > 1 ? `M${a.x} ${a.y}A${R2} ${R2} 0 ${sweep} 1 ${b.x} ${b.y}` : "",
+      spoke: leader ? link(leader, LEADER_SIZE / 2 + 0.8, middle, MEMBER_SIZE / 2 + 0.8) : "",
+    });
   }
-
-  while (cursor < people.length) {
-    rows.push(people.slice(cursor, cursor + 4));
-    cursor += 4;
-  }
-
-  return rows;
+  return { nodes, arcs, groups };
 }
 
-export default function TeamHeroNetwork({
-  people,
-}: {
-  people: readonly PersonProfile[];
-}) {
-  const rows = buildTeamHeroRows(people);
+export default function TeamHeroNetwork({ people }: { people: readonly ConstellationPerson[] }) {
+  const { nodes, arcs, groups } = buildConstellation(people);
+  const [active, setActive] = useState<PlacedNode | null>(null);
+  const leaderSpokes = nodes.filter((n) => n.ring === 1);
 
   return (
-    <div className="relative mx-auto min-w-0 w-full lg:col-span-7">
+    <div className="relative mx-auto w-full min-w-0">
       <div
         data-team-node-network
         aria-hidden="true"
-        className="flex min-w-0 w-full flex-row flex-nowrap items-center gap-1.5 overflow-x-auto overflow-y-hidden overscroll-x-contain border-y border-[#FCFAEF]/20 py-5 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden sm:gap-2 sm:py-7 lg:flex-col lg:gap-3 lg:overflow-hidden lg:border-y-0 lg:border-l lg:py-4 lg:pl-6 xl:gap-4 xl:pl-8 2xl:gap-5 2xl:pl-10"
+        className={cn("constellation", active && "is-focused")}
+        onPointerLeave={() => setActive(null)}
       >
-        {rows.map((row, rowIndex) => (
-          <Fragment key={row.map(({ id }) => id).join("-")}>
-            <div
-              className={`flex shrink-0 items-center justify-start gap-1.5 sm:gap-2 lg:min-w-0 lg:w-full lg:justify-end ${rowOffsetClassNames[rowIndex] ?? rowOffsetClassNames.at(-1)}`}
-            >
-              {row.map((person, faceIndex) => (
-                <div key={person.id} className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-                  <div
-                    data-team-node-portrait={person.id}
-                    className="relative size-12 shrink-0 overflow-hidden rounded-full border border-[#FCFAEF]/35 bg-[#0F4C5C] sm:size-14 lg:size-10 xl:size-12 2xl:size-16"
-                  >
-                    <Image
-                      src={person.image!}
-                      alt=""
-                      width={64}
-                      height={64}
-                      className="h-full w-full object-cover object-center"
-                      sizes="(max-width: 639px) 48px, (max-width: 1023px) 56px, (max-width: 1279px) 40px, (max-width: 1535px) 48px, 64px"
-                    />
-                  </div>
-                  {faceIndex !== row.length - 1 ? <span className={connectorClassName} /> : null}
-                </div>
-              ))}
-            </div>
-            {rowIndex !== rows.length - 1 ? (
-              <span className={`${connectorClassName} lg:hidden`} />
-            ) : null}
-          </Fragment>
+        <svg viewBox="0 0 100 100" data-motion="draw">
+          <circle className="constellation-ring" cx={C} cy={C} r={R1} vectorEffect="non-scaling-stroke" />
+          <circle className="constellation-ring" cx={C} cy={C} r={R2} vectorEffect="non-scaling-stroke" />
+          {leaderSpokes.map((n) => (
+            <path
+              key={n.id}
+              pathLength="1"
+              className={cn("constellation-spoke", active?.group === "leadership" && "is-active")}
+              d={link({ x: C, y: C }, HEART_SIZE / 2 + 1, n, LEADER_SIZE / 2 + 0.8)}
+            />
+          ))}
+          {arcs.map((arc) => (
+            <g key={arc.group}>
+              {arc.d ? <path pathLength="1" className={cn("constellation-arc", active?.group === arc.group && "is-active")} d={arc.d} /> : null}
+              {arc.spoke ? <path pathLength="1" className={cn("constellation-spoke", active?.group === arc.group && "is-active")} d={arc.spoke} /> : null}
+            </g>
+          ))}
+        </svg>
+
+        <span className="constellation-node constellation-heart" style={{ left: "50%", top: "50%", width: `${HEART_SIZE}%`, height: `${HEART_SIZE}%` }}>
+          <svg viewBox="0 0 48 24">
+            <path d="M2 12h12l3-6 5 13 4-17 4 10h16" />
+            <path className="pulse-trace pulse-trace--heart" d="M2 12h12l3-6 5 13 4-17 4 10h16" />
+          </svg>
+        </span>
+
+        {nodes.map((node, i) => (
+          <span
+            key={node.id}
+            data-team-node-portrait={node.id}
+            onPointerEnter={() => setActive(node)}
+            className={cn("constellation-node", active?.group === node.group && "is-active")}
+            style={{ left: `${node.x}%`, top: `${node.y}%`, width: `${node.size}%`, height: `${node.size}%`, ["--i" as string]: i }}
+          >
+            <Image src={node.image} alt="" width={96} height={96} sizes="(min-width: 1024px) 64px, 44px" className="h-full w-full object-cover object-center" />
+          </span>
         ))}
+
+        {active ? (
+          <span
+            className="constellation-label"
+            style={
+              active.y > 66
+                ? { left: `${Math.min(84, Math.max(16, active.x))}%`, bottom: `${100 - active.y + active.size / 2 + 2}%` }
+                : { left: `${Math.min(84, Math.max(16, active.x))}%`, top: `${active.y + active.size / 2 + 2}%` }
+            }
+          >
+            <strong>{active.name}</strong>
+            {active.title}
+            {active.group !== "leadership" ? ` · ${active.group}` : ""}
+          </span>
+        ) : null}
       </div>
-      {people.length > 6 ? (
-        <span
-          data-team-node-scroll-hint
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-9 bg-gradient-to-l from-[#0F4C5C] via-[#0F4C5C]/50 to-transparent sm:w-11 lg:hidden"
-        />
-      ) : null}
+      <p className="constellation-legend" aria-hidden="true">
+        <span>Leadership at the centre</span>
+        <span>{groups.length} departments around it</span>
+      </p>
     </div>
   );
 }

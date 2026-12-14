@@ -1,51 +1,34 @@
-import {
-  EditorialBand,
-  EditorialEyebrow,
-  EditorialHeading,
-  EditorialLead,
-} from "@/components/shared/EditorialPrimitives";
 import { BRAND } from "@/config/brand";
 
 export default function MissionVisionSection() {
   return (
-    <EditorialBand
-      tone="cream"
-      marker="02"
-      id="mission-vision"
-      aria-labelledby="mission-vision-heading"
-    >
-      <div className="max-w-3xl">
-        <EditorialEyebrow className="text-[#0F4C5C] dark:text-[#66C4DC]">
-          Purpose &amp; Direction
-        </EditorialEyebrow>
-        <EditorialHeading id="mission-vision-heading" className="mt-4">
+    <section id="mission-vision" aria-labelledby="mission-vision-heading" className="bg-canvas text-fg">
+      <div className="site-container mx-auto px-4 py-20 md:py-32">
+        <h2 id="mission-vision-heading" className="sr-only">
           Mission &amp; Vision
-        </EditorialHeading>
-        <EditorialLead className="mt-5">
-          Our mission and vision anchor every program, partnership, and community
-          we serve.
-        </EditorialLead>
+        </h2>
+        <dl>
+          <div className="grid gap-6 lg:grid-cols-12 lg:gap-12">
+            <dt className="font-heading text-lg font-medium text-teal-deep dark:text-teal-light lg:col-span-3 lg:pt-3">
+              Our Mission
+            </dt>
+            <dd
+              data-motion="words"
+              className="font-heading text-[clamp(1.9rem,3.7vw,3.5rem)] font-medium leading-[1.1] tracking-[-0.03em] text-fg lg:col-span-9"
+            >
+              {BRAND.mission}
+            </dd>
+          </div>
+          <div className="mt-16 grid gap-6 border-t border-hairline pt-10 lg:mt-24 lg:grid-cols-12 lg:gap-12">
+            <dt className="font-heading text-lg font-medium text-gold-deep dark:text-gold-light lg:col-span-3">
+              Our Vision
+            </dt>
+            <dd className="max-w-[40ch] text-xl leading-relaxed text-fg-muted md:text-2xl lg:col-span-9">
+              {BRAND.vision}
+            </dd>
+          </div>
+        </dl>
       </div>
-
-      <dl className="mt-12 grid border-y border-[#1C1F1E]/15 lg:grid-cols-12 dark:border-[#FCFAEF]/20">
-        <div className="py-8 lg:col-span-5 lg:pr-12">
-          <dt className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#0F4C5C] dark:text-[#66C4DC]">
-            Our Mission
-          </dt>
-          <dd className="mt-5 font-heading text-xl font-semibold leading-relaxed text-[#1C1F1E] dark:text-[#FCFAEF] md:text-2xl">
-            {BRAND.mission}
-          </dd>
-        </div>
-
-        <div className="border-t border-[#1C1F1E]/15 py-8 lg:col-span-7 lg:border-l lg:border-t-0 lg:pl-12 dark:border-[#FCFAEF]/20">
-          <dt className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#765500] dark:text-[#F5C94D]">
-            Our Vision
-          </dt>
-          <dd className="mt-5 max-w-3xl text-lg leading-relaxed text-[#2F3332]/85 dark:text-[#E6E7E7]/85 md:text-xl">
-            {BRAND.vision}
-          </dd>
-        </div>
-      </dl>
-    </EditorialBand>
+    </section>
   );
 }

@@ -38,7 +38,6 @@ export default function CommunityHubsPreviewSection() {
     >
         <FadeIn>
           <PublicSectionHeader
-            eyebrow="Care, Learning, and Partnership"
             title={communityHubsPreviewContent.heading}
             titleId={headingId}
             description={communityHubsPreviewContent.subheading}
@@ -54,7 +53,7 @@ export default function CommunityHubsPreviewSection() {
                   data-testid="community-hub-card"
                   data-hub-id={hub.id}
                   data-accent-color={hub.color}
-                  className="homepage-hover-card h-full gap-0 overflow-hidden rounded-xl border-x border-b border-t-4 border-[#E6E7E7] bg-white py-0 text-[#1C1F1E] shadow-sm dark:border-[#2F3332] dark:bg-[#1C1F1E] dark:text-[#FCFAEF] dark:shadow-lg"
+                  className="homepage-hover-card h-full gap-0 overflow-hidden rounded-xl border-x border-b border-t-4 border-mist bg-white py-0 text-night shadow-sm dark:border-ink dark:bg-night dark:text-paper dark:shadow-lg"
                   style={
                     {
                       borderTopColor: hub.color,
@@ -72,20 +71,20 @@ export default function CommunityHubsPreviewSection() {
                     />
                     <div
                       aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-[#121514]/55 via-transparent to-transparent"
+                      className="absolute inset-0 bg-gradient-to-t from-night-deep/55 via-transparent to-transparent"
                     />
-                    <span className="absolute right-4 top-4 rounded-full bg-[#FCFAEF]/95 px-3 py-1 text-xs font-bold text-[#1C1F1E] shadow-sm">
+                    <span className="absolute right-4 top-4 rounded-full bg-paper/95 px-3 py-1 text-xs font-bold text-night shadow-sm">
                       {statusLabels[hub.status as keyof typeof statusLabels]}
                     </span>
                   </div>
 
                   <CardHeader className="px-6 pb-4 pt-6">
                     <CardTitle>
-                      <h3 className="text-2xl leading-tight text-[#1C1F1E] dark:text-[#FCFAEF]">
+                      <h3 className="text-2xl leading-tight text-night dark:text-paper">
                         {hub.name}
                       </h3>
                     </CardTitle>
-                    <div className="mt-3 flex items-start gap-2 text-sm font-medium text-[#66C4DC]">
+                    <div className="mt-3 flex items-start gap-2 text-sm font-medium text-teal-light">
                       <MapPin
                         className="mt-0.5 h-4 w-4 shrink-0"
                         aria-hidden="true"
@@ -97,13 +96,13 @@ export default function CommunityHubsPreviewSection() {
                   </CardHeader>
 
                   <CardContent className="flex flex-1 flex-col px-6 pb-6">
-                    <CardDescription className="flex-1 text-base leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7]">
+                    <CardDescription className="flex-1 text-base leading-relaxed text-ink/80 dark:text-mist">
                       {hub.description}
                     </CardDescription>
                     <Button
                       asChild
                       variant="link"
-                      className="mt-6 h-auto w-fit justify-start p-0 text-base font-bold text-[#66C4DC] hover:text-[#F5C94D]"
+                      className="mt-6 h-auto w-fit justify-start p-0 text-base font-bold text-teal-light hover:text-gold-light"
                     >
                       <Link
                         href={hub.href}

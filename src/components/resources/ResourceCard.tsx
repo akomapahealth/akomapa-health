@@ -10,7 +10,7 @@ export default function ResourceCard({ resource }: { resource: Resource }) {
   return (
     <article
       data-resource-entry
-      className="flex flex-col gap-5 border-t-2 border-[#0F4C5C] py-6 dark:border-[#66C4DC] sm:flex-row sm:gap-8"
+      className="flex flex-col gap-5 border-t-2 border-teal-deep py-6 dark:border-teal-light sm:flex-row sm:gap-8"
     >
       {resource.image ? (
         <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden sm:aspect-[4/3] sm:w-40 md:w-48">
@@ -19,18 +19,18 @@ export default function ResourceCard({ resource }: { resource: Resource }) {
             alt={resource.title}
             fill
             sizes="(min-width: 640px) 192px, 100vw"
-            className="object-cover"
+            className={resource.image.startsWith("/static/research/") ? "object-contain p-2" : "object-cover"}
           />
         </div>
       ) : null}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#0097b2] dark:text-[#66C4DC]">
-          {resource.type}
-        </p>
-        <h3 className="mt-2 font-heading text-xl font-semibold leading-snug text-[#1C1F1E] dark:text-[#FCFAEF]">
+        <h3 className="mt-2 font-heading text-xl font-medium leading-snug text-night dark:text-paper">
           {resource.title}
         </h3>
+        <p className="mt-2 text-sm font-semibold tracking-normal text-teal dark:text-teal-light">
+          {resource.type}
+        </p>
         <PublicationMeta
           className="mt-3"
           items={[
@@ -40,39 +40,41 @@ export default function ResourceCard({ resource }: { resource: Resource }) {
             },
           ]}
         />
-        <p className="mt-3 text-sm leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7]/75 md:text-base">
+        <p className="mt-3 text-sm leading-relaxed text-ink/80 dark:text-mist/75 md:text-base">
           {resource.description}
         </p>
 
         <div className="mt-5 flex flex-wrap items-center gap-3">
-          {isExternal ? (
+          {resource.catalogOnly ? (
+            <p className="text-sm text-fg-muted">Currently unavailable online</p>
+          ) : isExternal ? (
             <a
               href={resource.url}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`View resource ${resource.title} (opens in a new tab)`}
-              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-md border border-[#0097b2]/35 px-5 py-3 text-sm font-semibold text-[#0097b2] transition-colors hover:border-[#0097b2] hover:bg-[#0097b2]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] focus-visible:ring-offset-2 dark:border-[#66C4DC]/40 dark:text-[#66C4DC]"
+              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-md border border-teal/35 px-5 py-3 text-sm font-semibold text-teal transition-colors hover:border-teal hover:bg-teal/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 dark:border-teal-light/40 dark:text-teal-light"
             >
               View Resource
               <EditorialArrow />
             </a>
           ) : (
             <Link
-              href={`/resources/${resource.id}`}
+              href={resource.url}
               aria-label={`View details for ${resource.title}`}
-              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-md border border-[#0097b2]/35 px-5 py-3 text-sm font-semibold text-[#0097b2] transition-colors hover:border-[#0097b2] hover:bg-[#0097b2]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] focus-visible:ring-offset-2 dark:border-[#66C4DC]/40 dark:text-[#66C4DC]"
+              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-md border border-teal/35 px-5 py-3 text-sm font-semibold text-teal transition-colors hover:border-teal hover:bg-teal/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 dark:border-teal-light/40 dark:text-teal-light"
             >
               View Details
               <EditorialArrow />
             </Link>
           )}
 
-          {resource.downloadUrl ? (
+          {!resource.catalogOnly && resource.downloadUrl ? (
             <a
               href={resource.downloadUrl}
               download
               aria-label={`Download ${resource.title}`}
-              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-md border border-[#1C1F1E]/20 px-5 py-3 text-sm font-semibold text-[#1C1F1E] transition-colors hover:border-[#0097b2] hover:text-[#0097b2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] focus-visible:ring-offset-2 dark:border-[#FCFAEF]/25 dark:text-[#FCFAEF] dark:hover:border-[#66C4DC] dark:hover:text-[#66C4DC]"
+              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-md border border-night/20 px-5 py-3 text-sm font-semibold text-night transition-colors hover:border-teal hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 dark:border-paper/25 dark:text-paper dark:hover:border-teal-light dark:hover:text-teal-light"
             >
               Download
             </a>

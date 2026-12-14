@@ -48,22 +48,22 @@ export const transparencyAllocations: TransparencyAllocation[] = [
     label: "Community Health Hubs",
     percentage: 60,
     description: "Community screenings, medications, and hub operations",
-    colorClass: "text-lapis dark:text-[#66C4DC]",
+    colorClass: "text-lapis dark:text-teal-light",
     barClass: "bg-lapis",
   },
   {
     label: "Research",
     percentage: 25,
     description: "Clinical data collection, outcomes tracking, and health education",
-    colorClass: "text-amber dark:text-[#F5C94D]",
+    colorClass: "text-amber dark:text-gold-light",
     barClass: "bg-amber",
   },
   {
     label: "Training Programs",
     percentage: 15,
     description: "Volunteer preparation, mentorship, and leadership development",
-    colorClass: "text-onyx dark:text-[#E6E7E7]",
-    barClass: "bg-[#2F3332] dark:bg-[#E6E7E7]",
+    colorClass: "text-onyx dark:text-mist",
+    barClass: "bg-ink dark:bg-mist",
   },
 ];
 

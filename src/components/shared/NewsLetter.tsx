@@ -82,25 +82,17 @@ export default function Newsletter() {
     <section
       data-newsletter
       aria-labelledby="footer-newsletter-heading"
-      className="relative mt-14 overflow-hidden border border-[#66C4DC]/45 bg-[#0F4C5C] p-5 text-[#FCFAEF] sm:p-7 lg:p-9"
+      className="relative text-paper"
     >
-      <span
-        aria-hidden="true"
-        className="absolute left-0 top-0 h-1 w-24 bg-[#eeba2b] sm:w-36"
-      />
-
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center lg:gap-12">
+      <div className="grid gap-7">
         <div data-newsletter-copy>
-          <p className="mb-3 font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#F5C94D]">
-            Stay Connected
-          </p>
           <h2
             id="footer-newsletter-heading"
-            className="max-w-md font-heading text-3xl font-semibold leading-tight tracking-tight text-[#FCFAEF] md:text-4xl"
+            className="max-w-md font-heading text-3xl leading-tight text-paper md:text-[2.5rem]"
           >
             Join the Akomapa newsletter
           </h2>
-          <p className="mt-3 max-w-xl font-body text-sm leading-relaxed text-[#FCFAEF]/75">
+          <p className="mt-3 max-w-md font-body text-base leading-relaxed text-paper/75">
             Receive updates on community care, research, leadership programs,
             and opportunities to get involved.
           </p>
@@ -109,15 +101,15 @@ export default function Newsletter() {
         {isSubmitted ? (
           <div
             aria-live="polite"
-            className="flex flex-col gap-4 bg-[#FCFAEF] p-5 text-[#2F3332] sm:flex-row sm:items-center sm:justify-between"
+            className="flex flex-col gap-4 bg-paper p-5 text-ink sm:flex-row sm:items-center sm:justify-between"
           >
             <div className="flex items-start gap-3">
-              <CheckCircle2 className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#0097b2]" />
+              <CheckCircle2 className="mt-0.5 h-5 w-5 flex-shrink-0 text-teal" />
               <div>
-                <h3 className="font-heading font-semibold">
+                <h3 className="font-heading font-medium">
                   Thank you for subscribing!
                 </h3>
-                <p className="mt-1 font-body text-sm text-[#2F3332]/75">
+                <p className="mt-1 font-body text-sm text-ink/75">
                   You&apos;ll now receive the latest Akomapa updates.
                 </p>
               </div>
@@ -128,7 +120,7 @@ export default function Newsletter() {
                 setError(null);
               }}
               variant="outline"
-              className="shrink-0 border-[#0097b2] text-[#0097b2] hover:bg-[#0097b2] hover:text-white"
+              className="shrink-0 border-teal text-teal hover:bg-teal hover:text-white"
             >
               Subscribe another email
             </Button>
@@ -167,12 +159,12 @@ export default function Newsletter() {
                           placeholder="Enter your email address"
                           {...field}
                           disabled={isLoading}
-                          className="h-12 border-[#FCFAEF]/30 bg-[#FCFAEF] text-[#2F3332] placeholder:text-[#2F3332]/60 focus-visible:border-[#eeba2b] focus-visible:ring-[#eeba2b]/40 dark:border-[#FCFAEF]/30 dark:bg-[#FCFAEF] dark:text-[#2F3332] dark:placeholder:text-[#2F3332]/60"
+                          className="h-14 rounded-full border-paper/25 bg-paper/[0.06] px-6 text-base text-paper placeholder:text-paper/55 focus-visible:border-gold-light focus-visible:ring-focus/40 dark:border-paper/25 dark:bg-paper/[0.06] dark:text-paper dark:placeholder:text-paper/55"
                         />
                       </FormControl>
                       <FormMessage
                         role="alert"
-                        className="font-body text-sm text-[#F5C94D]"
+                        className="font-body text-sm text-gold-light"
                       >
                         {fieldState.error?.message}
                       </FormMessage>
@@ -182,7 +174,7 @@ export default function Newsletter() {
                 <Button
                   type="submit"
                   disabled={isLoading}
-                  className="h-12 shrink-0 bg-[#F5C94D] px-6 font-semibold text-[#121514] hover:bg-[#FCFAEF] focus-visible:ring-[#F5C94D] disabled:cursor-not-allowed disabled:opacity-50 sm:px-8"
+                  className="h-14 shrink-0 rounded-full bg-gold px-7 font-semibold text-night-deep hover:bg-gold-light focus-visible:ring-gold-light disabled:cursor-not-allowed disabled:opacity-50 sm:px-8"
                 >
                   {isLoading ? (
                     <>
@@ -198,7 +190,7 @@ export default function Newsletter() {
               </form>
             </Form>
 
-            <p className="font-body text-xs text-[#FCFAEF]/65">
+            <p className="font-body text-xs text-paper/65">
               By subscribing, you agree to our Privacy Policy and consent to
               receive updates from Akomapa Health.
             </p>

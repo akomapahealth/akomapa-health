@@ -38,14 +38,11 @@ export default function NotFound() {
     };
   }, [shouldReduceMotion]);
 
+  // Only the loaded animation earns space; reduced motion and loading show no
+  // empty placeholder frame.
   const media =
-    shouldReduceMotion === true ? (
-      <div
-        className="mx-auto mb-8 aspect-[4/3] max-w-sm rounded-md border border-[#E6E7E7]/50 bg-white dark:border-[#4F5554]/50 dark:bg-[#1C1F1E]"
-        aria-hidden="true"
-      />
-    ) : animationData !== null ? (
-      <div className="mx-auto mb-2 max-w-md" aria-hidden="true">
+    shouldReduceMotion !== true && animationData !== null ? (
+      <div className="mx-auto max-w-sm" aria-hidden="true">
         <Lottie
           animationData={animationData as object}
           loop
@@ -53,15 +50,10 @@ export default function NotFound() {
           aria-hidden="true"
         />
       </div>
-    ) : (
-      <div
-        className="mx-auto mb-8 aspect-[4/3] max-w-sm rounded-md bg-[#E6E7E7]/40 dark:bg-[#4F5554]/30"
-        aria-hidden="true"
-      />
-    );
+    ) : null;
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#FCFAEF] text-foreground dark:bg-[#121514]">
+    <div className="flex min-h-screen flex-col bg-canvas text-fg">
       <SkipToMainContent />
       <Header />
       <main

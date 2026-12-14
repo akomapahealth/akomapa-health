@@ -1,7 +1,9 @@
 "use client";
 
+import OutreachGallery from "./OutreachGallery";
 import { useState } from "react";
-import { FadeIn, FadeInStagger, FadeInStaggerItem } from "@/components/animations";
+import { Plus } from "lucide-react";
+import { FadeIn } from "@/components/animations";
 import HubEmptyState from "@/components/community-hubs/HubEmptyState";
 import StoriesCarouselDialog from "@/components/community-hubs/StoriesCarouselDialog";
 import {
@@ -19,6 +21,7 @@ type EmptyState = {
 type StoriesSectionProps = {
   title: string;
   stories?: Story[];
+  outreachHub?: string;
   emptyState: EmptyState;
   sectionId: string;
   tone?: "cream" | "teal";
@@ -27,10 +30,12 @@ type StoriesSectionProps = {
 export default function StoriesSection({
   title,
   stories = [],
+  outreachHub,
   emptyState,
   sectionId,
   tone = "cream",
 }: StoriesSectionProps) {
+  const [preview, setPreview] = useState<number | null>(0);
   const hasStories = stories.length > 0;
   const headingId = `${sectionId}-heading`;
   const isTeal = tone === "teal";
@@ -41,97 +46,67 @@ export default function StoriesSection({
       tone={isTeal ? "onyx" : "cream"}
       id={sectionId}
       aria-labelledby={headingId}
-      className={isTeal ? "bg-[#0F4C5C]" : undefined}
+      className={isTeal ? "bg-teal-deep" : undefined}
     >
-      <FadeIn>
-        <EditorialHeading id={headingId}>{title}</EditorialHeading>
-      </FadeIn>
-
-      {hasStories ? (
-        <FadeInStagger
-          className={`mt-12 grid gap-0 border-t md:grid-cols-2 lg:grid-cols-3 ${
-            isTeal
-              ? "border-[#FCFAEF]/20"
-              : "border-[#1C1F1E]/15 dark:border-[#FCFAEF]/20"
-          }`}
-        >
-          {stories.map((story, index) => (
-            <FadeInStaggerItem key={story.id} direction="up">
-              <article
-                data-story-id={story.id}
-                className={`flex h-full flex-col border-b px-1 py-7 md:border-r md:px-6 md:last:border-r-0 ${
-                  isTeal
-                    ? "border-[#FCFAEF]/20"
-                    : "border-[#1C1F1E]/15 dark:border-[#FCFAEF]/20"
-                }`}
-              >
-                <p
-                  className={`font-subheading text-xs font-bold uppercase tracking-[0.2em] ${
-                    isTeal
-                      ? "text-[#F5C94D]"
-                      : "text-[#0097b2] dark:text-[#66C4DC]"
-                  }`}
-                >
-                  {story.role}
-                </p>
-                <h3
-                  className={`mt-3 font-heading text-xl font-semibold ${
-                    isTeal
-                      ? "text-[#FCFAEF]"
-                      : "text-[#1C1F1E] dark:text-[#FCFAEF]"
-                  }`}
-                >
-                  {story.title}
-                </h3>
-                <p
-                  className={`mt-3 flex-1 text-sm leading-relaxed ${
-                    isTeal
-                      ? "text-[#FCFAEF]/80"
-                      : "text-[#2F3332]/80 dark:text-[#E6E7E7]/80"
-                  }`}
-                >
-                  {story.excerpt}
-                </p>
-                <div className="mt-5 flex flex-wrap items-end justify-between gap-3">
-                  <p
-                    className={`text-sm font-medium ${
-                      isTeal
-                        ? "text-[#FCFAEF]"
-                        : "text-[#2F3332] dark:text-[#E6E7E7]"
-                    }`}
-                  >
-                    — {story.author}
-                  </p>
-                  <button
-                    type="button"
-                    data-testid={`story-read-more-${story.id}`}
-                    data-story-read-more={story.id}
-                    onClick={() => setOpenIndex(index)}
-                    aria-haspopup="dialog"
-                    className={`inline-flex min-h-11 items-center rounded-md border px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${
-                      isTeal
-                        ? "border-[#FCFAEF] text-[#FCFAEF] hover:bg-[#FCFAEF] hover:text-[#0F4C5C] focus-visible:ring-[#F5C94D]"
-                        : "border-[#0F4C5C] text-[#0F4C5C] hover:bg-[#0F4C5C] hover:text-[#FCFAEF] focus-visible:ring-[#eeba2b] dark:border-[#66C4DC] dark:text-[#66C4DC] dark:hover:bg-[#66C4DC] dark:hover:text-[#1C1F1E]"
-                    }`}
-                  >
-                    Read more
-                  </button>
-                </div>
-              </article>
-            </FadeInStaggerItem>
-          ))}
-        </FadeInStagger>
-      ) : (
-        <FadeIn className="mt-10">
-          <HubEmptyState
-            title={emptyState.title}
-            description={emptyState.description}
-            cta={emptyState.cta}
-            tone={isTeal ? "dark" : "light"}
-          />
-        </FadeIn>
-      )}
-
+      <div className={hasStories ? "hub-story-layout" : undefined}>
+        <div>
+          <EditorialHeading id={headingId}>{title}</EditorialHeading>
+          {outreachHub && (
+            <OutreachGallery key={outreachHub} hub={outreachHub} />
+          )}
+        </div>
+        {hasStories ? (
+          <ol className="hub-story-list">
+            {stories.map((story, index) => {
+              const expanded = preview === index;
+              const bodyId = sectionId + "-" + story.id;
+              return (
+                <li key={story.id} data-story-id={story.id}>
+                  <h3>
+                    <button
+                      type="button"
+                      aria-expanded={expanded}
+                      aria-controls={bodyId}
+                      onClick={() => setPreview(expanded ? null : index)}
+                    >
+                      <span className="font-heading">{story.title}</span>
+                      <Plus size={21} aria-hidden />
+                    </button>
+                  </h3>
+                  <p className="text-sm">— {story.author}</p>
+                  <div id={bodyId} hidden={!expanded}>
+                    {expanded && (
+                      <>
+                        <p className="mt-4 leading-relaxed">{story.excerpt}</p>
+                        <button
+                          type="button"
+                          className="story-read"
+                          data-testid={`story-read-more-${story.id}`}
+                          data-story-read-more={story.id}
+                          onClick={() => setOpenIndex(index)}
+                          aria-haspopup="dialog"
+                          aria-label={`Read more about ${story.title}`}
+                        >
+                          Read more
+                        </button>
+                      </>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        ) : (
+          <FadeIn className="mt-10">
+            <HubEmptyState
+              title={emptyState.title}
+              description={emptyState.description}
+              cta={emptyState.cta}
+              tone={isTeal ? "dark" : "light"}
+            />
+          </FadeIn>
+        )}
+      </div>
       <StoriesCarouselDialog
         stories={stories}
         openIndex={openIndex}

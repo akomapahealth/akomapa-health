@@ -1,57 +1,39 @@
-"use client";
+import { uccPhoto } from "@/data/outreach";
+import { Building2, Globe2, HeartPulse } from "lucide-react";
+import { EditorialButton } from "@/components/shared/EditorialPrimitives";
+import { CoverHero } from "@/components/shared/PageCovers";
+import { communityHubs, communityHubsListing } from "@/data/community-hubs";
 
-import Image from "@/components/common/Image";
-import { FadeIn } from "@/components/animations";
-import {
-  EditorialBand,
-  EditorialEyebrow,
-  EditorialHeading,
-  EditorialLead,
-} from "@/components/shared/EditorialPrimitives";
-import { communityHubsListing } from "@/data/community-hubs";
+const activeHubs = communityHubs.filter((hub) => hub.status === "active").length;
+const countries = new Set(communityHubs.map((hub) => hub.country)).size;
 
 export default function HubsHero() {
   return (
-    <EditorialBand
-      tone="teal"
-      aria-labelledby="community-hubs-hero-heading"
-      className="border-b border-[#FCFAEF]/20 bg-[#0F4C5C]"
-      containerClassName="py-14 sm:py-16 md:py-20 lg:py-24"
-    >
-      <div className="grid gap-12 lg:grid-cols-12 lg:items-end lg:gap-16">
-        <FadeIn className="lg:col-span-7 lg:pb-8">
-          <EditorialEyebrow tone="gold" className="text-[#F5C94D]">
-            Community Learning & Care
-          </EditorialEyebrow>
-          <EditorialHeading
-            as="h1"
-            id="community-hubs-hero-heading"
-            className="mt-5 max-w-4xl text-[2.35rem] text-[#FCFAEF] sm:text-[3rem] md:text-[3.7rem] lg:text-[4.35rem]"
-          >
-            {communityHubsListing.headline}
-          </EditorialHeading>
-          <EditorialLead className="mt-7 max-w-3xl text-[#FCFAEF]/88 dark:text-[#FCFAEF]/88">
-            {communityHubsListing.subheadline}
-          </EditorialLead>
-        </FadeIn>
-
-        <FadeIn direction="left" delay={0.15} className="relative lg:col-span-5">
-          <span
-            aria-hidden="true"
-            className="absolute -top-3 left-0 z-10 h-1 w-24 bg-[#eeba2b] md:w-36"
-          />
-          <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-[#FCFAEF]/25 bg-[#0F4C5C] lg:aspect-[4/5]">
-            <Image
-              src="/highlights/Akomapa-62.jpg"
-              alt="Akomapa community health hub volunteers serving community members"
-              fill
-              priority
-              sizes="(min-width: 1024px) 38vw, 100vw"
-              className="object-cover"
-            />
-          </div>
-        </FadeIn>
-      </div>
-    </EditorialBand>
+    <CoverHero
+      id="community-hubs-hero-heading"
+      title={communityHubsListing.headline}
+      lead={<p>{communityHubsListing.subheadline}</p>}
+      actions={
+        <>
+          <EditorialButton href="#our-hubs" variant="amber">
+            Find a hub
+          </EditorialButton>
+          <EditorialButton href="/partnerships" variant="outline-light">
+            Bring a hub to your campus
+          </EditorialButton>
+        </>
+      }
+      image={{
+        src: uccPhoto(10),
+        alt: "Akomapa volunteers gathered around a screening station in Abeadze",
+        position: "50% 35%",
+      }}
+      featuresLabel="Hubs at a glance"
+      features={[
+        { icon: Building2, value: communityHubs.length, label: "Community health hubs" },
+        { icon: HeartPulse, value: activeHubs, label: "Serving communities now" },
+        { icon: Globe2, value: countries, label: countries === 1 ? "Country" : "Countries" },
+      ]}
+    />
   );
 }

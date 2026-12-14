@@ -13,10 +13,7 @@ describe("News listing editorial", () => {
         name: /News from the frontlines/i,
       }),
     ).toBeInTheDocument();
-    expect(container.querySelector("[data-editorial-band]")).toHaveAttribute(
-      "data-editorial-tone",
-      "teal",
-    );
+    expect(container.querySelector("[data-page-intro]")).toBeInTheDocument();
     expect(container.innerHTML).not.toContain("gradient");
     expect(container.innerHTML).not.toContain("blur-3xl");
     expect(container.innerHTML).not.toContain("AnnouncementCard");

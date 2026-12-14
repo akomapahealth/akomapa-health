@@ -1,56 +1,54 @@
-import Image from "@/components/common/Image";
-import { FadeIn } from "@/components/animations";
-import {
-  EditorialBand,
-  EditorialEyebrow,
-  EditorialHeading,
-  EditorialLead,
-} from "@/components/shared/EditorialPrimitives";
+import { researchPapers, PLOS_GLOBAL_PUBLIC_HEALTH_DOI } from "@/data/research-papers";
+import { EditorialArrowLink } from "@/components/shared/EditorialPrimitives";
+import PageIntro from "@/components/shared/PageIntro";
 
 export default function ResearchHero() {
+  const study = researchPapers.find((paper) => paper.doi === PLOS_GLOBAL_PUBLIC_HEALTH_DOI);
   return (
-    <EditorialBand
-      tone="teal"
-      aria-labelledby="research-hero-heading"
-      className="border-b border-[#FCFAEF]/20 bg-[#0F4C5C]"
-      containerClassName="py-14 sm:py-16 md:py-20 lg:py-24"
-    >
-      <div className="grid gap-12 lg:grid-cols-12 lg:items-end lg:gap-16">
-        <FadeIn className="lg:col-span-7 lg:pb-4">
-          <EditorialEyebrow tone="gold" className="text-[#F5C94D]">
-            Research &amp; Innovation
-          </EditorialEyebrow>
-          <EditorialHeading
-            as="h1"
-            id="research-hero-heading"
-            className="mt-5 max-w-4xl text-[2.1rem] text-[#FCFAEF] sm:text-[2.75rem] md:text-[3.4rem] lg:text-[3.9rem]"
-          >
-            Evidence-based research driving healthcare innovation.
-          </EditorialHeading>
-          <EditorialLead className="mt-6 max-w-3xl text-[#FCFAEF]/88 dark:text-[#FCFAEF]/88">
-            Our research explores student-powered healthcare models,
-            community-based interventions, and leadership development programs
-            that transform how care is delivered in underserved communities.
-          </EditorialLead>
-        </FadeIn>
-
-        <FadeIn direction="left" delay={0.15} className="relative lg:col-span-5">
-          <span
-            aria-hidden="true"
-            className="absolute -top-3 left-0 z-10 h-1 w-24 bg-[#eeba2b] md:w-36"
-          />
-          <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-[#FCFAEF]/25 bg-[#0F4C5C] lg:aspect-[4/5]">
-            <Image
-              src="/highlights/Akomapa-61.jpg"
-              alt="Research and data collection in community settings"
-              fill
-              priority
-              sizes="(min-width: 1024px) 38vw, 100vw"
-              className="object-cover object-center"
-            />
+    <PageIntro
+      id="research-hero-heading"
+      layout="split"
+      rule={false}
+      title="Evidence that changes how care is delivered."
+      lead={
+        <p>
+          We study student-powered care, community interventions and
+          leadership training, and publish what we find.
+        </p>
+      }
+      media={
+        study ? (
+          <div className="study-result mx-auto max-w-md text-fg lg:ml-auto lg:mr-0">
+            <div className="study-ring text-teal-deep dark:text-teal-light">
+              <svg viewBox="0 0 200 200" aria-hidden="true" fill="none">
+                <circle cx="100" cy="100" r="91" stroke="currentColor" strokeOpacity=".14" strokeWidth="12" />
+                <circle
+                  cx="100"
+                  cy="100"
+                  r="91"
+                  pathLength="100"
+                  stroke="var(--color-gold)"
+                  strokeWidth="12"
+                  strokeDasharray="86.7 100"
+                  transform="rotate(-90 100 100)"
+                />
+                <circle cx="100" cy="100" r="80" pathLength="100" stroke="currentColor" strokeOpacity=".5" strokeWidth="3" strokeDasharray=".12 .88" />
+              </svg>
+              <p className="font-heading tabular-nums text-fg">86.7%</p>
+            </div>
+            <p className="mt-5 max-w-md text-lg leading-relaxed">
+              of 316 health professional students surveyed were willing to
+              participate in student-run free clinics.
+            </p>
+            <p className="mt-3 text-sm text-fg-muted">
+              {study.journal} · {study.date}
+            </p>
+            <EditorialArrowLink href={`/research/${study.slug}`} className="mt-3">
+              Read the mixed-methods study
+            </EditorialArrowLink>
           </div>
-        </FadeIn>
-      </div>
-    </EditorialBand>
+        ) : null
+      }
+    />
   );
 }

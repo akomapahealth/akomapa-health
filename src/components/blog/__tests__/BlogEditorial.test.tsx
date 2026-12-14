@@ -21,10 +21,7 @@ describe("Thought Leadership editorial components", () => {
       screen.getByRole("heading", { level: 1, name: "Thought Leadership" }),
     ).toBeInTheDocument();
     expect(screen.getByText(String(blogPosts.length))).toBeInTheDocument();
-    expect(container.querySelector("[data-editorial-band]")).toHaveAttribute(
-      "data-editorial-tone",
-      "teal",
-    );
+    expect(container.querySelector("[data-page-intro]")).toBeInTheDocument();
     expect(container.innerHTML).not.toContain("gradient");
   });
 

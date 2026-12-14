@@ -124,14 +124,11 @@ test.describe("homepage Join the Movement call to action", () => {
           participationBox,
         } = await getJoinMovementGeometry(section);
 
-        if (viewport.width < 1024) {
-          expect(actionsBox.y).toBeGreaterThanOrEqual(
-            copyBox.y + copyBox.height,
-          );
-        } else {
-          expect(actionsBox.x).toBeGreaterThanOrEqual(
-            copyBox.x + copyBox.width,
-          );
+        // The statement spans the section; the actions follow below it at every width.
+        expect(actionsBox.y).toBeGreaterThanOrEqual(copyBox.y + copyBox.height);
+        if (viewport.width >= 1024) {
+          // Desktop: actions sit in the right half, beside the supporting line.
+          expect(actionsBox.x).toBeGreaterThan(copyBox.x + viewport.width * 0.3);
         }
 
         if (viewport.columns === 1) {

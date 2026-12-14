@@ -38,46 +38,49 @@ export function PublicationEntry({
     <article
       data-publication-entry
       className={cn(
-        "group flex h-full flex-col gap-5 border-t-2 border-[#0F4C5C] bg-transparent py-6 transition-colors",
-        "hover:bg-white/60 dark:border-[#66C4DC] dark:hover:bg-[#1C1F1E]/60",
+        "group flex h-full flex-col gap-5 border-t-2 border-teal-deep bg-transparent py-6 transition-colors",
+        "hover:bg-white/60 dark:border-teal-light dark:hover:bg-night/60",
         "sm:flex-row sm:gap-8",
         className,
       )}
     >
       {image ? (
-        <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden sm:aspect-[4/3] sm:w-44 md:w-52">
+        <div className="relative aspect-[16/10] w-full shrink-0 overflow-clip rounded-xl sm:aspect-[4/3] sm:w-44 md:w-52">
           <Image
             src={image}
             alt={imageAlt ?? title}
             fill
             sizes="(min-width: 640px) 208px, 100vw"
-            className="object-cover"
+            className={
+              image.startsWith("/static/research/") ||
+              image.startsWith("/static/nkwapa/")
+                ? "object-contain p-2"
+                : "object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.03] motion-safe:group-focus-within:scale-[1.03]"
+            }
           />
         </div>
       ) : null}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        {eyebrow ? (
-          <div className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-[#0097b2] dark:text-[#66C4DC]">
-            {eyebrow}
-          </div>
-        ) : null}
-
-        <h3 className="font-heading text-xl font-semibold leading-snug tracking-tight text-[#1C1F1E] dark:text-[#FCFAEF] md:text-[1.35rem]">
+        <h3 className="font-heading text-xl font-medium leading-snug tracking-tight text-night dark:text-paper md:text-[1.35rem]">
           {title}
         </h3>
+
+        {eyebrow ? (
+          <p className="mt-2 text-sm text-fg-muted">{eyebrow}</p>
+        ) : null}
 
         {meta && meta.length > 0 ? (
           <PublicationMeta items={meta} className="mt-3" />
         ) : null}
 
         {description ? (
-          <p className="mt-3 text-sm leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7]/75 md:text-base">
+          <p className="mt-3 text-sm leading-relaxed text-ink/80 dark:text-mist/75 md:text-base">
             {description}
           </p>
         ) : null}
 
-        <span className="mt-5 inline-flex min-h-11 w-fit items-center gap-2 text-sm font-semibold text-[#0097b2] transition-colors group-hover:text-[#0F4C5C] dark:text-[#66C4DC] dark:group-hover:text-[#eeba2b]">
+        <span className="mt-5 inline-flex min-h-11 w-fit items-center gap-2 text-sm font-semibold text-teal transition-colors group-hover:text-teal-deep dark:text-teal-light dark:group-hover:text-gold">
           {ctaLabel}
           <EditorialArrow className="transition-transform group-hover:translate-x-0.5" />
         </span>
@@ -86,7 +89,7 @@ export function PublicationEntry({
   );
 
   const linkClass =
-    "block focus:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FCFAEF] dark:focus-visible:ring-offset-[#121514]";
+    "block focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-paper dark:focus-visible:ring-offset-night-deep";
 
   if (external) {
     return (

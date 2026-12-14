@@ -10,7 +10,6 @@ import { resolveImmersionHeroVideoSrcs } from "@/components/immersion/immersion-
 import ImmersionPaymentSection from "@/components/immersion/ImmersionPaymentSection";
 import {
   PublicCta,
-  SectionEyebrow,
 } from "@/components/shared/PublicPagePrimitives";
 import { immersionProgram } from "@/data/immersion-program";
 import { cn } from "@/lib/utils";
@@ -20,29 +19,22 @@ import { IMMERSION_BALANCE_DUE_LABEL, IMMERSION_REFUND_REQUEST_CUTOFF_LABEL } fr
 const sectionContainerClass =
   "site-container mx-auto px-4 py-16 md:py-20 lg:py-24";
 
-function SectionHeading({
-  eyebrow,
-  title,
+function SectionHeading({  title,
   description,
   tone = "dark",
   id,
-}: {
-  eyebrow: string;
-  title: string;
+}: {  title: string;
   description?: string;
   tone?: "dark" | "light";
   id: string;
 }) {
   return (
     <div className="max-w-3xl">
-      <SectionEyebrow tone={tone === "light" ? "light" : "teal"}>
-        {eyebrow}
-      </SectionEyebrow>
       <h2
         id={id}
         className={cn(
-          "mt-4 max-w-3xl font-heading text-[1.9rem] font-semibold leading-[1.14] tracking-tight md:text-[2.4rem] lg:text-[2.8rem]",
-          tone === "light" ? "text-[#FCFAEF]" : "text-[#1C1F1E] dark:text-[#FCFAEF]",
+          "mt-4 max-w-3xl font-heading text-[1.9rem] font-medium leading-[1.14] tracking-tight md:text-[2.4rem] lg:text-[2.8rem]",
+          tone === "light" ? "text-paper" : "text-night dark:text-paper",
         )}
       >
         {title}
@@ -52,8 +44,8 @@ function SectionHeading({
           className={cn(
             "mt-5 max-w-2xl text-base leading-7 md:text-lg",
             tone === "light"
-              ? "text-[#FCFAEF]/78"
-              : "text-[#2F3332]/78 dark:text-[#E6E7E7]/78",
+              ? "text-paper/78"
+              : "text-ink/78 dark:text-mist/78",
           )}
         >
           {description}
@@ -85,18 +77,18 @@ function GlanceItem({
   return (
     <div
       className={cn(
-        "border-b border-[#1C1F1E]/12 py-7 dark:border-[#FCFAEF]/12 md:px-6",
+        "border-b border-night/12 py-7 dark:border-paper/12 md:px-6",
         className,
       )}
     >
-      <dt className="text-xs font-bold uppercase tracking-[0.18em] text-[#0097b2] dark:text-[#66C4DC]">
+      <dt className="text-sm font-semibold tracking-normal text-teal dark:text-teal-light">
         {label}
       </dt>
       <dd className="mt-3">
-        <span className="block font-heading text-2xl font-semibold leading-tight">
+        <span className="block font-heading text-2xl font-medium leading-tight">
           {value}
         </span>
-        <span className="mt-2 block text-sm leading-6 text-[#2F3332]/68 dark:text-[#E6E7E7]/68">
+        <span className="mt-2 block text-sm leading-6 text-ink/68 dark:text-mist/68">
           {description}
         </span>
       </dd>
@@ -107,9 +99,7 @@ function GlanceItem({
 export default function Content() {
   const paymentConfig = getImmersionConfig();
   const paymentEnabled = Boolean(paymentConfig);
-  const {
-    eyebrow,
-    applicationStatus,
+  const {    applicationStatus,
     title,
     introduction,
     overview,
@@ -140,7 +130,7 @@ export default function Content() {
   return (
     <div
       data-immersion-page
-      className="bg-[#FCFAEF] text-[#1C1F1E] dark:bg-[#121514] dark:text-[#FCFAEF]"
+      className="bg-paper text-night dark:bg-night-deep dark:text-paper"
     >
       <div className="site-container mx-auto">
         <Breadcrumb />
@@ -149,7 +139,7 @@ export default function Content() {
       <section
         data-immersion-hero
         aria-labelledby="immersion-title"
-        className="relative isolate flex min-h-[max(700px,calc(100svh-7.75rem))] items-center overflow-hidden border-y border-[#FCFAEF]/12 bg-[#0F4C5C] text-[#FCFAEF]"
+        className="relative isolate mx-2 flex min-h-[max(700px,calc(100svh-7.75rem))] items-center overflow-hidden rounded-[2rem] bg-teal-deep text-paper sm:mx-3"
       >
         <ImmersionHeroMedia
           {...resolveImmersionHeroVideoSrcs(images.hero.videoSrc)}
@@ -161,19 +151,18 @@ export default function Content() {
         <div className="site-container relative z-10 mx-auto w-full px-4 py-12 md:py-16 lg:py-20">
           <div
             data-immersion-hero-panel
-            className="max-w-2xl border border-[#FCFAEF]/22 bg-[#07191d]/32 p-5 shadow-2xl shadow-black/20 backdrop-blur-sm sm:p-6 lg:p-7"
+            className="max-w-2xl rounded-[1.75rem] border border-paper/20 bg-teal-night/40 p-6 shadow-[0_30px_80px_-30px_rgb(0_0_0/0.5)] backdrop-blur-md sm:p-8 lg:p-10"
           >
-            <SectionEyebrow tone="light">{eyebrow}</SectionEyebrow>
-            <p className="mt-4 inline-flex border border-[#F5C94D]/55 bg-[#F5C94D]/12 px-3 py-2 text-xs font-bold uppercase tracking-[0.18em] text-[#F5C94D]">
-              {applicationStatus}
-            </p>
             <h1
               id="immersion-title"
-              className="mt-4 max-w-3xl font-heading text-[2.15rem] font-semibold leading-[1.06] tracking-[-0.025em] text-[#FCFAEF] sm:text-[2.75rem] lg:text-[3.5rem]"
+              className="max-w-3xl font-heading text-[2.4rem] font-medium leading-[1] tracking-[-0.035em] text-paper sm:text-[3.25rem] lg:text-[4.25rem]"
             >
               {title}
             </h1>
-            <p className="mt-4 max-w-xl text-sm leading-6 text-[#FCFAEF]/82 sm:text-base sm:leading-7">
+            <p className="mt-5 inline-flex rounded-full border border-gold-light/55 bg-gold-light/12 px-3 py-1.5 text-sm font-semibold tracking-normal text-gold-light">
+              {applicationStatus}
+            </p>
+            <p className="mt-4 max-w-xl text-sm leading-6 text-paper/82 sm:text-base sm:leading-7">
               {introduction}
             </p>
             <div className="mt-6 grid max-w-xl gap-3 sm:grid-cols-2">
@@ -195,7 +184,7 @@ export default function Content() {
 
         <p
           data-immersion-hero-credit
-          className="pointer-events-none absolute bottom-5 left-4 z-20 max-w-[14rem] text-[11px] font-medium leading-snug tracking-wide text-[#FCFAEF]/75 sm:bottom-7 sm:left-6 sm:max-w-none sm:text-xs md:left-8 lg:left-10"
+          className="pointer-events-none absolute bottom-5 left-4 z-20 max-w-[14rem] text-[11px] font-medium leading-snug tracking-wide text-paper/75 sm:bottom-7 sm:left-6 sm:max-w-none sm:text-xs md:left-8 lg:left-10"
         >
           *Video courtesy Ghana Tourism Authority
         </p>
@@ -203,7 +192,7 @@ export default function Content() {
         <Link
           href="#program-overview"
           aria-label="Scroll to the program overview"
-          className="absolute bottom-5 right-4 z-20 inline-flex min-h-11 items-center gap-2 rounded-full border border-[#FCFAEF]/45 bg-[#07191d]/45 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#FCFAEF] backdrop-blur-sm transition-colors hover:border-[#F5C94D] hover:text-[#F5C94D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C94D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F4C5C] motion-reduce:transition-none sm:bottom-7 sm:right-6 md:right-8 lg:right-10"
+          className="absolute bottom-5 right-4 z-20 inline-flex min-h-11 items-center gap-2 rounded-full border border-paper/45 bg-teal-night/45 px-4 py-2 text-sm font-semibold tracking-normal text-paper backdrop-blur-sm transition-colors hover:border-gold-light hover:text-gold-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-light focus-visible:ring-offset-2 focus-visible:ring-offset-teal-deep motion-reduce:transition-none sm:bottom-7 sm:right-6 md:right-8 lg:right-10"
         >
           <span className="hidden sm:inline">Scroll to explore</span>
           <ChevronDown
@@ -216,15 +205,14 @@ export default function Content() {
       <section
         id="program-overview"
         aria-labelledby="program-facts-title"
-        className="border-b border-[#1C1F1E]/12 bg-white dark:border-[#FCFAEF]/12 dark:bg-[#1C1F1E]"
+        className="border-b border-night/12 bg-white dark:border-paper/12 dark:bg-night"
       >
         <div className="site-container mx-auto px-4 py-12 md:py-16">
-          <div className="border-b border-[#1C1F1E]/16 pb-6 dark:border-[#FCFAEF]/16">
+          <div className="border-b border-night/16 pb-6 dark:border-paper/16">
             <div>
-              <SectionEyebrow>Program overview</SectionEyebrow>
               <h2
                 id="program-facts-title"
-                className="mt-3 font-heading text-2xl font-semibold tracking-tight md:text-3xl"
+                className="font-heading text-2xl font-medium tracking-tight md:text-3xl"
               >
                 At a glance
               </h2>
@@ -266,7 +254,7 @@ export default function Content() {
 
       <section
         aria-labelledby="program-purpose-title"
-        className="bg-[#FCFAEF] dark:bg-[#121514]"
+        className="bg-paper dark:bg-night-deep"
       >
         <div
           className={cn(
@@ -276,17 +264,16 @@ export default function Content() {
         >
           <FadeIn className="lg:col-span-6">
             <SectionHeading
-              eyebrow="The program"
               title="See health through community, culture, and connection."
               id="program-purpose-title"
             />
-            <div className="mt-7 max-w-2xl space-y-5 text-base leading-7 text-[#2F3332]/82 dark:text-[#E6E7E7]/80 md:text-lg md:leading-8">
+            <div className="mt-7 max-w-2xl space-y-5 text-base leading-7 text-ink/82 dark:text-mist/80 md:text-lg md:leading-8">
               {overview.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
-            <blockquote className="mt-9 border-l-4 border-[#eeba2b] pl-5">
-              <p className="font-heading text-xl font-semibold leading-8 text-[#0F4C5C] dark:text-[#FCFAEF] md:text-2xl">
+            <blockquote className="mt-9">
+              <p data-motion="words" className="font-heading text-[clamp(1.6rem,2.6vw,2.25rem)] font-medium leading-[1.15] tracking-[-0.025em] text-teal-deep dark:text-paper">
                 {vision}
               </p>
             </blockquote>
@@ -294,7 +281,7 @@ export default function Content() {
 
           <FadeIn delay={0.08} className="lg:col-span-6">
             <figure>
-              <div className="relative aspect-[16/11] overflow-hidden border border-[#1C1F1E]/14 bg-[#E6E7E7] dark:border-[#FCFAEF]/14 dark:bg-[#2F3332]">
+              <div data-motion="media" className="relative aspect-[16/11] overflow-hidden rounded-[1.75rem] bg-mist dark:bg-ink">
                 <Image
                   src={images.overview.src}
                   alt={images.overview.alt}
@@ -304,7 +291,7 @@ export default function Content() {
                   style={{ objectPosition: images.overview.position }}
                 />
               </div>
-              <figcaption className="mt-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#2F3332]/58 dark:text-[#FCFAEF]/58">
+              <figcaption className="mt-3 text-sm font-semibold tracking-normal text-fg-muted">
                 Learning grounded in place and partnership
               </figcaption>
             </figure>
@@ -316,12 +303,11 @@ export default function Content() {
         id="experience"
         aria-labelledby="participant-experience-title"
         data-section-tone="teal"
-        className="scroll-mt-24 border-y border-[#FCFAEF]/14 bg-[#0F4C5C] text-[#FCFAEF]"
+        className="scroll-mt-24 border-y border-paper/14 bg-teal-deep text-paper"
       >
         <div className={sectionContainerClass}>
           <FadeIn>
             <SectionHeading
-              eyebrow="The experience"
               title="What participants experience"
               description="Four connected experiences bring global health learning to life."
               tone="light"
@@ -330,12 +316,12 @@ export default function Content() {
           </FadeIn>
 
           <ol className="mt-12 grid gap-6 md:grid-cols-2">
-            {experiences.map((experience, index) => (
+            {experiences.map((experience) => (
               <li
                 key={experience.title}
-                className="group overflow-hidden border border-[#FCFAEF]/18 bg-[#FCFAEF] text-[#1C1F1E] shadow-[0_20px_50px_rgba(7,25,29,0.18)]"
+                className="group overflow-hidden rounded-[1.75rem] bg-paper text-night"
               >
-                <div className="relative aspect-[4/3] overflow-hidden bg-[#E6E7E7] dark:bg-[#2F3332]">
+                <div className="relative aspect-[4/3] overflow-hidden bg-mist dark:bg-ink">
                   <Image
                     src={experience.image.src}
                     alt={experience.image.alt}
@@ -344,18 +330,12 @@ export default function Content() {
                     className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.025]"
                     style={{ objectPosition: experience.image.position }}
                   />
-                  <span
-                    aria-hidden="true"
-                    className="absolute left-4 top-4 border border-[#FCFAEF]/35 bg-[#07191d]/78 px-3 py-2 font-heading text-xs font-semibold tracking-[0.16em] text-[#F5C94D] backdrop-blur-sm"
-                  >
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
                 </div>
-                <div className="p-6 sm:p-7">
-                  <h3 className="font-heading text-xl font-semibold leading-7 md:text-2xl">
+                <div className="p-7 sm:p-8">
+                  <h3 className="font-heading text-2xl font-medium leading-tight tracking-[-0.025em] md:text-[1.9rem]">
                     {experience.title}
                   </h3>
-                  <p className="mt-3 max-w-xl text-sm leading-6 text-[#2F3332]/72 md:text-base md:leading-7">
+                  <p className="mt-3 max-w-xl text-sm leading-6 text-ink/72 md:text-base md:leading-7">
                     {experience.description}
                   </p>
                 </div>
@@ -367,12 +347,11 @@ export default function Content() {
 
       <section
         aria-labelledby="eligibility-title"
-        className="bg-[#FCFAEF] dark:bg-[#121514]"
+        className="bg-paper dark:bg-night-deep"
       >
         <div className={sectionContainerClass}>
           <FadeIn>
             <SectionHeading
-              eyebrow="Eligibility"
               title="Who the program is for"
               description="For learners ready to approach community health with curiosity, humility, and care."
               id="eligibility-title"
@@ -383,9 +362,9 @@ export default function Content() {
             {audiences.map((audience) => (
               <li
                 key={audience.title}
-                className="group overflow-hidden border border-[#1C1F1E]/12 bg-white dark:border-[#FCFAEF]/12 dark:bg-[#1C1F1E]"
+                className="group overflow-hidden rounded-[1.75rem] border border-hairline bg-canvas"
               >
-                <div className="relative aspect-[4/3] overflow-hidden bg-[#E6E7E7] dark:bg-[#2F3332]">
+                <div className="relative aspect-[4/3] overflow-hidden bg-mist dark:bg-ink">
                   <Image
                     src={audience.image.src}
                     alt={audience.image.alt}
@@ -395,11 +374,11 @@ export default function Content() {
                     style={{ objectPosition: audience.image.position }}
                   />
                 </div>
-                <div className="p-6">
-                  <h3 className="font-heading text-lg font-semibold leading-7 md:text-xl">
+                <div className="p-7">
+                  <h3 className="font-heading text-xl font-medium leading-tight tracking-[-0.02em] md:text-2xl">
                     {audience.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-6 text-[#2F3332]/72 dark:text-[#E6E7E7]/72 md:text-base md:leading-7">
+                  <p className="mt-3 text-sm leading-6 text-ink/72 dark:text-mist/72 md:text-base md:leading-7">
                     {audience.description}
                   </p>
                 </div>
@@ -410,9 +389,9 @@ export default function Content() {
       </section>
 
       <section
-        aria-labelledby="host-cities-title"
+        aria-labelledby="host-city-title"
         data-section-tone="teal"
-        className="border-t border-[#FCFAEF]/14 bg-[#0F4C5C] text-[#FCFAEF]"
+        className="border-t border-paper/14 bg-teal-deep text-paper"
       >
         <div
           className={cn(
@@ -421,7 +400,7 @@ export default function Content() {
           )}
         >
           <figure className="lg:col-span-6">
-            <div className="relative aspect-[16/11] overflow-hidden border-b-4 border-[#eeba2b] bg-[#E6E7E7] dark:bg-[#2F3332]">
+            <div data-motion="media" className="relative aspect-[16/11] overflow-hidden rounded-[1.75rem] bg-mist dark:bg-ink">
               <Image
                 src={hostCities.image.src}
                 alt={hostCities.image.alt}
@@ -434,17 +413,17 @@ export default function Content() {
           </figure>
 
           <div className="lg:col-span-6">
-            <SectionEyebrow tone="light">{hostCities.heading}</SectionEyebrow>
             <h2
               id="host-city-title"
-              className="mt-4 font-heading text-[1.9rem] font-semibold leading-[1.14] tracking-tight md:text-[2.4rem] lg:text-[2.8rem]"
+              data-motion="lines"
+              className="section-title font-heading"
             >
               {hostCities.name}
             </h2>
-            <p className="mt-6 inline-flex border-y border-[#FCFAEF]/24 py-3 text-sm font-bold uppercase tracking-[0.14em] text-[#F5C94D]">
+            <p className="mt-6 inline-flex items-center gap-2 rounded-full bg-gold-light/12 px-3 py-1.5 text-sm font-semibold tracking-normal text-gold-light">
               {hostCities.status}
             </p>
-            <p className="mt-6 max-w-xl text-base leading-7 text-[#FCFAEF]/78 md:text-lg">
+            <p className="mt-6 max-w-xl text-base leading-7 text-paper/78 md:text-lg">
               {hostCities.description}
             </p>
 
@@ -457,7 +436,7 @@ export default function Content() {
             </div>
             <Link
               href="/partnerships"
-              className="group mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#FCFAEF] underline decoration-[#F5C94D] decoration-2 underline-offset-4 hover:text-[#F5C94D]"
+              className="group mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-paper underline decoration-gold-light decoration-2 underline-offset-4 hover:text-gold-light"
             >
               Partner as a faculty mentor
               <EditorialLinkArrow />

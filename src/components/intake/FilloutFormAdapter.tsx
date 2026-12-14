@@ -63,9 +63,9 @@ function StateMessage({ state }: { state: FilloutAdapterState }) {
       role={state === "loading" ? "status" : "alert"}
       aria-live="polite"
       data-intake-provider-state={state}
-      className="flex min-h-64 items-center justify-center border border-[#1C1F1E]/14 bg-white p-6 text-center dark:border-[#FCFAEF]/16 dark:bg-[#121514]"
+      className="flex min-h-64 items-center justify-center border border-night/14 bg-white p-6 text-center dark:border-paper/16 dark:bg-night-deep"
     >
-      <p className="max-w-md text-sm leading-6 text-[#2F3332]/82 dark:text-[#E6E7E7]/82">
+      <p className="max-w-md text-sm leading-6 text-ink/82 dark:text-mist/82">
         {messages[state]}
       </p>
     </div>

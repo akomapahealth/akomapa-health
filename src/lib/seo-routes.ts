@@ -33,7 +33,7 @@ export const canonicalSeoRoutes = [
     image: {
       src: "/images/og-homepage.jpg",
       alt:
-        "Akomapa homepage: community clinic care with the headline Advancing Noncommunicable Disease Prevention & Care and Explore Our Academy and Partner With Us",
+        "Akomapa homepage: community clinic care with the headline Care that continues. Leaders who serve. and Explore Our Academy and Partner With Us",
       width: 1200,
       height: 630,
     },

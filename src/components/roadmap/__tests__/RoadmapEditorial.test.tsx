@@ -14,7 +14,7 @@ describe("Roadmap editorial system", () => {
       name: "Building sustainable care, one step at a time.",
     });
     const hero = heading.closest("section");
-    expect(hero).toHaveAttribute("data-editorial-band");
+    expect(hero).toHaveAttribute("data-page-intro");
     expect(heading.textContent).not.toMatch(/🧭|📣/);
     expect(document.querySelectorAll("h1")).toHaveLength(1);
   });

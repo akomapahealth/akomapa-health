@@ -129,15 +129,8 @@ test("/impact preserves verified metrics, tones, and future distinction", async 
     .evaluateAll((bands) =>
       bands.map((band) => band.getAttribute("data-editorial-tone")),
     );
-  expect(tones).toEqual([
-    "teal",
-    "cream",
-    "teal",
-    "cream",
-    "white",
-    "teal",
-    "teal",
-  ]);
+  // Hero is the shared page intro and the closing call is its own band, neither tone-tagged.
+  expect(tones).toEqual(["cream", "teal", "cream", "white", "teal"]);
 
   const healthMetrics = page.locator("[data-health-impact-metrics]");
   await expect(healthMetrics).toHaveCount(1);
@@ -148,9 +141,12 @@ test("/impact preserves verified metrics, tones, and future distinction", async 
     await expect(
       healthMetrics.getByText(metric.label, { exact: true }),
     ).toBeVisible();
-    await expect(
-      healthMetrics.getByText(`Target ${metric.futureValue}`),
-    ).toBeVisible();
+    // Canonical homepage metrics carry no target; only assert targets that exist.
+    if (metric.futureValue) {
+      await expect(
+        healthMetrics.getByText(`Target ${metric.futureValue}`),
+      ).toBeVisible();
+    }
   }
 
   const leadershipMetrics = page.locator("[data-leadership-impact-metrics]");
@@ -162,7 +158,7 @@ test("/impact preserves verified metrics, tones, and future distinction", async 
   }
 
   const futureTargets = page.locator("[data-future-vision-targets]");
-  await expect(page.getByText("Future targets")).toBeVisible();
+  await expect(page.getByText(/not yet achieved/i).first()).toBeVisible();
   await expect(page.getByText(/By 2028 — not yet achieved/i)).toBeVisible();
   for (const target of futureVision) {
     await expect(
@@ -200,7 +196,7 @@ test("/ncd-impact preserves burden evidence, current results, and future targets
   await page.goto("/ncd-impact", { waitUntil: "domcontentloaded" });
 
   await expect(
-    page.getByRole("heading", { level: 1, name: ncdHeroContent.heading }),
+    page.getByRole("heading", { level: 1, name: ncdHeroContent.subtitle }),
   ).toHaveCount(1);
 
   const tones = await page
@@ -208,15 +204,8 @@ test("/ncd-impact preserves burden evidence, current results, and future targets
     .evaluateAll((bands) =>
       bands.map((band) => band.getAttribute("data-editorial-tone")),
     );
-  expect(tones).toEqual([
-    "teal",
-    "cream",
-    "teal",
-    "cream",
-    "white",
-    "cream",
-    "teal",
-  ]);
+  // The hero is the shared page intro, which carries no editorial tone.
+  expect(tones).toEqual(["cream", "teal", "cream", "white", "cream", "teal"]);
 
   await expect(page.getByText("External evidence").first()).toBeVisible();
   for (const stat of whyNCDsMatterContent.globalStats) {
@@ -255,7 +244,7 @@ test("/ncd-impact preserves burden evidence, current results, and future targets
     page.getByText(/Future targets — not yet achieved/i),
   ).toBeVisible();
   for (const target of ncdFutureVisionContent.targets) {
-    await expect(page.getByText(target.futureValue, { exact: true })).toBeVisible();
+    await expect(page.locator("[data-ncd-future-targets]").getByText(target.futureValue, { exact: true })).toBeVisible();
     await expect(
       page.getByText(`Target by ${target.futureYear}`).first(),
     ).toBeVisible();
@@ -296,7 +285,7 @@ test("supports reduced motion and 200% zoom-equivalent reflow", async ({
 
       if (route === "/impact") {
         await expect(page.getByText("Current results").first()).toBeVisible();
-        await expect(page.getByText("Future targets")).toBeVisible();
+        await expect(page.getByText(/not yet achieved/i).first()).toBeVisible();
       }
       if (route === "/ncd-impact") {
         await expect(page.getByText("External evidence").first()).toBeVisible();
@@ -330,4 +319,22 @@ test("preserves visible keyboard focus on impact CTA links", async ({
   expect(
     focusStyle.boxShadow !== "none" || focusStyle.outlineStyle !== "none",
   ).toBe(true);
+});
+
+test("chart and table expose the same evidence", async ({ page }) => {
+  await page.goto("/ncd-impact");
+  const group = page.getByRole("group", { name: "Comparison format" });
+  await group.getByRole("button", { name: "Table" }).press("Enter");
+  const table = page.getByRole("table", { name: ncdDataVizContent.heading });
+  for (const item of ncdDataVizContent.comparisons) {
+    const row = table.getByRole("row").filter({ hasText: item.label });
+    await expect(row.getByRole("cell")).toHaveText([
+      `${item.ghana}${item.unit}`,
+      `${item.global}${item.unit}`,
+    ]);
+  }
+  await group.getByRole("button", { name: "Chart" }).press("Space");
+  await expect(page.locator("[data-ncd-comparison-viz] [role=img]")).toHaveCount(
+    ncdDataVizContent.comparisons.length * 2,
+  );
 });

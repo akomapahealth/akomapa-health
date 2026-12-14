@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Breadcrumb from "@/components/layout/Breadcrumb";
 import NCDHero from "@/components/ncd-impact/NCDHero";
 import WhyNCDsMatter from "@/components/ncd-impact/WhyNCDsMatter";
 import WhyStudentsMatter from "@/components/ncd-impact/WhyStudentsMatter";
@@ -14,9 +13,6 @@ export const metadata: Metadata = buildPageMetadata("/ncd-impact");
 export default function NcdImpactPage() {
   return (
     <div data-rebrand-page className="bg-background text-foreground">
-      <div className="site-container mx-auto">
-        <Breadcrumb />
-      </div>
 
       <NCDHero />
       <WhyNCDsMatter />

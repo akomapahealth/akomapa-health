@@ -25,11 +25,11 @@ export function PublicationFilterChip({
       aria-pressed={selected}
       onClick={onClick}
       className={cn(
-        "inline-flex min-h-11 items-center justify-center border px-4 py-2 text-sm font-semibold transition-colors",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] focus-visible:ring-offset-2",
+        "inline-flex min-h-11 items-center justify-center rounded-full border px-4 py-2 text-sm font-semibold transition-colors",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2",
         selected
-          ? "border-[#0F4C5C] bg-[#0F4C5C] font-bold text-[#FCFAEF] dark:border-[#66C4DC] dark:bg-[#66C4DC] dark:text-[#121514]"
-          : "border-[#1C1F1E]/20 bg-transparent font-medium text-[#1C1F1E] hover:border-[#0097b2] hover:text-[#0097b2] dark:border-[#FCFAEF]/25 dark:text-[#FCFAEF] dark:hover:border-[#66C4DC] dark:hover:text-[#66C4DC]",
+          ? "border-teal-deep bg-teal-deep font-bold text-paper dark:border-teal-light dark:bg-teal-light dark:text-night-deep"
+          : "border-night/20 bg-transparent font-medium text-night hover:border-teal hover:text-teal dark:border-paper/25 dark:text-paper dark:hover:border-teal-light dark:hover:text-teal-light",
         className,
       )}
     >

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { ArrowRight, Play } from "lucide-react";
 import Image from "@/components/common/Image";
 import { cn, formatDate } from "@/lib/utils";
@@ -27,42 +28,52 @@ export function BlogCard({ post }: BlogCardProps) {
   return (
     <Link
       href={`/blog/${post.slug}`}
-      className="group block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0097b2] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FCFAEF] dark:focus-visible:ring-offset-[#121514]"
+      className="group block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 focus-visible:ring-offset-paper dark:focus-visible:ring-offset-night-deep"
     >
       <article
         className={cn(
-          "flex h-full flex-col overflow-hidden border-t-2 border-[#0F4C5C] bg-transparent dark:border-[#66C4DC]",
-          "transition-colors duration-200 group-hover:bg-white/70 dark:group-hover:bg-[#1C1F1E]",
+          "flex h-full flex-col overflow-hidden border-t-2 border-teal-deep bg-transparent dark:border-teal-light",
+          "transition-colors duration-200 group-hover:bg-white/70 dark:group-hover:bg-night",
         )}
       >
         {/* Image */}
         {posterSrc && (
-          <div className="relative aspect-[16/10] overflow-hidden">
-            <Image
-              src={posterSrc}
-              alt={post.title}
-              fill
-              sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-              className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-            />
-            {playableVideo && (
-              <span className="absolute inset-0 flex items-center justify-center">
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white/90 shadow-lg transition-transform duration-300 group-hover:scale-110">
-                  <Play className="ml-0.5 h-5 w-5 text-[#0097b2]" fill="currentColor" />
+          // Same name as the article's lead image: the photo morphs into place on navigation.
+          <ViewTransition
+            name={`blog-media-${post.slug}`}
+            share="media-morph"
+            default="none"
+          >
+            <div className="relative aspect-[16/10] overflow-hidden">
+              <Image
+                src={posterSrc}
+                alt={post.title}
+                fill
+                sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+              />
+              {playableVideo && (
+                <span className="absolute inset-0 flex items-center justify-center">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white/90 shadow-lg transition-transform duration-300 group-hover:scale-110">
+                    <Play
+                      className="ml-0.5 h-5 w-5 text-teal"
+                      fill="currentColor"
+                    />
+                  </span>
                 </span>
-              </span>
-            )}
-
-            <span
-              className={cn(
-                "absolute left-3 top-3 inline-block border border-white/30 px-3 py-1",
-                "text-[11px] font-bold uppercase tracking-wider",
-                getCategoryBadgeClass(post.category),
               )}
-            >
-              {getCategoryLabel(post.category)}
-            </span>
-          </div>
+
+              <span
+                className={cn(
+                  "absolute left-3 top-3 inline-block border border-white/30 px-3 py-1",
+                  "text-xs font-semibold tracking-normal",
+                  getCategoryBadgeClass(post.category),
+                )}
+              >
+                {getCategoryLabel(post.category)}
+              </span>
+            </div>
+          </ViewTransition>
         )}
 
         {/* Content */}
@@ -71,7 +82,7 @@ export function BlogCard({ post }: BlogCardProps) {
             <span
               className={cn(
                 "mb-3 inline-block w-fit rounded-full px-3 py-1",
-                "text-[11px] font-bold uppercase tracking-wider",
+                "text-xs font-semibold tracking-normal",
                 getCategoryBadgeClass(post.category),
               )}
             >
@@ -79,11 +90,11 @@ export function BlogCard({ post }: BlogCardProps) {
             </span>
           )}
 
-          <h3 className="mb-2 font-heading text-lg font-bold leading-snug text-[#1C1F1E] dark:text-[#FCFAEF]">
+          <h3 className="mb-2 font-heading text-lg font-medium leading-snug text-night dark:text-paper">
             {post.title}
           </h3>
 
-          <p className="mb-5 flex-1 text-sm leading-relaxed text-[#2F3332]/70 dark:text-[#E6E7E7]/60">
+          <p className="mb-5 flex-1 text-sm leading-relaxed text-ink/70 dark:text-mist/60">
             {post.excerpt}
           </p>
 
@@ -95,22 +106,22 @@ export function BlogCard({ post }: BlogCardProps) {
               sizeClassName="h-9 w-9"
             />
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-semibold text-[#1C1F1E] dark:text-[#FCFAEF]">
+              <p className="truncate text-sm font-semibold text-night dark:text-paper">
                 {post.author}
               </p>
-              <p className="truncate text-xs text-[#2F3332]/60 dark:text-[#E6E7E7]/50">
+              <p className="truncate text-xs text-fg-muted">
                 {post.authorRole}
               </p>
             </div>
             <time
               dateTime={post.date}
-              className="shrink-0 text-xs text-[#2F3332]/60 dark:text-[#E6E7E7]/50"
+              className="shrink-0 text-xs text-fg-muted"
             >
               {formatDate(post.date)}
             </time>
           </div>
 
-          <span className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[#0097b2] transition-colors duration-200 group-hover:text-[#005A55] dark:text-[#66C4DC] dark:group-hover:text-[#eeba2b]">
+          <span className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-teal transition-colors duration-200 group-hover:text-[#005A55] dark:text-teal-light dark:group-hover:text-gold">
             Explore this perspective
             <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
           </span>

@@ -100,7 +100,7 @@ test.describe("form control typography", () => {
     await expect(aboutTrigger).toBeVisible();
 
     const trigger = await typography(aboutTrigger);
-    expect(trigger).toMatchObject({ fontSize: "14px", fontWeight: "500" });
+    expect(trigger).toMatchObject({ fontSize: "15px", fontWeight: "500" });
     expect(trigger.fontSize).toBe((await typography(homeLink)).fontSize);
     expect(trigger.fontFamily).toBe((await typography(homeLink)).fontFamily);
   });

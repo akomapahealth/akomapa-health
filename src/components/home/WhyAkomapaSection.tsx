@@ -1,13 +1,9 @@
-import { FadeIn } from "@/components/animations";
-import {
-  HomeBand,
-  HomeEyebrow,
-  HomeHeading,
-  HomeLead,
-} from "@/components/home/_home-ui";
+import Image from "@/components/common/Image";
+import { HomeBand, HomeHeading, HomeLead } from "@/components/home/_home-ui";
 import { cn } from "@/lib/utils";
 
 type WhyAkomapaStep = Readonly<{
+  id: string;
   marker: string;
   accent: "teal" | "gold";
   title: string;
@@ -16,72 +12,77 @@ type WhyAkomapaStep = Readonly<{
 
 const whyAkomapaSteps = [
   {
+    id: "screening",
     marker: "01",
     accent: "teal",
-    title: "Catch cases earlier",
-    body: "We screen for hypertension, diabetes, and related risk factors so communities can identify preventable complications before they become emergencies.",
+    title: "Screen for risk",
+    body: "Teams check for hypertension, diabetes, and related risks. A screening result can signal the need for further assessment.",
   },
   {
+    id: "linkage",
     marker: "02",
     accent: "gold",
-    title: "Close the loop to care",
-    body: "We track referrals, linkage to care, and follow-up so outreach does not end at screening day.",
+    title: "Connect people to care",
+    body: "Teams make referrals and track whether people reach ongoing primary care.",
   },
   {
+    id: "follow-up",
     marker: "03",
     accent: "teal",
-    title: "Train ethical health leaders",
-    body: "We prepare students and professionals to lead community-centered NCD prevention, education, data collection, referral support, and patient advocacy.",
+    title: "Follow up",
+    body: "Community outreach and home visits help teams stay in touch with patients after screening day.",
   },
 ] as const satisfies readonly WhyAkomapaStep[];
 
 const markerAccentClasses: Record<WhyAkomapaStep["accent"], string> = {
-  teal:
-    "border-[#0F4C5C] bg-[#0F4C5C] text-[#FCFAEF] dark:border-[#66C4DC] dark:bg-[#66C4DC] dark:text-[#121514]",
-  gold:
-    "border-[#7A5200] bg-[#eeba2b] text-[#1C1F1E] dark:border-[#F5C94D] dark:bg-[#F5C94D] dark:text-[#121514]",
+  teal: "border-teal-deep bg-teal-deep text-paper dark:border-teal-light dark:bg-teal-light dark:text-night-deep",
+  gold: "border-gold-deep bg-gold text-night dark:border-gold-light dark:bg-gold-light dark:text-night-deep",
 };
 
 export default function WhyAkomapaSection() {
   const headingId = "why-akomapa-heading";
 
   return (
-    <HomeBand tone="white" marker="02" aria-labelledby={headingId}>
-      <FadeIn>
-        <div className="max-w-3xl">
-          <HomeEyebrow>Why Akomapa</HomeEyebrow>
-          <HomeHeading id={headingId} className="mt-4">
-            One model. Two challenges. Lasting impact.
-          </HomeHeading>
-          <HomeLead className="mt-6">
-            Most interventions focus on either community care or professional
-            training. Akomapa brings both together. Through Community Learning
-            &amp; Care Hubs, we support early NCD detection, referral, follow-up,
-            and health education while training student leaders and health
-            professionals to serve with clinical competence, cultural humility,
-            and ethical leadership.
-          </HomeLead>
-        </div>
-      </FadeIn>
+    <HomeBand
+      tone="white"
+      className="overflow-clip"
+      aria-labelledby={headingId}
+    >
+      <div className="grid gap-6 lg:grid-cols-2 lg:gap-16">
+        <HomeHeading id={headingId} data-motion="lines">
+          How care continues.
+        </HomeHeading>
+        <HomeLead>
+          At our Community Learning &amp; Care Hubs, students learn ethical
+          leadership alongside health professionals at every step of care.
+        </HomeLead>
+      </div>
 
-      <ol className="mt-12 grid list-none gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
-        {whyAkomapaSteps.map((step, index) => (
-          <FadeIn
-            as="li"
-            key={step.marker}
-            delay={index * 0.08}
-            className={cn(
-              "relative min-w-0",
-              index === whyAkomapaSteps.length - 1 &&
-                "md:col-span-2 lg:col-span-1",
-            )}
-          >
-            <div className="homepage-hover-card relative h-full rounded-xl border border-[#8C908E] bg-white p-7 dark:border-[#69706E] dark:bg-[#1C1F1E] md:p-8">
+      <div className="care-story mt-12 grid gap-10 lg:grid-cols-2 lg:gap-16">
+        <div className="care-film relative overflow-clip bg-surface-alt">
+          {[47, 48, 73].map((photo) => (
+            <Image
+              key={photo}
+              src={`/highlights/Akomapa-${photo}.jpg`}
+              alt=""
+              className="object-cover"
+              fill
+              sizes="(min-width: 1024px) 46vw, 94vw"
+            />
+          ))}
+        </div>
+        <ol className="grid list-none gap-12">
+          {whyAkomapaSteps.map((step, index) => (
+            <li
+              key={step.marker}
+              id={step.id}
+              className="relative grid scroll-mt-[36svh] grid-cols-[auto_1fr] items-start gap-5 md:gap-8"
+            >
               <span
                 aria-hidden="true"
                 data-accent={step.accent}
                 className={cn(
-                  "relative z-10 flex h-14 w-14 items-center justify-center rounded-full border font-subheading text-sm font-bold tracking-[0.12em]",
+                  "relative z-10 flex h-11 w-11 items-center justify-center rounded-full border font-subheading text-sm font-semibold tabular-nums",
                   markerAccentClasses[step.accent],
                 )}
               >
@@ -91,26 +92,25 @@ export default function WhyAkomapaSection() {
                 <span
                   aria-hidden="true"
                   data-testid="why-akomapa-connector"
-                  className="absolute left-[5.5rem] top-[3.75rem] z-0 hidden h-px bg-[#527B80] dark:bg-[#7AAAB4] lg:block lg:-right-14"
+                  className="absolute top-11 -bottom-12 left-[1.375rem] w-px bg-fg/60"
                 />
               ) : null}
-              <h3 className="mt-6 font-heading text-xl font-semibold leading-snug text-[#0097b2] dark:text-[#66C4DC]">
-                {step.title}
-              </h3>
-              <p className="mt-3 text-base leading-relaxed text-[#2F3332] dark:text-[#E6E7E7]">
-                {step.body}
-              </p>
-            </div>
-          </FadeIn>
-        ))}
-      </ol>
-
-      <FadeIn delay={0.1}>
-        <p className="mt-12 max-w-3xl font-heading text-xl font-semibold leading-snug text-[#1C1F1E] dark:text-[#FCFAEF] md:text-2xl">
-          Akomapa is building healthier communities by caring for today&apos;s
-          patients and preparing tomorrow&apos;s NCD-ready health leaders.
-        </p>
-      </FadeIn>
+              <div>
+                <h3 className="font-heading text-2xl font-medium leading-snug text-fg">
+                  {step.title}
+                </h3>
+                <p className="mt-3 max-w-[38ch] text-base leading-relaxed text-fg-muted">
+                  {step.body}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <p id="training" data-motion="words" className="mt-16 scroll-mt-[36svh] max-w-5xl font-heading text-[clamp(1.9rem,3.6vw,3.6rem)] font-medium leading-[1.08] tracking-[-0.035em] text-fg">
+        Students practise listening, patient advocacy, and culturally respectful
+        care throughout the journey.
+      </p>
     </HomeBand>
   );
 }

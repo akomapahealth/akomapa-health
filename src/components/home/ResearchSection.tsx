@@ -102,24 +102,22 @@ export default function ResearchSection() {
   return (
     <section
       id="research"
-      className="py-16 md:py-24 bg-gradient-to-r from-[#0097b2] to-[#0F4C5C] dark:bg-[#1C1F1E] relative overflow-hidden text-[#FCFAEF]"
+      className="py-16 md:py-24 bg-gradient-to-r from-teal to-teal-deep dark:bg-night relative overflow-hidden text-paper"
     >
       <div className="site-container mx-auto px-4">
         <PublicSectionHeader
-          eyebrow="Our Research & Academic Partners"
-          eyebrowTone="gold"
           title="Designed with Evidence. Driven by Collaboration."
           description="In collaboration with leading universities, health systems, and student-powered clinics worldwide, we generate the research and real-world evidence that powers Akomapa's model."
           className="mb-16"
-          titleClassName="text-[#FCFAEF] dark:text-[#FCFAEF] md:text-4xl"
-          descriptionClassName="text-[#FCFAEF]/85"
+          titleClassName="text-paper dark:text-paper md:text-4xl"
+          descriptionClassName="text-paper/85"
         />
 
         <div className="text-center mb-12">
-          <p className="uppercase tracking-widest text-sm text-[#F5C94D]/80 mb-3">
+          <p className=" tracking-normal text-sm text-gold-light/80 mb-3">
             In collaboration with
           </p>
-          <p className="text-[#FCFAEF]/80 text-base md:text-lg max-w-2xl mx-auto">
+          <p className="text-paper/80 text-base md:text-lg max-w-2xl mx-auto">
             These partners power our research agenda, strengthen our clinics, and help us translate evidence into impact.
           </p>
         </div>

@@ -28,13 +28,11 @@ describe("Academy editorial sections", () => {
     });
     const hero = heading.closest("section");
 
-    expect(hero).toHaveAttribute("data-editorial-tone", "teal");
+    expect(hero).toHaveAttribute("data-page-intro");
     expect(hero?.className).not.toContain("gradient");
-    expect(screen.getByText(academyOverview.title)).toBeVisible();
-    expect(screen.getByText(academyOverview.description)).toBeVisible();
     expect(screen.getByText(academyCurriculum.totalDuration)).toBeVisible();
-    expect(screen.getByText("Core Modules")).toBeVisible();
-    expect(screen.getByText("Expert Faculty")).toBeVisible();
+    expect(screen.getByText("Core modules")).toBeVisible();
+    expect(screen.getByText("Expert faculty")).toBeVisible();
 
     expect(
       screen.getByRole("button", { name: /Become a Scholar/i }),

@@ -20,19 +20,16 @@ const PurposeSpecificIntakeForm = lazy(
 
 const copy = {
   program_interest: {
-    eyebrow: "Program interest",
     title: "Tell us what you are interested in",
     description:
       "Share your interest so the right program team can follow up with relevant next steps.",
   },
   partnership_request: {
-    eyebrow: "Partnership request",
     title: "Explore a partnership",
     description:
       "Tell us about your organization and the collaboration you have in mind.",
   },
   get_involved: {
-    eyebrow: "Get involved",
     title: "Find your pathway",
     description:
       "Share how you would like to contribute so our team can route your request appropriately.",
@@ -89,7 +86,6 @@ export default function IntakeDialogProvider({
           triggerRef.current?.focus();
           triggerRef.current = null;
         }}
-        eyebrow={details.eyebrow}
         title={details.title}
         description={details.description}
       >

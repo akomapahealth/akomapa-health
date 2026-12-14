@@ -19,16 +19,16 @@ export default function ProgramFactSummary({
 }: ProgramFactSummaryProps) {
   const border =
     tone === "dark"
-      ? "border-[#FCFAEF]/25"
-      : "border-[#1C1F1E]/15 dark:border-[#FCFAEF]/20";
+      ? "border-paper/25"
+      : "border-night/15 dark:border-paper/20";
   const labelColor =
     tone === "dark"
-      ? "text-[#FCFAEF]/65"
-      : "text-[#2F3332]/70 dark:text-[#E6E7E7]/70";
+      ? "text-paper/65"
+      : "text-ink/70 dark:text-mist/70";
   const valueColor =
     tone === "dark"
-      ? "text-[#FCFAEF]"
-      : "text-[#1C1F1E] dark:text-[#FCFAEF]";
+      ? "text-paper"
+      : "text-night dark:text-paper";
 
   return (
     <dl
@@ -52,7 +52,7 @@ export default function ProgramFactSummary({
         >
           <dt
             className={cn(
-              "font-subheading text-xs font-bold uppercase tracking-[0.2em]",
+              "font-subheading text-sm font-semibold tracking-normal",
               labelColor,
             )}
           >

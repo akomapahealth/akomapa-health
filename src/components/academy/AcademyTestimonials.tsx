@@ -7,7 +7,6 @@ import Image from "@/components/common/Image";
 import { FadeIn } from "@/components/animations";
 import {
   EditorialBand,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -49,28 +48,23 @@ export default function AcademyTestimonials() {
   return (
     <EditorialBand
       tone="cream"
-      marker="05"
       id="academy-testimonials"
       aria-labelledby="academy-testimonials-heading"
-      className="bg-[#F4F1E8] dark:bg-[#1C1F1E]"
+      className="bg-surface-alt"
     >
       <FadeIn>
         <div className="max-w-3xl">
-          <EditorialEyebrow className="text-[#0F4C5C] dark:text-[#66C4DC]">
-            Testimonials
-          </EditorialEyebrow>
-          <EditorialHeading id="academy-testimonials-heading" className="mt-4">
+          <EditorialHeading id="academy-testimonials-heading">
             Voices From Our Scholars
           </EditorialHeading>
           <EditorialLead className="mt-5">
-            Hear from students and professionals whose leadership journeys were
-            shaped by the Akomapa Academy experience.
+            Leadership journeys shaped by the Academy, in their own words.
           </EditorialLead>
         </div>
       </FadeIn>
 
       <div
-        className="relative mx-auto mt-12 max-w-4xl"
+        className="relative mt-14"
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
         onFocusCapture={() => setIsPaused(true)}
@@ -81,11 +75,11 @@ export default function AcademyTestimonials() {
         }}
       >
         <div
-          className="border border-[#1C1F1E]/15 bg-[#FCFAEF] px-6 py-8 dark:border-[#FCFAEF]/20 dark:bg-[#121514] md:px-10 md:py-10"
+          className="border-t border-hairline pt-10 md:pt-14"
           aria-live="polite"
           aria-atomic="true"
         >
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={currentIndex}
               initial={shouldReduceMotion ? false : { opacity: 0 }}
@@ -93,13 +87,13 @@ export default function AcademyTestimonials() {
               exit={{ opacity: shouldReduceMotion ? 1 : 0 }}
               transition={{ duration: shouldReduceMotion ? 0 : 0.25 }}
             >
-              <blockquote className="font-heading text-xl leading-relaxed text-[#1C1F1E] dark:text-[#FCFAEF] md:text-2xl">
+              <blockquote className="max-w-[30ch] font-heading text-[clamp(1.75rem,3.6vw,3.25rem)] font-medium leading-[1.12] tracking-[-0.03em] text-fg">
                 <span className="sr-only">Quote from {testimonial.name}: </span>
                 &quot;{testimonial.quote}&quot;
               </blockquote>
 
-              <footer className="mt-8 flex items-center gap-4 border-t border-[#1C1F1E]/15 pt-6 dark:border-[#FCFAEF]/20">
-                <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-md bg-[#E6E7E7] dark:bg-[#2F3332]">
+              <footer className="mt-10 flex items-center gap-4">
+                <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full bg-mist dark:bg-ink">
                   <Image
                     src={testimonial.image}
                     alt=""
@@ -109,10 +103,10 @@ export default function AcademyTestimonials() {
                   />
                 </div>
                 <div>
-                  <cite className="not-italic font-heading text-lg font-semibold text-[#1C1F1E] dark:text-[#FCFAEF]">
+                  <cite className="not-italic font-heading text-lg font-medium text-night dark:text-paper">
                     {testimonial.name}
                   </cite>
-                  <p className="text-sm text-[#0097b2] dark:text-[#66C4DC]">
+                  <p className="text-sm text-teal dark:text-teal-light">
                     {testimonial.title}
                   </p>
                 </div>
@@ -121,7 +115,7 @@ export default function AcademyTestimonials() {
           </AnimatePresence>
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-hairline pt-6">
           <div className="flex gap-2" role="tablist" aria-label="Testimonials">
             {academyTestimonials.map((item, index) => (
               <button
@@ -130,10 +124,10 @@ export default function AcademyTestimonials() {
                 role="tab"
                 aria-selected={index === currentIndex}
                 onClick={() => setCurrentIndex(index)}
-                className={`inline-flex h-11 min-w-11 items-center justify-center rounded-md px-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] focus-visible:ring-offset-2 ${
+                className={`inline-flex h-11 min-w-11 items-center justify-center rounded-full px-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 ${
                   index === currentIndex
-                    ? "text-[#0097b2] dark:text-[#66C4DC]"
-                    : "text-[#0097b2]/40 dark:text-[#66C4DC]/40"
+                    ? "text-teal dark:text-teal-light"
+                    : "text-teal/40 dark:text-teal-light/40"
                 }`}
                 aria-label={`Show testimonial ${index + 1} from ${item.name}`}
               >
@@ -153,7 +147,7 @@ export default function AcademyTestimonials() {
             <button
               type="button"
               onClick={handlePrevious}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-[#1C1F1E]/15 text-[#0097b2] transition-colors hover:border-[#0097b2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] focus-visible:ring-offset-2 dark:border-[#FCFAEF]/25 dark:text-[#66C4DC]"
+              className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-fg/20 text-fg transition-[background-color,color,border-color,transform] hover:border-teal-deep hover:bg-teal-deep hover:text-paper active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 dark:hover:bg-teal-light dark:hover:text-night"
               aria-label="Previous testimonial"
             >
               <ChevronLeft className="h-5 w-5" aria-hidden="true" />
@@ -161,7 +155,7 @@ export default function AcademyTestimonials() {
             <button
               type="button"
               onClick={handleNext}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-[#1C1F1E]/15 text-[#0097b2] transition-colors hover:border-[#0097b2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] focus-visible:ring-offset-2 dark:border-[#FCFAEF]/25 dark:text-[#66C4DC]"
+              className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-fg/20 text-fg transition-[background-color,color,border-color,transform] hover:border-teal-deep hover:bg-teal-deep hover:text-paper active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 dark:hover:bg-teal-light dark:hover:text-night"
               aria-label="Next testimonial"
             >
               <ChevronRight className="h-5 w-5" aria-hidden="true" />

@@ -1,18 +1,5 @@
-"use client";
-
-import { useRef } from "react";
-import { useInView } from "framer-motion";
-import {
-  FadeIn,
-  FadeInStagger,
-  FadeInStaggerItem,
-} from "@/components/animations";
-import {
-  HomeArrowLink,
-  HomeEyebrow,
-  HomeHeading,
-} from "@/components/home/_home-ui";
-import { useAnimatedMetricValues } from "@/lib/motion/useAnimatedInteger";
+import { AnimatedMetric } from "@/components/motion/AnimatedMetric";
+import { HomeArrowLink, HomeHeading } from "@/components/home/_home-ui";
 
 const impactMetrics = [
   {
@@ -49,110 +36,84 @@ const impactMetrics = [
   },
 ] as const;
 
-const metricDividerClasses = [
-  "",
-  "border-t sm:border-l sm:border-t-0",
-  "border-t xl:border-l xl:border-t-0",
-  "border-t sm:border-l xl:border-l-0",
-  "border-t xl:border-l",
-  "border-t sm:border-l",
+const notes = [
+  [
+    "What does screening show?",
+    "Screening identifies risk. A clinician can assess whether a person needs treatment or further tests.",
+  ],
+  [
+    "How does follow-up differ from referral?",
+    "A referral directs someone to a provider. Connection means reaching care. Follow-up tracks contact afterwards. Read the percentages separately because they measure different steps in care.",
+  ],
+  [
+    "Where do students learn?",
+    "Community Learning & Care Hubs bring students from seven disciplines together to learn under supervision.",
+  ],
 ] as const;
 
 export default function TransformationalImpactSection() {
-  const headingId = "transformational-impact-heading";
-  const ref = useRef<HTMLDivElement | null>(null);
-  const inView = useInView(ref, { once: true, margin: "-15% 0px -15% 0px" });
-  const counts = useAnimatedMetricValues(impactMetrics, inView, 2000);
-
   return (
     <section
-      aria-labelledby={headingId}
+      aria-labelledby="transformational-impact-heading"
       data-transformational-impact
-      className="relative isolate overflow-hidden border-t border-[#FCFAEF]/20 bg-[#0097b2] text-[#FCFAEF]"
+      className="overflow-clip bg-teal-deep text-paper"
     >
-      <span
-        aria-hidden="true"
-        data-home-band-marker
-        className="pointer-events-none absolute right-4 top-6 hidden select-none rounded px-2 py-1 font-subheading text-xs font-bold tracking-[0.2em] text-[#FCFAEF]/70 ring-1 ring-[#FCFAEF]/30 md:inline-block"
-      >
-        03
-      </span>
-      <span
-        aria-hidden="true"
-        className="absolute left-0 top-0 h-1 w-24 bg-[#eeba2b] md:w-40"
-      />
-
-      <div className="site-container relative mx-auto px-4 py-20 md:py-24 lg:py-28">
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-16">
-          <FadeIn className="lg:col-span-7">
-            <div data-impact-copy>
-              <HomeEyebrow tone="light">
-                Transformational Impact
-              </HomeEyebrow>
-              <HomeHeading
-                id={headingId}
-                className="mt-4 max-w-3xl text-[#FCFAEF] lg:text-[3.2rem]"
-              >
-                Closing the Primary Care Gap. Building healthier communities.
-                Preparing stronger health leaders.
-              </HomeHeading>
-            </div>
-          </FadeIn>
-
-          <FadeIn delay={0.1} className="lg:col-span-5">
-            <div
-              data-impact-context
-              className="lg:border-l lg:border-[#FCFAEF]/30 lg:pl-10"
-            >
-              <p className="mt-6 max-w-md text-base leading-relaxed text-[#FCFAEF]/85 md:text-lg">
-                At Akomapa, we believe lasting improvements in health require
-                more than one-day screenings. We work alongside communities to
-                identify chronic disease earlier, connect people to ongoing
-                care, support long-term follow-up, and prepare the next
-                generation of health professionals to strengthen primary care
-                systems.
-              </p>
-              <HomeArrowLink href="/impact" tone="light" className="mt-8">
-                Explore our impact
-              </HomeArrowLink>
-            </div>
-          </FadeIn>
+      <div className="chapter-layout site-container mx-auto px-4 py-20 md:py-24 lg:py-28">
+        <div data-impact-copy>
+          <HomeHeading
+            id="transformational-impact-heading"
+            className="text-paper text-[length:var(--text-title)]"
+            data-motion="lines"
+          >
+            Care beyond screening day.
+          </HomeHeading>
+          <p className="mt-6 max-w-md text-base leading-relaxed text-paper/85 md:text-lg">
+            Akomapa tracks who gets screened, who reaches care, and how teams
+            stay in touch.
+          </p>
+          <HomeArrowLink href="/impact" tone="light" className="mt-8">
+            Explore our impact
+          </HomeArrowLink>
         </div>
-
-        <div ref={ref} className="mt-14 md:mt-16">
-          <FadeInStagger>
-            <dl
-              data-impact-metrics
-              className="grid border-y border-[#FCFAEF]/30 sm:grid-cols-2 xl:grid-cols-3"
-            >
-              {impactMetrics.map((metric, index) => (
-                <FadeInStaggerItem key={metric.label}>
+        <div
+          data-impact-context
+          className="divide-y divide-paper/30 border-y border-paper/30"
+        >
+          {notes.map(([question, explanation], group) => (
+            <div key={question} className="pt-7 pb-2">
+              <dl data-impact-metrics className="grid gap-6 sm:grid-cols-2">
+                {impactMetrics.slice(group * 2, group * 2 + 2).map((metric) => (
                   <div
-                    className={`flex min-h-44 flex-col justify-between border-[#FCFAEF]/30 px-0 py-7 sm:px-7 xl:min-h-52 xl:px-8 ${metricDividerClasses[index]}`}
+                    key={metric.label}
+                    className="flex flex-col-reverse justify-end gap-2"
                   >
-                    <span
-                      aria-hidden="true"
-                      className="block font-subheading text-xs font-bold tracking-[0.2em] text-[#F5C94D]"
-                    >
-                      0{index + 1}
-                    </span>
-                    <div>
-                      <dt className="sr-only">{metric.label}</dt>
-                      <dd>
-                        <span className="font-heading text-5xl font-semibold tracking-tight text-[#FCFAEF] md:text-6xl">
-                          {counts[index].toLocaleString()}
-                          {metric.suffix}
-                        </span>
-                        <span className="mt-3 block max-w-44 text-sm font-medium leading-snug text-[#FCFAEF]/80">
-                          {metric.label}
-                        </span>
-                      </dd>
-                    </div>
+                    <dt className="max-w-xs text-sm font-medium leading-snug text-paper/85">
+                      {metric.label}
+                    </dt>
+                    <dd>
+                      <AnimatedMetric
+                        value={metric.value}
+                        suffix={metric.suffix}
+                        durationMs={750}
+                        className="font-heading text-5xl font-normal tabular-nums tracking-tight text-paper md:text-6xl"
+                      />
+                      {metric.suffix === "%+" && (
+                        <div className="rate-track">
+                          <div className="comparison-bar" style={{ width: metric.value + "%" }} />
+                        </div>
+                      )}
+                    </dd>
                   </div>
-                </FadeInStaggerItem>
-              ))}
-            </dl>
-          </FadeInStagger>
+                ))}
+              </dl>
+              <details className="reading-note mt-3">
+                <summary className="text-sm text-gold-light">
+                  {question}
+                </summary>
+                <p className="max-w-xl pb-5 leading-relaxed">{explanation}</p>
+              </details>
+            </div>
+          ))}
         </div>
       </div>
     </section>

@@ -38,7 +38,7 @@ test.describe("final homepage composition", () => {
 
       await expect(
         page.getByRole("heading", {
-          name: "The world's fastest-growing health crisis demands a better system of care.",
+          name: "What happens after screening?",
           exact: true,
         }),
       ).toBeVisible();
@@ -55,7 +55,7 @@ test.describe("final homepage composition", () => {
       ).toBeVisible();
       await expect(
         page.getByRole("heading", {
-          name: "Closing the Primary Care Gap. Building healthier communities. Preparing stronger health leaders.",
+          name: "Care beyond screening day.",
           exact: true,
         }),
       ).toBeVisible();
@@ -66,12 +66,12 @@ test.describe("final homepage composition", () => {
       ).toBeVisible();
       await expect(
         page
-          .locator("[data-impact-metrics] dd")
+          .locator("[data-impact-metrics] dt")
           .filter({ hasText: "People screened for chronic disease risk" }),
       ).toBeVisible();
       await expect(
         page
-          .locator("[data-impact-metrics] dd")
+          .locator("[data-impact-metrics] dt")
           .filter({
             hasText:
               "Patients successfully connected to ongoing primary care",
@@ -81,30 +81,21 @@ test.describe("final homepage composition", () => {
       const narrativeHeadingOrder = await page
         .locator("main h2")
         .evaluateAll((headings) => headings.map((heading) => heading.textContent?.trim()));
-      expect(narrativeHeadingOrder.indexOf("One model. Two challenges. Lasting impact."))
+      expect(narrativeHeadingOrder.indexOf("How care continues."))
         .toBeLessThan(
           narrativeHeadingOrder.indexOf(
-            "Closing the Primary Care Gap. Building healthier communities. Preparing stronger health leaders.",
+            "Care beyond screening day.",
           ),
         );
       expect(
         narrativeHeadingOrder.indexOf(
-          "Closing the Primary Care Gap. Building healthier communities. Preparing stronger health leaders.",
+          "Care beyond screening day.",
         ),
       ).toBeLessThan(
         narrativeHeadingOrder.indexOf("Research before implementation."),
       );
 
-      await expect(page.locator("[data-home-band-marker]")).toHaveText([
-        "01",
-        "02",
-        "03",
-        "04",
-        "05",
-        "06",
-        "07",
-        "08",
-      ]);
+      await expect(page.locator("[data-home-band-marker]")).toHaveCount(0);
       await expect(
         page.getByRole("heading", {
           name: "Nkwapa connects care, learning, and evidence.",

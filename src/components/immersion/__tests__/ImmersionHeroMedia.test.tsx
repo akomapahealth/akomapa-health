@@ -101,10 +101,10 @@ describe("ImmersionHeroMedia", () => {
       container.querySelector(
         '[data-immersion-hero-overlay="horizontal"]',
       ),
-    ).toHaveClass("from-[#07191d]/55", "via-[#07191d]/28");
+    ).toHaveClass("from-teal-night/55", "via-teal-night/28");
     expect(
       container.querySelector('[data-immersion-hero-overlay="vertical"]'),
-    ).toHaveClass("from-[#07191d]/40", "to-[#07191d]/16");
+    ).toHaveClass("from-teal-night/40", "to-teal-night/16");
 
     await waitFor(() => {
       expect(container.querySelectorAll("source")).toHaveLength(1);

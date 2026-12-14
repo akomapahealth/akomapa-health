@@ -132,7 +132,7 @@ test("listing preserves mission order, hub status text, and destinations", async
     .evaluateAll((bands) =>
       bands.map((band) => band.getAttribute("data-editorial-tone")),
     );
-  expect(listingTones).toEqual(["teal", "cream", "white", "cream", "teal"]);
+  expect(listingTones).toEqual(["cream", "white", "cream", "teal"]);
 
   for (const hub of communityHubs) {
     const card = page.locator(
@@ -292,9 +292,9 @@ for (const theme of themes) {
       .locator("#our-hubs [data-testid='community-hub-card'] a")
       .first();
     const expectedCreamHeading =
-      theme === "dark" ? "rgb(252, 250, 239)" : "rgb(28, 31, 30)";
+      theme === "dark" ? "rgb(230, 231, 231)" : "rgb(47, 51, 50)"; // fg role: mist / ink
     const expectedCreamBandBg =
-      theme === "dark" ? "rgb(18, 21, 20)" : "rgb(252, 250, 239)";
+      theme === "dark" ? "rgb(6, 29, 35)" : "rgb(250, 249, 244)";
     await expect
       .poll(() =>
         creamHeading.evaluate((element) => getComputedStyle(element).color),
@@ -311,7 +311,7 @@ for (const theme of themes) {
       .poll(() =>
         hubLink.evaluate((element) => getComputedStyle(element).color),
       )
-      .toBe(theme === "dark" ? "rgb(102, 196, 220)" : "rgb(15, 76, 92)");
+      .toBe(expectedCreamHeading); // hub names inherit the fg role; the whole card is the link
 
     await page.addStyleTag({
       content:

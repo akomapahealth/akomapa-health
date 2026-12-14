@@ -99,10 +99,10 @@ describe("Global Health Immersion Program top-level page", () => {
       '[data-section-tone="teal"]',
     );
 
-    expect(heroPanel).toHaveClass("bg-[#07191d]/32", "backdrop-blur-sm");
+    expect(heroPanel).toHaveClass("bg-teal-night/40", "backdrop-blur-md");
     expect(tealSections).toHaveLength(2);
     tealSections.forEach((section) => {
-      expect(section).toHaveClass("bg-[#0F4C5C]", "text-[#FCFAEF]");
+      expect(section).toHaveClass("bg-teal-deep", "text-paper");
     });
   });
 

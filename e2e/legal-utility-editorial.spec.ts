@@ -100,7 +100,7 @@ test.describe("legal utility editorial contracts", () => {
       page.getByRole("link", { name: "contact page" }),
     ).toHaveAttribute("href", "/contact");
     await expect(
-      page.locator('[data-editorial-band][data-editorial-tone="teal"]').first(),
+      page.locator("[data-page-intro]").first(),
     ).toBeVisible();
     await expect(
       page
@@ -355,3 +355,25 @@ test.describe("legal utility editorial contracts", () => {
     }
   }
 });
+
+for (const width of [390, 1440]) {
+  test(`Cookie policy navigation follows the selected section at ${width}px`, async ({
+    page,
+  }) => {
+    await preparePage(page, "light");
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/cookie-policy");
+    const index = page.locator("[data-legal-contents]");
+    if (width === 390) await index.getByRole("button").click();
+    const link = index.locator('a[href="#analytics"]');
+    await link.click();
+    await expect(link).toHaveAttribute("aria-current", "location");
+    await expect(page.locator("#analytics-heading")).toBeInViewport();
+    if (width === 390)
+      await expect(index.getByRole("button")).toHaveAttribute(
+        "aria-expanded",
+        "false",
+      );
+    await expectNoOverflow(page);
+  });
+}

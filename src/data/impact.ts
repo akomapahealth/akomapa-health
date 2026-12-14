@@ -24,20 +24,23 @@ export const healthImpact: ImpactCategory = {
       futureYear: 2028,
       icon: "HeartPulse",
     },
+    // Aligned to the homepage figures (canonical, 2026-12-12).
     {
-      id: "referrals-completed",
-      label: "Referrals Completed",
-      currentValue: "200+",
-      futureValue: "10,000+",
-      futureYear: 2028,
+      id: "people-identified",
+      label: "People Identified with Undetected or Untreated Hypertension and Diabetes",
+      currentValue: "600+",
+      icon: "Stethoscope",
+    },
+    {
+      id: "connected-to-care",
+      label: "Patients Connected to Ongoing Primary Care",
+      currentValue: "75%+",
       icon: "Hospital",
     },
     {
-      id: "follow-ups-delivered",
-      label: "Follow-ups Delivered",
-      currentValue: "150+",
-      futureValue: "8,000+",
-      futureYear: 2028,
+      id: "followed-up",
+      label: "Patients Followed Through Outreach and Home Visits",
+      currentValue: "80%+",
       icon: "Repeat",
     },
     {
@@ -120,7 +123,7 @@ export const futureVision: FutureVisionTarget[] = [
     id: "connected-hubs",
     label: "Connected Hubs",
     value: "30+",
-    currentValue: "3",
+    currentValue: "4",
     icon: "Network",
   },
   {

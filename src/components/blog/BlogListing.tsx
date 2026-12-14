@@ -4,12 +4,10 @@ import { Suspense, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { X } from "lucide-react";
-import Breadcrumb from "@/components/layout/Breadcrumb";
 import { FadeIn, motionDurations } from "@/components/animations";
 import {
   EditorialBand,
   EditorialButton,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -67,23 +65,19 @@ function BlogListingContent() {
   if (authorFilter) {
     return (
       <>
-        <div className="site-container mx-auto">
-          <Breadcrumb />
-        </div>
         <BlogHero postCount={allPosts.length} />
-        <section className="bg-[#FCFAEF] py-16 md:py-24 dark:bg-[#121514]">
+        <section className="bg-paper py-16 md:py-24 dark:bg-night-deep">
           <div className="site-container mx-auto px-4 sm:px-6">
             <FadeIn
               className="mb-10 max-w-3xl"
               duration={motionDurations.enter}
             >
-              <EditorialEyebrow>Author archive</EditorialEyebrow>
-              <h2 className="mb-4 mt-4 font-heading text-2xl font-bold text-[#1C1F1E] sm:text-3xl md:text-4xl dark:text-[#FCFAEF]">
+              <h2 className="mb-4 font-heading text-2xl font-medium text-night sm:text-3xl md:text-4xl dark:text-paper">
                 Stories by {authorFilter}
               </h2>
               <Link
                 href="/blog"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0097b2] transition-colors hover:text-[#005A55] dark:text-[#66C4DC] dark:hover:text-[#eeba2b]"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal transition-colors hover:text-[#005A55] dark:text-teal-light dark:hover:text-gold"
               >
                 <X className="h-4 w-4" />
                 Clear author filter
@@ -98,15 +92,12 @@ function BlogListingContent() {
 
   return (
     <>
-      <div className="site-container mx-auto">
-        <Breadcrumb />
-      </div>
 
       <BlogHero postCount={allPosts.length} />
 
       {/* Featured */}
       {showFeatured && featuredPost && (
-        <section className="bg-[#FCFAEF] pt-14 md:pt-20 dark:bg-[#121514]">
+        <section className="bg-paper pt-14 md:pt-20 dark:bg-night-deep">
           <div className="site-container mx-auto px-4 sm:px-6">
             <FadeIn
               className="mx-auto max-w-6xl"
@@ -119,17 +110,16 @@ function BlogListingContent() {
       )}
 
       {/* Grid + filter */}
-      <section className="bg-[#FCFAEF] py-14 md:py-20 dark:bg-[#121514]">
+      <section className="bg-paper py-14 md:py-20 dark:bg-night-deep">
         <div className="site-container mx-auto px-4 sm:px-6">
           <FadeIn
             className="mb-8 max-w-3xl"
             duration={motionDurations.enter}
           >
-            <EditorialEyebrow>Browse the journal</EditorialEyebrow>
             <EditorialHeading as="h2" className="mb-4 mt-4">
               Follow the ideas that move you
             </EditorialHeading>
-            <p className="max-w-2xl text-base leading-relaxed text-[#2F3332]/70 sm:text-lg dark:text-[#E6E7E7]/70">
+            <p className="max-w-2xl text-base leading-relaxed text-ink/70 sm:text-lg dark:text-mist/70">
               Perspectives from students, faculty, and communities across the
               Akomapa network.
             </p>
@@ -150,22 +140,19 @@ function BlogListingContent() {
       <EditorialBand
         tone="onyx"
         aria-labelledby="thought-leadership-cta"
-        className="border-t border-[#66C4DC]/35"
+        className="border-t border-teal-light/35"
       >
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-16">
           <div className="lg:col-span-7">
-            <EditorialEyebrow tone="gold" className="text-[#F5C94D]">
-              Add your voice
-            </EditorialEyebrow>
-            <EditorialHeading id="thought-leadership-cta" className="mt-4">
+            <EditorialHeading id="thought-leadership-cta">
               Have a story to tell?
             </EditorialHeading>
-            <EditorialLead className="mt-5 max-w-2xl text-[#FCFAEF]/82 dark:text-[#FCFAEF]/82">
+            <EditorialLead className="mt-5 max-w-2xl text-paper/82 dark:text-paper/82">
               We welcome essays, reflections, and voices from students, faculty,
               and the communities we partner with.
             </EditorialLead>
           </div>
-          <div className="flex flex-col gap-3 border-t border-[#FCFAEF]/20 pt-7 sm:flex-row lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+          <div className="flex flex-col gap-3 border-t border-paper/20 pt-7 sm:flex-row lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
               <EditorialButton
                 href="/get-involved"
                 variant="amber"

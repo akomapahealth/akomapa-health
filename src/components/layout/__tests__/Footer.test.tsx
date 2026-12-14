@@ -30,7 +30,7 @@ describe("Footer", () => {
     const footer = screen.getByRole("contentinfo");
 
     expect(footer).toHaveAttribute("data-site-footer");
-    expect(footer).toHaveClass("bg-[#FCFAEF]");
+    expect(footer).toHaveClass("dark", "bg-teal-midnight");
     expect(footer).toHaveTextContent(BRAND.footerMission);
     expect(footer).toHaveTextContent(BRAND.legalNotice);
     expect(

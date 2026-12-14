@@ -4,7 +4,7 @@ import { announcementCampaign } from "../src/data/announcements";
 
 const carePathwayHeading = "From screening numbers to care outcomes.";
 const impactHeading =
-  "Closing the Primary Care Gap. Building healthier communities. Preparing stronger health leaders.";
+  "Care beyond screening day.";
 
 const viewports = [
   { name: "mobile", width: 390, height: 844 },
@@ -71,9 +71,10 @@ test.describe("temporarily hidden homepage care pathway", () => {
           exact: true,
         });
         await expect(impactSection).toBeVisible();
+        // Section-number markers were retired in the redesign.
         await expect(
           impactSection.locator("[data-home-band-marker]"),
-        ).toHaveText("03");
+        ).toHaveCount(0);
 
         expect(
           await page.evaluate(

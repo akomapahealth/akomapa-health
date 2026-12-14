@@ -6,7 +6,6 @@ import {
   MediaFrame,
   PublicCta,
   PublicSection,
-  SectionEyebrow,
 } from "@/components/shared/PublicPagePrimitives";
 import { academyPreviewContent } from "@/data/homepage-narrative";
 
@@ -26,14 +25,13 @@ export default function AcademyPreviewSection() {
     >
       <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
         <FadeIn direction="up" className="lg:col-span-7">
-          <SectionEyebrow tone="gold">Akomapa Academy</SectionEyebrow>
           <h2
             id={headingId}
-            className="mt-4 font-heading text-4xl font-bold leading-tight text-[#FCFAEF] md:text-5xl lg:text-6xl"
+            className="font-heading text-4xl font-medium leading-tight text-paper md:text-5xl lg:text-6xl"
           >
             {academyPreviewContent.heading}
           </h2>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#FCFAEF]/90 md:text-xl">
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-paper/90 md:text-xl">
             {academyPreviewContent.body}
           </p>
 
@@ -44,9 +42,9 @@ export default function AcademyPreviewSection() {
             {academyHighlights.map(({ icon: Icon, label }) => (
               <li
                 key={label}
-                className="flex items-center gap-3 rounded-xl border border-white/15 bg-white/10 px-4 py-3 text-sm font-semibold text-[#FCFAEF] backdrop-blur-sm"
+                className="flex items-center gap-3 rounded-xl border border-white/15 bg-white/10 px-4 py-3 text-sm font-semibold text-paper backdrop-blur-sm"
               >
-                <IconBadge className="h-9 w-9 bg-[#FCFAEF]/12 text-[#F5C94D]">
+                <IconBadge className="h-9 w-9 bg-paper/12 text-gold-light">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </IconBadge>
                 {label}
@@ -64,7 +62,7 @@ export default function AcademyPreviewSection() {
         </FadeIn>
 
         <FadeIn direction="up" delay={0.08} className="lg:col-span-5">
-          <MediaFrame aspect="portrait" className="mx-auto w-full max-w-xl bg-[#FCFAEF]/10">
+          <MediaFrame aspect="portrait" className="mx-auto w-full max-w-xl bg-paper/10">
             <Image
               src={academyPreviewContent.image.src}
               alt={academyPreviewContent.image.alt}
@@ -75,7 +73,7 @@ export default function AcademyPreviewSection() {
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-[#121514]/55 via-transparent to-transparent"
+              className="absolute inset-0 bg-gradient-to-t from-night-deep/55 via-transparent to-transparent"
             />
           </MediaFrame>
         </FadeIn>

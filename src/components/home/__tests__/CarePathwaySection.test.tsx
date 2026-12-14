@@ -52,7 +52,6 @@ describe("CarePathwaySection", () => {
 
     const section = screen.getByRole("region", { name: heading });
 
-    expect(within(section).getByText("What We Measure")).toBeVisible();
     expect(
       within(section).getByRole("heading", {
         level: 2,

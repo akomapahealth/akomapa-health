@@ -29,12 +29,12 @@ describe("Community hubs listing editorial sections", () => {
     });
     const hero = heading.closest("section");
 
-    expect(hero).toHaveAttribute("data-editorial-tone", "teal");
+    expect(hero).toHaveAttribute("data-page-intro");
     expect(hero?.className).not.toContain("gradient");
     expect(screen.getByText(communityHubsListing.subheadline)).toBeVisible();
     expect(
       screen.getByRole("img", {
-        name: /community health hub volunteers serving community members/i,
+        name: /volunteers gathered around a screening station in abeadze/i,
       }),
     ).toBeVisible();
   });
@@ -126,9 +126,7 @@ describe("Community hub detail editorial system", () => {
       "alt",
       "",
     );
-    expect(uccHero?.querySelector("[data-hub-hero-panel]")).toHaveClass(
-      "bg-[#07191d]/30",
-    );
+    expect(uccHero?.querySelector("[data-hub-hero-panel]")).toBeTruthy();
 
     rerender(<CommunityHubDetailPage hub={ugHub} />);
     const ugHero = screen
@@ -230,7 +228,7 @@ describe("Community hub detail editorial system", () => {
     },
   );
 
-  it("uses the gold accent for metrics on the dark teal band", () => {
+  it("leads with a gold tile and gold numerals on the dark teal band", () => {
     const hub = communityHubs[0];
     render(<HubMetrics hub={hub} />);
 
@@ -240,8 +238,9 @@ describe("Community hub detail editorial system", () => {
     );
     const values = document.querySelectorAll("[data-hub-metrics] dd");
     expect(values).toHaveLength(4);
-    for (const value of values) {
-      expect(value).toHaveClass("text-[#F5C94D]");
+    expect(values[0].parentElement).toHaveClass("bg-gold");
+    for (const value of Array.from(values).slice(1)) {
+      expect(value).toHaveClass("text-gold-light");
     }
   });
 

@@ -4,7 +4,6 @@ import { FadeIn } from "@/components/animations";
 import { AnimatedMetric } from "@/components/motion/AnimatedMetric";
 import {
   EditorialBand,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -15,13 +14,6 @@ const metricConfig = [
   { key: "studentsTrained" as const, label: "Students trained" },
   { key: "communitiesReached" as const, label: "Communities reached" },
   { key: "partnersEngaged" as const, label: "Partners engaged" },
-] as const;
-
-const metricDividerClasses = [
-  "",
-  "border-t sm:border-l sm:border-t-0",
-  "border-t lg:border-l lg:border-t-0",
-  "border-t sm:border-l lg:border-l",
 ] as const;
 
 type HubMetricsProps = {
@@ -40,37 +32,32 @@ export default function HubMetrics({ hub }: HubMetricsProps) {
       marker="01"
       id="hub-metrics"
       aria-labelledby="hub-metrics-heading"
-      className="bg-[#0F4C5C]"
+      className="bg-teal-deep"
     >
       <FadeIn>
         <div className="max-w-3xl">
-          <EditorialEyebrow tone="gold" className="text-[#F5C94D]">
-            Impact at a Glance
-          </EditorialEyebrow>
-          <EditorialHeading id="hub-metrics-heading" className="mt-4">
+          <EditorialHeading id="hub-metrics-heading">
             Hub Metrics
           </EditorialHeading>
-          <EditorialLead className="mt-5 text-[#FCFAEF]/80 dark:text-[#FCFAEF]/80">
+          <EditorialLead className="mt-5 text-paper/80 dark:text-paper/80">
             {description}
           </EditorialLead>
         </div>
       </FadeIn>
 
-      <dl
-        data-hub-metrics
-        className="mt-12 grid border-y border-[#FCFAEF]/20 sm:grid-cols-2 lg:grid-cols-4"
-      >
+      <dl data-hub-metrics data-motion="stagger" className="mt-8 grid gap-3 grid-cols-2 lg:grid-cols-4">
         {metricConfig.map(({ key, label }, index) => (
           <div
             key={key}
-            className={`flex min-h-36 flex-col justify-between border-[#FCFAEF]/20 px-1 py-7 sm:px-6 ${metricDividerClasses[index]}`}
+            data-motion-item
+            className={`flex min-h-40 flex-col-reverse justify-between rounded-2xl p-4 md:p-6 ${
+              index === 0 ? "bg-gold text-gold-ink" : "bg-paper/[0.07] text-paper ring-1 ring-paper/10"
+            }`}
           >
-            <dt className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#FCFAEF]/70">
+            <dt className={`font-subheading text-sm font-semibold tracking-normal ${index === 0 ? "text-gold-ink/80" : "text-paper/70"}`}>
               {label}
             </dt>
-            <dd
-              className="mt-6 font-heading text-4xl font-semibold tracking-tight text-[#F5C94D] md:text-5xl"
-            >
+            <dd className={`font-heading text-[clamp(2rem,5.5vw,4.75rem)] font-medium leading-none tracking-[-0.05em] ${index === 0 ? "" : "text-gold-light"}`}>
               <AnimatedMetric value={hub.metrics[key]} />
             </dd>
           </div>

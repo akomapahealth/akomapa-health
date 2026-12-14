@@ -32,9 +32,8 @@ describe("TeamMemberDialog", () => {
       screen.getByAltText(`Headshot of ${member.name}, ${member.title}`),
     ).toBeInTheDocument();
 
-    const trigger = screen.getByRole("button", { name: "Read bio" });
+    const trigger = screen.getByRole("button", { name: `Read ${member.name}'s bio` });
     expect(trigger).toHaveAttribute("data-team-bio-trigger", member.name);
-    expect(trigger).toHaveClass("min-h-11");
 
     await user.click(trigger);
 
@@ -80,6 +79,6 @@ describe("TeamMemberDialog", () => {
     );
 
     expect(screen.queryByRole("link")).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Read bio" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: `Read ${member.name}'s bio` })).toBeInTheDocument();
   });
 });

@@ -1,32 +1,34 @@
-import { FadeIn } from "@/components/animations";
+import { ugPhoto, uccPhoto } from "@/data/outreach";
 import Image from "@/components/common/Image";
 import {
   HomeArrowLink,
   HomeBand,
-  HomeEyebrow,
   HomeHeading,
 } from "@/components/home/_home-ui";
 
 const stories = [
   {
     kicker: "One Patient",
+    action: "Explore NCD care",
     title: "Early diagnosis, continuity, and hope.",
-    image: "/highlights/Akomapa-28.jpg",
+    image: uccPhoto(7),
     alt: "An Akomapa care team screening a community member for noncommunicable disease",
     href: "/ncd-impact",
   },
   {
     kicker: "One Student",
+    action: "Visit the Academy",
     title: "Learning to lead through service.",
-    image: "/highlights/Akomapa-40.jpg",
-    alt: "An Akomapa student leader during a community learning and care session",
+    image: uccPhoto(14),
+    alt: "An Akomapa volunteer writing at an outreach table in Abeadze",
     href: "/academy",
   },
   {
     kicker: "One Community",
+    action: "Meet the hubs",
     title: "Partnership creating lasting change.",
-    image: "/highlights/ucc.jpg",
-    alt: "Akomapa community partners gathered at a Community Learning and Care Hub",
+    image: ugPhoto(39),
+    alt: "Community members and volunteers at La Bawaleshie outreach",
     href: "/community-hubs",
   },
 ];
@@ -36,41 +38,38 @@ export default function StoriesOfImpactSection() {
 
   return (
     <HomeBand tone="cream" marker="08" aria-labelledby={headingId}>
-      <FadeIn>
+      <div>
         <div className="max-w-3xl">
-          <HomeEyebrow>Stories of Impact</HomeEyebrow>
-          <HomeHeading id={headingId} className="mt-4">
+          <HomeHeading id={headingId} data-motion="lines">
             Care, leadership, and partnership — one story at a time.
           </HomeHeading>
         </div>
-      </FadeIn>
+      </div>
 
-      <div className="mt-12 grid gap-8 md:grid-cols-3">
-        {stories.map((story, index) => (
-          <FadeIn key={story.kicker} delay={index * 0.08}>
-            <article className="group flex h-full flex-col">
-              <div className="relative aspect-[3/2] overflow-hidden rounded-2xl border border-[#E6E7E7] dark:border-[#2F3332]">
+      <ol className="story-spread mt-12 md:mt-20">
+        {stories.map((story) => (
+          <li key={story.kicker} className="story-item">
+            <article className="group">
+              <div className="story-photo field-frame" data-motion="media">
                 <Image
                   src={story.image}
                   alt={story.alt}
                   fill
-                  sizes="(min-width: 768px) 32vw, 100vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className="object-cover"
                 />
-                <span className="absolute left-4 top-4 rounded-full bg-[#FCFAEF] px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] text-[#0097b2] shadow-sm">
-                  {story.kicker}
-                </span>
               </div>
-              <h3 className="mt-5 font-heading text-lg font-semibold leading-snug text-[#1C1F1E] dark:text-[#FCFAEF]">
-                {story.title}
-              </h3>
-              <HomeArrowLink href={story.href} className="mt-4">
-                Read the story
-              </HomeArrowLink>
+              <div className="story-text">
+                <h3 className="font-heading">{story.kicker}</h3>
+                <p>{story.title}</p>
+                <HomeArrowLink href={story.href} className="mt-5">
+                  {story.action}
+                </HomeArrowLink>
+              </div>
             </article>
-          </FadeIn>
+          </li>
         ))}
-      </div>
+      </ol>
     </HomeBand>
   );
 }

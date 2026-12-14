@@ -16,7 +16,7 @@ export const recoveryLinks = [
 ] as const;
 
 const recoveryActionClassName =
-  "group inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-[#0097b2] px-6 py-3 text-sm font-semibold text-[#FCFAEF] transition-colors hover:bg-[#eeba2b] hover:text-[#1C1F1E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] focus-visible:ring-offset-2 md:text-base";
+  "group inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-teal px-6 py-3 text-sm font-semibold text-paper transition-colors hover:bg-gold hover:text-night focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 md:text-base";
 
 function RouteRecoveryNav({ className }: { className?: string }) {
   return (
@@ -25,10 +25,7 @@ function RouteRecoveryNav({ className }: { className?: string }) {
       aria-label="Helpful links"
       data-route-recovery-nav
     >
-      <p className="font-subheading text-xs font-bold uppercase tracking-[0.18em] text-[#C9920F] dark:text-[#F5C94D]">
-        Helpful destinations
-      </p>
-      <p className="mt-2 text-sm font-medium text-[#1C1F1E] dark:text-[#FCFAEF]">
+      <p className="text-sm font-medium text-fg">
         Try one of these instead
       </p>
       <ul className="mt-5 grid gap-2 sm:grid-cols-2">
@@ -36,7 +33,7 @@ function RouteRecoveryNav({ className }: { className?: string }) {
           <li key={href}>
             <Link
               href={href}
-              className="group inline-flex min-h-11 w-full items-center justify-between gap-3 border border-[#1C1F1E]/10 bg-white/70 px-4 py-3 text-sm font-medium text-[#0097b2] transition-colors hover:border-[#0097b2]/40 hover:text-[#0F4C5C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] focus-visible:ring-offset-2 dark:border-[#FCFAEF]/15 dark:bg-[#1C1F1E]/50 dark:text-[#66C4DC] dark:hover:border-[#66C4DC]/40 dark:hover:text-[#F5C94D]"
+              className="group inline-flex min-h-11 w-full items-center justify-between gap-3 border border-night/10 bg-white/70 px-4 py-3 text-sm font-medium text-teal transition-colors hover:border-teal/40 hover:text-teal-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 dark:border-paper/15 dark:bg-night/50 dark:text-teal-light dark:hover:border-teal-light/40 dark:hover:text-gold-light"
             >
               <span>{label}</span>
               <EditorialArrow className="opacity-70 transition-transform group-hover:translate-x-0.5" />
@@ -61,19 +58,19 @@ export function RouteLoadingState({
     >
       <div className="site-container mx-auto w-full px-4 py-4">
         <div
-          className="h-4 w-40 max-w-full rounded-sm bg-[#1C1F1E]/10 dark:bg-[#FCFAEF]/10"
+          className="h-4 w-40 max-w-full rounded-sm bg-night/10 dark:bg-paper/10"
           aria-hidden="true"
         />
       </div>
 
       <div
-        className="border-b border-[#FCFAEF]/20 bg-[#0F4C5C]"
+        className="border-b border-paper/20 bg-teal-deep"
         aria-hidden="true"
       >
         <div className="site-container mx-auto space-y-4 px-4 py-14 sm:py-16 md:py-20">
-          <div className="h-3 w-16 rounded-sm bg-[#FCFAEF]/25" />
-          <div className="h-10 w-3/4 max-w-xl rounded-sm bg-[#FCFAEF]/20" />
-          <div className="h-4 w-1/2 max-w-md rounded-sm bg-[#FCFAEF]/15" />
+          <div className="h-3 w-16 rounded-sm bg-paper/25" />
+          <div className="h-10 w-3/4 max-w-xl rounded-sm bg-paper/20" />
+          <div className="h-4 w-1/2 max-w-md rounded-sm bg-paper/15" />
         </div>
       </div>
 
@@ -81,7 +78,7 @@ export function RouteLoadingState({
         <div role="status" aria-live="polite" className="text-center">
           <div
             data-route-loading-spinner
-            className="mx-auto mb-4 h-8 w-8 animate-spin rounded-full border-b-2 border-[#0097b2] motion-reduce:animate-none"
+            className="mx-auto mb-4 h-8 w-8 animate-spin rounded-full border-b-2 border-teal motion-reduce:animate-none"
             aria-hidden="true"
           />
           <p className="text-sm text-muted-foreground">{message}</p>
@@ -91,10 +88,10 @@ export function RouteLoadingState({
           className="mt-12 w-full max-w-[65ch] space-y-3"
           aria-hidden="true"
         >
-          <div className="h-3 w-full rounded-sm bg-[#1C1F1E]/8 dark:bg-[#FCFAEF]/10" />
-          <div className="h-3 w-11/12 rounded-sm bg-[#1C1F1E]/8 dark:bg-[#FCFAEF]/10" />
-          <div className="h-3 w-4/5 rounded-sm bg-[#1C1F1E]/8 dark:bg-[#FCFAEF]/10" />
-          <div className="h-3 w-10/12 rounded-sm bg-[#1C1F1E]/8 dark:bg-[#FCFAEF]/10" />
+          <div className="h-3 w-full rounded-sm bg-night/8 dark:bg-paper/10" />
+          <div className="h-3 w-11/12 rounded-sm bg-night/8 dark:bg-paper/10" />
+          <div className="h-3 w-4/5 rounded-sm bg-night/8 dark:bg-paper/10" />
+          <div className="h-3 w-10/12 rounded-sm bg-night/8 dark:bg-paper/10" />
         </div>
       </div>
     </div>
@@ -112,19 +109,12 @@ export function RouteErrorState({ error, onRetry }: RouteErrorStateProps) {
   return (
     <div
       data-route-error-state
-      className="flex flex-1 items-center justify-center bg-[#FCFAEF] px-4 py-16 dark:bg-[#121514] sm:py-24"
+      className="flex flex-1 items-center justify-center bg-canvas px-4 py-20 sm:py-28"
     >
-      <div className="mx-auto w-full max-w-xl border border-[#E6E7E7]/70 bg-white px-6 py-10 dark:border-[#4F5554]/50 dark:bg-[#1C1F1E] sm:px-10 sm:py-12">
-        <div
-          className="mb-6 h-1 w-12 bg-[#eeba2b]"
-          aria-hidden="true"
-        />
-        <p className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#C9920F] dark:text-[#F5C94D]">
-          Something went wrong
-        </p>
+      <div className="mx-auto w-full max-w-xl">
         <EditorialHeading
           as="h1"
-          className="mt-3 text-[1.85rem] md:text-[2.25rem] lg:text-[2.5rem]"
+          className="text-[1.85rem] md:text-[2.25rem] lg:text-[2.5rem]"
         >
           We hit a snag
         </EditorialHeading>
@@ -177,23 +167,19 @@ export function RouteNotFoundState({ media }: RouteNotFoundStateProps) {
   return (
     <div
       data-route-not-found-state
-      className="mx-auto w-full max-w-2xl border border-[#E6E7E7]/70 bg-white dark:border-[#4F5554]/50 dark:bg-[#1C1F1E]"
+      className="mx-auto w-full max-w-2xl"
     >
       {media ? (
         <div
           data-route-not-found-media
-          className="border-b border-[#E6E7E7]/50 bg-[#FCFAEF]/80 px-6 pt-8 dark:border-[#4F5554]/40 dark:bg-[#121514]/80 sm:px-10"
+          className="px-6 sm:px-10"
         >
           {media}
         </div>
       ) : null}
 
       <div className="px-6 py-10 text-center sm:px-10 sm:py-12">
-        <div
-          className="mx-auto mb-6 h-1 w-12 bg-[#eeba2b]"
-          aria-hidden="true"
-        />
-        <p className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#C9920F] dark:text-[#F5C94D]">
+        <p className="font-heading text-[5rem] font-normal leading-none tracking-tight text-teal tabular-nums dark:text-teal-light md:text-[7rem]">
           404
         </p>
         <EditorialHeading

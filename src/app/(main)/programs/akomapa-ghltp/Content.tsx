@@ -1,15 +1,14 @@
+import TileGrid from "@/components/shared/TileGrid";
+import ClosingCall from "@/components/shared/ClosingCall";
 import NextImage from "next/image";
 import Image from "@/components/common/Image";
 import { FadeIn, FadeInStagger, FadeInStaggerItem } from "@/components/animations";
 import { AnimatedMetric } from "@/components/motion/AnimatedMetric";
-import Breadcrumb from "@/components/layout/Breadcrumb";
 import GhltpTestimonialsCarousel from "@/components/programs/GhltpTestimonialsCarousel";
 import ProgramDetailHero from "@/components/programs/ProgramDetailHero";
 import ProgramFactSummary from "@/components/programs/ProgramFactSummary";
 import {
   EditorialBand,
-  EditorialButton,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -189,12 +188,8 @@ const metricDividerClasses = [
 export default function Content() {
   return (
     <>
-      <div className="site-container mx-auto">
-        <Breadcrumb />
-      </div>
 
       <ProgramDetailHero
-        eyebrow="Akomapa Global Health Leadership Training Program"
         title="Training the Next Generation of Ethical, Compassionate, and Impact-Driven Health Leaders"
         lead="A semester-long, certificate-bearing course that equips emerging health professionals with the knowledge, empathy, and vision to lead transformative change in global health."
         image="/highlights/Akomapa-40.jpg"
@@ -217,13 +212,10 @@ export default function Content() {
       >
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
           <FadeIn className="lg:col-span-7">
-            <EditorialEyebrow className="text-[#0F4C5C] dark:text-[#66C4DC]">
-              About
-            </EditorialEyebrow>
-            <EditorialHeading id="ghltp-about-heading" className="mt-4">
+            <EditorialHeading id="ghltp-about-heading">
               About the Program
             </EditorialHeading>
-            <div className="mt-6 space-y-5 text-base leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7]/80 md:text-lg">
+            <div className="mt-6 space-y-5 text-base leading-relaxed text-ink/80 dark:text-mist/80 md:text-lg">
               <p>
                 The Akomapa Global Health Leadership Training Program is a
                 semester-long, certificate-bearing course that equips emerging
@@ -236,7 +228,7 @@ export default function Content() {
                 organizations, this program unites students passionate about
                 reimagining healthcare — from classrooms to communities.
               </p>
-              <p className="font-semibold text-[#1C1F1E] dark:text-[#FCFAEF]">
+              <p className="font-semibold text-night dark:text-paper">
                 Rooted in Akomapa&apos;s philosophy of leadership through
                 service, the course blends rigorous academic instruction with
                 mentorship, live dialogue, and hands-on learning from the field.
@@ -244,11 +236,7 @@ export default function Content() {
             </div>
           </FadeIn>
           <FadeIn direction="left" delay={0.1} className="relative lg:col-span-5">
-            <span
-              aria-hidden="true"
-              className="absolute -top-3 left-0 z-10 h-1 w-24 bg-[#eeba2b]"
-            />
-            <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-[#1C1F1E]/10 bg-[#E6E7E7] dark:border-[#FCFAEF]/15 dark:bg-[#2F3332]">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-night/10 bg-mist dark:border-paper/15 dark:bg-ink">
               <Image
                 src="/highlights/Akomapa-66.jpg"
                 alt="Students in global health leadership training"
@@ -266,24 +254,21 @@ export default function Content() {
         marker="02"
         id="ghltp-vision"
         aria-labelledby="ghltp-vision-heading"
-        className="bg-[#0F4C5C]"
+        className="bg-teal-deep"
       >
         <FadeIn>
-          <div className="max-w-4xl">
-            <EditorialEyebrow tone="gold" className="text-[#F5C94D]">
-              Vision
-            </EditorialEyebrow>
+          <div className="max-w-6xl">
             <EditorialHeading
               id="ghltp-vision-heading"
-              className="mt-4 text-[#FCFAEF]"
+              className="text-paper"
             >
               Our Vision
             </EditorialHeading>
-            <EditorialLead className="mt-6 text-[#FCFAEF]/90 dark:text-[#FCFAEF]/90 md:text-xl">
+            <p data-motion="words" className="mt-8 max-w-[26ch] font-heading text-[clamp(1.9rem,3.6vw,3.4rem)] font-medium leading-[1.1] tracking-[-0.03em] text-paper dark:text-paper">
               To train a new generation of 1,000+ global health leaders who lead
               with integrity, humility, and innovation — bridging the gap between
               care and justice, and between learning and leadership.
-            </EditorialLead>
+            </p>
           </div>
         </FadeIn>
       </EditorialBand>
@@ -296,10 +281,7 @@ export default function Content() {
       >
         <FadeIn>
           <div className="max-w-3xl">
-            <EditorialEyebrow className="text-[#0F4C5C] dark:text-[#66C4DC]">
-              Curriculum
-            </EditorialEyebrow>
-            <EditorialHeading id="ghltp-learn-heading" className="mt-4">
+            <EditorialHeading id="ghltp-learn-heading">
               What You&apos;ll Learn
             </EditorialHeading>
             <EditorialLead className="mt-5">
@@ -310,30 +292,10 @@ export default function Content() {
           </div>
         </FadeIn>
 
-        <h3 className="mt-12 font-heading text-xl font-semibold text-[#1C1F1E] dark:text-[#FCFAEF] md:text-2xl">
+        <h3 className="mt-12 font-heading text-xl font-medium text-night dark:text-paper md:text-2xl">
           Core Themes
         </h3>
-        <ol className="mt-6 grid border-t border-[#1C1F1E]/15 md:grid-cols-2 xl:grid-cols-3 dark:border-[#FCFAEF]/20">
-          {coreThemes.map((theme, index) => (
-            <li
-              key={theme.id}
-              className="border-b border-[#1C1F1E]/15 px-1 py-7 md:border-r md:px-6 xl:[&:nth-child(3n)]:border-r-0 dark:border-[#FCFAEF]/20 md:odd:[&:nth-last-child(-n+1)]:border-r-0"
-            >
-              <span
-                aria-hidden="true"
-                className="font-heading text-3xl font-semibold tracking-[-0.06em] text-[#0097b2]/55 dark:text-[#66C4DC]/65"
-              >
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <h4 className="mt-4 font-heading text-xl font-semibold text-[#1C1F1E] dark:text-[#FCFAEF]">
-                {theme.title}
-              </h4>
-              <p className="mt-3 text-sm leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7]/80">
-                {theme.description}
-              </p>
-            </li>
-          ))}
-        </ol>
+        <TileGrid className="mt-6" tone="light" items={coreThemes.map((theme) => ({ title: theme.title, body: theme.description }))} />
       </EditorialBand>
 
       <EditorialBand
@@ -341,16 +303,13 @@ export default function Content() {
         marker="04"
         id="ghltp-how"
         aria-labelledby="ghltp-how-heading"
-        className="bg-[#0F4C5C]"
+        className="bg-teal-deep"
       >
         <FadeIn>
           <div className="max-w-3xl">
-            <EditorialEyebrow tone="gold" className="text-[#F5C94D]">
-              Structure
-            </EditorialEyebrow>
             <EditorialHeading
               id="ghltp-how-heading"
-              className="mt-4 text-[#FCFAEF]"
+              className="text-paper"
             >
               How the Program Works
             </EditorialHeading>
@@ -361,30 +320,10 @@ export default function Content() {
           <ProgramFactSummary facts={[...programFacts]} tone="dark" />
         </div>
 
-        <h3 className="mt-14 font-heading text-xl font-semibold text-[#FCFAEF] md:text-2xl">
+        <h3 className="mt-14 font-heading text-xl font-medium text-paper md:text-2xl">
           Program Features
         </h3>
-        <ol className="mt-6 grid border-t border-[#FCFAEF]/25 md:grid-cols-2">
-          {programFeatures.map((feature, index) => (
-            <li
-              key={feature.id}
-              className="border-b border-[#FCFAEF]/25 px-1 py-7 md:px-6 md:odd:border-r"
-            >
-              <span
-                aria-hidden="true"
-                className="font-heading text-3xl font-semibold tracking-[-0.06em] text-[#FCFAEF]/45"
-              >
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <h4 className="mt-4 font-heading text-lg font-semibold text-[#FCFAEF] md:text-xl">
-                {feature.title}
-              </h4>
-              <p className="mt-3 text-sm leading-relaxed text-[#FCFAEF]/85 md:text-base">
-                {feature.description}
-              </p>
-            </li>
-          ))}
-        </ol>
+        <TileGrid className="mt-6" tone="light" items={programFeatures.map((feature) => ({ title: feature.title, body: feature.description }))} />
       </EditorialBand>
 
       <EditorialBand
@@ -395,10 +334,7 @@ export default function Content() {
       >
         <FadeIn>
           <div className="max-w-3xl">
-            <EditorialEyebrow className="text-[#0F4C5C] dark:text-[#66C4DC]">
-              Partners
-            </EditorialEyebrow>
-            <EditorialHeading id="ghltp-faculty-heading" className="mt-4">
+            <EditorialHeading id="ghltp-faculty-heading">
               Faculty & Contributors
             </EditorialHeading>
             <EditorialLead className="mt-5">
@@ -430,46 +366,23 @@ export default function Content() {
         marker="06"
         id="ghltp-benefits"
         aria-labelledby="ghltp-benefits-heading"
-        className="bg-[#0F4C5C]"
+        className="bg-teal-deep"
       >
         <FadeIn>
           <div className="max-w-3xl">
-            <EditorialEyebrow tone="gold" className="text-[#F5C94D]">
-              Beyond the Classroom
-            </EditorialEyebrow>
             <EditorialHeading
               id="ghltp-benefits-heading"
-              className="mt-4 text-[#FCFAEF]"
+              className="text-paper"
             >
               Learning Beyond the Classroom
             </EditorialHeading>
-            <EditorialLead className="mt-5 text-[#FCFAEF]/90 dark:text-[#FCFAEF]/90">
+            <EditorialLead className="mt-5 text-paper/90 dark:text-paper/90">
               Students gain exclusive access to:
             </EditorialLead>
           </div>
         </FadeIn>
 
-        <ol className="mt-10 grid border-t border-[#FCFAEF]/25 md:grid-cols-2 lg:grid-cols-3">
-          {learningBenefits.map((benefit, index) => (
-            <li
-              key={benefit.id}
-              className="border-b border-[#FCFAEF]/25 px-1 py-7 md:px-6 lg:border-r lg:[&:nth-child(3n)]:border-r-0"
-            >
-              <span
-                aria-hidden="true"
-                className="font-heading text-3xl font-semibold tracking-[-0.06em] text-[#FCFAEF]/45"
-              >
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <h3 className="mt-4 font-heading text-lg font-semibold text-[#FCFAEF]">
-                {benefit.title}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[#FCFAEF]/85">
-                {benefit.description}
-              </p>
-            </li>
-          ))}
-        </ol>
+        <TileGrid className="mt-10" tone="dark" items={learningBenefits.map((benefit) => ({ title: benefit.title, body: benefit.description }))} />
       </EditorialBand>
 
       <EditorialBand
@@ -480,10 +393,7 @@ export default function Content() {
       >
         <FadeIn>
           <div className="max-w-3xl">
-            <EditorialEyebrow className="text-[#0F4C5C] dark:text-[#66C4DC]">
-              Goals
-            </EditorialEyebrow>
-            <EditorialHeading id="ghltp-impact-heading" className="mt-4">
+            <EditorialHeading id="ghltp-impact-heading">
               Impact Goal
             </EditorialHeading>
             <EditorialLead className="mt-5">By 2027, we aim to:</EditorialLead>
@@ -491,24 +401,22 @@ export default function Content() {
         </FadeIn>
 
         <FadeInStagger className="mt-12">
-          <dl className="grid border-y border-[#1C1F1E]/15 md:grid-cols-3 dark:border-[#FCFAEF]/20">
+          <dl className="grid border-y border-night/15 md:grid-cols-3 dark:border-paper/20">
             {impactGoals.map((goal, index) => (
-              <FadeInStaggerItem key={goal.description} direction="up">
-                <div
-                  className={`flex min-h-40 flex-col justify-between px-1 py-7 sm:px-6 ${metricDividerClasses[index]} border-[#1C1F1E]/15 dark:border-[#FCFAEF]/20`}
-                >
-                  <dt className="sr-only">{goal.description}</dt>
-                  <dd>
-                    <AnimatedMetric
-                      value={goal.value}
-                      suffix={goal.suffix}
-                      className="font-heading text-4xl font-semibold tracking-tight text-[#0097b2] md:text-5xl dark:text-[#66C4DC]"
-                    />
-                    <p className="mt-4 text-sm leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7]/80 md:text-base">
-                      {goal.description}
-                    </p>
-                  </dd>
-                </div>
+              <FadeInStaggerItem key={goal.description} direction="up"
+                className={`flex min-h-40 flex-col justify-between px-1 py-7 sm:px-6 ${metricDividerClasses[index]} border-night/15 dark:border-paper/20`}
+              >
+                <dt className="sr-only">{goal.description}</dt>
+                <dd>
+                  <AnimatedMetric
+                    value={goal.value}
+                    suffix={goal.suffix}
+                    className="font-heading text-4xl font-medium tracking-tight text-teal md:text-5xl dark:text-teal-light"
+                  />
+                  <p className="mt-4 text-sm leading-relaxed text-ink/80 dark:text-mist/80 md:text-base">
+                    {goal.description}
+                  </p>
+                </dd>
               </FadeInStaggerItem>
             ))}
           </dl>
@@ -520,16 +428,13 @@ export default function Content() {
         marker="08"
         id="ghltp-voices"
         aria-labelledby="ghltp-voices-heading"
-        className="bg-[#0F4C5C]"
+        className="bg-teal-deep"
       >
         <FadeIn>
           <div className="mx-auto max-w-3xl text-center">
-            <EditorialEyebrow tone="gold" className="text-[#F5C94D]">
-              Testimonials
-            </EditorialEyebrow>
             <EditorialHeading
               id="ghltp-voices-heading"
-              className="mt-4 text-[#FCFAEF]"
+              className="text-paper"
             >
               Voices from Participants
             </EditorialHeading>
@@ -540,42 +445,13 @@ export default function Content() {
         </div>
       </EditorialBand>
 
-      <EditorialBand
-        tone="teal"
-        marker="09"
-        id="ghltp-cta"
-        aria-labelledby="ghltp-cta-heading"
-        className="border-t border-[#FCFAEF]/15 bg-[#0F4C5C]"
-      >
-        <FadeIn>
-          <div className="mx-auto max-w-3xl text-center">
-            <EditorialEyebrow tone="gold" className="text-[#F5C94D]">
-              Join the Next Cohort
-            </EditorialEyebrow>
-            <EditorialHeading
-              id="ghltp-cta-heading"
-              className="mt-4 text-[#FCFAEF]"
-            >
-              Become Part of a Global Movement
-            </EditorialHeading>
-            <EditorialLead className="mx-auto mt-6 max-w-2xl text-[#FCFAEF]/85 dark:text-[#FCFAEF]/85">
-              Shape the future of compassionate, ethical healthcare through our
-              Global Health Leadership Training Program.
-            </EditorialLead>
-            <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
-              <EditorialButton href="/get-involved" variant="light">
-                Apply Now
-              </EditorialButton>
-              <EditorialButton href="/programs" variant="outline-light">
-                Download Program Overview
-              </EditorialButton>
-              <EditorialButton href="/partnerships" variant="amber">
-                Partner to Teach
-              </EditorialButton>
-            </div>
-          </div>
-        </FadeIn>
-      </EditorialBand>
+      <ClosingCall
+        sectionId="ghltp-cta"
+        id="ghltp-cta-heading"
+        statement="Become Part of a Global Movement"
+        body={<p>Shape the future of compassionate, ethical healthcare through our Global Health Leadership Training Program.</p>}
+        actions={[{ label: "Apply Now", href: "/get-involved" }, { label: "Download Program Overview", href: "/programs" }, { label: "Partner to Teach", href: "/partnerships" }]}
+      />
     </>
   );
 }

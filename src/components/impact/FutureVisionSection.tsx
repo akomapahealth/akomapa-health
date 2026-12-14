@@ -5,10 +5,10 @@ import {
   FadeInStagger,
   FadeInStaggerItem,
 } from "@/components/animations";
+import TargetProgress from "@/components/impact/TargetProgress";
 import { AnimatedMetric } from "@/components/motion/AnimatedMetric";
 import {
   EditorialBand,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -30,23 +30,17 @@ export default function FutureVisionSection() {
       marker="05"
       id="future-vision"
       aria-labelledby="future-vision-heading"
-      className="bg-[#0F4C5C]"
+      className="bg-teal-deep"
     >
       <FadeIn>
         <div className="max-w-3xl">
-          <EditorialEyebrow tone="gold" className="text-[#F5C94D]">
-            Future targets
-          </EditorialEyebrow>
-          <p className="mt-3 font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#FCFAEF]/65">
-            By 2028 — not yet achieved
-          </p>
-          <EditorialHeading
-            id="future-vision-heading"
-            className="mt-4 text-[#FCFAEF]"
-          >
+          <EditorialHeading id="future-vision-heading" className="text-paper">
             Where we are headed
           </EditorialHeading>
-          <EditorialLead className="mt-5 text-[#FCFAEF]/85 dark:text-[#FCFAEF]/85">
+          <p className="mt-2 font-subheading text-sm font-semibold tracking-normal text-paper/65">
+            By 2028 — not yet achieved
+          </p>
+          <EditorialLead className="mt-5 text-paper/85 dark:text-paper/85">
             Our current progress is only the beginning. These are the goals we
             are building toward as Akomapa scales its network of ethical leaders
             and community health hubs.
@@ -57,7 +51,7 @@ export default function FutureVisionSection() {
       <FadeInStagger className="mt-12" staggerDelay={0.08}>
         <dl
           data-future-vision-targets
-          className="grid border-y border-[#FCFAEF]/25 sm:grid-cols-2 lg:grid-cols-3"
+          className="grid border-y border-paper/25 sm:grid-cols-2 lg:grid-cols-3"
         >
           {futureVision.map((target, index) => {
             const { value, prefix, suffix } = parseMetricDisplayValue(
@@ -65,41 +59,35 @@ export default function FutureVisionSection() {
             );
 
             return (
-              <FadeInStaggerItem key={target.id} direction="up">
-                <div
-                  className={`flex min-h-44 flex-col justify-between border-[#FCFAEF]/25 px-1 py-7 sm:px-6 ${metricDividerClasses[index]}`}
-                >
-                  <span
-                    aria-hidden="true"
-                    className="block font-subheading text-xs font-bold tracking-[0.2em] text-[#F5C94D]"
-                  >
-                    0{index + 1}
-                  </span>
-                  <div className="mt-6">
-                    <dt className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#FCFAEF]/70">
-                      {target.label}
-                    </dt>
-                    <dd className="mt-4">
-                      <p className="font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-[#F5C94D]/90">
-                        Target by 2028
-                      </p>
-                      <AnimatedMetric
-                        value={value}
-                        prefix={prefix}
-                        suffix={suffix}
-                        durationMs={2200}
-                        className="mt-2 font-heading text-4xl font-semibold tracking-tight text-[#F5C94D] sm:text-5xl"
-                      />
-                      {target.currentValue ? (
-                        <p className="mt-3 text-sm leading-relaxed text-[#FCFAEF]/70">
-                          <span className="font-semibold text-[#FCFAEF]">
-                            Today: {target.currentValue}
-                          </span>
-                        </p>
-                      ) : null}
-                    </dd>
-                  </div>
-                </div>
+              <FadeInStaggerItem
+                key={target.id}
+                direction="up"
+                className={`flex min-h-44 flex-col justify-between border-paper/25 px-1 py-7 sm:px-6 ${metricDividerClasses[index]}`}
+              >
+                <dt className="font-subheading text-sm font-semibold tracking-normal text-paper/70">
+                  {target.label}
+                </dt>
+                <dd className="mt-4">
+                  <p className="font-subheading text-xs font-semibold tracking-normal text-gold-light/90">
+                    Target by 2028
+                  </p>
+                  <AnimatedMetric
+                    value={value}
+                    prefix={prefix}
+                    suffix={suffix}
+                    className="mt-2 font-heading text-[clamp(2.75rem,5vw,4.5rem)] font-medium leading-none tracking-[-0.04em] text-gold-light"
+                  />
+                  {target.currentValue ? (
+                    <p className="mt-3 text-sm leading-relaxed text-paper/70">
+                      <span className="font-semibold text-paper">
+                        Today: {target.currentValue}
+                      </span>
+                    </p>
+                  ) : null}
+                  {target.currentValue ? (
+                    <TargetProgress current={target.currentValue} target={target.value} />
+                  ) : null}
+                </dd>
               </FadeInStaggerItem>
             );
           })}

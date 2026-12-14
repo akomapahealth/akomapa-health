@@ -24,8 +24,6 @@ export default function UpdatesFeed() {
     <PublicSection tone="cream" withTexture>
       <FadeIn duration={motionDurations.enter}>
         <PublicSectionHeader
-          eyebrow="Updates & Announcements"
-          eyebrowTone="gold"
           title="What's happening at Akomapa"
           description="Awards, milestones, and new initiatives driving our mission forward. Stay connected with everything shaping the future of Akomapa Health."
           className="mb-14"

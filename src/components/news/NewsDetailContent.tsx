@@ -1,5 +1,6 @@
 "use client";
 
+import NkwapaShowcase from "./NkwapaShowcase";
 import { useState } from "react";
 import {
   FadeIn,
@@ -8,7 +9,7 @@ import {
   motionDurations,
 } from "@/components/animations";
 import Image from "@/components/common/Image";
-import Breadcrumb from "@/components/layout/Breadcrumb";
+import PageIntro from "@/components/shared/PageIntro";
 import {
   PublicationArticleMeasure,
   PublicationBackLink,
@@ -18,7 +19,6 @@ import {
 import {
   EditorialBand,
   EditorialButton,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
   EditorialPlay,
@@ -39,50 +39,39 @@ export function NewsDetailContent({ item, relatedItems }: Props) {
 
   return (
     <div data-rebrand-page className="bg-background text-foreground">
-      <div className="site-container mx-auto">
-        <Breadcrumb />
-      </div>
-
-      <EditorialBand
-        tone="teal"
-        aria-labelledby="news-detail-heading"
-        className="border-b border-[#FCFAEF]/20 bg-[#0F4C5C]"
-        containerClassName="py-14 sm:py-16 md:py-20 lg:py-24"
-      >
-        <PublicationBackLink href="/news" tone="light">
-          Back to News
-        </PublicationBackLink>
-
-        <EditorialEyebrow tone="gold" className="text-[#F5C94D]">
-          {item.category}
-        </EditorialEyebrow>
-        <EditorialHeading
-          as="h1"
-          id="news-detail-heading"
-          className="mt-5 max-w-4xl text-[1.85rem] text-[#FCFAEF] sm:text-[2.35rem] md:text-[2.85rem] lg:text-[3.25rem]"
-        >
-          {item.title}
-        </EditorialHeading>
-
-        <PublicationMeta
-          className="mt-5 text-[#FCFAEF]/85 [&_dd]:text-[#FCFAEF]"
-          items={[
-            ...(item.date
-              ? [
-                  {
-                    label: "Published",
-                    value: formatDate(item.date),
-                    dateTime: item.date,
-                  },
-                ]
-              : []),
-            ...item.tags.map((tag) => ({
-              label: "Tag",
-              value: tag,
-            })),
-          ]}
-        />
-      </EditorialBand>
+      <PageIntro
+        id="news-detail-heading"
+        className="page-intro--long"
+        title={item.title}
+        lead={
+          <p className="font-semibold text-teal-deep dark:text-teal-light">
+            {item.category}
+          </p>
+        }
+        footer={
+          <div className="space-y-6">
+            <PublicationMeta
+              className="text-fg-muted [&_dd]:text-fg"
+              items={[
+                ...(item.date
+                  ? [
+                      {
+                        label: "Published",
+                        value: formatDate(item.date),
+                        dateTime: item.date,
+                      },
+                    ]
+                  : []),
+                ...item.tags.map((tag) => ({
+                  label: "Tag",
+                  value: tag,
+                })),
+              ]}
+            />
+            <PublicationBackLink href="/news">Back to News</PublicationBackLink>
+          </div>
+        }
+      />
 
       {(detailPoster || item.videoUrl) && (
         <EditorialBand
@@ -90,48 +79,52 @@ export function NewsDetailContent({ item, relatedItems }: Props) {
           aria-label="Story media"
           containerClassName="py-10 md:py-12"
         >
-          <FadeIn className="mx-auto max-w-4xl">
-            <div className="relative aspect-[16/9] overflow-hidden rounded-md border border-[#1C1F1E]/10 dark:border-[#FCFAEF]/15">
-              {item.videoUrl && videoPlaying ? (
-                <iframe
-                  src={parseVideoUrl(item.videoUrl)?.embedUrl}
-                  className="absolute inset-0 h-full w-full"
-                  allow="autoplay; encrypted-media; picture-in-picture"
-                  allowFullScreen
-                  title={item.title}
-                />
-              ) : (
-                <>
-                  {detailPoster ? (
-                    <Image
-                      src={detailPoster}
-                      alt={item.imageAlt ?? item.title}
-                      fill
-                      priority
-                      sizes="(min-width: 1024px) 56rem, 100vw"
-                      className="object-cover"
-                    />
-                  ) : (
-                    <div
-                      className="absolute inset-0 bg-[#2F3332]"
-                      aria-hidden
-                    />
-                  )}
-                  {item.videoUrl ? (
-                    <button
-                      type="button"
-                      onClick={() => setVideoPlaying(true)}
-                      className="absolute inset-0 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] focus-visible:ring-offset-2"
-                      aria-label="Play video"
-                    >
-                      <span className="inline-flex h-16 w-16 items-center justify-center rounded-full border border-[#FCFAEF]/40 bg-[#0F4C5C]/90 text-[#FCFAEF] sm:h-20 sm:w-20">
-                        <EditorialPlay className="h-5 w-5 sm:h-6 sm:w-6" />
-                      </span>
-                    </button>
-                  ) : null}
-                </>
-              )}
-            </div>
+          <FadeIn className="mx-auto max-w-5xl">
+            {item.image?.startsWith("/static/nkwapa/") ? (
+              <NkwapaShowcase />
+            ) : (
+              <div
+                data-motion="media"
+                className="relative aspect-[16/9] overflow-hidden rounded-[1.75rem] bg-surface-alt"
+              >
+                {item.videoUrl && videoPlaying ? (
+                  <iframe
+                    src={parseVideoUrl(item.videoUrl)?.embedUrl}
+                    className="absolute inset-0 h-full w-full"
+                    allow="autoplay; encrypted-media; picture-in-picture"
+                    allowFullScreen
+                    title={item.title}
+                  />
+                ) : (
+                  <>
+                    {detailPoster ? (
+                      <Image
+                        src={detailPoster}
+                        alt={item.imageAlt ?? item.title}
+                        fill
+                        priority
+                        sizes="(min-width: 1024px) 56rem, 100vw"
+                        className="object-cover"
+                      />
+                    ) : (
+                      <div className="absolute inset-0 bg-ink" aria-hidden />
+                    )}
+                    {item.videoUrl ? (
+                      <button
+                        type="button"
+                        onClick={() => setVideoPlaying(true)}
+                        className="absolute inset-0 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
+                        aria-label="Play video"
+                      >
+                        <span className="inline-flex h-16 w-16 items-center justify-center rounded-full border border-paper/40 bg-teal-deep/90 text-paper sm:h-20 sm:w-20">
+                          <EditorialPlay className="h-5 w-5 sm:h-6 sm:w-6" />
+                        </span>
+                      </button>
+                    ) : null}
+                  </>
+                )}
+              </div>
+            )}
           </FadeIn>
         </EditorialBand>
       )}
@@ -152,9 +145,9 @@ export function NewsDetailContent({ item, relatedItems }: Props) {
                   <p
                     key={idx}
                     className={cn(
-                      "text-base leading-relaxed text-[#2F3332] dark:text-[#E6E7E7]/90 sm:text-lg",
+                      "text-base leading-relaxed text-ink dark:text-mist/90 sm:text-lg",
                       idx === 0 &&
-                        "text-lg font-medium text-[#1C1F1E] dark:text-[#FCFAEF] sm:text-xl",
+                        "text-lg font-medium text-night dark:text-paper sm:text-xl",
                     )}
                   >
                     {paragraph}
@@ -164,8 +157,8 @@ export function NewsDetailContent({ item, relatedItems }: Props) {
             </FadeIn>
           ) : (
             <FadeIn duration={motionDurations.enter}>
-              <blockquote className="border-l-2 border-[#eeba2b] pl-6 sm:pl-8">
-                <p className="font-heading text-lg leading-relaxed text-[#1C1F1E] dark:text-[#FCFAEF] sm:text-xl md:text-2xl">
+              <blockquote className="">
+                <p className="font-heading text-lg leading-relaxed text-night dark:text-paper sm:text-xl md:text-2xl">
                   {item.content[0]}
                 </p>
               </blockquote>
@@ -190,12 +183,9 @@ export function NewsDetailContent({ item, relatedItems }: Props) {
         <EditorialBand
           tone="white"
           aria-labelledby="news-related-heading"
-          className="border-t border-[#1C1F1E]/8 dark:border-[#FCFAEF]/10"
+          className="border-t border-night/8 dark:border-paper/10"
         >
           <FadeIn duration={motionDurations.enter}>
-            <EditorialEyebrow className="text-[#0F4C5C] dark:text-[#66C4DC]">
-              More Updates
-            </EditorialEyebrow>
             <EditorialHeading
               as="h3"
               id="news-related-heading"

@@ -21,12 +21,14 @@ describe("research collection", () => {
     expect(new Set(slugs).size).toBe(slugs.length);
   });
 
-  it("points every paper at a committed PDF and an ImageKit image", () => {
+  it("points every paper at a committed PDF and a local first-page preview", () => {
     for (const paper of researchPapers) {
       const pdfPath = join(process.cwd(), "public", paper.pdfUrl);
       expect(existsSync(pdfPath)).toBe(true);
       expect(readFileSync(pdfPath).subarray(0, 5).toString("utf8")).toBe("%PDF-");
-      expect(isImageKitSrc(paper.image)).toBe(true);
+      expect(isImageKitSrc(paper.image)).toBe(false);
+      expect(paper.image).toBe(paper.pdfUrl.replace("/documents/", "/static/research/").replace(".pdf", ".png"));
+      expect(existsSync(join(process.cwd(), "public", paper.image))).toBe(true);
     }
   });
 

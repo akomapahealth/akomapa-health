@@ -4,7 +4,7 @@ import { test } from "./media/playwright";
 const canonicalOrigin = "https://akomapa.org";
 const defaultOgImage = `${canonicalOrigin}/images/og-homepage.jpg`;
 const homepageOgAlt =
-  "Akomapa homepage: community clinic care with the headline Advancing Noncommunicable Disease Prevention & Care and Explore Our Academy and Partner With Us";
+  "Akomapa homepage: community clinic care with the headline Care that continues. Leaders who serve. and Explore Our Academy and Partner With Us";
 
 async function expectMetadata(
   page: Page,

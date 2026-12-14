@@ -78,7 +78,7 @@ describe("Nkwapa launch announcement", () => {
     expect(nkwapa.ctaText).toBe("Explore Nkwapa");
     expect(nkwapa.ctaLink).toBe("https://nkwapa.app");
     expect(nkwapa.isExternal).toBe(true);
-    expect(nkwapa.image).toBe("/static/nkwapa/nkwapa-live.webp");
+    expect(nkwapa.image).toBe("/static/nkwapa/volunteer-stations-20261112.png");
     expect(existsSync(join(process.cwd(), "public", nkwapa.image!))).toBe(true);
   });
 

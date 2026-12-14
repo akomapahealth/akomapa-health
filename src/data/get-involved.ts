@@ -12,12 +12,12 @@ import { UG_TRAINING_FORM_URL } from "@/config/links";
 
 export const getInvolvedHero = {
   eyebrow: "Engagement Pathways",
-  title: "Get Involved",
+  title: "Find your place in the work.",
   subtitle:
-    "Choose a pathway that matches your goals — student leadership, Academy training, faculty mentorship, research, partnerships, or financial support.",
+    "Lead as a student, train in the Academy, mentor, research, partner or give.",
   image: {
-    src: "/highlights/Akomapa-62.jpg",
-    alt: "Akomapa student leaders and clinicians serving community members",
+    src: "/highlights/Akomapa-73.jpg",
+    alt: "Akomapa volunteers in yellow shirts gathered outdoors",
   },
 } as const;
 
@@ -72,7 +72,7 @@ export const getInvolvedPathways: Pathway[] = [
     audience: "Researchers, academics, and students interested in global health research",
     ctaLabel: "View Research",
     ctaHref: "/research",
-    accent: "#66C4DC",
+    accent: "#8DC1CF",
   },
   {
     id: "partnerships",

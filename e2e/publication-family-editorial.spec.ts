@@ -134,7 +134,7 @@ test("research listing preserves paper metadata and contact mailto", async ({
   await expect(
     page.getByRole("heading", {
       level: 1,
-      name: /Evidence-based research driving healthcare innovation/i,
+      name: /Evidence that changes how care is delivered/i,
     }),
   ).toBeVisible();
   await expect(page.getByText(paper.authors)).toBeVisible();

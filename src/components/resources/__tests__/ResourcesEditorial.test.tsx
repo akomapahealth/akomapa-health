@@ -50,9 +50,18 @@ describe("Resources editorial explorer", () => {
     render(<ResourceCard resource={external!} />);
 
     const view = screen.getByRole("link", { name: /View Resource/i });
+    expect(screen.getByRole("link", { name: /Download/i })).toHaveAttribute(
+      "href", external!.downloadUrl,
+    );
     expect(view).toHaveAttribute("target", "_blank");
     expect(view).toHaveAttribute("rel", "noopener noreferrer");
     expect(document.querySelector("[data-resource-entry]")).toBeTruthy();
+  });
+
+  it("keeps unavailable records searchable without broken actions", () => {
+    render(<ResourceGrid resources={resources.filter((r) => r.catalogOnly)} />);
+    expect(screen.getAllByText("Currently unavailable online")).toHaveLength(9);
+    expect(screen.queryByRole("link")).toBeNull();
   });
 
   it("submits search on form submit rather than each keystroke", async () => {

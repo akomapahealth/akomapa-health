@@ -23,12 +23,12 @@ type StoriesCarouselDialogProps = {
 
 const toneClasses = {
   amber: {
-    eyebrow: "text-[#0F4C5C] dark:text-[#66C4DC]",
-    ring: "focus-visible:ring-[#eeba2b]",
+    eyebrow: "text-teal-deep dark:text-teal-light",
+    ring: "focus-visible:ring-focus",
   },
   teal: {
-    eyebrow: "text-[#0097b2] dark:text-[#66C4DC]",
-    ring: "focus-visible:ring-[#F5C94D]",
+    eyebrow: "text-teal dark:text-teal-light",
+    ring: "focus-visible:ring-gold-light",
   },
 } as const;
 
@@ -112,7 +112,7 @@ export default function StoriesCarouselDialog({
           leaveTo="opacity-0"
         >
           <div
-            className="fixed inset-0 bg-[#121514]/75"
+            className="fixed inset-0 bg-night-deep/75"
             data-testid="stories-carousel-backdrop"
           />
         </TransitionChild>
@@ -128,26 +128,26 @@ export default function StoriesCarouselDialog({
               leaveFrom="opacity-100 translate-y-0"
               leaveTo="opacity-0 translate-y-3"
             >
-              <DialogPanel className="relative flex w-full max-w-2xl flex-col overflow-hidden rounded-md bg-[#FCFAEF] text-[#1C1F1E] shadow-2xl dark:bg-[#1C1F1E] dark:text-[#FCFAEF]">
-                <div className="flex items-start justify-between gap-4 border-b border-[#1C1F1E]/12 p-6 dark:border-[#FCFAEF]/15 sm:p-8">
+              <DialogPanel className="relative flex w-full max-w-2xl flex-col overflow-hidden rounded-md bg-paper text-night shadow-2xl dark:bg-night dark:text-paper">
+                <div className="flex items-start justify-between gap-4 border-b border-night/12 p-6 dark:border-paper/15 sm:p-8">
                   <div className="min-w-0 pr-2">
-                    <p
-                      className={`font-subheading text-xs font-bold uppercase tracking-[0.16em] ${accents.eyebrow}`}
-                    >
-                      {story.role}
-                    </p>
                     <DialogTitle
                       id={titleId}
                       as="h2"
-                      className="mt-2 font-heading text-2xl font-semibold leading-tight sm:text-[1.75rem]"
+                      className="font-heading text-2xl font-medium leading-tight sm:text-[1.75rem]"
                     >
                       {story.title}
                     </DialogTitle>
-                    <p className="mt-2 text-sm font-semibold text-[#2F3332]/70 dark:text-[#E6E7E7]/70">
+                    <p
+                      className={`mt-2 text-sm ${accents.eyebrow}`}
+                    >
+                      {story.role}
+                    </p>
+                    <p className="mt-2 text-sm font-semibold text-ink/70 dark:text-mist/70">
                       {story.author}
                     </p>
                     <p
-                      className="mt-1 text-xs font-medium text-[#2F3332]/55 dark:text-[#E6E7E7]/55"
+                      className="mt-1 text-xs font-medium text-fg-muted"
                       aria-live="polite"
                     >
                       Story {activeIndex + 1} of {stories.length}
@@ -158,7 +158,7 @@ export default function StoriesCarouselDialog({
                     type="button"
                     onClick={onClose}
                     aria-label={`Close ${label}`}
-                    className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-[#FCFAEF] text-[#1C1F1E] shadow-sm transition-colors hover:bg-[#eeba2b] focus-visible:outline-none focus-visible:ring-2 ${accents.ring} focus-visible:ring-offset-2 dark:bg-[#1C1F1E] dark:text-[#FCFAEF] dark:hover:bg-[#0F4C5C]`}
+                    className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-paper text-night shadow-sm transition-colors hover:bg-gold focus-visible:outline-none focus-visible:ring-2 ${accents.ring} focus-visible:ring-offset-2 dark:bg-night dark:text-paper dark:hover:bg-teal-deep`}
                   >
                     <X className="h-5 w-5" aria-hidden="true" />
                   </button>
@@ -169,7 +169,7 @@ export default function StoriesCarouselDialog({
                     {paragraphs.map((paragraph) => (
                       <p
                         key={`${story.id}-${paragraph.slice(0, 24)}`}
-                        className="max-w-[65ch] text-base leading-8 text-[#2F3332]/85 dark:text-[#E6E7E7]/85"
+                        className="max-w-[65ch] text-base leading-8 text-ink/85 dark:text-mist/85"
                       >
                         {paragraph}
                       </p>
@@ -177,11 +177,11 @@ export default function StoriesCarouselDialog({
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#1C1F1E]/12 p-4 dark:border-[#FCFAEF]/15 sm:p-5">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-night/12 p-4 dark:border-paper/15 sm:p-5">
                   <button
                     type="button"
                     onClick={() => goTo(-1)}
-                    className={`inline-flex min-h-11 items-center gap-2 rounded-md border border-[#0F4C5C] px-4 py-2 text-sm font-semibold text-[#0F4C5C] transition-colors hover:bg-[#0F4C5C] hover:text-[#FCFAEF] focus-visible:outline-none focus-visible:ring-2 ${accents.ring} focus-visible:ring-offset-2 dark:border-[#66C4DC] dark:text-[#66C4DC] dark:hover:bg-[#66C4DC] dark:hover:text-[#1C1F1E]`}
+                    className={`inline-flex min-h-11 items-center gap-2 rounded-md border border-teal-deep px-4 py-2 text-sm font-semibold text-teal-deep transition-colors hover:bg-teal-deep hover:text-paper focus-visible:outline-none focus-visible:ring-2 ${accents.ring} focus-visible:ring-offset-2 dark:border-teal-light dark:text-teal-light dark:hover:bg-teal-light dark:hover:text-night`}
                   >
                     <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                     Previous story
@@ -189,7 +189,7 @@ export default function StoriesCarouselDialog({
                   <button
                     type="button"
                     onClick={() => goTo(1)}
-                    className={`inline-flex min-h-11 items-center gap-2 rounded-md border border-[#0F4C5C] px-4 py-2 text-sm font-semibold text-[#0F4C5C] transition-colors hover:bg-[#0F4C5C] hover:text-[#FCFAEF] focus-visible:outline-none focus-visible:ring-2 ${accents.ring} focus-visible:ring-offset-2 dark:border-[#66C4DC] dark:text-[#66C4DC] dark:hover:bg-[#66C4DC] dark:hover:text-[#1C1F1E]`}
+                    className={`inline-flex min-h-11 items-center gap-2 rounded-md border border-teal-deep px-4 py-2 text-sm font-semibold text-teal-deep transition-colors hover:bg-teal-deep hover:text-paper focus-visible:outline-none focus-visible:ring-2 ${accents.ring} focus-visible:ring-offset-2 dark:border-teal-light dark:text-teal-light dark:hover:bg-teal-light dark:hover:text-night`}
                   >
                     Next story
                     <ChevronRight className="h-4 w-4" aria-hidden="true" />

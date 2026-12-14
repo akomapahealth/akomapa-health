@@ -1,13 +1,12 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
-import HubLeaderDialog from "@/components/community-hubs/HubLeaderDialog";
+import LeaderDirectory from "./LeaderDirectory";
 import HubPortrait from "@/components/community-hubs/HubPortrait";
 import PeopleMotionGrid from "@/components/community-hubs/PeopleMotionGrid";
 import VolunteerPortraitGrid from "@/components/community-hubs/VolunteerPortraitGrid";
 import {
   EditorialBand,
   EditorialButton,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -33,7 +32,7 @@ function LeaderContactLinks({ leader }: { leader: HubLeader }) {
       {email ? (
         <Link
           href={`mailto:${email}`}
-          className="min-h-11 content-center text-[#0097b2] underline decoration-transparent underline-offset-4 transition-colors hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] dark:text-[#66C4DC]"
+          className="min-h-11 content-center text-teal underline decoration-transparent underline-offset-4 transition-colors hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus dark:text-teal-light"
         >
           Email {leader.name}
         </Link>
@@ -43,7 +42,7 @@ function LeaderContactLinks({ leader }: { leader: HubLeader }) {
           href={linkedin}
           target="_blank"
           rel="noreferrer"
-          className="min-h-11 content-center text-[#0097b2] underline decoration-transparent underline-offset-4 transition-colors hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] dark:text-[#66C4DC]"
+          className="min-h-11 content-center text-teal underline decoration-transparent underline-offset-4 transition-colors hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus dark:text-teal-light"
         >
           LinkedIn
         </Link>
@@ -76,17 +75,17 @@ function LeaderCard({
       />
 
       <div className="flex flex-1 flex-col pt-5">
-        <p className="font-subheading text-xs font-bold uppercase tracking-[0.18em] text-[#0F4C5C] dark:text-[#66C4DC]">
-          {leader.role}
-        </p>
-        <h3 className="mt-3 font-heading text-xl font-semibold leading-tight text-[#1C1F1E] dark:text-[#FCFAEF] lg:text-2xl">
+        <h3 className="mt-3 font-heading text-xl font-medium leading-tight text-night dark:text-paper lg:text-2xl">
           {leader.name}
         </h3>
-        <p className="mt-2 text-sm font-medium leading-relaxed text-[#2F3332]/75 dark:text-[#E6E7E7]/75">
+        <p className="mt-2 font-subheading text-sm font-semibold tracking-normal text-teal-deep dark:text-teal-light">
+          {leader.role}
+        </p>
+        <p className="mt-2 text-sm font-medium leading-relaxed text-ink/75 dark:text-mist/75">
           {leader.affiliation}
         </p>
         {leader.bio ? (
-          <p className="mt-4 text-sm leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7]/80">
+          <p className="mt-4 text-sm leading-relaxed text-ink/80 dark:text-mist/80">
             {leader.bio}
           </p>
         ) : null}
@@ -117,7 +116,7 @@ function PendingPortraitSurfaces({
             monogram={monogram}
             className={
               tone === "dark"
-                ? "bg-[color-mix(in_srgb,#F5C94D_18%,#0F4C5C)] ring-[#F5C94D]/35"
+                ? "bg-[color-mix(in_srgb,#F5C94D_18%,#0F4C5C)] ring-gold-light/35"
                 : undefined
             }
           />
@@ -126,8 +125,8 @@ function PendingPortraitSurfaces({
       <p
         className={
           tone === "dark"
-            ? "mt-8 max-w-2xl text-base leading-relaxed text-[#FCFAEF]/80"
-            : "mt-8 max-w-2xl text-base leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7]/80"
+            ? "mt-8 max-w-2xl text-base leading-relaxed text-paper/80"
+            : "mt-8 max-w-2xl text-base leading-relaxed text-ink/80 dark:text-mist/80"
         }
       >
         {pending.description}
@@ -178,15 +177,14 @@ export default function HubPeopleSection({
           tone="cream"
           id="hub-leadership"
           aria-labelledby="hub-leadership-heading"
-          className="border-y border-[#1C1F1E]/10 dark:border-[#FCFAEF]/10"
+          className="border-y border-night/10 dark:border-paper/10"
           data-hub-leadership-presentation={leadershipPresentation}
         >
-          <div className="max-w-3xl">
-            <EditorialEyebrow>Student Leadership</EditorialEyebrow>
-            <EditorialHeading id="hub-leadership-heading" className="mt-4">
+          <div className="directory-heading">
+            <EditorialHeading id="hub-leadership-heading">
               Meet the People Leading the Work
             </EditorialHeading>
-            <EditorialLead className="mt-5">
+            <EditorialLead className="max-w-xl">
               An interprofessional student team coordinates community service,
               volunteer readiness, responsible operations, and continuous learning
               at this hub.
@@ -195,15 +193,7 @@ export default function HubPeopleSection({
 
           {roster.leadership.length > 0 ? (
             leadershipPresentation === "compact-modal" ? (
-              <PeopleMotionGrid className="mt-12 grid gap-x-5 gap-y-10 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-6">
-                {roster.leadership.map((leader) => (
-                  <HubLeaderDialog
-                    key={leader.id}
-                    leader={leader}
-                    hubName={hubName}
-                  />
-                ))}
-              </PeopleMotionGrid>
+              <LeaderDirectory hubName={hubName} leaders={[...featuredLeaders,...otherLeaders]} />
             ) : (
               <>
                 {featuredLeaders.length > 0 ? (
@@ -246,21 +236,18 @@ export default function HubPeopleSection({
           tone="teal"
           id="hub-volunteers"
           aria-labelledby="hub-volunteers-heading"
-          className="border-b border-[#FCFAEF]/15 bg-[#0F4C5C]"
+          className="border-b border-paper/15 bg-teal-deep"
         >
           <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
-              <EditorialEyebrow tone="gold" className="text-[#F5C94D]">
-                Our Volunteers
-              </EditorialEyebrow>
               <EditorialHeading
                 id="hub-volunteers-heading"
-                className="mt-4 max-w-3xl text-[#FCFAEF]"
+                className="max-w-3xl text-paper"
               >
                 The People Who Make Service Possible
               </EditorialHeading>
             </div>
-            <p className="max-w-xl text-base leading-relaxed text-[#FCFAEF]/80 lg:col-span-5 lg:justify-self-end">
+            <p className="max-w-xl text-base leading-relaxed text-paper/80 lg:col-span-5 lg:justify-self-end">
               Every clinic day is sustained by volunteers who bring their time,
               disciplines, and care to the communities we serve.
             </p>

@@ -31,15 +31,15 @@ function loadLogo() {
 }
 
 let fontsPromise: Promise<
-  { name: string; data: Buffer; weight: 400 | 600 | 700; style: "normal" }[]
+  { name: string; data: Buffer; weight: 400 | 500 | 600; style: "normal" }[]
 > | null = null;
 
 function loadFonts() {
   fontsPromise ??= Promise.all([
-    readFile(join(FONT_DIR, "Chillax-Bold.ttf")).then((data) => ({
-      name: "Chillax",
+    readFile(join(FONT_DIR, "BricolageGrotesque-Medium.ttf")).then((data) => ({
+      name: "Bricolage Grotesque",
       data,
-      weight: 700 as const,
+      weight: 500 as const,
       style: "normal" as const,
     })),
     readFile(join(FONT_DIR, "PlusJakartaSans-Regular.ttf")).then((data) => ({
@@ -87,53 +87,20 @@ export async function renderSocialCard(spec: SocialCardSpec) {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px 72px",
-          background: `linear-gradient(135deg, ${palette.teal} 0%, ${palette.tealDeep} 100%)`,
+          background: palette.teal,
           color: palette.cream,
           fontFamily: "Plus Jakarta Sans",
         }}
       >
-        <div
-          style={{
-            position: "absolute",
-            top: 0,
-            left: 0,
-            width: 14,
-            height: "100%",
-            background: palette.amber,
-          }}
-        />
-
         <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
           <div
             style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 14,
-              fontSize: 22,
-              fontWeight: 600,
-              letterSpacing: "0.22em",
-              textTransform: "uppercase",
-              color: palette.gold,
-            }}
-          >
-            <div
-              style={{
-                width: 12,
-                height: 12,
-                borderRadius: 999,
-                background: palette.gold,
-              }}
-            />
-            {spec.eyebrow}
-          </div>
-
-          <div
-            style={{
-              fontFamily: "Chillax",
-              fontWeight: 700,
+              fontFamily: "Bricolage Grotesque",
+              fontWeight: 500,
               fontSize: titleSize(title),
               lineHeight: 1.08,
-              letterSpacing: "-0.01em",
+              letterSpacing: "-0.02em",
+              textWrap: "balance",
               maxWidth: 1000,
             }}
           >
@@ -163,8 +130,9 @@ export async function renderSocialCard(spec: SocialCardSpec) {
         >
           {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse renders raw <img> */}
           <img src={logo} alt="" width={260} height={52} />
-          <div style={{ fontSize: 22, fontWeight: 600, color: palette.creamMuted }}>
-            akomapa.org
+          <div style={{ display: "flex", gap: 18, fontSize: 22, fontWeight: 600, color: palette.creamMuted }}>
+            <span style={{ color: palette.gold }}>{spec.eyebrow}</span>
+            <span>akomapa.org</span>
           </div>
         </div>
       </div>

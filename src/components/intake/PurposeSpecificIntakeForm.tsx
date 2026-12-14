@@ -287,9 +287,9 @@ export default function PurposeSpecificIntakeForm({
   if (state === "success")
     return (
       <div role="status" aria-live="polite" className="space-y-5">
-        <div className="flex gap-3 border border-[#0097b2]/30 bg-[#0097b2]/8 p-4">
+        <div className="flex gap-3 border border-teal/30 bg-teal/8 p-4">
           <CheckCircle2
-            className="h-5 w-5 shrink-0 text-[#0097b2]"
+            className="h-5 w-5 shrink-0 text-teal"
             aria-hidden="true"
           />
           <div>
@@ -327,7 +327,7 @@ export default function PurposeSpecificIntakeForm({
           id="intake-error-summary"
           role="alert"
           tabIndex={-1}
-          className="border-l-4 border-destructive bg-destructive/10 p-4"
+          className="rounded-md border border-destructive/40 bg-destructive/10 p-4"
         >
           <p className="font-semibold text-destructive">
             Please correct the highlighted fields.

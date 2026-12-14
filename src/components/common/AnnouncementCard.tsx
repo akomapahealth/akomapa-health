@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, ExternalLink, Play } from "lucide-react";
+import { ArrowRight, Play } from "lucide-react";
 import { cn } from "@/lib/utils";
 import Image from "@/components/common/Image";
 import { TAG_COLORS } from "@/data/announcement-colors";
@@ -23,12 +23,12 @@ export function AnnouncementCard({ item, source = "feed" }: AnnouncementCardProp
     <article
       className={cn(
         "group relative flex flex-col overflow-hidden rounded-2xl",
-        "bg-white dark:bg-[#2F3332]",
+        "bg-white dark:bg-ink",
         "border border-black/[0.04] dark:border-white/[0.06]",
-        "shadow-[0_1px_3px_rgba(0,0,0,0.04)]",
+        "shadow-[0_1px_3px_rgba(6,29,35,0.04)]",
         "transition-all duration-300 ease-out",
-        "hover:-translate-y-1.5 hover:shadow-[0_12px_32px_rgba(0,0,0,0.08)]",
-        "dark:hover:shadow-[0_12px_32px_rgba(0,0,0,0.3)]",
+        "hover:-translate-y-1.5 hover:shadow-[0_12px_32px_rgba(6,29,35,0.08)]",
+        "dark:hover:shadow-[0_12px_32px_rgba(6,29,35,0.3)]",
         "h-full"
       )}
     >
@@ -50,7 +50,7 @@ export function AnnouncementCard({ item, source = "feed" }: AnnouncementCardProp
           {item.videoUrl && (
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
               <span className="flex items-center justify-center w-12 h-12 rounded-full bg-white/90 shadow-lg group-hover:scale-110 transition-transform duration-300">
-                <Play className="w-5 h-5 text-[#0097b2] ml-0.5" fill="currentColor" />
+                <Play className="w-5 h-5 text-teal ml-0.5" fill="currentColor" />
               </span>
             </div>
           )}
@@ -60,7 +60,7 @@ export function AnnouncementCard({ item, source = "feed" }: AnnouncementCardProp
             <span
               className={cn(
                 "absolute top-3 left-3 inline-block rounded-full px-3 py-1",
-                "text-[11px] font-bold uppercase tracking-wider",
+                "text-xs font-semibold tracking-normal",
                 "backdrop-blur-md shadow-sm",
                 TAG_COLORS[item.tagColor ?? "lapis"]
               )}
@@ -77,7 +77,7 @@ export function AnnouncementCard({ item, source = "feed" }: AnnouncementCardProp
           <span
             className={cn(
               "inline-block rounded-full px-3 py-1",
-              "text-[11px] font-bold uppercase tracking-wider",
+              "text-xs font-semibold tracking-normal",
               TAG_COLORS[item.tagColor ?? "lapis"]
             )}
           >
@@ -88,11 +88,11 @@ export function AnnouncementCard({ item, source = "feed" }: AnnouncementCardProp
 
       {/* Content */}
       <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <h4 className="font-heading text-lg font-bold leading-snug text-[#1C1F1E] dark:text-[#FCFAEF] line-clamp-2 mb-2">
+        <h4 className="font-heading text-lg font-medium leading-snug text-night dark:text-paper line-clamp-2 mb-2">
           {item.title}
         </h4>
 
-        <p className="text-sm leading-relaxed text-[#2F3332]/70 dark:text-[#E6E7E7]/60 line-clamp-3 mb-4 flex-1">
+        <p className="text-sm leading-relaxed text-ink/70 dark:text-mist/60 line-clamp-3 mb-4 flex-1">
           {item.description}
         </p>
 
@@ -101,15 +101,14 @@ export function AnnouncementCard({ item, source = "feed" }: AnnouncementCardProp
           <span
             className={cn(
               "inline-flex items-center gap-1.5 text-sm font-semibold",
-              "text-[#0097b2] dark:text-[#66C4DC]",
+              "text-teal dark:text-teal-light",
               "transition-colors duration-200",
-              "group-hover:text-[#005A55] dark:group-hover:text-[#eeba2b]"
+              "group-hover:text-teal-deep dark:group-hover:text-gold",
+              isExternal && "underline underline-offset-4",
             )}
           >
             {item.ctaText}
-            {isExternal ? (
-              <ExternalLink className="h-3.5 w-3.5" />
-            ) : (
+            {!isExternal && (
               <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
             )}
           </span>
@@ -128,6 +127,7 @@ export function AnnouncementCard({ item, source = "feed" }: AnnouncementCardProp
       <a
         href={item.ctaLink}
         target="_blank"
+        title="Opens in a new tab"
         rel="noopener noreferrer"
         onClick={handleClick}
         className="contents"

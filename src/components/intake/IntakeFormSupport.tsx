@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 
 export function IntakeSafetyNotice() {
   return (
-    <p className="border-l-4 border-[#eeba2b] bg-[#eeba2b]/10 p-3 text-sm leading-6 text-[#2F3332] dark:text-[#E6E7E7]">
+    <p className="rounded-md bg-gold/10 p-3 text-sm leading-6 text-ink dark:text-mist">
       Do not submit medical details, emergency information, payment data,
       government IDs, or files. For an emergency, contact local emergency
       services.
@@ -16,7 +16,7 @@ export function IntakeSafetyNotice() {
 
 export function IntakeConsentText() {
   return (
-    <span className="text-sm leading-6 text-[#2F3332]/85 dark:text-[#E6E7E7]/85">
+    <span className="text-sm leading-6 text-ink/85 dark:text-mist/85">
       I consent to Akomapa using these details to respond to this request, as
       described in the{" "}
       <Link
@@ -34,7 +34,7 @@ export function DraftRestoredNotice({ onDiscard }: { onDiscard: () => void }) {
   return (
     <div
       role="status"
-      className="flex flex-wrap items-center justify-between gap-3 border border-[#0097b2]/25 bg-[#0097b2]/8 p-3 text-sm"
+      className="flex flex-wrap items-center justify-between gap-3 border border-teal/25 bg-teal/8 p-3 text-sm"
     >
       <p>Your saved draft was restored on this device.</p>
       <Button

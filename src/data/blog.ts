@@ -18,21 +18,21 @@ export const BLOG_CATEGORIES: {
     label: "Student Essay",
     filterLabel: "Student Essays",
     badgeClassName:
-      "bg-[#0097b2]/12 text-[#036576] dark:bg-[#0097b2]/25 dark:text-[#66C4DC]",
+      "bg-teal/12 text-[#036576] dark:bg-teal/25 dark:text-teal-light",
   },
   {
     value: "faculty-reflection",
     label: "Faculty Reflection",
     filterLabel: "Faculty Reflections",
     badgeClassName:
-      "bg-[#eeba2b]/20 text-[#8a6a09] dark:bg-[#eeba2b]/20 dark:text-[#F5C94D]",
+      "bg-gold/20 text-[#8a6a09] dark:bg-gold/20 dark:text-gold-light",
   },
   {
     value: "article",
     label: "Article",
     filterLabel: "Articles",
     badgeClassName:
-      "bg-[#0F4C5C]/12 text-[#0F4C5C] dark:bg-[#0F4C5C]/40 dark:text-[#8fd6e4]",
+      "bg-teal-deep/12 text-teal-deep dark:bg-teal-deep/40 dark:text-[#8fd6e4]",
   },
   {
     value: "community-voice",
@@ -46,7 +46,7 @@ export const BLOG_CATEGORIES: {
     label: "Recorded Talk",
     filterLabel: "Recorded Talks",
     badgeClassName:
-      "bg-[#2F3332]/10 text-[#2F3332] dark:bg-white/12 dark:text-[#E6E7E7]",
+      "bg-ink/10 text-ink dark:bg-white/12 dark:text-mist",
   },
   {
     value: "conference-session",

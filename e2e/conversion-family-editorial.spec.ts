@@ -3,12 +3,12 @@ import { test } from "./media/playwright";
 import { announcementCampaign } from "../src/data/announcements";
 
 const conversionRoutes = [
-  { path: "/partnerships", heading: "Our Partnerships" },
+  { path: "/partnerships", heading: "Building Together, Not For" },
   {
     path: "/partnerships/corporate-sponsorship",
     heading: "Partner with Purpose. Build Health. Leave a Legacy.",
   },
-  { path: "/get-involved", heading: "Get Involved" },
+  { path: "/get-involved", heading: "Find your place in the work." },
   { path: "/donate", heading: "Every act of generosity saves a life." },
   { path: "/contact", heading: "Get in touch with us." },
 ] as const;
@@ -259,8 +259,9 @@ test.describe("conversion family editorial contracts", () => {
           await expectElementInViewport(page.locator("main h1"));
           await expectNoOverflow(page);
 
-          const bands = page.locator("[data-editorial-band]");
-          await expect(bands.first()).toBeVisible();
+          await expect(
+            page.locator("[data-page-intro], [data-editorial-band]").first(),
+          ).toBeVisible();
 
           const standaloneControls = page.locator(
             "[data-editorial-band] a, [data-editorial-band] button",

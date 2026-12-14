@@ -89,7 +89,7 @@ for (const scenario of [
       );
     }, alternatingSectionIds);
     const lightBackground =
-      scenario.theme === "dark" ? "rgb(18, 21, 20)" : "rgb(252, 250, 239)";
+      scenario.theme === "dark" ? "rgb(6, 29, 35)" : "rgb(250, 249, 244)";
     expect(backgrounds).toEqual([
       "rgb(15, 76, 92)",
       lightBackground,
@@ -120,7 +120,7 @@ for (const scenario of [
     expect(firstLeaderUrl.searchParams.get("tr")).toMatch(
       /(?:^|,)w-\d+(?:,|$)/,
     );
-    await expect(firstLeaderImage).toHaveAttribute("sizes", /100vw/);
+    await expect(firstLeaderImage).toHaveAttribute("sizes", "80px");
   });
 }
 
@@ -414,4 +414,44 @@ test("UCC volunteer triggers preserve the supplied ImageKit order", async ({
     );
 
   expect(ids).toEqual(uccHubRoster.volunteers.map(({ id }) => id));
+});
+
+test("UCC directory filters people across views and stories keep the full reader", async ({
+  page,
+}) => {
+  await preparePage(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(route);
+  await page
+    .getByRole("navigation", { name: "Hub sections" })
+    .getByRole("link", { name: "Leadership" })
+    .click();
+  await expect(page.locator("#hub-leadership-heading")).toBeInViewport();
+  const directory = page.locator("#hub-leadership");
+  const search = directory.getByRole("textbox");
+  await search.fill("finance");
+  await expect(directory.locator("[data-hub-leader]")).toHaveCount(2);
+  await directory.getByRole("button", { name: "Portraits" }).click();
+  await expect(directory.locator("[data-hub-leader]")).toHaveCount(2);
+  const first = directory
+    .getByRole("button", { name: /Open biography/ })
+    .first();
+  await first.click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(first).toBeFocused();
+  await search.fill("zzz");
+  await expect(directory.getByText(/No matches/)).toBeVisible();
+  await directory.getByRole("button", { name: "Clear leader search" }).click();
+  await expect(directory.locator("[data-hub-leader]")).toHaveCount(19);
+  const stories = page.locator("#community-stories");
+  const toggles = stories.locator("h3 button");
+  await toggles.nth(1).click();
+  await expect(toggles.first()).toHaveAttribute("aria-expanded", "false");
+  await stories.getByRole("button", { name: /Read more about/ }).click();
+  await expect(
+    page
+      .getByRole("dialog")
+      .getByRole("heading", { name: await toggles.nth(1).innerText() }),
+  ).toBeVisible();
 });

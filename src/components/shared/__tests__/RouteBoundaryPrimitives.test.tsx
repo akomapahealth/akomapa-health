@@ -33,10 +33,9 @@ describe("RouteBoundaryPrimitives", () => {
     expect(
       screen.getByRole("heading", { level: 1, name: "We hit a snag" }),
     ).toBeInTheDocument();
-    expect(screen.getByText("Something went wrong")).toBeInTheDocument();
 
     const errorRoot = document.querySelector("[data-route-error-state]");
-    expect(errorRoot?.innerHTML).toContain("bg-[#eeba2b]");
+    expect(errorRoot?.innerHTML).toContain("bg-gold");
     expect(errorRoot?.querySelector("svg.lucide-alert-circle")).toBeNull();
     expect(screen.getByRole("link", { name: "Contact us" })).toHaveAttribute(
       "href",

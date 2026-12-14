@@ -25,7 +25,7 @@ export const DEFAULT_DESCRIPTION =
   "Akomapa develops ethical, community-centered global health leaders through healthcare service, leadership training, research, and equitable partnerships.";
 export const DEFAULT_OG_IMAGE = "/images/og-homepage.jpg";
 export const DEFAULT_OG_IMAGE_ALT =
-  "Akomapa homepage: community clinic care with the headline Advancing Noncommunicable Disease Prevention & Care and Explore Our Academy and Partner With Us";
+  "Akomapa homepage: community clinic care with the headline Care that continues. Leaders who serve. and Explore Our Academy and Partner With Us";
 
 
 export function absoluteUrl(path = "/"): string {

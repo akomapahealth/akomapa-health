@@ -38,7 +38,7 @@ export default function ContentSection({
           </div>
           
           <div className="lg:w-1/2">
-            <h2 className="text-3xl font-heading font-bold text-skobeloff dark:text-floralwhite mb-4">
+            <h2 className="text-3xl font-heading font-medium text-skobeloff dark:text-floralwhite mb-4">
               {title}
             </h2>
             <p className="text-lg text-onyx-600 dark:text-floralwhite/90 mb-6 font-body">

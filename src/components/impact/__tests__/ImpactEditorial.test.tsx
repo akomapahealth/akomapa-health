@@ -24,7 +24,7 @@ describe("Impact editorial system", () => {
       name: "Our Impact",
     });
     const hero = heading.closest("section");
-    expect(hero).toHaveAttribute("data-editorial-tone", "teal");
+    expect(hero).toHaveAttribute("data-page-intro");
     expect(hero?.className).not.toContain("gradient");
     expect(document.querySelectorAll("h1")).toHaveLength(1);
 
@@ -58,6 +58,7 @@ describe("Impact editorial system", () => {
 
     for (const metric of healthImpact.metrics) {
       expect(within(section).getByText(metric.label)).toBeVisible();
+      if (!metric.futureValue) continue;
       expect(
         within(section).getByText(`Target ${metric.futureValue}`, {
           exact: false,
@@ -162,7 +163,6 @@ describe("Impact editorial system", () => {
       name: "Where we are headed",
     });
     expect(section).toHaveAttribute("data-editorial-tone", "teal");
-    expect(within(section).getByText("Future targets")).toBeVisible();
     expect(
       within(section).getByText(/By 2028 — not yet achieved/i),
     ).toBeVisible();

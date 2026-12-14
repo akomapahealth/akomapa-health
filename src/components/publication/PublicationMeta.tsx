@@ -30,7 +30,7 @@ export function PublicationMeta({ items, className }: PublicationMetaProps) {
     <dl
       data-publication-meta
       className={cn(
-        "flex flex-wrap items-baseline gap-x-3 gap-y-2 text-sm text-[#2F3332]/80 dark:text-[#E6E7E7]/80",
+        "flex flex-wrap items-baseline gap-x-3 gap-y-2 text-sm text-ink/80 dark:text-mist/80",
         className,
       )}
     >
@@ -39,13 +39,13 @@ export function PublicationMeta({ items, className }: PublicationMetaProps) {
           {index > 0 ? (
             <span
               aria-hidden="true"
-              className="select-none text-[#0097b2]/45 dark:text-[#66C4DC]/45"
+              className="select-none text-teal/45 dark:text-teal-light/45"
             >
               ·
             </span>
           ) : null}
           <dt className="sr-only">{item.label}</dt>
-          <dd className="min-w-0 font-medium text-[#1C1F1E] dark:text-[#FCFAEF]">
+          <dd className="min-w-0 font-medium text-night dark:text-paper">
             {item.dateTime ? (
               <time dateTime={item.dateTime}>{item.value}</time>
             ) : (
