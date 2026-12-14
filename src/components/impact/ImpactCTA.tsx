@@ -1,42 +1,16 @@
-import { FadeIn } from "@/components/animations";
-import {
-  EditorialBand,
-  EditorialButton,
-  EditorialHeading,
-  EditorialLead,
-} from "@/components/shared/EditorialPrimitives";
+import ClosingCall from "@/components/shared/ClosingCall";
 
 export default function ImpactCTA() {
   return (
-    <EditorialBand
-      tone="teal"
-      id="impact-cta"
-      aria-labelledby="impact-cta-heading"
-    >
-      <FadeIn direction="up">
-        <div className="mx-auto max-w-3xl text-center">
-          <EditorialHeading
-            id="impact-cta-heading"
-            className="text-paper"
-          >
-            Help us reach our 2028 goals
-          </EditorialHeading>
-          <EditorialLead className="mx-auto mt-6 max-w-2xl text-paper/85 dark:text-paper/85">
-            Every partnership, every gift, and every student leader moves us
-            closer to healthier communities and a new model for global health.
-            Add your strength to the movement.
-          </EditorialLead>
-
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
-            <EditorialButton href="/get-involved" variant="amber">
-              Get Involved
-            </EditorialButton>
-            <EditorialButton href="/donate" variant="outline-light">
-              Donate
-            </EditorialButton>
-          </div>
-        </div>
-      </FadeIn>
-    </EditorialBand>
+    <ClosingCall
+      sectionId="impact-cta"
+      id="impact-cta-heading"
+      statement="Help us reach our 2028 goals."
+      body="Every partnership, gift and student leader moves us closer to healthier communities."
+      actions={[
+        { label: "Get Involved", href: "/get-involved" },
+        { label: "Donate", href: "/donate" },
+      ]}
+    />
   );
 }

@@ -70,7 +70,7 @@ export default function HealthImpactSection() {
                     value={value}
                     prefix={prefix}
                     suffix={suffix}
-                    className="font-heading text-4xl font-medium tracking-tight text-teal md:text-5xl dark:text-teal-light"
+                    className="font-heading text-[clamp(2.75rem,5vw,4.5rem)] font-medium leading-none tracking-[-0.04em] text-teal-deep dark:text-teal-light"
                   />
                   {metric.futureValue ? (
                     <p className="mt-3 text-sm leading-relaxed text-ink/70 dark:text-mist/70">

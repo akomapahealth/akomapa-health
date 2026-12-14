@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Breadcrumb from "@/components/layout/Breadcrumb";
 import GetInvolvedHero from "@/components/get-involved/GetInvolvedHero";
 import PathwaysGrid from "@/components/get-involved/PathwaysGrid";
 import CurrentOpportunities from "@/components/get-involved/CurrentOpportunities";
@@ -12,9 +11,6 @@ export const metadata: Metadata = buildPageMetadata("/get-involved");
 export default function GetInvolvedPage() {
   return (
     <div data-rebrand-page className="bg-background text-foreground">
-      <div className="site-container mx-auto">
-        <Breadcrumb />
-      </div>
       <GetInvolvedHero />
       <PathwaysGrid />
       <CurrentOpportunities />

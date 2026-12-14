@@ -37,10 +37,10 @@ export default function HubActivities() {
             key={activity.id}
             className="border-b border-night/15 grid gap-3 py-7 sm:grid-cols-[2fr_3fr] sm:gap-8 dark:border-paper/20"
           >
-            <h3 className="font-heading text-lg font-medium text-night dark:text-paper">
+            <h3 className="font-heading text-xl font-medium tracking-[-0.02em] text-fg md:text-2xl">
               {activity.title}
             </h3>
-            <p className="text-sm leading-relaxed text-ink/80 dark:text-mist/80">
+            <p className="text-base leading-relaxed text-fg-muted">
               {activity.description}
             </p>
           </li>

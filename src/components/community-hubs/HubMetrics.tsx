@@ -16,13 +16,6 @@ const metricConfig = [
   { key: "partnersEngaged" as const, label: "Partners engaged" },
 ] as const;
 
-const metricDividerClasses = [
-  "",
-  "border-t sm:border-l sm:border-t-0",
-  "border-t lg:border-l lg:border-t-0",
-  "border-t sm:border-l lg:border-l",
-] as const;
-
 type HubMetricsProps = {
   hub: CommunityHub;
 };
@@ -52,21 +45,19 @@ export default function HubMetrics({ hub }: HubMetricsProps) {
         </div>
       </FadeIn>
 
-      <dl
-        data-hub-metrics
-        className="mt-12 grid border-y border-paper/20 sm:grid-cols-2 lg:grid-cols-4"
-      >
+      <dl data-hub-metrics data-motion="stagger" className="mt-8 grid gap-3 grid-cols-2 lg:grid-cols-4">
         {metricConfig.map(({ key, label }, index) => (
           <div
             key={key}
-            className={`flex min-h-36 flex-col justify-between border-paper/20 px-1 py-7 sm:px-6 ${metricDividerClasses[index]}`}
+            data-motion-item
+            className={`flex min-h-40 flex-col-reverse justify-between rounded-2xl p-4 md:p-6 ${
+              index === 0 ? "bg-gold text-gold-ink" : "bg-paper/[0.07] text-paper ring-1 ring-paper/10"
+            }`}
           >
-            <dt className="font-subheading text-sm font-semibold tracking-normal text-paper/70">
+            <dt className={`font-subheading text-sm font-semibold tracking-normal ${index === 0 ? "text-gold-ink/80" : "text-paper/70"}`}>
               {label}
             </dt>
-            <dd
-              className="mt-6 font-heading text-4xl font-medium tracking-tight text-gold-light md:text-5xl"
-            >
+            <dd className={`font-heading text-[clamp(2rem,5.5vw,4.75rem)] font-medium leading-none tracking-[-0.05em] ${index === 0 ? "" : "text-gold-light"}`}>
               <AnimatedMetric value={hub.metrics[key]} />
             </dd>
           </div>

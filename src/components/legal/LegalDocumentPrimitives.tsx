@@ -70,6 +70,7 @@ export function LegalSection({
     <section
       id={id}
       data-legal-section
+      tabIndex={-1}
       aria-labelledby={headingId}
       className={cn(legalSectionClassName, "scroll-mt-28", className)}
     >
@@ -89,51 +90,7 @@ export type LegalContentsItem = {
   label: string;
 };
 
-export function LegalContentsNav({
-  items,
-  className,
-}: {
-  items: readonly LegalContentsItem[];
-  className?: string;
-}) {
-  return (
-    <nav
-      data-legal-contents
-      aria-label="On this page"
-      className={cn(
-        "mb-2 border-y border-mist/60 py-7 dark:border-ink-soft/60",
-        className,
-      )}
-    >
-      <p className="font-subheading text-sm font-semibold tracking-normal text-teal dark:text-teal-light">
-        On this page
-      </p>
-      <ol className="mt-5 grid list-none gap-x-8 gap-y-1 p-0 sm:grid-cols-2">
-        {items.map((item, index) => (
-          <li key={item.href}>
-            <a
-              href={item.href}
-              className={cn(
-                "group inline-flex min-h-11 w-full items-baseline gap-3 py-1 text-sm sm:text-base",
-                "text-ink transition-colors hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 dark:text-mist dark:hover:text-teal-light",
-              )}
-            >
-              <span
-                className="shrink-0 font-subheading text-xs font-bold tabular-nums tracking-wider text-gold-deep dark:text-gold-light"
-                aria-hidden="true"
-              >
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <span className="text-left leading-snug underline-offset-4 group-hover:underline">
-                {item.label}
-              </span>
-            </a>
-          </li>
-        ))}
-      </ol>
-    </nav>
-  );
-}
+export {default as LegalContentsNav} from "./LegalContentsNav";
 
 export function LegalLastUpdated({
   date,

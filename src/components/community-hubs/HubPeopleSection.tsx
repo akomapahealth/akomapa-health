@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
-import HubLeaderDialog from "@/components/community-hubs/HubLeaderDialog";
+import LeaderDirectory from "./LeaderDirectory";
 import HubPortrait from "@/components/community-hubs/HubPortrait";
 import PeopleMotionGrid from "@/components/community-hubs/PeopleMotionGrid";
 import VolunteerPortraitGrid from "@/components/community-hubs/VolunteerPortraitGrid";
@@ -180,11 +180,11 @@ export default function HubPeopleSection({
           className="border-y border-night/10 dark:border-paper/10"
           data-hub-leadership-presentation={leadershipPresentation}
         >
-          <div className="max-w-3xl">
+          <div className="directory-heading">
             <EditorialHeading id="hub-leadership-heading">
               Meet the People Leading the Work
             </EditorialHeading>
-            <EditorialLead className="mt-5">
+            <EditorialLead className="max-w-xl">
               An interprofessional student team coordinates community service,
               volunteer readiness, responsible operations, and continuous learning
               at this hub.
@@ -193,15 +193,7 @@ export default function HubPeopleSection({
 
           {roster.leadership.length > 0 ? (
             leadershipPresentation === "compact-modal" ? (
-              <PeopleMotionGrid className="mt-12 grid gap-x-5 gap-y-10 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-6">
-                {roster.leadership.map((leader) => (
-                  <HubLeaderDialog
-                    key={leader.id}
-                    leader={leader}
-                    hubName={hubName}
-                  />
-                ))}
-              </PeopleMotionGrid>
+              <LeaderDirectory hubName={hubName} leaders={[...featuredLeaders,...otherLeaders]} />
             ) : (
               <>
                 {featuredLeaders.length > 0 ? (

@@ -157,7 +157,20 @@ test.describe("News Detail Pages", () => {
 
     const storyImage = page.getByRole("img", { name: /nkwapa clinic dashboard/i });
     await expect(storyImage).toBeVisible();
-    await expect(storyImage).toHaveAttribute("src", /nkwapa-dashboard\.webp/);
+    await expect(storyImage).toHaveAttribute("src", /manager-dashboard-20261112\.png/);
+
+    const demo = page.getByRole("group", { name: "Choose a demo screen" });
+    for (const [name, file] of [
+      ["Station line", "station-line-20261111.png"],
+      ["Volunteer", "volunteer-stations-20261112.png"],
+      ["Manager", "manager-dashboard-20261112.png"],
+    ]) {
+      const button = demo.getByRole("button", { name });
+      await expect(button).toBeEnabled();
+      await button.press("Enter");
+      await expect(button).toHaveAttribute("aria-pressed", "true");
+      await expect(page.getByRole("link", { name: "Enlarge " + name.toLowerCase() })).toHaveAttribute("href", "/static/nkwapa/" + file);
+    }
 
     const cta = page.getByRole("link", { name: /explore nkwapa/i });
     await expect(cta).toBeVisible();
@@ -224,7 +237,7 @@ test.describe("Announcement modal", () => {
     ).toBeVisible();
     await expect(modal.locator("img")).toHaveAttribute(
       "src",
-      /nkwapa-live\.webp/,
+      /volunteer-stations-20261112\.png/,
     );
   });
 

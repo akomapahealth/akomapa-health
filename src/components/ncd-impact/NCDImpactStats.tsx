@@ -74,7 +74,7 @@ export default function NCDImpactStats() {
                   <AnimatedMetric
                     value={metric.numericValue}
                     suffix={metric.suffix}
-                    className="font-heading text-3xl font-medium tracking-tight text-teal md:text-4xl dark:text-teal-light"
+                    className="font-heading text-[clamp(2.5rem,4.5vw,4rem)] font-medium leading-none tracking-[-0.04em] text-teal-deep dark:text-teal-light"
                   />
                 </dd>
               </FadeInStaggerItem>
@@ -107,7 +107,7 @@ export default function NCDImpactStats() {
                   <AnimatedMetric
                     value={metric.numericValue}
                     suffix={metric.suffix}
-                    className="font-heading text-3xl font-medium tracking-tight text-gold-deep md:text-4xl dark:text-gold-light"
+                    className="font-heading text-[clamp(2.5rem,4.5vw,4rem)] font-medium leading-none tracking-[-0.04em] text-gold-deep dark:text-gold-light"
                   />
                 </dd>
               </FadeInStaggerItem>

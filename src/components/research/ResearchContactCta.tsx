@@ -1,38 +1,16 @@
-import { FadeIn } from "@/components/animations";
-import {
-  EditorialBand,
-  EditorialButton,
-  EditorialHeading,
-  EditorialLead,
-} from "@/components/shared/EditorialPrimitives";
+import ClosingCall from "@/components/shared/ClosingCall";
 import { CONTACT } from "@/config/contact";
 
 export default function ResearchContactCta() {
   return (
-    <EditorialBand
-      tone="onyx"
-      aria-labelledby="research-contact-heading"
-      className="border-t border-paper/10"
-    >
-      <FadeIn className="max-w-3xl">
-        <EditorialHeading
-          id="research-contact-heading"
-          className="text-paper"
-        >
-          Questions About Our Research?
-        </EditorialHeading>
-        <EditorialLead className="mt-5 text-paper/85 dark:text-paper/85">
-          For inquiries about our research, collaborations, or data access,
-          please reach out to our research team.
-        </EditorialLead>
-        <EditorialButton
-          href={CONTACT.email.href}
-          variant="amber"
-          className="mt-8"
-        >
-          {CONTACT.email.display}
-        </EditorialButton>
-      </FadeIn>
-    </EditorialBand>
+    <ClosingCall
+      id="research-contact-heading"
+      statement="Questions about our research?"
+      body="For collaborations or data access, write to the research team."
+      actions={[
+        { label: CONTACT.email.display, href: CONTACT.email.href, external: true },
+        { label: "Contact page", href: "/contact" },
+      ]}
+    />
   );
 }

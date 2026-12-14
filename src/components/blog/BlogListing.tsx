@@ -4,7 +4,6 @@ import { Suspense, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { X } from "lucide-react";
-import Breadcrumb from "@/components/layout/Breadcrumb";
 import { FadeIn, motionDurations } from "@/components/animations";
 import {
   EditorialBand,
@@ -66,9 +65,6 @@ function BlogListingContent() {
   if (authorFilter) {
     return (
       <>
-        <div className="site-container mx-auto">
-          <Breadcrumb />
-        </div>
         <BlogHero postCount={allPosts.length} />
         <section className="bg-paper py-16 md:py-24 dark:bg-night-deep">
           <div className="site-container mx-auto px-4 sm:px-6">
@@ -96,9 +92,6 @@ function BlogListingContent() {
 
   return (
     <>
-      <div className="site-container mx-auto">
-        <Breadcrumb />
-      </div>
 
       <BlogHero postCount={allPosts.length} />
 

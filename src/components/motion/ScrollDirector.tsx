@@ -41,7 +41,7 @@ export default function ScrollDirector() {
         });
 
         // The care line draws once, left to right, when it comes into view (never left half-drawn).
-        q("[data-motion='draw'] path").forEach((path) => {
+        q("[data-motion='draw'] path:not(.pulse-trace)").forEach((path) => {
           gsap.fromTo(
             path,
             { strokeDasharray: 1, strokeDashoffset: 1 },

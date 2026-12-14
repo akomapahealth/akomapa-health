@@ -139,7 +139,7 @@ export default function Content() {
       <section
         data-immersion-hero
         aria-labelledby="immersion-title"
-        className="relative isolate flex min-h-[max(700px,calc(100svh-7.75rem))] items-center overflow-hidden border-y border-paper/12 bg-teal-deep text-paper"
+        className="relative isolate mx-2 flex min-h-[max(700px,calc(100svh-7.75rem))] items-center overflow-hidden rounded-[2rem] bg-teal-deep text-paper sm:mx-3"
       >
         <ImmersionHeroMedia
           {...resolveImmersionHeroVideoSrcs(images.hero.videoSrc)}
@@ -151,15 +151,15 @@ export default function Content() {
         <div className="site-container relative z-10 mx-auto w-full px-4 py-12 md:py-16 lg:py-20">
           <div
             data-immersion-hero-panel
-            className="max-w-2xl border border-paper/22 bg-teal-night/32 p-5 shadow-2xl shadow-black/20 backdrop-blur-sm sm:p-6 lg:p-7"
+            className="max-w-2xl rounded-[1.75rem] border border-paper/20 bg-teal-night/40 p-6 shadow-[0_30px_80px_-30px_rgb(0_0_0/0.5)] backdrop-blur-md sm:p-8 lg:p-10"
           >
             <h1
               id="immersion-title"
-              className="max-w-3xl font-heading text-[2.15rem] font-medium leading-[1.06] tracking-[-0.025em] text-paper sm:text-[2.75rem] lg:text-[3.5rem]"
+              className="max-w-3xl font-heading text-[2.4rem] font-medium leading-[1] tracking-[-0.035em] text-paper sm:text-[3.25rem] lg:text-[4.25rem]"
             >
               {title}
             </h1>
-            <p className="mt-2 inline-flex border border-gold-light/55 bg-gold-light/12 px-3 py-2 text-sm font-semibold tracking-normal text-gold-light">
+            <p className="mt-5 inline-flex rounded-full border border-gold-light/55 bg-gold-light/12 px-3 py-1.5 text-sm font-semibold tracking-normal text-gold-light">
               {applicationStatus}
             </p>
             <p className="mt-4 max-w-xl text-sm leading-6 text-paper/82 sm:text-base sm:leading-7">
@@ -273,7 +273,7 @@ export default function Content() {
               ))}
             </div>
             <blockquote className="mt-9">
-              <p className="font-heading text-xl font-medium leading-8 text-teal-deep dark:text-paper md:text-2xl">
+              <p data-motion="words" className="font-heading text-[clamp(1.6rem,2.6vw,2.25rem)] font-medium leading-[1.15] tracking-[-0.025em] text-teal-deep dark:text-paper">
                 {vision}
               </p>
             </blockquote>
@@ -281,7 +281,7 @@ export default function Content() {
 
           <FadeIn delay={0.08} className="lg:col-span-6">
             <figure>
-              <div className="relative aspect-[16/11] overflow-hidden border border-night/14 bg-mist dark:border-paper/14 dark:bg-ink">
+              <div data-motion="media" className="relative aspect-[16/11] overflow-hidden rounded-[1.75rem] bg-mist dark:bg-ink">
                 <Image
                   src={images.overview.src}
                   alt={images.overview.alt}
@@ -316,10 +316,10 @@ export default function Content() {
           </FadeIn>
 
           <ol className="mt-12 grid gap-6 md:grid-cols-2">
-            {experiences.map((experience, index) => (
+            {experiences.map((experience) => (
               <li
                 key={experience.title}
-                className="group overflow-hidden border border-paper/18 bg-paper text-night shadow-[0_20px_50px_rgba(6,29,35,0.18)]"
+                className="group overflow-hidden rounded-[1.75rem] bg-paper text-night"
               >
                 <div className="relative aspect-[4/3] overflow-hidden bg-mist dark:bg-ink">
                   <Image
@@ -330,15 +330,9 @@ export default function Content() {
                     className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.025]"
                     style={{ objectPosition: experience.image.position }}
                   />
-                  <span
-                    aria-hidden="true"
-                    className="absolute left-4 top-4 border border-paper/35 bg-teal-night/78 px-3 py-2 font-heading text-xs font-medium tracking-[0.16em] text-gold-light backdrop-blur-sm"
-                  >
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
                 </div>
-                <div className="p-6 sm:p-7">
-                  <h3 className="font-heading text-xl font-medium leading-7 md:text-2xl">
+                <div className="p-7 sm:p-8">
+                  <h3 className="font-heading text-2xl font-medium leading-tight tracking-[-0.025em] md:text-[1.9rem]">
                     {experience.title}
                   </h3>
                   <p className="mt-3 max-w-xl text-sm leading-6 text-ink/72 md:text-base md:leading-7">
@@ -368,7 +362,7 @@ export default function Content() {
             {audiences.map((audience) => (
               <li
                 key={audience.title}
-                className="group overflow-hidden border border-night/12 bg-white dark:border-paper/12 dark:bg-night"
+                className="group overflow-hidden rounded-[1.75rem] border border-hairline bg-canvas"
               >
                 <div className="relative aspect-[4/3] overflow-hidden bg-mist dark:bg-ink">
                   <Image
@@ -380,8 +374,8 @@ export default function Content() {
                     style={{ objectPosition: audience.image.position }}
                   />
                 </div>
-                <div className="p-6">
-                  <h3 className="font-heading text-lg font-medium leading-7 md:text-xl">
+                <div className="p-7">
+                  <h3 className="font-heading text-xl font-medium leading-tight tracking-[-0.02em] md:text-2xl">
                     {audience.title}
                   </h3>
                   <p className="mt-3 text-sm leading-6 text-ink/72 dark:text-mist/72 md:text-base md:leading-7">
@@ -395,7 +389,7 @@ export default function Content() {
       </section>
 
       <section
-        aria-labelledby="host-cities-title"
+        aria-labelledby="host-city-title"
         data-section-tone="teal"
         className="border-t border-paper/14 bg-teal-deep text-paper"
       >
@@ -406,7 +400,7 @@ export default function Content() {
           )}
         >
           <figure className="lg:col-span-6">
-            <div className="relative aspect-[16/11] overflow-hidden border-b-4 border-gold bg-mist dark:bg-ink">
+            <div data-motion="media" className="relative aspect-[16/11] overflow-hidden rounded-[1.75rem] bg-mist dark:bg-ink">
               <Image
                 src={hostCities.image.src}
                 alt={hostCities.image.alt}
@@ -421,11 +415,12 @@ export default function Content() {
           <div className="lg:col-span-6">
             <h2
               id="host-city-title"
-              className="font-heading text-[1.9rem] font-medium leading-[1.14] tracking-tight md:text-[2.4rem] lg:text-[2.8rem]"
+              data-motion="lines"
+              className="section-title font-heading"
             >
               {hostCities.name}
             </h2>
-            <p className="mt-6 inline-flex border-y border-paper/24 py-3 text-sm font-semibold tracking-normal text-gold-light">
+            <p className="mt-6 inline-flex items-center gap-2 rounded-full bg-gold-light/12 px-3 py-1.5 text-sm font-semibold tracking-normal text-gold-light">
               {hostCities.status}
             </p>
             <p className="mt-6 max-w-xl text-base leading-7 text-paper/78 md:text-lg">

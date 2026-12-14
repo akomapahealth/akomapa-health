@@ -23,13 +23,13 @@ export default function HubCardGrid() {
             Three Platforms, One Movement
           </EditorialHeading>
           <EditorialLead className="mt-5">
-            Explore Akomapa&apos;s community health hubs across Ghana and the
-            United States — from active chapters to hubs preparing to launch.
+            Hubs across Ghana and the United States, from active chapters to
+            hubs preparing to launch.
           </EditorialLead>
         </div>
       </FadeIn>
 
-      <FadeInStagger className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <FadeInStagger className="mt-14 grid gap-x-6 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
         {communityHubs.map((hub) => (
           <FadeInStaggerItem key={hub.id} direction="up" className="h-full">
             <HubCard hub={hub} />

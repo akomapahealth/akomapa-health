@@ -1,3 +1,4 @@
+import { ugPhoto, uccPhoto } from "@/data/outreach";
 import Image from "@/components/common/Image";
 import {
   HomeArrowLink,
@@ -10,7 +11,7 @@ const stories = [
     kicker: "One Patient",
     action: "Explore NCD care",
     title: "Early diagnosis, continuity, and hope.",
-    image: "/highlights/Akomapa-28.jpg",
+    image: uccPhoto(7),
     alt: "An Akomapa care team screening a community member for noncommunicable disease",
     href: "/ncd-impact",
   },
@@ -18,16 +19,16 @@ const stories = [
     kicker: "One Student",
     action: "Visit the Academy",
     title: "Learning to lead through service.",
-    image: "/highlights/Akomapa-10.jpg",
-    alt: "Akomapa volunteers working together at a community clinic",
+    image: uccPhoto(14),
+    alt: "An Akomapa volunteer writing at an outreach table in Abeadze",
     href: "/academy",
   },
   {
     kicker: "One Community",
     action: "Meet the hubs",
     title: "Partnership creating lasting change.",
-    image: "/highlights/ucc.jpg",
-    alt: "Akomapa community partners gathered at a Community Learning and Care Hub",
+    image: ugPhoto(39),
+    alt: "Community members and volunteers at La Bawaleshie outreach",
     href: "/community-hubs",
   },
 ];

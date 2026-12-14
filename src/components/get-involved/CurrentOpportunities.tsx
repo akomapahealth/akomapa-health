@@ -1,18 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, CalendarClock } from "lucide-react";
-import {
-  FadeIn,
-  FadeInStagger,
-  FadeInStaggerItem,
-} from "@/components/animations";
+import { ArrowRight } from "lucide-react";
+import { FadeInStagger, FadeInStaggerItem } from "@/components/animations";
+import SectionIntro from "@/components/shared/SectionIntro";
 import OpenIntakeCta from "@/components/intake/OpenIntakeCta";
-import {
-  EditorialBand,
-  EditorialHeading,
-  EditorialLead,
-} from "@/components/shared/EditorialPrimitives";
+import { EditorialBand } from "@/components/shared/EditorialPrimitives";
 import { getInvolvedOpportunities } from "@/data/get-involved";
 
 const opportunityCtaClassName =
@@ -22,32 +15,28 @@ export default function CurrentOpportunities() {
   return (
     <EditorialBand
       tone="white"
-      marker="02"
       aria-labelledby="opportunities-heading"
     >
-      <FadeIn className="mx-auto mb-12 max-w-3xl text-center">
-        <EditorialHeading id="opportunities-heading">
-          Open now — start where you are
-        </EditorialHeading>
-        <EditorialLead className="mx-auto mt-5 max-w-2xl">
-          These pathways are actively welcoming new people. Applications and
-          inquiries are reviewed on a rolling basis.
-        </EditorialLead>
-      </FadeIn>
+      <SectionIntro
+        id="opportunities-heading"
+        title="Open now. Start where you are."
+        lead="Welcoming new people today. Applications and inquiries are reviewed on a rolling basis."
+        className="mb-14"
+      />
 
       <FadeInStagger
-        className="mx-auto grid max-w-5xl grid-cols-1 gap-8 md:grid-cols-2 md:gap-10"
+        className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3"
         staggerDelay={0.08}
       >
         {getInvolvedOpportunities.map((opportunity) => (
           <FadeInStaggerItem key={opportunity.id} className="h-full">
-            <article className="flex h-full flex-col border-t-2 border-teal pt-6 dark:border-teal-light">
-              <span className="inline-flex w-fit min-h-9 items-center gap-1.5 border border-teal/30 px-3 py-1.5 font-subheading text-sm font-semibold tracking-normal text-teal dark:border-teal-light/40 dark:text-teal-light">
-                <CalendarClock className="h-3.5 w-3.5" aria-hidden="true" />
+            <article className="flex h-full flex-col rounded-[1.5rem] border border-hairline bg-canvas p-7 transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-teal-deep/40">
+              <span className="inline-flex w-fit min-h-8 items-center gap-2 rounded-full bg-teal-deep/[0.07] px-3 text-sm font-semibold text-teal-deep dark:bg-teal-light/10 dark:text-teal-light">
+                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-teal motion-safe:animate-pulse" />
                 {opportunity.status}
               </span>
 
-              <h3 className="mt-4 font-heading text-xl font-medium text-night dark:text-paper">
+              <h3 className="mt-6 font-heading text-[1.6rem] font-medium leading-tight tracking-[-0.025em] text-fg">
                 {opportunity.title}
               </h3>
 
@@ -94,14 +83,11 @@ export default function CurrentOpportunities() {
                   <a
                     href={opportunity.ctaHref}
                     target="_blank"
+                    title="Opens in a new tab"
                     rel="noopener noreferrer"
-                    className={opportunityCtaClassName}
+                    className={`${opportunityCtaClassName} underline underline-offset-4`}
                   >
                     {opportunity.ctaLabel}
-                    <ArrowUpRight
-                      className="ml-1.5 h-4 w-4"
-                      aria-hidden="true"
-                    />
                   </a>
                 ) : opportunity.ctaHref ? (
                   <Link

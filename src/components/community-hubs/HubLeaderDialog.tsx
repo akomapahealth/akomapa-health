@@ -16,82 +16,44 @@ import type { HubLeader } from "@/lib/types";
 type HubLeaderDialogProps = {
   leader: HubLeader;
   hubName: string;
+  portraits?: boolean;
 };
 
 export default function HubLeaderDialog({
   leader,
   hubName,
+  portraits,
 }: HubLeaderDialogProps) {
   const [isOpen, setIsOpen] = useState(false);
   const email = leader.contact?.email?.trim();
   const linkedin = leader.contact?.linkedin?.trim();
   const portraitAlt = `Portrait of ${leader.name}, ${leader.role} at ${hubName}`;
-  const portraitSizes =
-    "(min-width: 1280px) 280px, (min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw";
-
   return (
     <>
       <article
         data-hub-leader={leader.id}
         data-hub-leader-layout="compact-modal"
-        className="group flex h-full flex-col border-t-[3px] border-t-[var(--hub-people-accent,#0097b2)] pt-4"
+        className="directory-entry group"
       >
-        <button
-          type="button"
-          data-hub-leader-portrait-trigger={leader.id}
-          onClick={() => setIsOpen(true)}
-          aria-label={`Open biography for ${leader.name}`}
-          className="relative block w-full overflow-hidden rounded-md text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--hub-people-accent,#eeba2b)] focus-visible:ring-offset-2"
-        >
-          <HubPortrait
-            name={leader.name}
-            image={leader.image}
-            alt={portraitAlt}
-            sizes={portraitSizes}
-          />
-        </button>
-
-        <div className="flex flex-1 flex-col pt-4">
-          <p className="font-subheading text-[0.7rem] font-semibold tracking-normal text-teal-deep dark:text-teal-light">
-            {leader.role}
-          </p>
-          <h3 className="mt-2 font-heading text-lg font-medium leading-tight text-night dark:text-paper">
-            {leader.name}
-          </h3>
-          <p className="mt-1.5 text-sm font-medium leading-snug text-ink/75 dark:text-mist/75">
-            {leader.affiliation}
-          </p>
-
-          <div className="mt-auto flex flex-wrap items-center gap-2 pt-4">
+        <HubPortrait
+          name={leader.name}
+          image={leader.image}
+          alt={portraitAlt}
+          sizes={portraits ? "(min-width: 1024px) 21vw, 46vw" : "80px"}
+        />
+        <div>
+          <h3 className="font-heading">
             <button
               type="button"
-              data-hub-leader-bio-trigger={leader.id}
+              data-hub-leader-portrait-trigger={leader.id}
               onClick={() => setIsOpen(true)}
-              className="inline-flex min-h-11 items-center justify-center rounded-md border border-teal-deep px-4 py-2 text-sm font-semibold text-teal-deep transition-colors hover:bg-teal-deep hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--hub-people-accent,#eeba2b)] focus-visible:ring-offset-2 dark:border-teal-light dark:text-teal-light dark:hover:bg-teal-light dark:hover:text-night"
+              aria-haspopup="dialog"
+              aria-label={`Open biography for ${leader.name}`}
             >
-              Bio
+              {leader.name}
             </button>
-            {email ? (
-              <Link
-                href={`mailto:${email}`}
-                aria-label={`Email ${leader.name}`}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-night/45 text-night transition-colors hover:border-teal hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--hub-people-accent,#eeba2b)] focus-visible:ring-offset-2 dark:border-paper/45 dark:text-paper dark:hover:border-teal-light dark:hover:text-teal-light"
-              >
-                <Mail className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            ) : null}
-            {linkedin ? (
-              <Link
-                href={linkedin}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`View ${leader.name} on LinkedIn`}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-night/45 text-night transition-colors hover:border-teal hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--hub-people-accent,#eeba2b)] focus-visible:ring-offset-2 dark:border-paper/45 dark:text-paper dark:hover:border-teal-light dark:hover:text-teal-light"
-              >
-                <Linkedin className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            ) : null}
-          </div>
+          </h3>
+          <p>{leader.role}</p>
         </div>
       </article>
 

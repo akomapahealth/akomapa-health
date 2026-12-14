@@ -1,14 +1,14 @@
+import TileGrid from "@/components/shared/TileGrid";
+import ClosingCall from "@/components/shared/ClosingCall";
 import NextImage from "next/image";
 import Image from "@/components/common/Image";
 import { FadeIn, FadeInStagger, FadeInStaggerItem } from "@/components/animations";
 import { AnimatedMetric } from "@/components/motion/AnimatedMetric";
-import Breadcrumb from "@/components/layout/Breadcrumb";
 import GhltpTestimonialsCarousel from "@/components/programs/GhltpTestimonialsCarousel";
 import ProgramDetailHero from "@/components/programs/ProgramDetailHero";
 import ProgramFactSummary from "@/components/programs/ProgramFactSummary";
 import {
   EditorialBand,
-  EditorialButton,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -188,9 +188,6 @@ const metricDividerClasses = [
 export default function Content() {
   return (
     <>
-      <div className="site-container mx-auto">
-        <Breadcrumb />
-      </div>
 
       <ProgramDetailHero
         title="Training the Next Generation of Ethical, Compassionate, and Impact-Driven Health Leaders"
@@ -260,18 +257,18 @@ export default function Content() {
         className="bg-teal-deep"
       >
         <FadeIn>
-          <div className="max-w-4xl">
+          <div className="max-w-6xl">
             <EditorialHeading
               id="ghltp-vision-heading"
               className="text-paper"
             >
               Our Vision
             </EditorialHeading>
-            <EditorialLead className="mt-6 text-paper/90 dark:text-paper/90 md:text-xl">
+            <p data-motion="words" className="mt-8 max-w-[26ch] font-heading text-[clamp(1.9rem,3.6vw,3.4rem)] font-medium leading-[1.1] tracking-[-0.03em] text-paper dark:text-paper">
               To train a new generation of 1,000+ global health leaders who lead
               with integrity, humility, and innovation — bridging the gap between
               care and justice, and between learning and leadership.
-            </EditorialLead>
+            </p>
           </div>
         </FadeIn>
       </EditorialBand>
@@ -298,27 +295,7 @@ export default function Content() {
         <h3 className="mt-12 font-heading text-xl font-medium text-night dark:text-paper md:text-2xl">
           Core Themes
         </h3>
-        <ol className="mt-6 grid border-t border-night/15 md:grid-cols-2 xl:grid-cols-3 dark:border-paper/20">
-          {coreThemes.map((theme, index) => (
-            <li
-              key={theme.id}
-              className="border-b border-night/15 px-1 py-7 md:border-r md:px-6 xl:[&:nth-child(3n)]:border-r-0 dark:border-paper/20 md:odd:[&:nth-last-child(-n+1)]:border-r-0"
-            >
-              <span
-                aria-hidden="true"
-                className="font-heading text-3xl font-medium tracking-[-0.06em] text-teal dark:text-teal-soft"
-              >
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <h4 className="mt-4 font-heading text-xl font-medium text-night dark:text-paper">
-                {theme.title}
-              </h4>
-              <p className="mt-3 text-sm leading-relaxed text-ink/80 dark:text-mist/80">
-                {theme.description}
-              </p>
-            </li>
-          ))}
-        </ol>
+        <TileGrid className="mt-6" tone="light" items={coreThemes.map((theme) => ({ title: theme.title, body: theme.description }))} />
       </EditorialBand>
 
       <EditorialBand
@@ -346,27 +323,7 @@ export default function Content() {
         <h3 className="mt-14 font-heading text-xl font-medium text-paper md:text-2xl">
           Program Features
         </h3>
-        <ol className="mt-6 grid border-t border-paper/25 md:grid-cols-2">
-          {programFeatures.map((feature, index) => (
-            <li
-              key={feature.id}
-              className="border-b border-paper/25 px-1 py-7 md:px-6 md:odd:border-r"
-            >
-              <span
-                aria-hidden="true"
-                className="font-heading text-3xl font-medium tracking-[-0.06em] text-teal-soft"
-              >
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <h4 className="mt-4 font-heading text-lg font-medium text-paper md:text-xl">
-                {feature.title}
-              </h4>
-              <p className="mt-3 text-sm leading-relaxed text-paper/85 md:text-base">
-                {feature.description}
-              </p>
-            </li>
-          ))}
-        </ol>
+        <TileGrid className="mt-6" tone="light" items={programFeatures.map((feature) => ({ title: feature.title, body: feature.description }))} />
       </EditorialBand>
 
       <EditorialBand
@@ -425,27 +382,7 @@ export default function Content() {
           </div>
         </FadeIn>
 
-        <ol className="mt-10 grid border-t border-paper/25 md:grid-cols-2 lg:grid-cols-3">
-          {learningBenefits.map((benefit, index) => (
-            <li
-              key={benefit.id}
-              className="border-b border-paper/25 px-1 py-7 md:px-6 lg:border-r lg:[&:nth-child(3n)]:border-r-0"
-            >
-              <span
-                aria-hidden="true"
-                className="font-heading text-3xl font-medium tracking-[-0.06em] text-teal-soft"
-              >
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <h3 className="mt-4 font-heading text-lg font-medium text-paper">
-                {benefit.title}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-paper/85">
-                {benefit.description}
-              </p>
-            </li>
-          ))}
-        </ol>
+        <TileGrid className="mt-10" tone="dark" items={learningBenefits.map((benefit) => ({ title: benefit.title, body: benefit.description }))} />
       </EditorialBand>
 
       <EditorialBand
@@ -508,39 +445,13 @@ export default function Content() {
         </div>
       </EditorialBand>
 
-      <EditorialBand
-        tone="teal"
-        marker="09"
-        id="ghltp-cta"
-        aria-labelledby="ghltp-cta-heading"
-        className="border-t border-paper/15 bg-teal-deep"
-      >
-        <FadeIn>
-          <div className="mx-auto max-w-3xl text-center">
-            <EditorialHeading
-              id="ghltp-cta-heading"
-              className="text-paper"
-            >
-              Become Part of a Global Movement
-            </EditorialHeading>
-            <EditorialLead className="mx-auto mt-6 max-w-2xl text-paper/85 dark:text-paper/85">
-              Shape the future of compassionate, ethical healthcare through our
-              Global Health Leadership Training Program.
-            </EditorialLead>
-            <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
-              <EditorialButton href="/get-involved" variant="light">
-                Apply Now
-              </EditorialButton>
-              <EditorialButton href="/programs" variant="outline-light">
-                Download Program Overview
-              </EditorialButton>
-              <EditorialButton href="/partnerships" variant="amber">
-                Partner to Teach
-              </EditorialButton>
-            </div>
-          </div>
-        </FadeIn>
-      </EditorialBand>
+      <ClosingCall
+        sectionId="ghltp-cta"
+        id="ghltp-cta-heading"
+        statement="Become Part of a Global Movement"
+        body={<p>Shape the future of compassionate, ethical healthcare through our Global Health Leadership Training Program.</p>}
+        actions={[{ label: "Apply Now", href: "/get-involved" }, { label: "Download Program Overview", href: "/programs" }, { label: "Partner to Teach", href: "/partnerships" }]}
+      />
     </>
   );
 }

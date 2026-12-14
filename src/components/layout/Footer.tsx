@@ -26,7 +26,7 @@ const initiativeLinks = [
   { href: "/get-involved", label: "Get Involved" },
 ] as const;
 
-const columnHeading = "mb-5 font-body text-sm font-medium text-paper/55";
+const columnHeading = "mb-5 font-body text-sm font-medium text-paper/85";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -188,14 +188,14 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* The wordmark closes the page: a flat tonal relief cut from the approved logo. */}
+        {/* The wordmark closes the page: the foreground overlaps the approved mark. */}
         <div className="footer-imprint" aria-hidden="true">
           <div className="footer-relief" />
         </div>
 
         <div
           data-footer-legal
-          className="mt-8 grid gap-5 border-t border-paper/15 pt-6 pe-20 text-sm sm:pe-[5.5rem] lg:grid-cols-[1fr_auto] lg:items-center"
+          className="relative mt-14 grid gap-5 border-t border-paper/25 pt-6 pe-20 text-sm sm:pe-[5.5rem] lg:grid-cols-[1fr_auto] lg:items-center"
         >
           <div className="space-y-1 font-body text-mist/80">
             <p>&copy; {currentYear} Akomapa Health. All rights reserved.</p>

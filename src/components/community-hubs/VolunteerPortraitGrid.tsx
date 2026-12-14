@@ -10,33 +10,17 @@ import {
   Transition,
   TransitionChild,
 } from "@headlessui/react";
-import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import HubPortrait from "@/components/community-hubs/HubPortrait";
 import Image from "@/components/common/Image";
-import { cn } from "@/lib/utils";
-import { MOTION_EASE } from "@/lib/motion/tokens";
+
 import type { HubVolunteerPortrait } from "@/lib/types";
 
-const featurePortraitIndexes = new Set([0, 11]);
-const landscapePortraitIndexes = new Set([5, 8]);
 const initialPortraitCount = 8;
 const portraitBatchSize = 8;
 const defaultVolunteerObjectPosition = "center top";
 const volunteerTribute =
   "We honor every volunteer whose hard work and care keep our community hub running.";
-
-function getPortraitLayout(index: number): string {
-  if (featurePortraitIndexes.has(index)) {
-    return "col-span-2 row-span-3";
-  }
-
-  if (landscapePortraitIndexes.has(index)) {
-    return "col-span-2 row-span-2";
-  }
-
-  return "col-span-1 row-span-2";
-}
 
 type VolunteerPortraitGridProps = {
   hubName: string;
@@ -79,28 +63,15 @@ export default function VolunteerPortraitGrid({
 
   return (
     <>
-      <motion.ul
+      <ul
         data-hub-volunteer-grid
-        className="mt-12 grid auto-rows-[7.5rem] grid-cols-2 grid-flow-dense gap-3 motion-reduce:!transform-none motion-reduce:!opacity-100 sm:auto-rows-[9rem] sm:grid-cols-3 sm:gap-4 lg:auto-rows-[10.5rem] lg:grid-cols-4"
-        initial={{ opacity: 0, y: 18 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, ease: [...MOTION_EASE] }}
-        // "some" fires on any intersection; a fractional amount can never be met
-        // once the grid is taller than a phone viewport.
-        viewport={{ once: true, amount: "some" }}
+        className="mt-8 grid grid-cols-4 gap-2 sm:gap-4 lg:grid-cols-8"
       >
         {displayedPortraits.map((portrait, index) => {
-          const isFeatured = featurePortraitIndexes.has(index);
           const hasImage = Boolean(portrait.image?.trim());
-          const sizes = isFeatured
-            ? "(min-width: 1280px) 584px, (min-width: 1024px) 50vw, (min-width: 640px) 66vw, 100vw"
-            : "(min-width: 1280px) 288px, (min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw";
-
+          const sizes = "(min-width: 1024px) 12vw, 25vw";
           return (
-            <li
-              key={portrait.id}
-              className={cn("min-w-0", getPortraitLayout(index))}
-            >
+            <li key={portrait.id} className="min-w-0 aspect-[4/5]">
               {hasImage ? (
                 <button
                   type="button"
@@ -117,7 +88,8 @@ export default function VolunteerPortraitGrid({
                     className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.035] motion-reduce:group-hover:scale-100 motion-reduce:transition-none"
                     style={{
                       objectPosition:
-                        portrait.objectPosition ?? defaultVolunteerObjectPosition,
+                        portrait.objectPosition ??
+                        defaultVolunteerObjectPosition,
                     }}
                   />
                   <span
@@ -129,7 +101,7 @@ export default function VolunteerPortraitGrid({
               ) : (
                 <div
                   data-volunteer-portrait-pending={portrait.id}
-                  className="h-full min-h-[7.5rem] overflow-hidden rounded-md border border-paper/20"
+                  className="h-full overflow-hidden rounded-md border border-paper/20"
                 >
                   <HubPortrait
                     name={portrait.name}
@@ -143,7 +115,7 @@ export default function VolunteerPortraitGrid({
             </li>
           );
         })}
-      </motion.ul>
+      </ul>
 
       {remainingCount > 0 ? (
         <div className="mt-10 flex flex-col items-center gap-3">
@@ -154,7 +126,7 @@ export default function VolunteerPortraitGrid({
                 Math.min(currentCount + portraitBatchSize, portraits.length),
               )
             }
-            className="inline-flex min-h-12 items-center justify-center rounded-md border border-paper/60 px-6 text-sm font-semibold text-paper transition-colors hover:border-gold-light hover:bg-gold-light hover:text-night focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-light focus-visible:ring-offset-4 focus-visible:ring-offset-teal-deep motion-reduce:transition-none"
+            className="inline-flex min-h-12 items-center justify-center rounded-full border border-paper/60 px-6 text-sm font-semibold text-paper transition-colors hover:border-gold-light hover:bg-gold-light hover:text-night focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-light focus-visible:ring-offset-4 focus-visible:ring-offset-teal-deep motion-reduce:transition-none"
           >
             Load more volunteers
           </button>
@@ -163,7 +135,10 @@ export default function VolunteerPortraitGrid({
           </p>
         </div>
       ) : (
-        <p className="mt-8 text-center text-sm text-paper/70" aria-live="polite">
+        <p
+          className="mt-8 text-center text-sm text-paper/70"
+          aria-live="polite"
+        >
           Showing all {portraits.length} portraits
         </p>
       )}
@@ -213,9 +188,7 @@ export default function VolunteerPortraitGrid({
                 leaveFrom="opacity-100 translate-y-0"
                 leaveTo="opacity-0 translate-y-2"
               >
-                <DialogPanel
-                  className="relative w-full max-w-3xl overflow-hidden rounded-md bg-paper text-night shadow-2xl dark:bg-night dark:text-paper"
-                >
+                <DialogPanel className="relative w-full max-w-3xl overflow-hidden rounded-md bg-paper text-night shadow-2xl dark:bg-night dark:text-paper">
                   {selectedPortrait ? (
                     <>
                       <button
@@ -259,7 +232,10 @@ export default function VolunteerPortraitGrid({
                                 aria-label="View previous volunteer portrait"
                                 className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-night-deep/75 text-paper shadow-lg backdrop-blur-sm transition-colors hover:bg-gold-light hover:text-night focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-light focus-visible:ring-offset-2 focus-visible:ring-offset-night-deep motion-reduce:transition-none"
                               >
-                                <ChevronLeft className="h-6 w-6" aria-hidden="true" />
+                                <ChevronLeft
+                                  className="h-6 w-6"
+                                  aria-hidden="true"
+                                />
                               </button>
                               <button
                                 type="button"
@@ -267,7 +243,10 @@ export default function VolunteerPortraitGrid({
                                 aria-label="View next volunteer portrait"
                                 className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-night-deep/75 text-paper shadow-lg backdrop-blur-sm transition-colors hover:bg-gold-light hover:text-night focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-light focus-visible:ring-offset-2 focus-visible:ring-offset-night-deep motion-reduce:transition-none"
                               >
-                                <ChevronRight className="h-6 w-6" aria-hidden="true" />
+                                <ChevronRight
+                                  className="h-6 w-6"
+                                  aria-hidden="true"
+                                />
                               </button>
                             </div>
                           ) : null}
@@ -288,7 +267,8 @@ export default function VolunteerPortraitGrid({
                           </p>
                           {hasMultiplePortraits ? (
                             <p className="mt-6 border-t border-night/15 pt-4 text-xs leading-relaxed text-ink/65 dark:border-paper/20 dark:text-mist/65">
-                              Use the previous and next buttons or the Left and Right arrow keys to browse.
+                              Use the previous and next buttons or the Left and
+                              Right arrow keys to browse.
                             </p>
                           ) : null}
                         </div>

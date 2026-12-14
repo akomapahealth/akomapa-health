@@ -130,7 +130,7 @@ export function EditorialHeading({
       id={id}
       data-motion={motion === "none" ? undefined : motion}
       className={cn(
-        "font-heading text-title font-medium md:text-[2.5rem] md:leading-[1.08] lg:text-[2.85rem]",
+        "font-heading text-[clamp(2.1rem,4.2vw,3.85rem)] font-medium leading-[1.03] tracking-[-0.034em]",
         className,
       )}
     >

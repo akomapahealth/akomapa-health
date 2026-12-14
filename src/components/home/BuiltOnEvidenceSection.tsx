@@ -1,4 +1,4 @@
-import Image from "@/components/common/Image";
+import PaperSpread from "@/components/shared/PaperSpread";
 import {
   HomeArrowLink,
   HomeBand,
@@ -17,15 +17,7 @@ export default function BuiltOnEvidenceSection() {
       containerClassName="pt-0 md:pt-0 lg:pt-0"
       aria-labelledby={headingId}
     >
-      <div className="panorama field-frame" data-motion="tilt">
-        <Image
-          src="/highlights/Akomapa-66.jpg"
-          alt="Akomapa team members gathered outdoors"
-          fill
-          sizes="100vw"
-          className="object-cover"
-        />
-      </div>
+      <div className="evidence-papers"><PaperSpread /></div>
       <div className="grid gap-8 lg:grid-cols-2 lg:gap-20">
         <HomeHeading id={headingId} data-motion="lines">
           Research before implementation.

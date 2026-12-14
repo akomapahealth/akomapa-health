@@ -132,7 +132,7 @@ test("listing preserves mission order, hub status text, and destinations", async
     .evaluateAll((bands) =>
       bands.map((band) => band.getAttribute("data-editorial-tone")),
     );
-  expect(listingTones).toEqual(["teal", "cream", "white", "cream", "teal"]);
+  expect(listingTones).toEqual(["cream", "white", "cream", "teal"]);
 
   for (const hub of communityHubs) {
     const card = page.locator(
@@ -311,7 +311,7 @@ for (const theme of themes) {
       .poll(() =>
         hubLink.evaluate((element) => getComputedStyle(element).color),
       )
-      .toBe(theme === "dark" ? "rgb(141, 193, 207)" : "rgb(15, 76, 92)");
+      .toBe(expectedCreamHeading); // hub names inherit the fg role; the whole card is the link
 
     await page.addStyleTag({
       content:

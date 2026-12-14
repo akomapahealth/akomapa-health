@@ -57,7 +57,7 @@ function ModuleAccordion({ modules }: { modules: AcademyModule[] }) {
               </div>
               <EditorialChevron
                 className={`mt-1 h-5 w-5 shrink-0 text-paper transition-transform duration-200 motion-reduce:transition-none ${
-                  isOpen ? "rotate-[-90deg]" : "rotate-90"
+                  isOpen ? "rotate-90" : "rotate-[-90deg]"
                 }`}
               />
             </button>

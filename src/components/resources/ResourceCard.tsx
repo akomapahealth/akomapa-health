@@ -19,7 +19,7 @@ export default function ResourceCard({ resource }: { resource: Resource }) {
             alt={resource.title}
             fill
             sizes="(min-width: 640px) 192px, 100vw"
-            className="object-cover"
+            className={resource.image.startsWith("/static/research/") ? "object-contain p-2" : "object-cover"}
           />
         </div>
       ) : null}

@@ -1,14 +1,15 @@
 "use client";
 
+import { ugPhoto, uccPhoto } from "@/data/outreach";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import { useRef, useState } from "react";
 import Image from "@/components/common/Image";
 
 const photographs = [
-  { id: 10, caption: "The team at a community screening" },
-  { id: 19, caption: "A blood pressure check" },
-  { id: 40, caption: "An eye examination" },
-  { id: 73, caption: "Akomapa volunteers together" },
+  { src: "/highlights/Akomapa-10.jpg", caption: "The team at a community screening" },
+  { src: ugPhoto(31), caption: "A blood pressure check" },
+  { src: uccPhoto(15), caption: "An eye examination" },
+  { src: uccPhoto(5), caption: "Akomapa volunteers together" },
 ];
 
 export default function FieldGallery() {
@@ -33,10 +34,10 @@ export default function FieldGallery() {
         }}
       >
         <span aria-hidden="true">
-          {[40, 19, 73].map((id) => (
+          {photographs.slice(1).map(({src}) => (
             <Image
-              key={id}
-              src={`/highlights/Akomapa-${id}.jpg`}
+              key={src}
+              src={src}
               alt=""
               width={88}
               height={64}
@@ -69,8 +70,8 @@ export default function FieldGallery() {
           <figure>
             <div className="relative min-h-0 flex-1">
               <Image
-                key={photo.id}
-                src={`/highlights/Akomapa-${photo.id}.jpg`}
+                key={photo.src}
+                src={photo.src}
                 fill
                 sizes="100vw"
                 loading="eager"

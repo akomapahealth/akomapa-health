@@ -47,9 +47,9 @@ describe("Privacy Content editorial contracts", () => {
     });
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
 
-    const hero = heading.closest("[data-editorial-band]");
-    expect(hero).toHaveAttribute("data-editorial-tone", "teal");
-    expect(hero?.className).toContain("bg-teal-deep");
+    const hero = heading.closest("section");
+    expect(hero).toHaveAttribute("data-page-intro");
+    expect(hero?.className).toContain("bg-canvas");
     expect(hero?.className).not.toContain("gradient");
     expect(hero?.className).not.toContain("blur-3xl");
 

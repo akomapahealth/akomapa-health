@@ -46,7 +46,7 @@ export const hubMissions: HubMission[] = [
 export const communityHubsListing = {
   headline: "Student-Powered Community Health Hubs",
   subheadline:
-    "Akomapa's Community Learning & Care Hubs bring together students, faculty, health professionals, and communities to improve access to care while developing the next generation of ethical health leaders.",
+    "Community Learning & Care Hubs where students, faculty and health professionals widen access to care, and learn to lead while they do it.",
   metadata: {
     title: "Community Health Hubs | Akomapa",
     description:
@@ -188,7 +188,7 @@ export const hubEmptyStates = {
     title: "Innovation updates are coming soon",
     description:
       "Technology pilots, quality improvement work, and other innovations tested at this hub will appear here.",
-    cta: { label: "Learn about Nkwapa", href: "/research" },
+    cta: { label: "Learn about Nkwapa", href: "/news/nkwapa-emr-launch" },
   },
 } as const;
 
@@ -227,6 +227,7 @@ export const uccLeadershipConfig = [
 ] as const satisfies readonly HubLeaderReference[];
 
 export const uccHubRoster: HubRoster = {
+  leadershipPresentation: "compact-modal",
   leadership: resolveHubLeadership(uccLeadershipConfig),
   volunteers: [
     {

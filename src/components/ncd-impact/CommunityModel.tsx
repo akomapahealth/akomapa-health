@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { FadeIn } from "@/components/animations";
 import {
   EditorialBand,
@@ -28,36 +29,42 @@ export default function CommunityModel() {
         </div>
       </FadeIn>
 
+      {/* Staircase: each stage builds on the one before, so the tiles step upward. */}
       <ol
         data-ncd-community-model
-        className="mt-14 space-y-0 border-t border-night/15 dark:border-paper/20"
+        data-motion="stagger"
+        className="mt-14 grid gap-3 md:grid-cols-2 lg:grid-cols-5 lg:items-end"
       >
         {stages.map((stage, index) => (
           <li
             key={stage.id}
-            className="border-b border-night/15 py-8 dark:border-paper/20 lg:py-10"
+            data-motion-item
+            style={{ "--step": index } as CSSProperties}
+            className={`care-step relative flex flex-col justify-between overflow-hidden rounded-[1.75rem] p-6 md:p-7 ${
+              index === stages.length - 1 ? "bg-teal-deep text-paper" : "bg-surface-alt text-fg"
+            }`}
           >
-            <FadeIn>
-              <div className="grid gap-4 sm:grid-cols-[5rem_1fr] sm:gap-8">
-                <span
-                  aria-hidden="true"
-                  className="font-heading text-3xl font-medium tracking-tight text-teal dark:text-teal-soft"
-                >
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <h3 className="font-heading text-lg font-medium text-night dark:text-paper md:text-xl">
-                    {stage.title}
-                  </h3>
-                  <p className="mt-1 font-subheading text-sm font-semibold tracking-normal text-teal dark:text-teal-light">
-                    {stage.who}
-                  </p>
-                  <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink/75 dark:text-mist/75 md:text-base">
-                    {stage.description}
-                  </p>
-                </div>
-              </div>
-            </FadeIn>
+            <span
+              aria-hidden="true"
+              className={`font-heading text-[3.25rem] font-medium leading-none tracking-[-0.06em] ${
+                index === stages.length - 1 ? "text-gold-light" : "text-teal-deep/25 dark:text-teal-light/30"
+              }`}
+            >
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <div className="mt-10">
+              <h3 className="font-heading text-2xl font-medium leading-tight tracking-[-0.025em]">{stage.title}</h3>
+              <p
+                className={`mt-2 font-subheading text-sm font-semibold tracking-normal ${
+                  index === stages.length - 1 ? "text-gold-light" : "text-teal-deep dark:text-teal-light"
+                }`}
+              >
+                {stage.who}
+              </p>
+              <p className={`mt-3 text-sm leading-relaxed ${index === stages.length - 1 ? "text-paper/80" : "text-fg-muted"}`}>
+                {stage.description}
+              </p>
+            </div>
           </li>
         ))}
       </ol>

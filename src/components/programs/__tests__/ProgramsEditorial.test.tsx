@@ -16,7 +16,7 @@ describe("Programs listing editorial system", () => {
       name: /Students\. Communities\. Partnerships/,
     });
     const hero = heading.closest("section");
-    expect(hero).toHaveAttribute("data-editorial-tone", "teal");
+    expect(hero).toHaveAttribute("data-page-intro");
     expect(hero?.className).not.toContain("gradient");
 
     expect(
@@ -70,10 +70,7 @@ describe("Program detail editorial helpers", () => {
       level: 1,
       name: "Program Title",
     });
-    expect(heading.closest("section")).toHaveAttribute(
-      "data-editorial-tone",
-      "teal",
-    );
+    expect(heading.closest("section")).toHaveAttribute("data-page-intro");
     expect(screen.getByRole("link", { name: /Back to Programs/i })).toHaveAttribute(
       "href",
       "/programs",

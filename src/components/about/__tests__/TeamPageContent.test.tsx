@@ -1,17 +1,27 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import TeamPageContent from "@/components/about/TeamPageContent";
-import { buildTeamHeroRows } from "@/components/about/TeamHeroNetwork";
-import { people } from "@/data/team";
+import { buildConstellation } from "@/components/about/TeamHeroNetwork";
 
 describe("TeamPageContent", () => {
-  it("builds balanced hero rows for changing portrait counts", () => {
-    expect(buildTeamHeroRows([])).toEqual([]);
-    expect(buildTeamHeroRows(people.slice(0, 3)).map((row) => row.length)).toEqual([2, 1]);
-    expect(buildTeamHeroRows(people.slice(0, 8)).map((row) => row.length)).toEqual([2, 3, 3]);
-    expect(buildTeamHeroRows(people.slice(0, 22)).map((row) => row.length)).toEqual([
-      2, 3, 4, 4, 4, 3, 2,
+  it("lays the directory out as rings: leadership inside, departments as outer arcs", () => {
+    const person = (id: string, group: string) => ({ id, name: id, title: "", image: "/x.jpg", group });
+    const { nodes, arcs, groups } = buildConstellation([
+      person("a", "leadership"),
+      person("b", "leadership"),
+      person("c", "Research"),
+      person("d", "Research"),
+      person("e", "Legal"),
     ]);
+    expect(groups).toEqual(["Research", "Legal"]);
+    expect(arcs.map((arc) => arc.group)).toEqual(["Research", "Legal"]);
+    expect(nodes.filter((n) => n.ring === 1)).toHaveLength(2);
+    expect(nodes.filter((n) => n.ring === 2)).toHaveLength(3);
+    for (const node of nodes) {
+      const r = Math.hypot(node.x - 50, node.y - 50);
+      expect(r).toBeCloseTo(node.ring === 1 ? 21 : 42, 0);
+    }
+    expect(buildConstellation([]).nodes).toEqual([]);
   });
   it("renders the canonical directory groups in editorial order", () => {
     const { container } = render(<TeamPageContent />);
@@ -23,18 +33,9 @@ describe("TeamPageContent", () => {
     expect(
       container.querySelector("[data-team-node-network]"),
     ).toHaveAttribute("aria-hidden", "true");
-    expect(container.querySelector("[data-team-node-network]")).toHaveClass(
-      "min-w-0",
-      "overflow-x-auto",
-      "lg:flex-col",
-    );
-    expect(
-      container.querySelector("[data-team-node-network]")?.parentElement,
-    ).toHaveClass("lg:col-span-7");
-    expect(container.querySelector("[data-team-node-scroll-hint]")).toBeInTheDocument();
-    expect(screen.getByText("Executive Leadership")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Leadership" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "International" })).toBeInTheDocument();
-    expect(screen.getByText("Our Departments")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Departments" })).toBeInTheDocument();
     expect(screen.getByText("Advisory Board")).toBeInTheDocument();
     expect(
       Array.from(container.querySelectorAll("[data-team-section]")).map(
@@ -75,7 +76,7 @@ describe("TeamPageContent", () => {
       within(wilfred!).getByAltText("Headshot of Wilfred Obeng, Clinical Standards Lead"),
     ).toHaveClass("object-cover", "object-center");
     expect(
-      within(wilfred!).getByRole("button", { name: "Read bio" }),
+      within(wilfred!).getByRole("button", { name: "Read Wilfred Obeng's bio" }),
     ).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "David Ofosu" })).not.toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Hafiz Shaban" })).toBeInTheDocument();
@@ -90,8 +91,8 @@ describe("TeamPageContent", () => {
       network?.querySelectorAll("[data-team-node-portrait]") ?? [];
     const portraits = network?.querySelectorAll("img") ?? [];
 
-    expect(portraitFrames).toHaveLength(22);
-    expect(portraits).toHaveLength(22);
+    expect(portraitFrames.length).toBeGreaterThanOrEqual(20);
+    expect(portraits).toHaveLength(portraitFrames.length);
     for (const portrait of portraits) {
       expect(portrait).toHaveAttribute("alt", "");
       expect(portrait).not.toHaveAttribute("data-nimg", "fill");

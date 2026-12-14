@@ -1,3 +1,4 @@
+import { ugPhoto, uccPhoto } from "@/data/outreach";
 import GapSequence from "@/components/home/GapSequence";
 import { HomeBand, HomeHeading, HomeLead } from "@/components/home/_home-ui";
 
@@ -32,10 +33,10 @@ export const careGapMetrics = [
 ] satisfies readonly CareGapMetric[];
 
 const gapImages = [
-  { src: "/highlights/Akomapa-19.jpg", position: "center 55%" },
-  { src: "/highlights/Akomapa-28.jpg", position: "40% center" },
-  { src: "/highlights/Akomapa-47.jpg", position: "center 30%" },
-  { src: "/highlights/Akomapa-61.jpg", position: "center" },
+  { src: ugPhoto(44), position: "5% 55%" },
+  { src: uccPhoto(4), position: "40% center" },
+  { src: ugPhoto(2), position: "center 30%" },
+  { src: uccPhoto(11), position: "center" },
 ] as const;
 
 export default function ChallengeSection() {
@@ -43,7 +44,7 @@ export default function ChallengeSection() {
 
   return (
     <HomeBand
-      className="care-gap"
+      className="care-gap overflow-clip"
       tone="cream"
       aria-labelledby={headingId}
     >

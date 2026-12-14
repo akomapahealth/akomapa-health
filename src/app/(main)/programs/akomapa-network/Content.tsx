@@ -1,14 +1,14 @@
+import TileGrid from "@/components/shared/TileGrid";
+import ClosingCall from "@/components/shared/ClosingCall";
 import Image from "@/components/common/Image";
 import { FadeIn } from "@/components/animations";
 import { AnimatedMetric } from "@/components/motion/AnimatedMetric";
-import Breadcrumb from "@/components/layout/Breadcrumb";
 import ProgramDetailHero from "@/components/programs/ProgramDetailHero";
 import ProgramQuoteBand from "@/components/programs/ProgramQuoteBand";
 import {
   EditorialArrow,
   EditorialArrowLink,
   EditorialBand,
-  EditorialButton,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -132,9 +132,6 @@ const partnerClinics = [
 export default function Content() {
   return (
     <>
-      <div className="site-container mx-auto">
-        <Breadcrumb />
-      </div>
 
       <ProgramDetailHero
         title="Connecting Clinics. Sharing Knowledge. Building the Future of Global Health."
@@ -198,20 +195,20 @@ export default function Content() {
         className="bg-teal-deep"
       >
         <FadeIn>
-          <div className="max-w-4xl">
+          <div className="max-w-6xl">
             <EditorialHeading
               id="network-vision-heading"
               className="text-paper"
             >
               Our Vision
             </EditorialHeading>
-            <EditorialLead className="mt-6 text-paper/90 dark:text-paper/90 md:text-xl">
+            <p data-motion="words" className="mt-8 max-w-[26ch] font-heading text-[clamp(1.9rem,3.6vw,3.4rem)] font-medium leading-[1.1] tracking-[-0.03em] text-paper dark:text-paper">
               To build a global learning ecosystem where student-powered clinics
               don&apos;t work in isolation but as part of a connected movement —
               sharing data, stories, and strategies that strengthen both care
               delivery and education.
-            </EditorialLead>
-            <EditorialLead className="mt-5 text-paper/85 dark:text-paper/85">
+            </p>
+            <EditorialLead className="mt-10 max-w-2xl border-t border-paper/15 pt-8 text-paper/80 dark:text-paper/80">
               We envision a world where a student team in Ghana can learn from
               one in Chicago, where a New Haven community project can inspire a
               rural screening model, and where young leaders everywhere are
@@ -239,27 +236,7 @@ export default function Content() {
           </div>
         </FadeIn>
 
-        <ol className="mt-12 grid border-t border-night/15 md:grid-cols-2 xl:grid-cols-3 dark:border-paper/20">
-          {networkFeatures.map((feature, index) => (
-            <li
-              key={feature.id}
-              className="border-b border-night/15 px-1 py-7 md:border-r md:px-6 xl:[&:nth-child(3n)]:border-r-0 dark:border-paper/20"
-            >
-              <span
-                aria-hidden="true"
-                className="font-heading text-3xl font-medium tracking-[-0.06em] text-teal dark:text-teal-soft"
-              >
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <h3 className="mt-4 font-heading text-xl font-medium text-night dark:text-paper">
-                {feature.title}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-ink/80 dark:text-mist/80">
-                {feature.description}
-              </p>
-            </li>
-          ))}
-        </ol>
+        <TileGrid className="mt-12" tone="light" items={networkFeatures.map((feature) => ({ title: feature.title, body: feature.description }))} />
       </EditorialBand>
 
       <EditorialBand
@@ -284,38 +261,16 @@ export default function Content() {
         </FadeIn>
 
         <FadeIn className="mt-12" amount="some">
-          <ol className="grid border-t border-paper/25 md:grid-cols-2 lg:grid-cols-3">
-            {goals.map((goal, index) => (
-              <li key={goal.id} className="flex h-full flex-col border-b border-paper/25 px-1 py-7 md:px-6 lg:border-r lg:[&:nth-child(3n)]:border-r-0">
-                <span
-                  aria-hidden="true"
-                  className="font-heading text-3xl font-medium tracking-[-0.06em] text-teal-soft"
-                >
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                {goal.value !== null ? (
-                  <div className="mt-4">
-                    <AnimatedMetric
-                      value={goal.value}
-                      suffix={goal.suffix ?? ""}
-                      className="font-heading text-4xl font-medium tracking-tight text-gold md:text-5xl"
-                    />
-                    {goal.label ? (
-                      <p className="mt-2 font-subheading text-sm font-semibold tracking-normal text-paper/65">
-                        {goal.label}
-                      </p>
-                    ) : null}
-                  </div>
-                ) : null}
-                <h3 className="mt-4 font-heading text-lg font-medium text-paper md:text-xl">
-                  {goal.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-paper/85 md:text-base">
-                  {goal.description}
-                </p>
-              </li>
-            ))}
-          </ol>
+          <TileGrid
+            className="mt-12"
+            tone="dark"
+            items={goals.map((goal) => ({
+              title: goal.title,
+              body: goal.description,
+              figure: goal.value !== null ? <AnimatedMetric value={goal.value} suffix={goal.suffix ?? ""} /> : undefined,
+              figureLabel: goal.label ?? undefined,
+            }))}
+          />
         </FadeIn>
       </EditorialBand>
 
@@ -337,13 +292,14 @@ export default function Content() {
           </div>
         </FadeIn>
 
-        <ul className="mt-12 grid border-t border-night/15 md:grid-cols-3 dark:border-paper/20">
+        <ul data-motion="stagger" className="mt-12 grid gap-3 md:grid-cols-3">
           {partnerClinics.map((clinic) => (
             <li
               key={clinic.name}
-              className="border-b border-night/15 px-1 py-8 md:border-r md:px-6 md:[&:nth-child(3n)]:border-r-0 dark:border-paper/20"
+              data-motion-item
+              className="flex flex-col rounded-[1.75rem] bg-surface-alt p-7 md:p-8"
             >
-              <div className="relative mb-6 flex h-20 items-center justify-center sm:h-24">
+              <div className="relative mb-8 flex h-28 items-center justify-center rounded-[1.25rem] bg-paper p-4 dark:bg-paper/95">
                 <div className="relative h-full w-full max-w-[12rem]">
                   <Image
                     src={clinic.logo}
@@ -354,7 +310,7 @@ export default function Content() {
                   />
                 </div>
               </div>
-              <h3 className="font-heading text-xl font-medium text-night dark:text-paper">
+              <h3 className="font-heading text-2xl font-medium leading-tight tracking-[-0.025em] text-night dark:text-paper">
                 {clinic.name}
               </h3>
               <p className="mt-2 text-sm font-medium text-teal dark:text-teal-light">
@@ -418,46 +374,21 @@ export default function Content() {
         </FadeIn>
       </EditorialBand>
 
-      <EditorialBand
-        tone="cream"
-        marker="07"
-        id="network-cta"
-        aria-labelledby="network-cta-heading"
-      >
-        <FadeIn>
-          <div className="mx-auto max-w-3xl text-center">
-            <EditorialHeading id="network-cta-heading">
-              Join the Movement
-            </EditorialHeading>
-            <EditorialLead className="mx-auto mt-5 max-w-2xl">
-              We invite universities, clinics, and community organizations to
-              join a network redefining what it means to learn, lead, and serve.
-            </EditorialLead>
-            <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
-              <EditorialButton href="/partnerships" variant="solid">
-                Join the Network
-              </EditorialButton>
-              <EditorialButton href="/partnerships" variant="outline">
-                Propose a Partnership
-              </EditorialButton>
-              <EditorialButton href="/programs" variant="amber">
-                Learn More
-              </EditorialButton>
-            </div>
-          </div>
-        </FadeIn>
-      </EditorialBand>
+
 
       <ProgramQuoteBand
-        tone="teal"
-        marker="08"
+        tone="cream"
         id="network-quote"
-        className="bg-teal-deep"
         quote="The Akomapa Network is building a future where a clinic is not just a place of care but a platform for transformation. Together, we're proving that student leadership can move systems, and that collaboration across borders can save lives."
         attribution="Sedem Dankwa"
         role="Global Partnerships Team Lead"
-        image="/team/sedem-dankwa.jpg"
-        imageAlt="Sedem Dankwa"
+      />
+      <ClosingCall
+        sectionId="network-cta"
+        id="network-cta-heading"
+        statement="Join the Movement"
+        body={<p>We invite universities, clinics, and community organizations to join a network redefining what it means to learn, lead, and serve.</p>}
+        actions={[{ label: "Join the Network", href: "/partnerships" }, { label: "Propose a Partnership", href: "/partnerships" }, { label: "Learn More", href: "/programs" }]}
       />
     </>
   );

@@ -1,95 +1,41 @@
-import Image from "@/components/common/Image";
-import {
-  EditorialBand,
-  EditorialButton,
-  EditorialHeading,
-  EditorialLead,
-} from "@/components/shared/EditorialPrimitives";
+import { HeartPulse, Handshake, Sprout } from "lucide-react";
+import { EditorialButton } from "@/components/shared/EditorialPrimitives";
+import { IntroFacts } from "@/components/shared/PageIntro";
+import { Glyph, StatementHero } from "@/components/shared/PageCovers";
 import { silentEpidemicContent } from "@/data/homepage-narrative";
 
 const philosophyStats = silentEpidemicContent.metrics.map((metric) => ({
-  ...metric,
-  displayValue: `${metric.value}${
-    metric.suffix === " million" ? "M" : (metric.suffix ?? "")
-  }`,
+  value: `${metric.value}${metric.suffix === " million" ? "M" : (metric.suffix ?? "")}`,
+  label: metric.label,
 }));
 
 export default function PhilosophyHero() {
   return (
-    <EditorialBand
-      tone="teal"
-      aria-labelledby="philosophy-hero-heading"
-      className="border-b border-paper/20 bg-teal-deep"
-    >
-      <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
-        <div className="lg:col-span-7">
-          <EditorialHeading
-            as="h1"
-            id="philosophy-hero-heading"
-            className="text-[2.5rem] text-paper sm:text-[3.25rem] lg:text-[4.5rem]"
-          >
-            Our Philosophy
-          </EditorialHeading>
-          <EditorialLead className="mt-6 max-w-2xl text-paper/85 dark:text-paper/85">
-            Building a different future for global health &mdash; one rooted in
-            ethics, partnership, and sustainable impact.
-          </EditorialLead>
-
-          <dl
-            data-philosophy-metrics
-            className="mt-9 grid border-y border-paper/30 sm:grid-cols-3"
-          >
-            {philosophyStats.map((stat, index) => (
-              <div
-                key={stat.label}
-                className={`py-5 sm:px-5 ${
-                  index > 0
-                    ? "border-t border-paper/30 sm:border-l sm:border-t-0"
-                    : ""
-                }`}
-              >
-                <dd className="font-heading text-2xl font-medium text-paper sm:text-3xl">
-                  {stat.displayValue}
-                </dd>
-                <dt className="mt-2 text-sm leading-snug text-paper/75">
-                  {stat.label}
-                </dt>
-              </div>
-            ))}
-          </dl>
-
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <EditorialButton
-              href="/get-involved"
-              variant="amber"
-              className="focus-visible:ring-gold-light"
-            >
-              Join Us
-            </EditorialButton>
-            <EditorialButton
-              href="/partnerships"
-              variant="outline-light"
-              className="focus-visible:ring-gold-light"
-            >
-              Partner With Us
-            </EditorialButton>
-          </div>
-        </div>
-
-        <figure className="lg:col-span-5">
-          <div className="field-frame portrait-frame relative aspect-[4/5] overflow-clip">
-            <Image
-              src="/highlights/Akomapa-73.jpg"
-              alt="Akomapa student leaders and community partners gathered together"
-              fill
-              priority
-              sizes="(min-width: 1280px) 32vw, (min-width: 1024px) 38vw, 100vw"
-              className="object-cover"
-              style={{ objectPosition: "center" }}
-            />
-          </div>
-        </figure>
-      </div>
-    </EditorialBand>
+    <StatementHero
+      id="philosophy-hero-heading"
+      statement={
+        <>
+          Care rooted in <Glyph icon={HeartPulse} /> ethics, built through <Glyph icon={Handshake} /> partnership
+          and measured by <Glyph icon={Sprout} /> impact that lasts.
+        </>
+      }
+      lead={<p>Our philosophy: a different future for global health, and the principles behind every hub, program and partnership we build.</p>}
+      actions={
+        <>
+          <EditorialButton href="/get-involved" variant="amber">
+            Join Us
+          </EditorialButton>
+          <EditorialButton href="/partnerships" variant="outline-light">
+            Partner With Us
+          </EditorialButton>
+        </>
+      }
+      footer={<IntroFacts data-philosophy-metrics items={philosophyStats} />}
+      image={{
+        src: "/highlights/Akomapa-73.jpg",
+        alt: "Akomapa student leaders and community partners gathered together",
+        position: "50% 40%",
+      }}
+    />
   );
 }

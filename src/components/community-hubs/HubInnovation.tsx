@@ -1,6 +1,11 @@
 "use client";
 
-import { FadeIn, FadeInStagger, FadeInStaggerItem } from "@/components/animations";
+import NkwapaPreview from "@/components/shared/NkwapaPreview";
+import {
+  FadeIn,
+  FadeInStagger,
+  FadeInStaggerItem,
+} from "@/components/animations";
 import HubEmptyState from "@/components/community-hubs/HubEmptyState";
 import {
   EditorialBand,
@@ -25,7 +30,10 @@ type HubInnovationProps = {
   emptyState: EmptyState;
 };
 
-export default function HubInnovation({ items = [], emptyState }: HubInnovationProps) {
+export default function HubInnovation({
+  items = [],
+  emptyState,
+}: HubInnovationProps) {
   const hasItems = items.length > 0;
 
   return (
@@ -62,7 +70,12 @@ export default function HubInnovation({ items = [], emptyState }: HubInnovationP
           ))}
         </FadeInStagger>
       ) : (
-        <FadeIn className="mt-10">
+        <FadeIn className="mt-6 grid items-center gap-6">
+          {emptyState.cta.href === "/news/nkwapa-emr-launch" && (
+            <div className="max-w-sm">
+              <NkwapaPreview />
+            </div>
+          )}
           <HubEmptyState
             title={emptyState.title}
             description={emptyState.description}

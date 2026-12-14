@@ -1,4 +1,3 @@
-import { ExternalLink } from "lucide-react";
 import {
   FadeIn,
   FadeInStagger,
@@ -89,7 +88,6 @@ export default function SilentEpidemicSection() {
                 className="inline-flex items-center gap-2 text-sm text-paper/75 underline decoration-paper/35 underline-offset-4 hover:text-gold-light"
               >
                 {silentEpidemicContent.source.label}
-                <ExternalLink className="h-4 w-4" aria-hidden="true" />
                 <span className="sr-only">(opens in a new tab)</span>
               </a>
             </FadeIn>

@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./editorial.css";
+@import "./directories.css";
 @import "./motion.css";
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
@@ -9,13 +10,13 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Akomapa design tokens — single source of truth (see docs/redesign/DESIGN_SYSTEM.md).
+ * Akomapa design tokens — single source of truth.
  * Layer 1: named palette primitives (theme-independent). Legacy hex classes were
  *          codemodded onto these names, so retuning a value here re-themes every page.
  * Layer 2: semantic roles (canvas, fg, brand…) that flip between light and dark.
  */
 @theme {
-  /* ── Brand palette (2026-12 colour system; see DESIGN.md › Colour) ──
+  /* ── Brand palette (2026-12 colour system) ──
      Teal-deep anchors, ivory dominates, gold punctuates, coastal aqua
      supports. teal-soft and teal-midnight are golden-ratio derivations. */
   --color-teal-deep: #0f4c5c;     /* foundation: headings, anchor surfaces, solid buttons */
@@ -83,7 +84,7 @@
   /* Motion tokens (mirrored in src/lib/motion/tokens.ts) */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
-  /* Motion system (docs/redesign/MOTION_AND_INTERACTION_RESEARCH.md).
+  /* Motion system.
      ease-out-expo: things arriving. ease-ui: hover/press/menus (fast start,
      soft landing). ease-move: things travelling on screen (morphs, lines). */
   --ease-ui: cubic-bezier(0.23, 1, 0.32, 1);

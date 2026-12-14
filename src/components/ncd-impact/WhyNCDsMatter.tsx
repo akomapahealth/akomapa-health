@@ -60,7 +60,7 @@ export default function WhyNCDsMatter() {
                   <AnimatedMetric
                     value={stat.value}
                     suffix={stat.suffix}
-                    className="font-heading text-3xl font-medium tracking-tight text-teal sm:text-4xl dark:text-teal-light"
+                    className="font-heading text-[clamp(2.5rem,4.5vw,4rem)] font-medium leading-none tracking-[-0.04em] text-teal-deep dark:text-teal-light"
                   />
                 </dd>
               </FadeInStaggerItem>

@@ -45,8 +45,15 @@ export default function ProgramQuoteBand({
           {eyebrow}
         </h2>
 
+        <span
+          aria-hidden="true"
+          className={`block font-heading text-[7rem] leading-[0.7] md:text-[9rem] ${onDark ? "text-gold-light/80" : "text-gold"}`}
+        >
+          &ldquo;
+        </span>
         <blockquote
-          className={`mt-6 max-w-4xl font-heading text-xl leading-relaxed md:text-2xl ${
+          data-motion="words"
+          className={`mt-2 max-w-5xl font-heading text-[clamp(1.75rem,3.4vw,3.1rem)] font-medium leading-[1.1] tracking-[-0.03em] ${
             onDark
               ? "text-paper"
               : "text-night dark:text-paper"
@@ -55,9 +62,9 @@ export default function ProgramQuoteBand({
           &quot;{quote}&quot;
         </blockquote>
 
-        <footer className="mt-8 flex items-center gap-4">
+        <footer className="mt-10 flex items-center gap-4">
           {image ? (
-            <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-md bg-mist dark:bg-ink">
+            <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full bg-mist dark:bg-ink">
               <Image
                 src={image}
                 alt={imageAlt ?? ""}

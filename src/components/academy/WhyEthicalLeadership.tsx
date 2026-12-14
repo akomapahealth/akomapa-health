@@ -1,10 +1,6 @@
+import { uccPhoto } from "@/data/outreach";
 import Image from "@/components/common/Image";
-import { FadeIn } from "@/components/animations";
-import {
-  EditorialBand,
-  EditorialHeading,
-  EditorialLead,
-} from "@/components/shared/EditorialPrimitives";
+import { EditorialBand, EditorialHeading } from "@/components/shared/EditorialPrimitives";
 import { academyOverview } from "@/data/academy";
 
 const reasons = [
@@ -27,61 +23,36 @@ const reasons = [
 
 export default function WhyEthicalLeadership() {
   return (
-    <EditorialBand
-      tone="cream"
-      marker="01"
-      id="why-ethical-leadership"
-      aria-labelledby="why-ethical-leadership-heading"
-    >
-      <FadeIn>
-        <div className="max-w-3xl">
-          <EditorialHeading id="why-ethical-leadership-heading">
-            The Case for Ethical Leadership
-          </EditorialHeading>
-          <EditorialLead className="mt-5">
-            {academyOverview.whyItMatters}
-          </EditorialLead>
-        </div>
-      </FadeIn>
-
-      <div className="mt-12 grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
-        <FadeIn direction="up" delay={0.1} className="relative lg:col-span-5">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-night/15 bg-paper dark:border-paper/20 dark:bg-night-deep">
+    <EditorialBand tone="cream" id="why-ethical-leadership" aria-labelledby="why-ethical-leadership-heading">
+      <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-5">
+          <EditorialHeading id="why-ethical-leadership-heading">The Case for Ethical Leadership</EditorialHeading>
+          <div data-motion="media" className="relative mt-10 aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-surface-alt">
             <Image
-              src="/highlights/Akomapa-61.jpg"
-              alt="Students and faculty engaged in collaborative learning"
+              src={uccPhoto(2)}
+              alt="Akomapa volunteers listening during an outreach briefing"
               fill
-              sizes="(min-width: 1024px) 40vw, 100vw"
+              sizes="(min-width: 1024px) 38vw, 100vw"
               className="object-cover object-center"
             />
           </div>
-        </FadeIn>
+        </div>
 
-        <FadeIn delay={0.15} className="lg:col-span-7">
-          <ol className="border-t border-night/15 dark:border-paper/20">
-            {reasons.map((reason, index) => (
-              <li
-                key={reason.title}
-                className="grid gap-4 border-b border-night/15 py-7 sm:grid-cols-[auto_1fr] sm:gap-8 dark:border-paper/20"
-              >
-                <span
-                  aria-hidden="true"
-                  className="font-heading text-3xl font-medium tracking-[-0.06em] text-teal dark:text-teal-soft"
-                >
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <h3 className="font-heading text-xl font-medium text-night dark:text-paper">
-                    {reason.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-ink/80 dark:text-mist/80 md:text-base">
-                    {reason.description}
-                  </p>
-                </div>
+        <div className="lg:col-span-7 lg:pt-2">
+          <p data-motion="words" className="font-heading text-[clamp(1.5rem,2.5vw,2.25rem)] font-medium leading-[1.22] tracking-[-0.022em] text-fg">
+            {academyOverview.whyItMatters}
+          </p>
+          <ol className="mt-12 border-t border-hairline">
+            {reasons.map((reason) => (
+              <li key={reason.title} className="border-b border-hairline py-8">
+                <h3 className="font-heading text-[clamp(1.5rem,2.2vw,2rem)] font-medium leading-tight tracking-[-0.025em] text-fg">
+                  {reason.title}
+                </h3>
+                <p className="mt-3 max-w-[58ch] leading-relaxed text-fg-muted md:text-lg">{reason.description}</p>
               </li>
             ))}
           </ol>
-        </FadeIn>
+        </div>
       </div>
     </EditorialBand>
   );

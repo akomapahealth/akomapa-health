@@ -129,15 +129,8 @@ test("/impact preserves verified metrics, tones, and future distinction", async 
     .evaluateAll((bands) =>
       bands.map((band) => band.getAttribute("data-editorial-tone")),
     );
-  expect(tones).toEqual([
-    "teal",
-    "cream",
-    "teal",
-    "cream",
-    "white",
-    "teal",
-    "teal",
-  ]);
+  // Hero is the shared page intro and the closing call is its own band, neither tone-tagged.
+  expect(tones).toEqual(["cream", "teal", "cream", "white", "teal"]);
 
   const healthMetrics = page.locator("[data-health-impact-metrics]");
   await expect(healthMetrics).toHaveCount(1);
@@ -203,7 +196,7 @@ test("/ncd-impact preserves burden evidence, current results, and future targets
   await page.goto("/ncd-impact", { waitUntil: "domcontentloaded" });
 
   await expect(
-    page.getByRole("heading", { level: 1, name: ncdHeroContent.heading }),
+    page.getByRole("heading", { level: 1, name: ncdHeroContent.subtitle }),
   ).toHaveCount(1);
 
   const tones = await page
@@ -211,15 +204,8 @@ test("/ncd-impact preserves burden evidence, current results, and future targets
     .evaluateAll((bands) =>
       bands.map((band) => band.getAttribute("data-editorial-tone")),
     );
-  expect(tones).toEqual([
-    "teal",
-    "cream",
-    "teal",
-    "cream",
-    "white",
-    "cream",
-    "teal",
-  ]);
+  // The hero is the shared page intro, which carries no editorial tone.
+  expect(tones).toEqual(["cream", "teal", "cream", "white", "cream", "teal"]);
 
   await expect(page.getByText("External evidence").first()).toBeVisible();
   for (const stat of whyNCDsMatterContent.globalStats) {

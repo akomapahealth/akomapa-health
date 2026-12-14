@@ -5,6 +5,7 @@ import {
   FadeInStagger,
   FadeInStaggerItem,
 } from "@/components/animations";
+import TargetProgress from "@/components/impact/TargetProgress";
 import { AnimatedMetric } from "@/components/motion/AnimatedMetric";
 import {
   EditorialBand,
@@ -74,7 +75,7 @@ export default function FutureVisionSection() {
                     value={value}
                     prefix={prefix}
                     suffix={suffix}
-                    className="mt-2 font-heading text-4xl font-medium tracking-tight text-gold-light sm:text-5xl"
+                    className="mt-2 font-heading text-[clamp(2.75rem,5vw,4.5rem)] font-medium leading-none tracking-[-0.04em] text-gold-light"
                   />
                   {target.currentValue ? (
                     <p className="mt-3 text-sm leading-relaxed text-paper/70">
@@ -82,6 +83,9 @@ export default function FutureVisionSection() {
                         Today: {target.currentValue}
                       </span>
                     </p>
+                  ) : null}
+                  {target.currentValue ? (
+                    <TargetProgress current={target.currentValue} target={target.value} />
                   ) : null}
                 </dd>
               </FadeInStaggerItem>

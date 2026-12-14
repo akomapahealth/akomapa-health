@@ -7,6 +7,7 @@ export type JourneyStop = {
   href?: string;
   cta?: string;
   image?: string;
+  media?: React.ReactNode;
 };
 
 /** Winding SVG path in a 100-wide viewBox: crosses the centre at every stop, bulging alternately between. */
@@ -30,7 +31,7 @@ function windingPath(count: number) {
  */
 export default function Journey({ stops, className }: { stops: readonly JourneyStop[]; className?: string }) {
   const d = windingPath(stops.length);
-  const withImages = stops.some((stop) => stop.image);
+  const withImages = stops.some((stop) => stop.media || stop.image);
 
   return (
     <div data-journey className={`journey ${withImages ? "" : "journey--text"} ${className ?? ""}`}>
@@ -43,7 +44,7 @@ export default function Journey({ stops, className }: { stops: readonly JourneyS
         {stops.map((stop) => {
           const inner = (
             <>
-              {stop.image ? (
+              {stop.media ? <span className="journey-photo">{stop.media}</span> : stop.image ? (
                 <span className="journey-photo">
                   <Image src={stop.image} alt="" fill sizes="(min-width: 1024px) 34vw, 90vw" className="object-cover" />
                 </span>

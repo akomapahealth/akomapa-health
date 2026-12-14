@@ -42,8 +42,8 @@ describe("Cookie Policy content", () => {
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     const hero = screen
       .getByRole("heading", { level: 1, name: "Cookie Policy" })
-      .closest("[data-editorial-band]");
-    expect(hero).toHaveAttribute("data-editorial-tone", "teal");
+      .closest("section");
+    expect(hero).toHaveAttribute("data-page-intro");
     expect(container.querySelector("[data-legal-prose-article]")).toBeTruthy();
 
     for (const id of sectionIds) {

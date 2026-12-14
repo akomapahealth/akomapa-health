@@ -58,13 +58,13 @@ export default function CookieSettingsDialog({
           onCloseAutoFocus={onCloseAutoFocus}
           className={cn(
             consentSurfaceClassName,
-            "fixed left-1/2 top-1/2 z-[70] flex max-h-[min(90dvh,44rem)] w-[min(calc(100vw-2rem),34rem)] -translate-x-1/2 -translate-y-1/2 flex-col rounded-lg outline-none",
+            "fixed left-1/2 top-1/2 z-[70] flex max-h-[min(90dvh,44rem)] w-[min(calc(100vw-2rem),34rem)] -translate-x-1/2 -translate-y-1/2 flex-col rounded-3xl outline-none",
             "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=closed]:zoom-out-95 motion-reduce:animate-none",
           )}
         >
           <div className="flex items-start justify-between gap-4 px-5 pt-5 sm:px-6 sm:pt-6">
             <div className="space-y-2">
-              <Dialog.Title className="font-heading text-xl font-medium leading-snug text-night dark:text-paper sm:text-2xl">
+              <Dialog.Title className="font-heading text-3xl tracking-tight text-night dark:text-paper sm:text-4xl">
                 Cookie settings
               </Dialog.Title>
             </div>
@@ -76,7 +76,7 @@ export default function CookieSettingsDialog({
             </Dialog.Close>
           </div>
 
-          <div className="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain px-5 py-5 sm:px-6">
+          <div data-lenis-prevent="" className="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain px-5 py-5 sm:px-6">
             <Dialog.Description className={consentBodyClassName}>
               Choose whether Akomapa Health can use optional cookies. Your
               choice is saved on this device, and you can change it at any time

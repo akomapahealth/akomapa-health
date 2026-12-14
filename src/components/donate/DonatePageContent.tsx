@@ -2,6 +2,7 @@
 
 import Image from "@/components/common/Image";
 import Breadcrumb from "@/components/layout/Breadcrumb";
+import PulseRule from "@/components/shared/PulseRule";
 import { FadeIn } from "@/components/animations";
 import GhanaMobileMoney from "@/components/donate/GhanaMobileMoney";
 import GivebutterCheckout from "@/components/donate/GivebutterCheckout";
@@ -73,7 +74,7 @@ const oneTimeBenefits = [
   },
 ] as const;
 
-// Canonical homepage figures (PRODUCT.md, Evidence on Hand).
+// Canonical homepage figures (keep in sync with the homepage).
 const proof = [
   { value: "3,000+", label: "people screened for chronic disease risk" },
   { value: "75%+", label: "connected to ongoing primary care" },
@@ -141,7 +142,7 @@ export default function DonatePageContent({
       {/* Hero: the decision (how to give) and the proof sit in the first view. */}
       <section
         aria-labelledby="donate-hero-heading"
-        className="bg-teal-deep text-paper"
+        className="mx-2 overflow-hidden rounded-[2rem] bg-teal-deep text-paper sm:mx-3"
       >
         <div className="grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
           <div className="px-4 py-12 sm:px-6 md:px-8 lg:px-10 lg:py-16 xl:px-12 2xl:pl-[max(4rem,calc((100vw-90rem)/2+4rem))]">
@@ -151,12 +152,11 @@ export default function DonatePageContent({
             >
               Every act of generosity saves a life.
             </h1>
+            <PulseRule className="mt-8" />
             <p className="mt-6 max-w-[56ch] text-base leading-relaxed text-paper/85 md:text-lg">
-              At Akomapa, we believe that healing is a shared calling—and
-              transformation begins with bold hearts who dare to act. We are
-              building something rare: a student-powered, community-rooted, and
-              ethically led model of care for people who&apos;ve long been left
-              behind.
+              Healing is a shared calling. Your gift powers a student-led,
+              community-rooted and ethically led model of care for people
+              who&apos;ve long been left behind.
             </p>
 
             {/* Native navigation intentionally resets Givebutter's iframe;
@@ -206,12 +206,12 @@ export default function DonatePageContent({
         <div className="border-t border-paper/15">
           <dl
             aria-label="What your support has made possible"
-            className="site-container mx-auto grid gap-6 py-8 sm:grid-cols-3"
+            className="grid gap-6 px-4 py-10 sm:grid-cols-3 sm:px-6 md:px-8 lg:px-10 xl:px-12"
           >
             {proof.map((item) => (
               <div key={item.label} className="flex items-baseline gap-3">
                 <dt className="sr-only">{item.label}</dt>
-                <dd className="font-heading text-3xl font-normal tabular-nums text-gold-light">
+                <dd className="font-heading text-[clamp(2.25rem,3.6vw,3.25rem)] font-medium leading-none tracking-[-0.035em] tabular-nums text-gold-light">
                   {item.value}
                 </dd>
                 <dd className="text-sm leading-snug text-paper/80">

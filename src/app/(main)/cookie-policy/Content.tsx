@@ -1,5 +1,5 @@
-import { FadeIn } from "@/components/animations";
-import Breadcrumb from "@/components/layout/Breadcrumb";
+import DocumentArt from "@/components/legal/DocumentArt";
+import PageIntro from "@/components/shared/PageIntro";
 import CookieSettingsButton from "@/components/consent/CookieSettingsButton";
 import { consentChoiceButtonClassName } from "@/components/consent/styles";
 import CookieInventoryTable from "@/components/legal/CookieInventoryTable";
@@ -17,8 +17,6 @@ import {
 import { PublicationArticleMeasure } from "@/components/publication";
 import {
   EditorialBand,
-  EditorialHeading,
-  EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
 import { CONTACT } from "@/config/contact";
 import { cookieInventory, thirdPartyServices } from "@/config/cookies";
@@ -49,44 +47,27 @@ const analyticsItems = cookieInventory.filter(
 export default function Content() {
   return (
     <div data-rebrand-page className="bg-background text-foreground">
-      <div className="site-container mx-auto">
-        <Breadcrumb />
-      </div>
-
-      <EditorialBand
-        tone="teal"
-        aria-labelledby="cookie-policy-title"
-        className="border-b border-paper/20 bg-teal-deep"
-        containerClassName="py-14 sm:py-16 md:py-20 lg:py-24"
-      >
-        <FadeIn>
-          <EditorialHeading
-            as="h1"
-            id="cookie-policy-title"
-            className="max-w-4xl text-[2.35rem] text-paper sm:text-[3rem] md:text-[3.7rem] lg:text-[4.35rem]"
-          >
-            Cookie Policy
-          </EditorialHeading>
-          <EditorialLead className="mt-6 max-w-3xl text-paper/88 dark:text-paper/88">
-            What our website stores on your device, why, and how to change
-            your choice at any time.
-          </EditorialLead>
-          <p className="mt-8 border-t border-paper/20 pt-5 font-subheading text-sm font-semibold tracking-normal text-gold-light/90">
-            Last updated: {LAST_UPDATED}
-          </p>
-        </FadeIn>
-      </EditorialBand>
+      <PageIntro
+        className="legal-intro"
+        layout="split"
+        rule={false}
+        media={<DocumentArt page="cookie-policy" />}
+        id="cookie-policy-title"
+        title="Cookie Policy"
+        lead={<p>What our website stores on your device, why, and how to change your choice at any time.</p>}
+        footer={<p className="border-t border-hairline pt-5 text-sm font-semibold text-fg-muted">Last updated: {LAST_UPDATED}</p>}
+      />
 
       <EditorialBand
         tone="cream"
-        marker="01"
+        className="overflow-clip legal-band"
         aria-labelledby="cookie-policy-title"
         containerClassName="py-12 md:py-16 lg:py-20"
       >
-        <FadeIn amount="some">
+        <div className="legal-reading">
+          <LegalContentsNav items={contents} />
           <PublicationArticleMeasure className="max-w-3xl">
             <LegalProseArticle labelledBy="cookie-policy-title">
-              <LegalContentsNav items={contents} />
 
               <LegalSection id="summary" ruleVariant="teal" title="The short version">
                 <ul className={list}>
@@ -330,7 +311,7 @@ export default function Content() {
               <LegalLastUpdated date={LAST_UPDATED} />
             </LegalProseArticle>
           </PublicationArticleMeasure>
-        </FadeIn>
+        </div>
       </EditorialBand>
     </div>
   );

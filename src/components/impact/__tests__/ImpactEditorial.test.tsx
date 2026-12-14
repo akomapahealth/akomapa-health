@@ -24,7 +24,7 @@ describe("Impact editorial system", () => {
       name: "Our Impact",
     });
     const hero = heading.closest("section");
-    expect(hero).toHaveAttribute("data-editorial-tone", "teal");
+    expect(hero).toHaveAttribute("data-page-intro");
     expect(hero?.className).not.toContain("gradient");
     expect(document.querySelectorAll("h1")).toHaveLength(1);
 

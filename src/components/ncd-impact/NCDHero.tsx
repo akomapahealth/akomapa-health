@@ -1,100 +1,32 @@
-"use client";
-
-import Image from "@/components/common/Image";
-import {
-  FadeIn,
-  FadeInStagger,
-  FadeInStaggerItem,
-} from "@/components/animations";
 import { AnimatedMetric } from "@/components/motion/AnimatedMetric";
-import {
-  EditorialBand,
-  EditorialButton,
-  EditorialHeading,
-  EditorialLead,
-} from "@/components/shared/EditorialPrimitives";
+import { EditorialButton } from "@/components/shared/EditorialPrimitives";
+import { IntroFacts } from "@/components/shared/PageIntro";
+import { HalftoneHero } from "@/components/shared/PageCovers";
 import { ncdHeroContent } from "@/data/ncd-impact";
 
 export default function NCDHero() {
   return (
-    <EditorialBand
-      tone="teal"
-      aria-labelledby="ncd-hero-heading"
-      className="border-b border-paper/15 bg-teal-deep"
-      containerClassName="py-14 sm:py-16 md:py-20 lg:py-24"
-    >
-      <div className="grid gap-12 lg:grid-cols-12 lg:items-end lg:gap-16">
-        <FadeIn className="lg:col-span-7 lg:pb-4">
-          <EditorialHeading
-            as="h1"
-            id="ncd-hero-heading"
-            className="max-w-4xl text-[2.35rem] text-paper sm:text-[3rem] md:text-[3.7rem] lg:text-[4.35rem]"
-          >
-            {ncdHeroContent.heading}
-          </EditorialHeading>
-          <p className="mt-4 max-w-2xl font-heading text-lg font-medium text-gold-light md:text-xl">
-            {ncdHeroContent.subtitle}
-          </p>
-          <EditorialLead className="mt-5 max-w-3xl text-paper/85 dark:text-paper/85">
-            {ncdHeroContent.description}
-          </EditorialLead>
-
-          <FadeInStagger className="mt-10" staggerDelay={0.08}>
-            <dl
-              data-ncd-hero-key-stat
-              className="max-w-xl border-y border-paper/25"
-            >
-              <FadeInStaggerItem
-                direction="up"
-                className="flex flex-col justify-between gap-3 px-1 py-6 sm:flex-row sm:items-end sm:px-5"
-              >
-                <dt className="font-subheading text-sm font-semibold tracking-normal text-paper/70">
-                  External evidence · Annual burden
-                </dt>
-                <dd className="flex flex-wrap items-baseline gap-3">
-                  <AnimatedMetric
-                    value={ncdHeroContent.keyStat.value}
-                    suffix={ncdHeroContent.keyStat.suffix}
-                    className="font-heading text-4xl font-medium tracking-tight text-gold-light sm:text-5xl md:text-6xl"
-                  />
-                  <span className="max-w-xs text-sm leading-snug text-paper/75 sm:text-base">
-                    {ncdHeroContent.keyStat.label}
-                  </span>
-                </dd>
-              </FadeInStaggerItem>
-            </dl>
-          </FadeInStagger>
-
-          <div className="mt-8 flex flex-wrap gap-3 sm:gap-4">
-            {ncdHeroContent.ctas.map((cta) => (
-              <EditorialButton
-                key={cta.label}
-                href={cta.href}
-                variant={cta.variant === "amber" ? "amber" : "outline-light"}
-              >
-                {cta.label}
-              </EditorialButton>
-            ))}
-          </div>
-        </FadeIn>
-
-        <FadeIn
-          direction="left"
-          delay={0.15}
-          className="relative lg:col-span-5"
-        >
-          <div className="field-frame portrait-frame relative aspect-[4/3] overflow-clip lg:aspect-[4/5]">
-            <Image
-              src={ncdHeroContent.image.src}
-              alt={ncdHeroContent.image.alt}
-              fill
-              priority
-              sizes="(min-width: 1024px) 38vw, 100vw"
-              className="object-cover object-center"
-            />
-          </div>
-        </FadeIn>
-      </div>
-    </EditorialBand>
+    <HalftoneHero
+      id="ncd-hero-heading"
+      palette="paper"
+      title={ncdHeroContent.subtitle}
+      lead={<p>{ncdHeroContent.description}</p>}
+      actions={ncdHeroContent.ctas.map((cta) => (
+        <EditorialButton key={cta.label} href={cta.href} variant={cta.variant === "amber" ? "amber" : "outline"}>
+          {cta.label}
+        </EditorialButton>
+      ))}
+      footer={
+        <IntroFacts
+          data-ncd-hero-key-stat
+          items={[
+            {
+              value: <AnimatedMetric value={ncdHeroContent.keyStat.value} suffix={ncdHeroContent.keyStat.suffix} />,
+              label: `${ncdHeroContent.keyStat.label} (external evidence)`,
+            },
+          ]}
+        />
+      }
+    />
   );
 }

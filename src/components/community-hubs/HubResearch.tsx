@@ -1,6 +1,11 @@
 "use client";
 
-import { FadeIn, FadeInStagger, FadeInStaggerItem } from "@/components/animations";
+import {
+  FadeIn,
+  FadeInStagger,
+  FadeInStaggerItem,
+} from "@/components/animations";
+import PaperSpread from "@/components/shared/PaperSpread";
 import HubEmptyState from "@/components/community-hubs/HubEmptyState";
 import {
   EditorialArrowLink,
@@ -20,7 +25,10 @@ type HubResearchProps = {
   emptyState: EmptyState;
 };
 
-export default function HubResearch({ items = [], emptyState }: HubResearchProps) {
+export default function HubResearch({
+  items = [],
+  emptyState,
+}: HubResearchProps) {
   const hasItems = items.length > 0;
 
   return (
@@ -54,7 +62,11 @@ export default function HubResearch({ items = [], emptyState }: HubResearchProps
                   {item.description}
                 </p>
                 {item.link ? (
-                  <EditorialArrowLink href={item.link} tone="light" className="mt-4">
+                  <EditorialArrowLink
+                    href={item.link}
+                    tone="light"
+                    className="mt-4"
+                  >
                     Explore the research
                   </EditorialArrowLink>
                 ) : null}
@@ -63,7 +75,10 @@ export default function HubResearch({ items = [], emptyState }: HubResearchProps
           ))}
         </FadeInStagger>
       ) : (
-        <FadeIn className="mt-10">
+        <FadeIn className="mt-6 grid gap-6">
+          <div className="hidden max-w-sm md:block">
+            <PaperSpread />
+          </div>
           <HubEmptyState
             title={emptyState.title}
             description={emptyState.description}

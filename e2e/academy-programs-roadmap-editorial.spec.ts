@@ -1,7 +1,7 @@
 import { expect, type Locator, type Page } from "@playwright/test";
 import { test } from "./media/playwright";
 import { announcementCampaign } from "../src/data/announcements";
-import { academyCurriculum, academyOverview } from "../src/data/academy";
+import { academyCurriculum } from "../src/data/academy";
 import { phases } from "../src/components/roadmap/phases";
 
 const routes = [
@@ -114,7 +114,6 @@ test("academy preserves curriculum order, certification, and apply destination",
   await expect(
     page.getByRole("heading", { level: 1, name: "Akomapa Academy" }),
   ).toBeVisible();
-  await expect(page.getByText(academyOverview.title)).toBeVisible();
   await expect(
     page.getByText(academyCurriculum.totalDuration, { exact: true }),
   ).toBeVisible();

@@ -51,7 +51,12 @@ export function PublicationEntry({
             alt={imageAlt ?? title}
             fill
             sizes="(min-width: 640px) 208px, 100vw"
-            className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.03] motion-safe:group-focus-within:scale-[1.03]"
+            className={
+              image.startsWith("/static/research/") ||
+              image.startsWith("/static/nkwapa/")
+                ? "object-contain p-2"
+                : "object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.03] motion-safe:group-focus-within:scale-[1.03]"
+            }
           />
         </div>
       ) : null}

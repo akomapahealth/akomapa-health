@@ -60,7 +60,7 @@ export default function GhltpTestimonialsCarousel() {
 
   return (
     <div
-      className="relative mx-auto max-w-4xl"
+      className="relative max-w-5xl"
       role="region"
       aria-roledescription="carousel"
       aria-label="Participant testimonial carousel"
@@ -74,7 +74,7 @@ export default function GhltpTestimonialsCarousel() {
       }}
     >
       <div
-        className="border border-paper/25 bg-[#0B2F3A] px-6 py-8 md:px-10 md:py-10"
+        className="relative pt-16 md:pt-20"
         aria-live="polite"
         aria-atomic="true"
       >
@@ -86,13 +86,14 @@ export default function GhltpTestimonialsCarousel() {
             exit={{ opacity: shouldReduceMotion ? 1 : 0 }}
             transition={{ duration: shouldReduceMotion ? 0 : 0.25 }}
           >
-            <blockquote className="font-heading text-xl leading-relaxed text-paper md:text-2xl">
+            <span aria-hidden="true" className="absolute top-0 left-0 font-heading text-[7rem] leading-none text-gold-light/80 md:text-[9rem]">&ldquo;</span>
+            <blockquote className="font-heading text-[clamp(1.75rem,3.2vw,2.9rem)] font-medium leading-[1.12] tracking-[-0.03em] text-paper">
               <span className="sr-only">Quote from {testimonial.name}: </span>
               &quot;{testimonial.quote}&quot;
             </blockquote>
 
-            <footer className="mt-8 flex items-center gap-4 border-t border-paper/20 pt-6">
-              <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-md bg-ink">
+            <footer className="mt-10 flex items-center gap-4">
+              <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full bg-ink ring-2 ring-gold-light/60">
                 <Image
                   src={testimonial.image}
                   alt=""
@@ -112,7 +113,7 @@ export default function GhltpTestimonialsCarousel() {
         </AnimatePresence>
       </div>
 
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+      <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-paper/15 pt-6">
         <div className="flex gap-2" role="tablist" aria-label="Participant quotes">
           {testimonials.map((item, index) => (
             <button
@@ -121,7 +122,7 @@ export default function GhltpTestimonialsCarousel() {
               role="tab"
               aria-selected={index === currentIndex}
               onClick={() => setCurrentIndex(index)}
-              className={`inline-flex h-11 min-w-11 items-center justify-center rounded-md px-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-teal-deep ${
+              className={`inline-flex h-11 min-w-11 items-center justify-center rounded-full px-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-teal-deep ${
                 index === currentIndex ? "text-gold-light" : "text-paper/40"
               }`}
               aria-label={`Show testimonial ${index + 1} from ${item.name}`}
@@ -141,7 +142,7 @@ export default function GhltpTestimonialsCarousel() {
             <button
               type="button"
               onClick={handlePrevious}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-paper/40 text-paper transition-colors hover:border-gold hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-teal-deep"
+              className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-paper/30 text-paper transition-[transform,border-color,color] duration-150 hover:border-gold-light hover:text-gold-light active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-teal-deep"
               aria-label="Previous testimonial"
             >
               <ChevronLeft className="h-5 w-5" aria-hidden="true" />
@@ -149,7 +150,7 @@ export default function GhltpTestimonialsCarousel() {
             <button
               type="button"
               onClick={handleNext}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-paper/40 text-paper transition-colors hover:border-gold hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-teal-deep"
+              className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-paper/30 text-paper transition-[transform,border-color,color] duration-150 hover:border-gold-light hover:text-gold-light active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-teal-deep"
               aria-label="Next testimonial"
             >
               <ChevronRight className="h-5 w-5" aria-hidden="true" />

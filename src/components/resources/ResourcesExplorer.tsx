@@ -3,14 +3,10 @@
 import { useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { FadeIn } from "@/components/animations";
-import Breadcrumb from "@/components/layout/Breadcrumb";
+import PageIntro from "@/components/shared/PageIntro";
 import ResourceGrid from "@/components/resources/ResourceGrid";
 import ResourceFilter from "@/components/resources/ResourceFilter";
-import {
-  EditorialBand,
-  EditorialHeading,
-  EditorialLead,
-} from "@/components/shared/EditorialPrimitives";
+import { EditorialBand } from "@/components/shared/EditorialPrimitives";
 import { resources } from "@/data/resources";
 
 function ResourcesExplorerInner() {
@@ -52,30 +48,11 @@ function ResourcesExplorerInner() {
 
   return (
     <div data-rebrand-page className="bg-background text-foreground">
-      <div className="site-container mx-auto">
-        <Breadcrumb />
-      </div>
-
-      <EditorialBand
-        tone="cream"
-        aria-labelledby="resources-hero-heading"
-        className="border-b border-night/10 dark:border-paper/10"
-        containerClassName="py-14 sm:py-16 md:py-20"
-      >
-        <FadeIn className="max-w-3xl">
-          <EditorialHeading
-            as="h1"
-            id="resources-hero-heading"
-           
-          >
-            Healthcare Resources
-          </EditorialHeading>
-          <EditorialLead className="mt-5">
-            Access educational materials, research publications, and tools to
-            support healthcare knowledge and practices.
-          </EditorialLead>
-        </FadeIn>
-      </EditorialBand>
+      <PageIntro
+        id="resources-hero-heading"
+        title="Healthcare Resources"
+        lead={<p>Educational materials, research and tools to support healthcare knowledge and practice.</p>}
+      />
 
       <EditorialBand
         tone="white"

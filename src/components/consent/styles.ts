@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
  * and light teal on onyx both clear WCAG AA contrast for small bold text.
  */
 export const consentChoiceButtonClassName = cn(
-  "inline-flex min-h-12 w-full items-center justify-center rounded-md px-5 py-3 text-center",
+  "inline-flex min-h-12 w-full items-center justify-center rounded-full px-3 py-3 text-center",
   "font-subheading text-sm font-semibold leading-snug",
   "bg-teal-deep text-paper transition-[background-color,color,transform] duration-200 ease-out",
   "hover:-translate-y-px hover:bg-gold hover:text-night active:translate-y-0",
@@ -29,6 +29,6 @@ export const consentBodyClassName =
   "font-body text-sm leading-relaxed text-ink dark:text-mist";
 
 export const consentSurfaceClassName = cn(
-  "relative border border-teal-deep/15 bg-paper text-night shadow-[0_-8px_32px_rgba(28,31,30,0.12)]",
+  "consent-sheet relative border border-teal-deep/15 bg-paper text-night shadow-[0_-8px_32px_rgba(28,31,30,0.12)]",
   "dark:border-paper/15 dark:bg-night dark:text-paper dark:shadow-[0_-8px_32px_rgba(0,0,0,0.45)]",
 );

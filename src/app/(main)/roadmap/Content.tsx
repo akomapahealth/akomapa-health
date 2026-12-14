@@ -1,5 +1,5 @@
 import { FadeIn } from "@/components/animations";
-import Breadcrumb from "@/components/layout/Breadcrumb";
+import PageIntro from "@/components/shared/PageIntro";
 import RoadmapPhases from "@/components/roadmap/RoadmapPhases";
 import { phases } from "@/components/roadmap/phases";
 import {
@@ -13,31 +13,21 @@ import { CONTACT } from "@/config/contact";
 export default function Content() {
   return (
     <>
-      <div className="site-container mx-auto">
-        <Breadcrumb />
-      </div>
-
-      <EditorialBand
-        tone="cream"
-        aria-labelledby="roadmap-hero-heading"
-        className="relative overflow-hidden border-b border-night/10 dark:border-paper/15"
-        containerClassName="py-14 sm:py-16 md:py-20 lg:py-24"
-      >
-        <FadeIn className="relative z-10 mx-auto max-w-4xl text-center">
-          <EditorialHeading
-            as="h1"
-            id="roadmap-hero-heading"
-            className="text-[2.35rem] sm:text-[3rem] md:text-[3.5rem]"
-          >
-            Building sustainable care, one step at a time.
-          </EditorialHeading>
-          <EditorialLead className="mx-auto mt-6 max-w-3xl">
-            Our comprehensive 3-year roadmap (2025–2028) outlines our journey
-            from launching essential healthcare services to building
-            sustainable, replicable care models across Ghana and beyond.
-          </EditorialLead>
-        </FadeIn>
-      </EditorialBand>
+      <PageIntro
+        id="roadmap-hero-heading"
+        title="Building sustainable care, one step at a time."
+        lead={
+          <p>
+            Our three-year roadmap, 2025 to 2028: from launching essential
+            services to care models that can be repeated across Ghana and beyond.
+          </p>
+        }
+        actions={
+          <EditorialButton href="#roadmap-timeline" variant="solid">
+            See the timeline
+          </EditorialButton>
+        }
+      />
 
       <RoadmapPhases />
 

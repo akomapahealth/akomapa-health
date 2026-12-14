@@ -1,12 +1,12 @@
+import TileGrid from "@/components/shared/TileGrid";
+import ClosingCall from "@/components/shared/ClosingCall";
 import Image from "@/components/common/Image";
 import { FadeIn, FadeInStagger, FadeInStaggerItem } from "@/components/animations";
 import { AnimatedMetric } from "@/components/motion/AnimatedMetric";
-import Breadcrumb from "@/components/layout/Breadcrumb";
 import ProgramDetailHero from "@/components/programs/ProgramDetailHero";
 import ProgramQuoteBand from "@/components/programs/ProgramQuoteBand";
 import {
   EditorialBand,
-  EditorialButton,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -157,9 +157,6 @@ const impactMetrics = [
 export default function Content() {
   return (
     <>
-      <div className="site-container mx-auto">
-        <Breadcrumb />
-      </div>
 
       <ProgramDetailHero
         title="Educating. Empowering. Inspiring the Next Generation of Health Leaders."
@@ -237,11 +234,11 @@ export default function Content() {
             >
               Our Mission
             </EditorialHeading>
-            <EditorialLead className="mt-6 text-paper/90 dark:text-paper/90 md:text-xl">
+            <p data-motion="words" className="mt-8 max-w-[26ch] font-heading text-[clamp(1.9rem,3.6vw,3.4rem)] font-medium leading-[1.1] tracking-[-0.03em] text-paper dark:text-paper">
               To cultivate youth leaders who understand their power to improve
               community health, advocate for well-being, and serve as role models
               of compassion and integrity.
-            </EditorialLead>
+            </p>
           </div>
         </FadeIn>
       </EditorialBand>
@@ -266,27 +263,7 @@ export default function Content() {
           </div>
         </FadeIn>
 
-        <ol className="mt-12 grid border-t border-night/15 md:grid-cols-2 lg:grid-cols-3 dark:border-paper/20">
-          {whatWeDo.map((item, index) => (
-            <li
-              key={item.id}
-              className="border-b border-night/15 px-1 py-7 md:border-r md:px-6 lg:[&:nth-child(3n)]:border-r-0 dark:border-paper/20"
-            >
-              <span
-                aria-hidden="true"
-                className="font-heading text-3xl font-medium tracking-[-0.06em] text-teal dark:text-teal-soft"
-              >
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <h3 className="mt-4 font-heading text-xl font-medium text-night dark:text-paper">
-                {item.title}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-ink/80 dark:text-mist/80">
-                {item.description}
-              </p>
-            </li>
-          ))}
-        </ol>
+        <TileGrid className="mt-12" tone="light" items={whatWeDo.map((item) => ({ title: item.title, body: item.description }))} />
       </EditorialBand>
 
       <EditorialBand
@@ -333,27 +310,7 @@ export default function Content() {
           </FadeIn>
 
           <FadeIn delay={0.1} className="lg:col-span-6">
-            <ol className="grid border-t border-paper/25 sm:grid-cols-2">
-              {mentorshipBenefits.map((benefit, index) => (
-                <li
-                  key={benefit.title}
-                  className="border-b border-paper/25 px-1 py-7 sm:border-r sm:px-6 sm:odd:[&:nth-last-child(-n+1)]:border-r-0 sm:[&:nth-child(2n)]:border-r-0"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="font-heading text-3xl font-medium tracking-[-0.06em] text-teal-soft"
-                  >
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="mt-4 font-heading text-lg font-medium text-paper">
-                    {benefit.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-paper/85">
-                    {benefit.description}
-                  </p>
-                </li>
-              ))}
-            </ol>
+            <TileGrid className="mt-10" tone="dark" items={mentorshipBenefits.map((benefit) => ({ title: benefit.title, body: benefit.description }))} />
           </FadeIn>
         </div>
       </EditorialBand>
@@ -376,27 +333,7 @@ export default function Content() {
           </div>
         </FadeIn>
 
-        <ol className="mt-12 grid border-t border-night/15 md:grid-cols-2 dark:border-paper/20">
-          {howItWorks.map((step, index) => (
-            <li
-              key={step.title}
-              className="border-b border-night/15 px-1 py-7 md:border-r md:px-6 md:odd:[&:nth-last-child(-n+1)]:border-r-0 md:[&:nth-child(2n)]:border-r-0 dark:border-paper/20"
-            >
-              <p className="font-subheading text-sm font-semibold tracking-normal text-teal dark:text-teal-light">
-                {step.eyebrow}
-              </p>
-              <span className="sr-only">
-                Step {String(index + 1).padStart(2, "0")}
-              </span>
-              <h3 className="mt-4 font-heading text-xl font-medium text-night dark:text-paper">
-                {step.title}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-ink/80 dark:text-mist/80 md:text-base">
-                {step.description}
-              </p>
-            </li>
-          ))}
-        </ol>
+        <TileGrid className="mt-12" tone="light" items={howItWorks.map((step) => ({ title: step.title, body: step.description, meta: step.eyebrow }))} />
       </EditorialBand>
 
       <EditorialBand
@@ -425,28 +362,28 @@ export default function Content() {
         <FadeInStagger className="mt-12">
           <div
             data-testid="young-advocates-impact-grid"
-            className="grid w-full max-w-[90rem] grid-cols-1 items-stretch gap-6 md:grid-cols-2 md:gap-8 xl:grid-cols-4 xl:gap-10"
+            className="grid w-full max-w-[90rem] grid-cols-1 items-stretch gap-3 md:grid-cols-2 xl:grid-cols-4"
           >
             {impactMetrics.map((metric) => (
               <FadeInStaggerItem key={metric.id} direction="up" className="h-full min-w-0">
                 <article
                   data-testid="young-advocates-impact-card"
-                  className="flex h-full min-w-0 flex-col border border-paper/25 bg-paper px-6 py-7 text-night sm:px-7 sm:py-8"
+                  className="flex h-full min-w-0 flex-col rounded-[1.75rem] bg-paper/[0.07] p-7 text-paper ring-1 ring-paper/10 md:p-8"
                 >
-                  <p className="font-subheading text-sm font-semibold tracking-normal text-teal">
+                  <p className="font-subheading text-sm font-semibold tracking-normal text-teal-light">
                     {metric.eyebrow}
                   </p>
                   <div className="mt-4 space-y-3">
                     <AnimatedMetric
                       value={metric.value}
                       suffix={metric.suffix ?? ""}
-                      className="font-heading text-5xl font-medium leading-none tracking-tight text-teal md:text-6xl"
+                      className="font-heading text-[clamp(3rem,5vw,4.5rem)] font-medium leading-none tracking-[-0.05em] text-gold-light"
                     />
-                    <h3 className="font-heading text-2xl font-medium leading-tight text-night md:text-[1.75rem]">
+                    <h3 className="font-heading text-2xl font-medium leading-tight text-paper md:text-[1.75rem]">
                       {metric.label}
                     </h3>
                   </div>
-                  <p className="mt-4 flex-1 text-base leading-relaxed text-ink/85">
+                  <p className="mt-4 flex-1 text-base leading-relaxed text-paper/75">
                     {metric.description}
                   </p>
                 </article>
@@ -510,35 +447,13 @@ export default function Content() {
         imageAlt="Akomapa Health"
       />
 
-      <EditorialBand
-        tone="cream"
-        marker="09"
-        id="ya-cta"
-        aria-labelledby="ya-cta-heading"
-      >
-        <FadeIn>
-          <div className="mx-auto max-w-3xl text-center">
-            <EditorialHeading id="ya-cta-heading">
-              Partner or Get Involved
-            </EditorialHeading>
-            <EditorialLead className="mx-auto mt-5 max-w-2xl">
-              We welcome partnerships with schools, education authorities, and
-              organizations dedicated to youth development and community health.
-            </EditorialLead>
-            <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
-              <EditorialButton href="/partnerships" variant="solid">
-                Partner with Us
-              </EditorialButton>
-              <EditorialButton href="/get-involved" variant="amber">
-                Volunteer as a Student
-              </EditorialButton>
-              <EditorialButton href="/donate" variant="outline">
-                Support the Program
-              </EditorialButton>
-            </div>
-          </div>
-        </FadeIn>
-      </EditorialBand>
+      <ClosingCall
+        sectionId="ya-cta"
+        id="ya-cta-heading"
+        statement="Partner or Get Involved"
+        body={<p>We welcome partnerships with schools, education authorities, and organizations dedicated to youth development and community health.</p>}
+        actions={[{ label: "Partner with Us", href: "/partnerships" }, { label: "Volunteer as a Student", href: "/get-involved" }, { label: "Support the Program", href: "/donate" }]}
+      />
     </>
   );
 }

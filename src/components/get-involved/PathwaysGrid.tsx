@@ -1,15 +1,8 @@
 "use client";
 
-import {
-  FadeIn,
-  FadeInStagger,
-  FadeInStaggerItem,
-} from "@/components/animations";
-import {
-  EditorialBand,
-  EditorialHeading,
-  EditorialLead,
-} from "@/components/shared/EditorialPrimitives";
+import { FadeInStagger, FadeInStaggerItem } from "@/components/animations";
+import { EditorialBand } from "@/components/shared/EditorialPrimitives";
+import SectionIntro from "@/components/shared/SectionIntro";
 import PathwayCard from "@/components/get-involved/PathwayCard";
 import { getInvolvedPathways } from "@/data/get-involved";
 
@@ -18,28 +11,18 @@ export default function PathwaysGrid() {
     <EditorialBand
       id="pathways"
       tone="cream"
-      marker="01"
       className="overflow-clip scroll-mt-20"
       aria-labelledby="pathways-heading"
-      containerClassName="chapter-layout"
     >
-      <FadeIn className="max-w-md">
-        <EditorialHeading id="pathways-heading">
-          Find the way you want to contribute
-        </EditorialHeading>
-        <EditorialLead className="mt-5 max-w-2xl">
-          Six distinct pathways for different audiences and interest levels.
-          Choose the one that fits your goals — every path strengthens ethical
-          global health leadership.
-        </EditorialLead>
-      </FadeIn>
+      <SectionIntro
+        id="pathways-heading"
+        title="Find the way you want to contribute"
+        lead={`${getInvolvedPathways.length} pathways for different goals and levels of time. Every one strengthens ethical global health leadership.`}
+      />
 
-      <FadeInStagger
-        className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:gap-10"
-        staggerDelay={0.08}
-      >
+      <FadeInStagger className="mt-14 border-t border-hairline" staggerDelay={0.08}>
         {getInvolvedPathways.map((pathway) => (
-          <FadeInStaggerItem key={pathway.id} className="h-full">
+          <FadeInStaggerItem key={pathway.id}>
             <PathwayCard
               id={pathway.id}
               icon={pathway.icon}

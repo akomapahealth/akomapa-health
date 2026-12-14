@@ -12,9 +12,9 @@ import { UG_TRAINING_FORM_URL } from "@/config/links";
 
 export const getInvolvedHero = {
   eyebrow: "Engagement Pathways",
-  title: "Get Involved",
+  title: "Find your place in the work.",
   subtitle:
-    "Choose a pathway that matches your goals — student leadership, Academy training, faculty mentorship, research, partnerships, or financial support.",
+    "Lead as a student, train in the Academy, mentor, research, partner or give.",
   image: {
     src: "/highlights/Akomapa-73.jpg",
     alt: "Akomapa volunteers in yellow shirts gathered outdoors",

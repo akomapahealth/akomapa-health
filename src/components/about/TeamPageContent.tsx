@@ -1,299 +1,196 @@
-import Breadcrumb from "@/components/layout/Breadcrumb";
-import TeamHeroNetwork from "@/components/about/TeamHeroNetwork";
+import TeamHeroNetwork, { type ConstellationPerson } from "@/components/about/TeamHeroNetwork";
 import TeamMemberDialog from "@/components/about/TeamMemberDialog";
-import {
-  FadeIn,
-  FadeInStagger,
-  FadeInStaggerItem,
-} from "@/components/animations";
-import {
-  EditorialBand,
-  EditorialButton,
-  EditorialHeading,
-  EditorialLead,
-} from "@/components/shared/EditorialPrimitives";
+import { FadeInStagger, FadeInStaggerItem } from "@/components/animations";
+import { EditorialButton } from "@/components/shared/EditorialPrimitives";
+import PageIntro from "@/components/shared/PageIntro";
+import SectionIntro from "@/components/shared/SectionIntro";
+import ClosingCall from "@/components/shared/ClosingCall";
 import {
   advisoryBoardMembers,
   executiveLeadership,
   internationalLeadership,
   teamDepartments,
-  teamHeroPeople,
 } from "@/data/team";
 
-const heroStats = [
-  { value: String(executiveLeadership.length), label: "Executive Leaders" },
-  { value: String(teamDepartments.length), label: "Departments" },
-  { value: "100+", label: "Volunteers Inspired" },
-];
+const isPlaceholder = (src: string) => /placeholder/i.test(src);
+
+/** Everyone on the page with a real portrait, grouped the way the directory is. */
+const constellationPeople: ConstellationPerson[] = [
+  ...[...executiveLeadership, ...internationalLeadership].map((m) => ({ ...m, group: "leadership" })),
+  ...teamDepartments.flatMap((d) => d.members.map((m) => ({ ...m, group: d.name }))),
+]
+  .filter((p) => !isPlaceholder(p.image))
+  .map(({ id, name, title, image, group }) => ({ id, name, title, image, group }));
+
+const memberCount =
+  executiveLeadership.length +
+  internationalLeadership.length +
+  teamDepartments.reduce((n, d) => n + d.members.length, 0);
 
 export default function TeamPageContent() {
   return (
-    <div data-rebrand-page className="bg-background text-foreground">
-      <div className="site-container mx-auto">
-        <Breadcrumb />
-      </div>
+    <div data-rebrand-page className="bg-canvas text-fg">
+      <PageIntro
+        id="team-hero-heading"
+        layout="split"
+        title="The people behind the care."
+        lead={
+          <p>
+            Students, clinicians and builders from Cape Coast to Yale, working
+            with communities in Ghana. {memberCount} people across leadership
+            and {teamDepartments.length} departments.
+          </p>
+        }
+        actions={
+          <>
+            <EditorialButton href="/contact" variant="solid">
+              Meet with Us
+            </EditorialButton>
+            <EditorialButton href="/get-involved" variant="amber">
+              Join the Movement
+            </EditorialButton>
+          </>
+        }
+        media={<TeamHeroNetwork people={constellationPeople} />}
+      />
 
-      <EditorialBand
-        tone="teal"
-        aria-labelledby="team-hero-heading"
-        className="border-b border-paper/20 bg-teal-deep"
+      <nav
+        aria-label="Team directory"
+        className="sticky top-[4.75rem] z-20 border-y border-hairline bg-canvas/85 backdrop-blur-md"
       >
-        <div
-          data-team-hero
-          className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-6 xl:gap-8 2xl:gap-12"
-        >
-          <div className="lg:col-span-5">
-            <EditorialHeading
-              as="h1"
-              id="team-hero-heading"
-              className="max-w-3xl text-[2.25rem] text-paper sm:text-[2.75rem] md:text-[3.1rem] lg:text-[2.5rem] xl:text-[2.75rem] 2xl:text-[3.1rem]"
+        <div className="site-container mx-auto flex gap-1 overflow-x-auto px-4 py-2 [scrollbar-width:none]">
+          {[
+            ["executive-team-heading", "Leadership"],
+            ["team-members-heading", "Departments"],
+            ["advisory-board-heading", "Advisory board"],
+          ].map(([id, label]) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              className="inline-flex min-h-11 shrink-0 items-center rounded-full px-4 text-sm font-semibold text-fg-muted transition-colors hover:bg-teal-deep/[0.06] hover:text-teal-deep focus-visible:outline-2 focus-visible:outline-focus dark:hover:text-teal-light"
             >
-              We are a youth-powered team reimagining healthcare with heart,
-              science, and shared purpose.
-            </EditorialHeading>
-            <EditorialLead className="mt-6 max-w-2xl text-[0.95rem] text-paper/85 dark:text-paper/85 md:text-base xl:text-[1.05rem]">
-              From Cape Coast to Yale and UCLA, Akomapa leaders blend academic
-              rigor, community roots, and relentless hope to build a
-              student-powered model of care that is ethical, joyful, and
-              unstoppable.
-            </EditorialLead>
-
-            <dl className="mt-8 grid border-y border-paper/25 sm:grid-cols-3">
-              {heroStats.map((stat, index) => (
-                <div
-                  key={stat.label}
-                  className={`py-5 sm:px-5 ${
-                    index > 0
-                      ? "border-t border-paper/25 sm:border-l sm:border-t-0"
-                      : ""
-                  }`}
-                >
-                  <dd className="font-heading text-2xl font-medium text-paper sm:text-3xl">
-                    {stat.value}
-                  </dd>
-                  <dt className="mt-2 font-subheading text-sm font-semibold tracking-normal text-paper/70">
-                    {stat.label}
-                  </dt>
-                </div>
-              ))}
-            </dl>
-
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <EditorialButton
-                href="/contact"
-                variant="light"
-                className="text-teal-deep focus-visible:ring-gold-light sm:min-w-40"
-              >
-                Meet with Us
-              </EditorialButton>
-              <EditorialButton
-                href="/get-involved"
-                variant="amber"
-                className="focus-visible:ring-gold-light sm:min-w-40"
-              >
-                Join the Movement
-              </EditorialButton>
-            </div>
-          </div>
-
-          <TeamHeroNetwork people={teamHeroPeople} />
+              {label}
+            </a>
+          ))}
         </div>
-      </EditorialBand>
-
-      <nav aria-label="Team directory" className="site-container mx-auto flex flex-wrap gap-x-8 border-b border-hairline px-4 py-4">
-        {[
-          ["executive-team-heading", "Leadership"],
-          ["international-team-heading", "International"],
-          ["team-members-heading", "Departments"],
-          ["advisory-board-heading", "Advisory board"],
-        ].map(([id, label]) => (
-          <a key={id} href={`#${id}`} className="inline-flex min-h-11 items-center text-brand underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-focus">
-            {label}
-          </a>
-        ))}
       </nav>
 
-      <EditorialBand
-        tone="cream"
-        marker="02"
+      <section
         data-team-section="executive"
         aria-labelledby="executive-team-heading"
+        className="scroll-mt-32 bg-canvas"
       >
-        <FadeIn className="grid gap-8 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
-            <EditorialHeading id="executive-team-heading">
-              Executive Leadership
-            </EditorialHeading>
-            <p className="mt-3 text-xl text-fg-muted">
-              The builders behind the Akomapa model
-            </p>
+        <div className="site-container mx-auto px-4 py-20 md:py-28">
+          <SectionIntro
+            id="executive-team-heading"
+            title="Leadership"
+            lead="The founders who built the Akomapa model, and the country managers who keep it rooted in Ghana."
+          />
+          <FadeInStagger className="mt-14 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+            {executiveLeadership.map((member) => (
+              <FadeInStaggerItem key={member.id} className="h-full">
+                <TeamMemberDialog member={member} />
+              </FadeInStaggerItem>
+            ))}
+          </FadeInStagger>
+
+          <div
+            data-team-section="international"
+            aria-labelledby="international-team-heading"
+            role="region"
+            className="mt-20 grid gap-8 border-t border-hairline pt-10 lg:grid-cols-12 lg:gap-12"
+          >
+            <div className="lg:col-span-3">
+              <h3 id="international-team-heading" className="font-heading text-2xl font-medium tracking-[-0.02em]">
+                International
+              </h3>
+              <p className="mt-2 text-fg-muted">Country managers, Ghana</p>
+            </div>
+            <FadeInStagger className="grid grid-cols-2 gap-x-6 gap-y-10 lg:col-span-9 lg:grid-cols-4">
+              {internationalLeadership.map((member) => (
+                <FadeInStaggerItem key={member.id} className="h-full">
+                  <TeamMemberDialog member={member} appearance="member" />
+                </FadeInStaggerItem>
+              ))}
+            </FadeInStagger>
           </div>
-          <EditorialLead className="max-w-3xl lg:col-span-7 lg:pt-8">
-            Each leader blends academic excellence, community credibility, and
-            operational discipline. Together, they mentor the next generation
-            of ethical global health professionals while ensuring every clinic
-            day reflects empathy, rigor, and trust.
-          </EditorialLead>
-        </FadeIn>
+        </div>
+      </section>
 
-        <FadeInStagger className="mt-12 grid items-stretch gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-          {executiveLeadership.map((member) => (
-            <FadeInStaggerItem key={member.id} className="h-full">
-              <TeamMemberDialog member={member} />
-            </FadeInStaggerItem>
-          ))}
-        </FadeInStagger>
-      </EditorialBand>
-
-      <EditorialBand
-        tone="white"
-        marker="03"
-        data-team-section="international"
-        aria-labelledby="international-team-heading"
-        className="border-y border-teal-deep/15 dark:border-teal-light/20"
-      >
-        <FadeIn className="grid gap-8 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
-            <EditorialHeading id="international-team-heading">
-              International
-            </EditorialHeading>
-            <p className="mt-3 text-xl text-fg-muted">
-              Country leadership connecting Ghana and global partners
-            </p>
-          </div>
-          <EditorialLead className="max-w-3xl lg:col-span-7 lg:pt-8">
-            Our Country Managers in Ghana anchor local partnerships, student
-            programs, and clinic operations so Akomapa&apos;s work stays rooted
-            in the communities we serve.
-          </EditorialLead>
-        </FadeIn>
-
-        <FadeInStagger className="mt-12 grid items-stretch gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-          {internationalLeadership.map((member) => (
-            <FadeInStaggerItem key={member.id} className="h-full">
-              <TeamMemberDialog member={member} />
-            </FadeInStaggerItem>
-          ))}
-        </FadeInStagger>
-      </EditorialBand>
-
-      <EditorialBand
-        tone="cream"
-        marker="04"
+      <section
         data-team-section="departments"
         aria-labelledby="team-members-heading"
+        className="scroll-mt-32 bg-surface-alt"
       >
-        <FadeIn className="grid gap-8 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
-            <EditorialHeading id="team-members-heading">
-              Our Departments
-            </EditorialHeading>
-            <p className="mt-3 text-xl text-fg-muted">
-              The people turning shared purpose into daily practice
-            </p>
+        <div className="site-container mx-auto px-4 py-20 md:py-28">
+          <SectionIntro
+            id="team-members-heading"
+            title="Departments"
+            lead={`${teamDepartments.length} teams turning shared purpose into daily practice: education, research, technology, partnerships and the operations behind them.`}
+          />
+          <div className="mt-14 border-b border-hairline">
+            {teamDepartments.map((department) => (
+              <section
+                key={department.id}
+                data-team-department={department.id}
+                aria-labelledby={`department-${department.id}`}
+                className="dept-row"
+              >
+                <div className="dept-row-label">
+                  <h3
+                    id={`department-${department.id}`}
+                    className="font-heading text-2xl font-medium tracking-[-0.02em] md:text-[1.75rem]"
+                  >
+                    {department.name}
+                  </h3>
+                  <p className="mt-1 text-sm text-fg-muted">
+                    {department.members.length}{" "}
+                    {department.members.length === 1 ? "person" : "people"}
+                  </p>
+                </div>
+                <FadeInStagger className="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 xl:grid-cols-4">
+                  {department.members.map((member) => (
+                    <FadeInStaggerItem key={member.id} className="h-full min-w-0">
+                      <TeamMemberDialog member={member} appearance="member" />
+                    </FadeInStaggerItem>
+                  ))}
+                </FadeInStagger>
+              </section>
+            ))}
           </div>
-          <EditorialLead className="max-w-3xl lg:col-span-7 lg:pt-8">
-            Organization-wide teams turn shared purpose into coordinated
-            education, research, technology, partnerships, and responsible
-            operations.
-          </EditorialLead>
-        </FadeIn>
-
-        <div className="mt-14 space-y-16 lg:space-y-20">
-          {teamDepartments.map((department, departmentIndex) => (
-            <section
-              key={department.id}
-              data-team-department={department.id}
-              aria-labelledby={`department-${department.id}`}
-              className="border-t border-teal-deep/20 pt-7 dark:border-teal-light/25"
-            >
-              <div className="flex items-baseline gap-4">
-                <span className="font-subheading text-xs font-bold tabular-nums tracking-[0.16em] text-teal dark:text-teal-light" aria-hidden="true">
-                  {String(departmentIndex + 1).padStart(2, "0")}
-                </span>
-                <h3 id={`department-${department.id}`} className="font-heading text-2xl font-medium text-night dark:text-paper sm:text-3xl">
-                  {department.name}
-                </h3>
-              </div>
-              <FadeInStagger className="mt-8 grid items-stretch gap-x-8 gap-y-10 lg:grid-cols-2 lg:gap-y-12">
-                {department.members.map((member) => (
-                  <FadeInStaggerItem key={member.id} className="h-full min-w-0">
-                    <TeamMemberDialog member={member} appearance="member" />
-                  </FadeInStaggerItem>
-                ))}
-              </FadeInStagger>
-            </section>
-          ))}
         </div>
-      </EditorialBand>
+      </section>
 
-      <EditorialBand
-        tone="onyx"
-        marker="05"
+      <section
         data-team-section="advisor"
         aria-labelledby="advisory-board-heading"
-        className="border-y border-teal-light/35"
+        className="scroll-mt-32 bg-night-deep text-paper"
       >
-        <FadeIn className="grid gap-8 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
-            <EditorialHeading id="advisory-board-heading">
-              Advisory Board
-            </EditorialHeading>
-            <p className="mt-3 text-xl text-paper/80">
-              Global experts guiding our ethics, science, and scale
-            </p>
-          </div>
-          <EditorialLead className="max-w-3xl text-paper/78 dark:text-paper/78 lg:col-span-7 lg:pt-8">
-            Learning from global leaders sits at the heart of our model. Faculty
-            and advisors from partner institutions worldwide keep Akomapa
-            clinically sound, academically rigorous, and deeply community-rooted
-            as we expand across regions.
-          </EditorialLead>
-        </FadeIn>
+        <div className="site-container mx-auto px-4 py-20 md:py-28">
+          <SectionIntro
+            id="advisory-board-heading"
+            title="Advisory Board"
+            lead="Faculty and leaders from partner institutions who keep the work clinically sound and academically rigorous."
+          />
+          <FadeInStagger className="mt-14 grid grid-cols-2 gap-x-5 gap-y-12 sm:grid-cols-3 lg:grid-cols-4">
+            {advisoryBoardMembers.map((member) => (
+              <FadeInStaggerItem key={member.id} className="h-full">
+                <TeamMemberDialog member={member} appearance="advisor" />
+              </FadeInStaggerItem>
+            ))}
+          </FadeInStagger>
+        </div>
+      </section>
 
-        <FadeInStagger className="mt-12 grid items-stretch gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-          {advisoryBoardMembers.map((member) => (
-            <FadeInStaggerItem key={member.id} className="h-full">
-              <TeamMemberDialog member={member} appearance="advisor" />
-            </FadeInStaggerItem>
-          ))}
-        </FadeInStagger>
-      </EditorialBand>
-
-      <EditorialBand
-        tone="cream"
-        marker="06"
-        aria-labelledby="team-cta-heading"
-      >
-        <FadeIn className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-16">
-          <div className="lg:col-span-7">
-            <EditorialHeading id="team-cta-heading">
-              Join the hearts behind the mission
-            </EditorialHeading>
-            <EditorialLead className="mt-5 max-w-3xl">
-              We are always looking for faculty, mentors, collaborators, and
-              students who believe in ethical, student-powered healthcare. Your
-              expertise, story, or sponsorship could open the next door for
-              patients we serve.
-            </EditorialLead>
-          </div>
-          <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
-            <EditorialButton
-              href="/partnerships"
-              className="bg-teal-deep focus-visible:ring-teal-deep dark:focus-visible:ring-gold-light"
-            >
-              Partner with Akomapa
-            </EditorialButton>
-            <EditorialButton
-              href="/get-involved"
-              variant="amber"
-              className="focus-visible:ring-teal-deep dark:focus-visible:ring-gold-light"
-            >
-              Apply to Serve
-            </EditorialButton>
-          </div>
-        </FadeIn>
-      </EditorialBand>
+      <ClosingCall
+        id="team-cta-heading"
+        statement="Bring your skills to the work."
+        body="Faculty, mentors, collaborators and students who believe in ethical, student-powered care."
+        actions={[
+          { label: "Apply to Serve", href: "/get-involved" },
+          { label: "Partner with Akomapa", href: "/partnerships" },
+        ]}
+      />
     </div>
   );
 }

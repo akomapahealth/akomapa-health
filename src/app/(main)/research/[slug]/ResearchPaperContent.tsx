@@ -1,4 +1,4 @@
-import Breadcrumb from "@/components/layout/Breadcrumb";
+import PageIntro from "@/components/shared/PageIntro";
 import {
   PublicationArticleMeasure,
   PublicationBackLink,
@@ -24,59 +24,45 @@ export default function ResearchPaperContent({
 
   return (
     <article data-rebrand-page className="bg-background text-foreground">
-      <div className="site-container mx-auto">
-        <Breadcrumb />
-      </div>
-
-      <EditorialBand
-        tone="teal"
-        aria-labelledby="research-paper-heading"
-        className="border-b border-paper/20 bg-teal-deep"
-        containerClassName="py-14 sm:py-16 md:py-20 lg:py-24"
-      >
-        <PublicationBackLink href="/research" tone="light">
-          Back to Research
-        </PublicationBackLink>
-
-        <EditorialHeading
-          as="h1"
-          id="research-paper-heading"
-          className="max-w-4xl text-[1.85rem] text-paper sm:text-[2.35rem] md:text-[2.85rem] lg:text-[3.25rem]"
-        >
-          {paper.title}
-        </EditorialHeading>
-        <p className="mt-4 text-sm font-medium text-teal-soft">
-          {paper.journal ?? "Research Paper"}
-        </p>
-        <PublicationMeta
-          className="mt-5 text-paper/85 [&_dd]:text-paper"
-          items={[
-            { label: "Authors", value: paper.authors },
-            {
-              label: "Published",
-              value: `Published: ${paper.date}`,
-              dateTime: paper.publishedAt,
-            },
-            ...(paper.doi && doiUrl
-              ? [
-                  {
-                    label: "DOI",
-                    value: (
-                      <a
-                        href={doiUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-11 items-center underline decoration-gold-light/60 underline-offset-4 transition-colors hover:decoration-gold-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-light"
-                      >
-                        DOI: {paper.doi}
-                      </a>
-                    ),
-                  },
-                ]
-              : []),
-          ]}
-        />
-      </EditorialBand>
+      <PageIntro
+        id="research-paper-heading"
+        className="page-intro--long"
+        title={paper.title}
+        lead={<p className="font-semibold text-teal-deep dark:text-teal-light">{paper.journal ?? "Research Paper"}</p>}
+        footer={
+          <div className="space-y-6">
+            <PublicationMeta
+              className="text-fg-muted [&_dd]:text-fg"
+              items={[
+                { label: "Authors", value: paper.authors },
+                {
+                  label: "Published",
+                  value: `Published: ${paper.date}`,
+                  dateTime: paper.publishedAt,
+                },
+                ...(paper.doi && doiUrl
+                  ? [
+                      {
+                        label: "DOI",
+                        value: (
+                          <a
+                            href={doiUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex min-h-11 items-center underline decoration-teal/50 underline-offset-4 transition-colors hover:decoration-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+                          >
+                            DOI: {paper.doi}
+                          </a>
+                        ),
+                      },
+                    ]
+                  : []),
+              ]}
+            />
+            <PublicationBackLink href="/research">Back to Research</PublicationBackLink>
+          </div>
+        }
+      />
 
       <EditorialBand
         tone="cream"

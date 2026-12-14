@@ -60,7 +60,7 @@ export default function NCDFutureVision() {
                 <p className="font-subheading text-xs font-semibold tracking-normal text-gold-light/90">
                   Target by {target.futureYear}
                 </p>
-                <p className="mt-2 font-heading text-3xl font-medium tracking-tight text-gold-light md:text-4xl">
+                <p className="mt-2 font-heading text-[clamp(2.5rem,4.5vw,4rem)] font-medium leading-none tracking-[-0.04em] text-gold-light">
                   {target.futureValue}
                 </p>
               </dd>

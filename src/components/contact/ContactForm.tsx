@@ -117,7 +117,7 @@ function ContactDetails() {
   );
 }
 
-function ContactFormContent() {
+function ContactFormContent({ showDetails = true }: { showDetails?: boolean }) {
   const searchParams = useSearchParams();
   const [state, setState] = useState<"idle" | "success" | "error">("idle");
   const form = useForm<GeneralInquiryFormValues, unknown, GeneralInquiryInput>({
@@ -203,7 +203,7 @@ function ContactFormContent() {
         >
           Send another message
         </Button>
-        <ContactDetails />
+        {showDetails ? <ContactDetails /> : null}
       </div>
     );
   }
@@ -412,19 +412,19 @@ function ContactFormContent() {
           </Button>
         </form>
       </Form>
-      <ContactDetails />
+      {showDetails ? <ContactDetails /> : null}
     </div>
   );
 }
 
-export default function ContactForm() {
+export default function ContactForm({ showDetails = true }: { showDetails?: boolean } = {}) {
   return (
     <Suspense
       fallback={
         <div className={editorialFormShellClassName}>Loading contact form…</div>
       }
     >
-      <ContactFormContent />
+      <ContactFormContent showDetails={showDetails} />
     </Suspense>
   );
 }

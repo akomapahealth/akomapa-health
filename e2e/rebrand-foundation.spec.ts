@@ -23,14 +23,14 @@ const initiativeLinks = [
 ] as const;
 
 const destinationRoutes = [
-  { path: "/about", heading: "A Student-Powered Movement for Ethical Global Health Leadership" },
-  { path: "/philosophy", heading: "Our Philosophy" },
+  { path: "/about", heading: "A student-powered movement for ethical global health." },
+  { path: "/philosophy", heading: "Care rooted in ethics, built through partnership and measured by impact that lasts." },
   { path: "/academy", heading: "Akomapa Academy" },
-  { path: "/ncd-impact", heading: "NCD Impact" },
-  { path: "/partnerships", heading: "Our Partnerships" },
+  { path: "/ncd-impact", heading: "The Silent Epidemic" },
+  { path: "/partnerships", heading: "Building Together, Not For" },
   { path: "/impact", heading: "Our Impact" },
   { path: "/community-hubs", heading: "Student-Powered Community Health Hubs" },
-  { path: "/get-involved", heading: "Get Involved" },
+  { path: "/get-involved", heading: "Find your place in the work." },
 ] as const;
 
 async function preparePage(page: Page, theme?: "light" | "dark") {

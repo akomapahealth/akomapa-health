@@ -5,6 +5,7 @@ import {
   FadeInStagger,
   FadeInStaggerItem,
 } from "@/components/animations";
+import TargetProgress from "@/components/impact/TargetProgress";
 import { AnimatedMetric } from "@/components/motion/AnimatedMetric";
 import {
   EditorialBand,
@@ -73,7 +74,7 @@ export default function LeadershipImpactSection() {
                     value={value}
                     prefix={prefix}
                     suffix={suffix}
-                    className="font-heading text-4xl font-medium tracking-tight text-gold-light md:text-5xl"
+                    className="font-heading text-[clamp(2.75rem,5vw,4.5rem)] font-medium leading-none tracking-[-0.04em] text-gold-light"
                   />
                   {metric.futureValue ? (
                     <p className="mt-3 text-sm leading-relaxed text-mist/70">
@@ -82,6 +83,9 @@ export default function LeadershipImpactSection() {
                       </span>
                       {metric.futureYear ? ` by ${metric.futureYear}` : null}
                     </p>
+                  ) : null}
+                  {metric.futureValue ? (
+                    <TargetProgress current={metric.currentValue} target={metric.futureValue} />
                   ) : null}
                 </dd>
               </FadeInStaggerItem>

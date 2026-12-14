@@ -1,149 +1,109 @@
-"use client";
-
 import Image from "@/components/common/Image";
-import { FadeIn } from "@/components/animations";
+import Breadcrumb from "@/components/layout/Breadcrumb";
 import { getHubStatusLabel } from "@/components/community-hubs/hub-status";
-import {
-  EditorialBand,
-  EditorialButton,
-  EditorialHeading,
-  EditorialLead,
-} from "@/components/shared/EditorialPrimitives";
+import { EditorialButton } from "@/components/shared/EditorialPrimitives";
+import PageIntro from "@/components/shared/PageIntro";
+import PulseRule from "@/components/shared/PulseRule";
 import type { CommunityHub } from "@/lib/types";
+import { cn } from "@/lib/utils";
 
 type HubDetailHeroProps = {
   hub: CommunityHub;
 };
 
-export default function HubDetailHero({ hub }: HubDetailHeroProps) {
-  const statusLabel = getHubStatusLabel(hub.status);
+function StatusPill({ hub, onPhoto = false }: { hub: CommunityHub; onPhoto?: boolean }) {
+  return (
+    <span
+      className={cn(
+        "inline-flex min-h-8 items-center gap-2 rounded-full px-3 text-sm font-semibold",
+        onPhoto ? "bg-paper/15 text-paper backdrop-blur-md" : "bg-teal-deep/[0.07] text-teal-deep dark:text-teal-light",
+      )}
+    >
+      <span aria-hidden="true" className={cn("h-2 w-2 rounded-full", hub.status === "active" ? "bg-teal-light" : "bg-gold")} />
+      {getHubStatusLabel(hub.status)}
+    </span>
+  );
+}
 
+export default function HubDetailHero({ hub }: HubDetailHeroProps) {
   if (hub.heroPresentation === "background") {
     return (
       <section
         aria-labelledby="hub-detail-hero-heading"
-        data-editorial-band
-        data-editorial-tone="teal"
+        data-page-intro
         data-hub-id={hub.id}
         data-hub-status={hub.status}
         data-hub-hero-presentation="background"
-        className="relative isolate flex min-h-[620px] items-end overflow-clip border-b border-paper/20 bg-teal-deep text-paper sm:min-h-[680px] lg:min-h-[720px]"
+        className="bg-canvas"
       >
-        <Image
-          src={hub.image}
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="parallax-hero -z-20 object-cover object-center"
-          data-hub-hero-background
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-teal-midnight/10"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-gradient-to-t from-teal-midnight via-transparent to-transparent"
-        />
-
-        <div className="site-container mx-auto w-full px-4 pt-56 pb-8 md:pt-64 lg:pb-14">
-          <FadeIn className="max-w-3xl">
-            <div
-              data-hub-hero-panel
-              className="bg-teal-midnight/90 p-6 sm:p-8 lg:p-10"
-            >
-              <EditorialHeading
-                as="h1"
+        <div className="site-container mx-auto px-4">
+          <Breadcrumb />
+        </div>
+        <div className="px-2 pb-6 sm:px-3">
+          <div className="relative isolate flex min-h-[38rem] items-end overflow-clip rounded-[2rem] bg-teal-midnight text-paper sm:min-h-[44rem] lg:min-h-[86svh]">
+            <Image
+              src={hub.image}
+              alt=""
+              fill
+              priority
+              sizes="100vw"
+              className="-z-20 object-cover object-center"
+              data-hub-hero-background
+            />
+            <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-teal-midnight via-teal-midnight/45 to-teal-midnight/5" />
+            <div data-hub-hero-panel className="site-container mx-auto w-full px-4 pt-48 pb-10 sm:px-8 lg:pb-14">
+              <StatusPill hub={hub} onPhoto />
+              <h1
                 id="hub-detail-hero-heading"
-                className="max-w-4xl text-[2.35rem] text-paper sm:text-[3rem] md:text-[3.5rem] lg:text-[4rem]"
+                data-motion="lines"
+                className="page-intro-title mt-6 max-w-[16ch] font-heading !text-paper"
               >
                 {hub.name}
-              </EditorialHeading>
-              <p className="mt-4 text-sm font-medium text-teal-soft">
-                {statusLabel}
-              </p>
-              <p className="mt-4 text-base font-medium text-paper/85 sm:text-lg">
-                {hub.location}, {hub.country}
-              </p>
-              <EditorialLead className="mt-6 max-w-2xl text-paper/88 dark:text-paper/88">
-                {hub.description}
-              </EditorialLead>
-              {hub.cta ? (
-                <EditorialButton
-                  href={hub.cta.href}
-                  external={hub.cta.external}
-                  variant="amber"
-                  className="mt-8"
-                >
-                  {hub.cta.label}
-                </EditorialButton>
-              ) : null}
+              </h1>
+              <PulseRule className="mt-8 [&_path]:!stroke-teal-light" />
+              <div className="mt-6 grid gap-6 lg:grid-cols-12">
+                <div className="lg:col-span-7 lg:col-start-6">
+                  <p className="text-base font-semibold text-paper/90 sm:text-lg">
+                    {hub.location}, {hub.country}
+                  </p>
+                  <p className="mt-3 max-w-[52ch] text-lg leading-relaxed text-paper/85">{hub.description}</p>
+                  {hub.cta ? (
+                    <EditorialButton href={hub.cta.href} external={hub.cta.external} variant="amber" className="mt-8">
+                      {hub.cta.label}
+                    </EditorialButton>
+                  ) : null}
+                </div>
+              </div>
             </div>
-          </FadeIn>
+          </div>
         </div>
       </section>
     );
   }
 
   return (
-    <EditorialBand
-      tone="teal"
-      aria-labelledby="hub-detail-hero-heading"
-      className="border-b border-paper/20 bg-teal-deep"
-      containerClassName="py-14 sm:py-16 md:py-20 lg:py-24"
-      data-hub-id={hub.id}
-      data-hub-status={hub.status}
-      data-hub-hero-presentation="split"
-    >
-      <div className="grid gap-12 lg:grid-cols-12 lg:items-end lg:gap-16">
-        <FadeIn className="lg:col-span-7 lg:pb-8">
-          <EditorialHeading
-            as="h1"
-            id="hub-detail-hero-heading"
-            className="max-w-4xl text-[2.35rem] text-paper sm:text-[3rem] md:text-[3.5rem] lg:text-[4rem]"
-          >
-            {hub.name}
-          </EditorialHeading>
-          <p className="mt-4 text-sm font-medium text-teal-soft">
-            {statusLabel}
-          </p>
-          <p className="mt-4 text-base font-medium text-paper/85 sm:text-lg">
-            {hub.location}, {hub.country}
-          </p>
-          <EditorialLead className="mt-6 max-w-2xl text-paper/88 dark:text-paper/88">
-            {hub.description}
-          </EditorialLead>
-          {hub.cta ? (
-            <EditorialButton
-              href={hub.cta.href}
-              external={hub.cta.external}
-              variant="amber"
-              className="mt-8"
-            >
+    <div data-hub-id={hub.id} data-hub-status={hub.status} data-hub-hero-presentation="split">
+      <PageIntro
+        id="hub-detail-hero-heading"
+        title={hub.name}
+        lead={
+          <>
+            <p className="font-semibold text-fg">
+              {hub.location}, {hub.country}
+            </p>
+            <p>{hub.description}</p>
+          </>
+        }
+        actions={
+          hub.cta ? (
+            <EditorialButton href={hub.cta.href} external={hub.cta.external} variant="amber">
               {hub.cta.label}
             </EditorialButton>
-          ) : null}
-        </FadeIn>
-
-        <FadeIn direction="left" delay={0.15} className="relative lg:col-span-5">
-          <span
-            aria-hidden="true"
-            className="absolute -top-3 left-0 z-10 h-1 w-24 md:w-36"
-            style={{ backgroundColor: hub.color }}
-          />
-          <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-paper/25 bg-teal-deep">
-            <Image
-              src={hub.image}
-              alt={`${hub.name} community health hub`}
-              fill
-              priority
-              sizes="(min-width: 1024px) 38vw, 100vw"
-              className="object-cover"
-            />
-          </div>
-        </FadeIn>
-      </div>
-    </EditorialBand>
+          ) : undefined
+        }
+        footer={<StatusPill hub={hub} />}
+        image={{ src: hub.image, alt: `${hub.name} community health hub`, position: "50% 45%" }}
+      />
+    </div>
   );
 }

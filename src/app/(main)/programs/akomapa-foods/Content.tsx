@@ -1,11 +1,12 @@
+import TileGrid from "@/components/shared/TileGrid";
+import ClosingCall from "@/components/shared/ClosingCall";
 import Image from "@/components/common/Image";
+import NextImage from "next/image";
 import { FadeIn } from "@/components/animations";
-import Breadcrumb from "@/components/layout/Breadcrumb";
 import ProgramDetailHero from "@/components/programs/ProgramDetailHero";
 import ProgramQuoteBand from "@/components/programs/ProgramQuoteBand";
 import {
   EditorialBand,
-  EditorialButton,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -87,9 +88,6 @@ const partners = [
 export default function Content() {
   return (
     <>
-      <div className="site-container mx-auto">
-        <Breadcrumb />
-      </div>
 
       <ProgramDetailHero
         title="Nourishing Health. Sustaining Care. Empowering Communities."
@@ -158,20 +156,20 @@ export default function Content() {
         className="bg-teal-deep"
       >
         <FadeIn>
-          <div className="max-w-4xl">
+          <div className="max-w-6xl">
             <EditorialHeading
               id="foods-vision-heading"
               className="text-paper"
             >
               Our Vision
             </EditorialHeading>
-            <EditorialLead className="mt-6 text-paper/90 dark:text-paper/90 md:text-xl">
+            <p data-motion="words" className="mt-8 max-w-[26ch] font-heading text-[clamp(1.9rem,3.6vw,3.4rem)] font-medium leading-[1.1] tracking-[-0.03em] text-paper dark:text-paper">
               We are building a network of community-run farms and food stores
               that make nutritious food accessible while generating revenue to
               fund free, student-led healthcare. Every clinic becomes part of a
               thriving local economy where wellness, work, and sustainability
               reinforce one another.
-            </EditorialLead>
+            </p>
           </div>
         </FadeIn>
       </EditorialBand>
@@ -194,27 +192,7 @@ export default function Content() {
           </div>
         </FadeIn>
 
-        <ol className="mt-12 grid border-t border-night/15 md:grid-cols-2 xl:grid-cols-3 dark:border-paper/20">
-          {whatWeDo.map((item, index) => (
-            <li
-              key={item.title}
-              className="border-b border-night/15 px-1 py-7 md:border-r md:px-6 xl:[&:nth-child(3n)]:border-r-0 dark:border-paper/20"
-            >
-              <span
-                aria-hidden="true"
-                className="font-heading text-3xl font-medium tracking-[-0.06em] text-teal dark:text-teal-soft"
-              >
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <h3 className="mt-4 font-heading text-xl font-medium text-night dark:text-paper">
-                {item.title}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-ink/80 dark:text-mist/80 md:text-base">
-                {item.description}
-              </p>
-            </li>
-          ))}
-        </ol>
+        <TileGrid className="mt-12" tone="light" items={whatWeDo.map((item) => ({ title: item.title, body: item.description }))} />
       </EditorialBand>
 
       <EditorialBand
@@ -288,27 +266,7 @@ export default function Content() {
           </div>
         </FadeIn>
 
-        <ol className="mt-12 grid border-t border-paper/25 md:grid-cols-2">
-          {longTermGoals.map((goal, index) => (
-            <li
-              key={goal.title}
-              className="border-b border-paper/25 px-1 py-7 md:border-r md:px-6 md:odd:[&:nth-last-child(-n+1)]:border-r-0 md:[&:nth-child(2n)]:border-r-0"
-            >
-              <span
-                aria-hidden="true"
-                className="font-heading text-3xl font-medium tracking-[-0.06em] text-teal-soft"
-              >
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <h3 className="mt-4 font-heading text-lg font-medium text-paper md:text-xl">
-                {goal.title}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-paper/85 md:text-base">
-                {goal.detail}
-              </p>
-            </li>
-          ))}
-        </ol>
+        <TileGrid className="mt-12" tone="dark" items={longTermGoals.map((goal) => ({ title: goal.title, body: goal.detail }))} />
       </EditorialBand>
 
       <EditorialBand
@@ -339,13 +297,15 @@ export default function Content() {
             {partners.map((partner) => (
               <li
                 key={partner.name}
-                className="flex h-24 w-44 flex-shrink-0 flex-col items-center justify-center border border-night/15 bg-paper px-4 dark:border-paper/20 dark:bg-night sm:h-28 sm:w-56 lg:h-32 lg:w-64"
+                className="flex h-28 w-48 flex-shrink-0 flex-col items-center justify-center rounded-[1.5rem] bg-surface-alt px-4 sm:h-32 sm:w-56 lg:h-36 lg:w-64"
               >
                 <div className="relative h-10 w-28 sm:h-12 sm:w-36 md:h-14 md:w-44 lg:h-16 lg:w-48">
-                  <Image
+                  {/* Partner logos live in public/, not on ImageKit (see common/Image). */}
+                  <NextImage
                     src={partner.logo}
                     alt={`${partner.name} logo`}
                     fill
+                    unoptimized={partner.logo.endsWith(".svg")}
                     sizes="(min-width: 1024px) 12rem, 40vw"
                     className="object-contain"
                   />
@@ -368,40 +328,13 @@ export default function Content() {
         attribution="Akomapa Executive Team"
       />
 
-      <EditorialBand
-        tone="teal"
-        marker="08"
-        id="foods-cta"
-        aria-labelledby="foods-cta-heading"
-        className="border-t border-paper/15 bg-teal-deep"
-      >
-        <FadeIn>
-          <div className="mx-auto max-w-3xl text-center">
-            <EditorialHeading
-              id="foods-cta-heading"
-              className="text-paper"
-            >
-              Join the Movement
-            </EditorialHeading>
-            <EditorialLead className="mx-auto mt-6 max-w-2xl text-paper/85 dark:text-paper/85">
-              Help us make nutrition the foundation of sustainable healthcare.
-              Your partnership advances farms, stores, and clinics that belong to
-              the communities they serve.
-            </EditorialLead>
-            <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
-              <EditorialButton href="/partnerships" variant="light">
-                Partner with Us
-              </EditorialButton>
-              <EditorialButton href="/get-involved" variant="outline-light">
-                Support the Launch
-              </EditorialButton>
-              <EditorialButton href="/donate" variant="amber">
-                Donate
-              </EditorialButton>
-            </div>
-          </div>
-        </FadeIn>
-      </EditorialBand>
+      <ClosingCall
+        sectionId="foods-cta"
+        id="foods-cta-heading"
+        statement="Join the Movement"
+        body={<p>Help us make nutrition the foundation of sustainable healthcare. Your partnership advances farms, stores, and clinics that belong to the communities they serve.</p>}
+        actions={[{ label: "Partner with Us", href: "/partnerships" }, { label: "Support the Launch", href: "/get-involved" }, { label: "Donate", href: "/donate" }]}
+      />
     </>
   );
 }

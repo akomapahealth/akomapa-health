@@ -9,7 +9,8 @@ import {
   Transition,
   TransitionChild,
 } from "@headlessui/react";
-import { Linkedin, Mail, X } from "lucide-react";
+import { Linkedin, Mail, Plus, X } from "lucide-react";
+import PulseRule from "@/components/shared/PulseRule";
 import Image from "@/components/common/Image";
 import type { TeamMember } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -47,36 +48,6 @@ export function getValidTeamLinkedIn(value?: string): string | undefined {
   }
 }
 
-function TeamPortrait({
-  member,
-  appearance,
-}: {
-  member: TeamMember;
-  appearance: TeamMemberAppearance;
-}) {
-  return (
-    <div
-      data-team-portrait
-      className={cn(
-        "relative aspect-[4/5] overflow-hidden rounded-md",
-        appearance === "advisor" ? "bg-ink" : "bg-mist dark:bg-ink",
-      )}
-    >
-      <Image
-        src={member.image}
-        alt={`Headshot of ${member.name}, ${member.title}`}
-        fill
-        className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.025] motion-reduce:transform-none motion-reduce:transition-none"
-        sizes={
-          appearance === "member"
-            ? "(min-width: 1024px) 18vw, (min-width: 640px) 32vw, 36vw"
-            : "(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
-        }
-      />
-    </div>
-  );
-}
-
 export default function TeamMemberDialog({
   member,
   appearance = "executive",
@@ -88,20 +59,13 @@ export default function TeamMemberDialog({
   const email = getValidTeamEmail(member.socialLinks?.email);
   const linkedin = getValidTeamLinkedIn(member.socialLinks?.linkedin);
   const isAdvisor = appearance === "advisor";
-  const isMember = appearance === "member";
+  const isCompact = appearance !== "executive";
 
-  const controlClass = cn(
-    "inline-flex min-h-11 items-center justify-center rounded-md border px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
+  const contactClass = cn(
+    "inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2",
     isAdvisor
-      ? "border-gold-light/70 text-gold-light hover:bg-gold-light hover:text-night focus-visible:ring-gold-light focus-visible:ring-offset-night"
-      : "border-teal-deep text-teal-deep hover:bg-teal-deep hover:text-paper focus-visible:ring-teal-deep dark:border-teal-light dark:text-teal-light dark:hover:bg-teal-light dark:hover:text-night dark:focus-visible:ring-gold-light",
-  );
-
-  const iconControlClass = cn(
-    "inline-flex h-11 w-11 items-center justify-center rounded-md border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
-    isAdvisor
-      ? "border-paper/45 text-paper hover:border-gold-light hover:text-gold-light focus-visible:ring-gold-light focus-visible:ring-offset-night"
-      : "border-night/45 text-night hover:border-teal hover:text-teal focus-visible:ring-teal-deep dark:border-paper/45 dark:text-paper dark:hover:border-teal-light dark:hover:text-teal-light dark:focus-visible:ring-gold-light",
+      ? "text-paper/70 hover:bg-paper/10 hover:text-gold-light focus-visible:ring-gold-light"
+      : "text-fg-muted hover:bg-teal-deep/[0.06] hover:text-teal-deep focus-visible:ring-focus dark:hover:text-teal-light",
   );
 
   return (
@@ -109,80 +73,65 @@ export default function TeamMemberDialog({
       <article
         data-team-member={member.name}
         data-team-role-category={member.roleCategory}
-        className={cn(
-          "group h-full min-w-0 border-t pt-5",
-          isMember
-            ? "grid grid-cols-[minmax(7rem,0.78fr)_minmax(0,1.22fr)] gap-5 border-teal-deep/25 sm:grid-cols-[minmax(8rem,0.8fr)_minmax(0,1.2fr)] dark:border-teal-light/30"
-            : "flex flex-col",
-          isAdvisor
-            ? "border-paper/25"
-            : !isMember && "border-night/20 dark:border-paper/25",
-        )}
+        className={cn("person-card group h-full", isCompact && "person-card--compact")}
       >
-        <TeamPortrait member={member} appearance={appearance} />
+        <button
+          type="button"
+          data-team-bio-trigger={member.name}
+          aria-label={`Read ${member.name}'s bio`}
+          onClick={() => setIsOpen(true)}
+          className={cn("person-card-button", isAdvisor && "bg-night")}
+        >
+          <span data-team-portrait className={cn("relative block overflow-hidden", isCompact ? "aspect-[4/5]" : "aspect-[4/5] lg:aspect-[3/4]")}>
+            <Image
+              src={member.image}
+              alt={`Headshot of ${member.name}, ${member.title}`}
+              fill
+              className="object-cover object-center"
+              sizes={
+                isCompact
+                  ? "(min-width: 1024px) 17vw, (min-width: 640px) 30vw, 46vw"
+                  : "(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
+              }
+            />
+          </span>
+          <span className="person-card-open" aria-hidden="true">
+            <Plus className="h-4 w-4" strokeWidth={2} />
+          </span>
+        </button>
 
-        <div className={cn("flex min-w-0 flex-1 flex-col", !isMember && "pt-5")}>
-          <p
-            className={cn(
-              "font-subheading text-sm font-semibold tracking-normal",
-              isAdvisor
-                ? "text-gold-light"
-                : "text-teal-deep dark:text-teal-light",
-            )}
-          >
-            {member.affiliation}
-          </p>
-          <h3
-            className={cn(
-              "mt-3 break-words font-heading text-xl font-medium",
-              isAdvisor
-                ? "text-paper"
-                : "text-night dark:text-paper",
-            )}
-          >
-            {member.name}
-          </h3>
-          <p
-            className={cn(
-              "mt-2 text-base leading-relaxed",
-              isAdvisor
-                ? "text-paper/75"
-                : "text-ink/80 dark:text-mist/80",
-            )}
-          >
-            {member.title}
-          </p>
-
-          <div className="mt-auto flex flex-wrap items-center gap-3 pt-5">
-            <button
-              type="button"
-              data-team-bio-trigger={member.name}
-              onClick={() => setIsOpen(true)}
-              className={controlClass}
-            >
-              Read bio
-            </button>
-            {email ? (
-              <Link
-                href={`mailto:${email}`}
-                aria-label={`Email ${member.name}`}
-                className={iconControlClass}
-              >
-                <Mail className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            ) : null}
-            {linkedin ? (
-              <Link
-                href={linkedin}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`View ${member.name} on LinkedIn`}
-                className={iconControlClass}
-              >
-                <Linkedin className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            ) : null}
+        <div className="flex min-w-0 items-start justify-between gap-3 pt-4">
+          <div className="min-w-0">
+            <h3 className={cn("person-card-name break-words font-heading", isAdvisor ? "text-paper" : "text-fg")}>
+              {member.name}
+            </h3>
+            <p className={cn("mt-1.5 text-[0.95rem] leading-snug", isAdvisor ? "text-gold-light" : "text-teal-deep dark:text-teal-light")}>
+              {member.title}
+            </p>
+            <p className={cn("mt-1 text-sm leading-snug", isAdvisor ? "text-paper/65" : "text-fg-muted")}>
+              {member.affiliation}
+            </p>
           </div>
+          {!isCompact && (email || linkedin) ? (
+            <div className="-mt-1.5 flex shrink-0">
+              {email ? (
+                <Link href={`mailto:${email}`} aria-label={`Email ${member.name}`} className={contactClass}>
+                  <Mail className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              ) : null}
+              {linkedin ? (
+                <Link
+                  href={linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`View ${member.name} on LinkedIn`}
+                  className={contactClass}
+                >
+                  <Linkedin className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              ) : null}
+            </div>
+          ) : null}
         </div>
       </article>
 
@@ -190,101 +139,84 @@ export default function TeamMemberDialog({
         <Dialog className="fixed inset-0 z-50" onClose={() => setIsOpen(false)}>
           <TransitionChild
             as={Fragment}
-            enter="ease-out duration-200 motion-reduce:!opacity-100 motion-reduce:transition-none"
+            enter="transition-opacity duration-300 ease-out motion-reduce:duration-0"
             enterFrom="opacity-0"
             enterTo="opacity-100"
-            leave="ease-in duration-150 motion-reduce:transition-none"
+            leave="transition-opacity duration-200 ease-out motion-reduce:duration-0"
             leaveFrom="opacity-100"
             leaveTo="opacity-0"
           >
-            <div className="fixed inset-0 bg-night-deep/75" />
+            <div className="fixed inset-0 bg-night-deep/60" aria-hidden="true" />
           </TransitionChild>
 
-          <div className="fixed inset-0 z-50 overflow-y-auto">
-            <div className="flex min-h-full items-center justify-center p-4 sm:p-6">
-              <TransitionChild
-                as={Fragment}
-                enter="ease-out duration-200 motion-reduce:!opacity-100 motion-reduce:transition-none motion-reduce:transform-none"
-                enterFrom="opacity-0 translate-y-3"
-                enterTo="opacity-100 translate-y-0"
-                leave="ease-in duration-150 motion-reduce:transition-none motion-reduce:transform-none"
-                leaveFrom="opacity-100 translate-y-0"
-                leaveTo="opacity-0 translate-y-3"
-              >
-                <DialogPanel className="relative max-h-[calc(100vh-2rem)] w-full max-w-4xl overflow-y-auto rounded-md bg-paper text-night shadow-2xl dark:bg-night dark:text-paper sm:max-h-[calc(100vh-3rem)]">
-                  <button
-                    type="button"
-                    onClick={() => setIsOpen(false)}
-                    aria-label={`Close ${member.name} biography`}
-                    className="absolute right-3 top-3 z-10 inline-flex h-11 w-11 items-center justify-center rounded-md bg-paper text-night shadow-sm transition-colors hover:bg-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-deep focus-visible:ring-offset-2 dark:bg-night dark:text-paper dark:hover:bg-teal-deep dark:focus-visible:ring-gold-light"
-                  >
-                    <X className="h-5 w-5" aria-hidden="true" />
-                  </button>
+          <div className="fixed inset-y-0 right-0 flex w-full justify-end sm:p-3">
+            <TransitionChild
+              as={Fragment}
+              enter="bio-sheet-enter motion-reduce:transition-opacity"
+              enterFrom="translate-x-full opacity-60 motion-reduce:translate-x-0 motion-reduce:opacity-0"
+              enterTo="translate-x-0 opacity-100"
+              leave="bio-sheet-leave motion-reduce:transition-opacity"
+              leaveFrom="translate-x-0 opacity-100"
+              leaveTo="translate-x-full opacity-60 motion-reduce:translate-x-0 motion-reduce:opacity-0"
+            >
+              <DialogPanel className="relative flex h-full w-full max-w-xl flex-col overflow-y-auto overscroll-contain bg-canvas text-fg shadow-[0_24px_60px_-20px_rgb(6_29_35/0.45)] sm:rounded-[1.75rem]">
+                <button
+                  type="button"
+                  onClick={() => setIsOpen(false)}
+                  aria-label={`Close ${member.name} biography`}
+                  className="absolute right-4 top-4 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full bg-paper/90 text-night shadow-sm backdrop-blur transition-[background-color,transform] hover:bg-gold active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+                >
+                  <X className="h-5 w-5" aria-hidden="true" />
+                </button>
 
-                  <div className="grid md:grid-cols-[minmax(15rem,0.8fr)_minmax(0,1.2fr)]">
-                    <div className="relative aspect-[4/3] bg-mist md:aspect-auto md:min-h-[32rem] dark:bg-ink">
-                      <Image
-                        src={member.image}
-                        alt={`Headshot of ${member.name}, ${member.title}`}
-                        fill
-                        className="object-cover object-center"
-                        sizes="(min-width: 768px) 38vw, 100vw"
-                      />
-                    </div>
+                <div className="relative aspect-[5/4] shrink-0 bg-surface-alt">
+                  <Image
+                    src={member.image}
+                    alt={`Headshot of ${member.name}, ${member.title}`}
+                    fill
+                    className="object-cover object-[50%_25%]"
+                    sizes="(min-width: 640px) 36rem, 100vw"
+                  />
+                </div>
 
-                    <div className="p-6 sm:p-8 md:p-10">
-                      <DialogTitle
-                        as="h2"
-                        className="mt-3 pr-12 font-heading text-2xl font-medium sm:text-3xl"
-                      >
-                        {member.name}
-                      </DialogTitle>
-                      <p className="mt-2 font-subheading text-sm font-semibold tracking-normal text-teal-deep dark:text-teal-light">
-                        {member.affiliation}
-                      </p>
-                      <p className="mt-2 text-base font-semibold text-teal dark:text-teal-light sm:text-lg">
-                        {member.title}
-                      </p>
-                      <p className="mt-7 max-w-[70ch] text-base leading-8 text-ink/85 dark:text-mist/85">
-                        {member.bio}
-                      </p>
+                <div className="flex-1 p-6 sm:p-9">
+                  <DialogTitle as="h2" className="font-heading text-[2rem] font-medium leading-[1.05] tracking-[-0.03em] sm:text-[2.5rem]">
+                    {member.name}
+                  </DialogTitle>
+                  <p className="mt-3 text-base font-semibold text-teal-deep dark:text-teal-light">{member.title}</p>
+                  <p className="mt-1 text-sm text-fg-muted">{member.affiliation}</p>
+                  <PulseRule className="mt-7 h-8" />
+                  <p className="mt-6 max-w-[62ch] text-base leading-8 text-fg/85">{member.bio}</p>
 
-                      {email || linkedin ? (
-                        <div className="mt-8 border-t border-night/15 pt-6 dark:border-paper/20">
-                          <p className="font-subheading text-sm font-semibold tracking-normal">
-                            Connect
-                          </p>
-                          <div className="mt-4 flex flex-wrap gap-3">
-                            {email ? (
-                              <Link
-                                href={`mailto:${email}`}
-                                aria-label={`Email ${member.name}`}
-                                className="inline-flex min-h-11 items-center gap-2 rounded-md border border-night/20 px-4 py-2 text-sm font-semibold hover:border-teal hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus dark:border-paper/25 dark:hover:border-teal-light dark:hover:text-teal-light"
-                              >
-                                <Mail className="h-4 w-4" aria-hidden="true" />
-                                Email
-                              </Link>
-                            ) : null}
-                            {linkedin ? (
-                              <Link
-                                href={linkedin}
-                                target="_blank"
-                                rel="noreferrer"
-                                aria-label={`View ${member.name} on LinkedIn`}
-                                className="inline-flex min-h-11 items-center gap-2 rounded-md border border-night/20 px-4 py-2 text-sm font-semibold hover:border-teal hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus dark:border-paper/25 dark:hover:border-teal-light dark:hover:text-teal-light"
-                              >
-                                <Linkedin className="h-4 w-4" aria-hidden="true" />
-                                LinkedIn
-                              </Link>
-                            ) : null}
-                          </div>
-                        </div>
+                  {email || linkedin ? (
+                    <div className="mt-8 flex flex-wrap gap-3">
+                      {email ? (
+                        <Link
+                          href={`mailto:${email}`}
+                          aria-label={`Email ${member.name}`}
+                          className="inline-flex min-h-11 items-center gap-2 rounded-full border border-fg/20 px-5 py-2 text-sm font-semibold transition-colors hover:border-teal-deep hover:text-teal-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus dark:hover:border-teal-light dark:hover:text-teal-light"
+                        >
+                          <Mail className="h-4 w-4" aria-hidden="true" />
+                          Email
+                        </Link>
+                      ) : null}
+                      {linkedin ? (
+                        <Link
+                          href={linkedin}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={`View ${member.name} on LinkedIn`}
+                          className="inline-flex min-h-11 items-center gap-2 rounded-full border border-fg/20 px-5 py-2 text-sm font-semibold transition-colors hover:border-teal-deep hover:text-teal-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus dark:hover:border-teal-light dark:hover:text-teal-light"
+                        >
+                          <Linkedin className="h-4 w-4" aria-hidden="true" />
+                          LinkedIn
+                        </Link>
                       ) : null}
                     </div>
-                  </div>
-                </DialogPanel>
-              </TransitionChild>
-            </div>
+                  ) : null}
+                </div>
+              </DialogPanel>
+            </TransitionChild>
           </div>
         </Dialog>
       </Transition>

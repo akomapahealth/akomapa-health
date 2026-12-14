@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, ExternalLink, Play } from "lucide-react";
+import { ArrowRight, Play } from "lucide-react";
 import { cn } from "@/lib/utils";
 import Image from "@/components/common/Image";
 import { TAG_COLORS } from "@/data/announcement-colors";
@@ -103,13 +103,12 @@ export function AnnouncementCard({ item, source = "feed" }: AnnouncementCardProp
               "inline-flex items-center gap-1.5 text-sm font-semibold",
               "text-teal dark:text-teal-light",
               "transition-colors duration-200",
-              "group-hover:text-[#005A55] dark:group-hover:text-gold"
+              "group-hover:text-teal-deep dark:group-hover:text-gold",
+              isExternal && "underline underline-offset-4",
             )}
           >
             {item.ctaText}
-            {isExternal ? (
-              <ExternalLink className="h-3.5 w-3.5" />
-            ) : (
+            {!isExternal && (
               <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
             )}
           </span>
@@ -128,6 +127,7 @@ export function AnnouncementCard({ item, source = "feed" }: AnnouncementCardProp
       <a
         href={item.ctaLink}
         target="_blank"
+        title="Opens in a new tab"
         rel="noopener noreferrer"
         onClick={handleClick}
         className="contents"

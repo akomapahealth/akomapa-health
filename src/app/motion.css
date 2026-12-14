@@ -33,7 +33,7 @@ html.lenis-on {
     place-items: center;
     pointer-events: none;
     background: var(--color-teal-midnight);
-    animation: intro-lift 1.15s var(--ease-move) 3.1s forwards;
+    animation: intro-lift 1s var(--ease-move) 2.5s forwards;
   }
   /* The trailing curve: the panel's lower edge bows as it lifts away. */
   html:not([data-intro-seen]) .site-intro::after {
@@ -45,20 +45,20 @@ html.lenis-on {
     background: inherit;
     border-radius: 0 0 50% 50%;
     transform-origin: top;
-    animation: intro-bow 1.15s var(--ease-move) 3.1s forwards;
+    animation: intro-bow 1s var(--ease-move) 2.5s forwards;
   }
   .site-intro-mark {
     display: grid;
     justify-items: center;
     gap: 1.25rem;
     width: clamp(13rem, 28vw, 24rem);
-    animation: intro-mark-out 0.9s var(--ease-move) 3.05s forwards;
+    animation: intro-mark-out 0.8s var(--ease-move) 2.45s forwards;
   }
   .site-intro-mark img {
     width: 100%;
     height: auto;
     clip-path: inset(0 0 100% 0);
-    animation: intro-mark-in 1.4s var(--ease-out-expo) 0.25s forwards;
+    animation: intro-mark-in 1.2s var(--ease-out-expo) 0.2s forwards;
   }
   .site-intro-mark svg {
     width: 100%;
@@ -73,24 +73,24 @@ html.lenis-on {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
     vector-effect: non-scaling-stroke;
-    animation: intro-draw 2.1s var(--ease-move) 0.75s forwards;
+    animation: intro-draw 1.7s var(--ease-move) 0.6s forwards;
   }
 
   /* The opening waits for the intro, then plays as the curtain clears. */
   html:not([data-intro-seen]) .opening-composition h1 span {
-    animation-delay: 3.35s;
+    animation-delay: 2.75s;
   }
   html:not([data-intro-seen]) .opening-composition h1 span + span {
-    animation-delay: 3.47s;
+    animation-delay: 2.87s;
   }
   html:not([data-intro-seen]) :is(.opening-intro, .field-prints) {
-    animation-delay: 3.65s;
+    animation-delay: 3.05s;
   }
   html:not([data-intro-seen]) .opening-actions {
-    animation-delay: 3.75s;
+    animation-delay: 3.15s;
   }
   html:not([data-intro-seen]) .opening-photo img {
-    animation: opening-settle 2.6s var(--ease-out-expo) 3.1s both;
+    animation: opening-settle 2.4s var(--ease-out-expo) 2.5s both;
   }
   html[data-intro-seen] .opening-photo img {
     animation: opening-settle 1.8s var(--ease-out-expo) both;
