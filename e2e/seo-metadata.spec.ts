@@ -2,9 +2,9 @@ import { expect, type Page } from "@playwright/test";
 import { test } from "./media/playwright";
 
 const canonicalOrigin = "https://akomapa.org";
-const defaultOgImage = `${canonicalOrigin}/images/og-homepage.jpg`;
+const defaultOgImage = `${canonicalOrigin}/og/static/home-v2.jpg`;
 const homepageOgAlt =
-  "Akomapa homepage: community clinic care with the headline Care that continues. Leaders who serve. and Explore Our Academy and Partner With Us";
+  "Care that continues. Leaders who serve. · Akomapa Health · Akomapa volunteers speaking with a community member at a screening table";
 
 async function expectMetadata(
   page: Page,
@@ -47,15 +47,15 @@ test.describe("SEO metadata", () => {
   test("renders canonical metadata on representative pages", async ({ page }) => {
     await expectMetadata(page, {
       path: "/",
-      title: "Building Ethical Global Health Leaders",
+      title: "Community Health and Leadership Training in Ghana",
       description:
-        "Akomapa develops ethical, community-centered leaders through healthcare service, leadership training, research, and equitable partnerships.",
+        "Akomapa works with communities in Ghana to screen for chronic disease, connect people to follow-up care and train the next generation of health leaders.",
     });
     await expectMetadata(page, {
       path: "/about/team",
       title: "Our Team",
       description:
-        "Meet the student leaders, faculty mentors, and advisors driving Akomapa's mission forward through service, research, and partnership.",
+        "Meet the students, clinicians, researchers and advisors behind Akomapa’s community health hubs, training and research in Ghana.",
     });
     await expectMetadata(page, {
       path: "/community-hubs/ucc",
@@ -86,7 +86,7 @@ test.describe("SEO metadata", () => {
     expect(robotsText).toContain(`Sitemap: ${canonicalOrigin}/sitemap.xml`);
   });
 
-  test("uses the homepage screenshot for the homepage only", async ({
+  test("uses the homepage card for the homepage only", async ({
     page,
   }) => {
     await page.goto("/", { waitUntil: "domcontentloaded" });
@@ -117,18 +117,16 @@ test.describe("SEO metadata", () => {
     );
   });
 
-  test("keeps article cover images instead of the homepage screenshot", async ({
+  test("uses article-specific branded cards", async ({
     page,
   }) => {
     await page.goto("/blog/what-ethical-leadership-means-to-me", {
       waitUntil: "domcontentloaded",
     });
 
-    // The cover lives on ImageKit, not in public/, so the share image must be
-    // the CDN crop. The site-origin URL was a 404 for crawlers.
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
       "content",
-      /^https:\/\/ik\.imagekit\.io\/akomapa\/highlights\/Akomapa-20\.jpg\?tr=w-1200/,
+      `${canonicalOrigin}/og/blog/what-ethical-leadership-means-to-me-v2.jpg`,
     );
     await expect(page.locator('meta[property="og:image"]')).not.toHaveAttribute(
       "content",
@@ -147,15 +145,15 @@ test.describe("SEO metadata", () => {
     request,
   }) => {
     const routes = [
-      { path: "/", kind: "homepage screenshot" },
-      { path: "/about", kind: "curated photo" },
-      { path: "/community-hubs/ug", kind: "curated photo" },
+      { path: "/", kind: "homepage card" },
+      { path: "/about", kind: "generated card" },
+      { path: "/community-hubs/ug", kind: "generated card" },
       { path: "/privacy", kind: "generated card" },
       { path: "/programs/akomapa-foods", kind: "generated card" },
       { path: "/global-health-immersion-program/payment-terms", kind: "generated card" },
-      { path: "/research/stakeholder-support-student-run-free-clinics-ghana", kind: "curated photo" },
-      { path: "/news/nkwapa-emr-launch", kind: "curated photo" },
-      { path: "/blog/what-ethical-leadership-means-to-me", kind: "curated photo" },
+      { path: "/research/stakeholder-support-student-run-free-clinics-ghana", kind: "generated card" },
+      { path: "/news/nkwapa-emr-launch", kind: "generated card" },
+      { path: "/blog/what-ethical-leadership-means-to-me", kind: "generated card" },
     ];
 
     const seen = new Map<string, { title: string; description: string; image: string; url: string }>();
@@ -182,15 +180,15 @@ test.describe("SEO metadata", () => {
       if (path === "/") {
         expect(image).toBe(defaultOgImage);
       } else {
-        expect(image, `${path} must not inherit the homepage screenshot`).not.toBe(defaultOgImage);
+        expect(image, `${path} must not inherit the homepage card`).not.toBe(defaultOgImage);
       }
       if (kind === "generated card") {
-        expect(image, path).toMatch(/^https:\/\/akomapa\.org\/og\/.+\.png$/);
+        expect(image, path).toMatch(/^https:\/\/akomapa\.org\/og\/.+\.jpg$/);
         // The card is served by this deployment; fetch it through the local origin.
         const local = image.replace(canonicalOrigin, "");
         const card = await request.get(local);
         expect(card.status(), `${path} card ${local}`).toBe(200);
-        expect(card.headers()["content-type"], path).toBe("image/png");
+        expect(card.headers()["content-type"], path).toBe("image/jpeg");
       }
 
       seen.set(path, { title, description, image, url });
@@ -204,9 +202,9 @@ test.describe("SEO metadata", () => {
   });
 
   test("serves generated cards only for data-backed keys", async ({ request }) => {
-    const known = await request.get("/og/static/about.png");
+    const known = await request.get("/og/static/about-v2.jpg");
     expect(known.status()).toBe(200);
-    expect(known.headers()["content-type"]).toBe("image/png");
+    expect(known.headers()["content-type"]).toBe("image/jpeg");
 
     for (const path of ["/og/static/evil.png", "/og/blog/phishing.png", "/og/static/about"]) {
       const response = await request.get(path);
@@ -223,7 +221,7 @@ test.describe("SEO metadata", () => {
     );
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
       "content",
-      `${canonicalOrigin}/og/default.png`,
+      `${canonicalOrigin}/og/default-v2.jpg`,
     );
     await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
   });

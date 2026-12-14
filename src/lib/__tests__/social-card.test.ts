@@ -24,7 +24,7 @@ describe("social card specs", () => {
     const paths = keys.map(cardPath);
     expect(new Set(paths).size).toBe(paths.length);
     for (const path of paths) {
-      expect(path).toMatch(/^\/og\/[a-z0-9-]+(\/[a-z0-9-]+)?\.png$/);
+      expect(path).toMatch(/^\/og\/[a-z0-9-]+(\/[a-z0-9-]+)?\.jpg$/);
     }
   });
 
@@ -36,7 +36,7 @@ describe("social card specs", () => {
       expect(spec!.title.trim().length).toBeGreaterThan(0);
       expect(spec!.description.trim().length).toBeGreaterThan(0);
       expect(spec!.eyebrow.trim().length).toBeGreaterThan(0);
-      expect(spec!.alt).toContain(spec!.title);
+      expect(spec!.alt).toContain(spec!.kind === "static" ? spec!.headline : spec!.title);
     }
   });
 
@@ -85,7 +85,7 @@ describe("social card specs", () => {
 
   it("keeps the default card free of any page-specific copy", () => {
     expect(defaultSocialCard.key).toEqual(["default"]);
-    expect(cardPath(defaultSocialCard.key)).toBe("/og/default.png");
-    expect(defaultSocialCard.title).toBe("Building Ethical Global Health Leaders");
+    expect(cardPath(defaultSocialCard.key)).toBe("/og/default-v2.jpg");
+    expect(defaultSocialCard.title).toBe("Care that continues. Leaders who serve.");
   });
 });

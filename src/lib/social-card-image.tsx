@@ -14,11 +14,8 @@ const LOGO_PATH = join(process.cwd(), "public/images/akomapa-logo-dark.png");
 
 const palette = {
   teal: "#0F4C5C",
-  tealDeep: "#0A3641",
   cream: "#FCFAEF",
-  creamMuted: "rgba(252, 250, 239, 0.82)",
   gold: "#F5C94D",
-  amber: "#eeba2b",
 };
 
 let logoPromise: Promise<string> | null = null;
@@ -64,83 +61,49 @@ function clamp(text: string, max: number) {
   return `${cut.slice(0, Math.max(cut.lastIndexOf(" "), max - 20)).trimEnd()}…`;
 }
 
-function titleSize(title: string) {
-  if (title.length <= 40) return 72;
-  if (title.length <= 70) return 60;
-  if (title.length <= 100) return 50;
-  if (title.length <= 140) return 42;
-  return 36;
+// 720px square crops from the site's ImageKit /highlights collection.
+const crops = new Set(["Akomapa-2", "Akomapa-10", "Akomapa-20", "Akomapa-40",
+  "Akomapa-47", "Akomapa-61", "Akomapa-62", "Akomapa-68", "Akomapa-69",
+  "Akomapa-73", "ucc", "ug"]);
+
+function photoFor(spec: SocialCardSpec) {
+  const crop = spec.photo?.match(/^\/highlights\/([a-zA-Z0-9-]+)\.jpg$/)?.[1];
+  if (crop && crops.has(crop)) return crop;
+  if (spec.kind === "research") return "Akomapa-61";
+  if (spec.kind === "blog" || spec.key[1] === "contact") return "Akomapa-47";
+  if (spec.key[1] === "about--team") return "Akomapa-69";
+  if (spec.key[1]?.startsWith("programs")) return "Akomapa-73";
+  return "Akomapa-10";
 }
 
 export async function renderSocialCard(spec: SocialCardSpec) {
-  const [fonts, logo] = await Promise.all([loadFonts(), loadLogo()]);
-  const title = clamp(spec.title, 180);
-  const description = clamp(spec.description, title.length > 140 ? 120 : 170);
+  const [fonts, logo, photo] = await Promise.all([
+    loadFonts(),
+    loadLogo(),
+    readFile(join(process.cwd(), "src/assets/social", `${photoFor(spec)}.jpg`)),
+  ]);
+  const title = clamp(spec.headline ?? spec.title, 85);
+  const isBrand = spec.kind === "default" || spec.key[1] === "home";
+  const fontSize = isBrand ? 54 : title.length <= 26 ? 76 : title.length <= 44 ? 66 : title.length <= 60 ? 54 : 46;
 
   return new ImageResponse(
     (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          padding: "64px 72px",
-          background: palette.teal,
-          color: palette.cream,
-          fontFamily: "Plus Jakarta Sans",
-        }}
-      >
-        <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
-          <div
-            style={{
-              fontFamily: "Bricolage Grotesque",
-              fontWeight: 500,
-              fontSize: titleSize(title),
-              lineHeight: 1.08,
-              letterSpacing: "-0.02em",
-              textWrap: "balance",
-              maxWidth: 1000,
-            }}
-          >
-            {title}
-          </div>
-
-          <div
-            style={{
-              fontSize: 26,
-              lineHeight: 1.4,
-              color: palette.creamMuted,
-              maxWidth: 960,
-            }}
-          >
-            {description}
-          </div>
-        </div>
-
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            borderTop: `1px solid rgba(252, 250, 239, 0.25)`,
-            paddingTop: 26,
-          }}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse renders raw <img> */}
+      <div style={{ display: "flex", width: "100%", height: "100%", background: palette.teal, color: palette.cream, fontFamily: "Plus Jakarta Sans" }}>
+        <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: 620, padding: "54px 50px" }}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse embeds local bytes. */}
           <img src={logo} alt="" width={260} height={52} />
-          <div style={{ display: "flex", gap: 18, fontSize: 22, fontWeight: 600, color: palette.creamMuted }}>
-            <span style={{ color: palette.gold }}>{spec.eyebrow}</span>
-            <span>akomapa.org</span>
+          <div style={{ display: "flex", flexDirection: "column", fontFamily: "Bricolage Grotesque", fontWeight: 500, fontSize, lineHeight: 1.05, letterSpacing: "-0.035em", textWrap: "balance" }}>
+            {isBrand ? title.split(/(?<=\.) /).map((line) => <span key={line}>{line}</span>) : title}
+          </div>
+          <div style={{ display: "flex", alignItems: "center", gap: 18, fontSize: 23, fontWeight: 600, color: palette.gold }}>
+            <div style={{ width: 64, height: 4, background: palette.gold }} />
+            akomapa.org
           </div>
         </div>
+        {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse embeds local bytes. */}
+        <img src={`data:image/jpeg;base64,${photo.toString("base64")}`} alt="" width={580} height={630} style={{ objectFit: "cover" }} />
       </div>
     ),
-    {
-      width: SOCIAL_IMAGE_WIDTH,
-      height: SOCIAL_IMAGE_HEIGHT,
-      fonts,
-    },
+    { width: SOCIAL_IMAGE_WIDTH, height: SOCIAL_IMAGE_HEIGHT, fonts },
   );
 }

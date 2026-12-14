@@ -51,7 +51,7 @@ describe("SEO metadata contract", () => {
   });
 
   it("builds complete Open Graph, Twitter, and canonical metadata for public routes", () => {
-    const homepageScreenshot = `${SITE_URL}${DEFAULT_OG_IMAGE}`;
+    const homepageCard = `${SITE_URL}${DEFAULT_OG_IMAGE}`;
     const seenImages = new Map<string, string>();
 
     for (const route of canonicalSeoRoutes as readonly SeoRoute[]) {
@@ -79,17 +79,14 @@ describe("SEO metadata contract", () => {
       expect(image.height, route.path).toBe(630);
       expect(image.alt.trim().length, route.path).toBeGreaterThan(10);
 
-      // The homepage screenshot is the homepage's image only.
+      // The homepage card is the homepage's image only.
       if (route.path === "/") {
-        expect(image.url).toBe(homepageScreenshot);
+        expect(image.url).toBe(homepageCard);
       } else {
-        expect(image.url, route.path).not.toBe(homepageScreenshot);
+        expect(image.url, route.path).not.toBe(homepageCard);
       }
 
-      // A route without a curated photo gets its own generated card.
-      if (!route.image) {
-        expect(image.url, route.path).toMatch(/^https:\/\/akomapa\.org\/og\/static\/[a-z0-9-]+\.png$/);
-      }
+      expect(image.url, route.path).toMatch(/^https:\/\/akomapa\.org\/og\/static\/[a-z0-9-]+-v2\.jpg$/);
       seenImages.set(route.path, image.url);
 
       const twitter = metadata.twitter as {
@@ -109,9 +106,9 @@ describe("SEO metadata contract", () => {
     expect(new Set(generated).size).toBe(generated.length);
   });
 
-  it("uses the generated brand card, not the homepage screenshot, as the site-wide fallback", () => {
+  it("uses the generated brand card, not the homepage card, as the site-wide fallback", () => {
     const fallback = defaultSocialImage();
-    expect(fallback.url).toBe(`${SITE_URL}/og/default.png`);
+    expect(fallback.url).toBe(`${SITE_URL}/og/default-v2.jpg`);
     expect(fallback.width).toBe(1200);
     expect(fallback.height).toBe(630);
     expect(fallback.alt).toMatch(/Akomapa/);
@@ -156,19 +153,19 @@ describe("SEO metadata contract", () => {
     ]);
     expect(withCard.openGraph?.images).toEqual([
       {
-        url: `${SITE_URL}/og/news/untitled-briefing.png`,
+        url: `${SITE_URL}/og/news/untitled-briefing-v2.jpg`,
         width: 1200,
         height: 630,
         alt: "Untitled briefing — Akomapa News",
       },
     ]);
     expect(withCard.twitter).toMatchObject({
-      images: [{ url: `${SITE_URL}/og/news/untitled-briefing.png` }],
+      images: [{ url: `${SITE_URL}/og/news/untitled-briefing-v2.jpg` }],
     });
     expect((bare.openGraph?.images as Array<{ url: string }>)[0].url).toBe(
-      `${SITE_URL}/og/default.png`,
+      `${SITE_URL}/og/default-v2.jpg`,
     );
-    // Nothing article-shaped ever inherits the homepage screenshot.
+    // Nothing article-shaped ever inherits the homepage card.
     for (const m of [withCover, withCard, bare]) {
       expect((m.openGraph?.images as Array<{ url: string }>)[0].url).not.toContain("og-homepage");
     }

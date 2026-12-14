@@ -10,7 +10,6 @@ import {
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
-import { CONTACT } from "@/config/contact";
 
 interface Program {
   id: number;
@@ -360,7 +359,7 @@ export default function Content() {
         body="Your support powers every program, through giving, in-kind support or strategic partnership."
         actions={[
           { href: "/partnerships", label: "Partner with Us" },
-          { href: CONTACT.email.href, label: "Contact Us", external: true },
+          { href: "/contact#contact-form", label: "Contact Us" },
         ]}
       />
     </>

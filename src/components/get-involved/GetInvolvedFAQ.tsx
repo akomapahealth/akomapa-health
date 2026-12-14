@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import Link from "next/link";
 import { Plus } from "lucide-react";
 import { FadeIn } from "@/components/animations";
 import {
@@ -89,6 +90,9 @@ export default function GetInvolvedFAQ() {
                     )}
                   >
                     {faq.answer}
+                    {faq.id === "how-to-start" && (
+                      <>{" "}<Link href="/contact#contact-form" className="font-semibold underline underline-offset-4">Contact us</Link> and we’ll help you choose.</>
+                    )}
                   </p>
                 </div>
               </div>

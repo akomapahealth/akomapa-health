@@ -239,7 +239,7 @@ test.describe("homepage care-gap evidence", () => {
       exact: true,
     });
     await expect(
-      section.getByText("That's the gap Akomapa was created to close.", {
+      section.getByText("A screening should be the beginning of care. Too often, it’s the end.", {
         exact: true,
       }),
     ).toBeVisible();

@@ -58,7 +58,7 @@ export default function HubMetrics({ hub }: HubMetricsProps) {
               {label}
             </dt>
             <dd className={`font-heading text-[clamp(2rem,5.5vw,4.75rem)] font-medium leading-none tracking-[-0.05em] ${index === 0 ? "" : "text-gold-light"}`}>
-              <AnimatedMetric value={hub.metrics[key]} />
+              <AnimatedMetric value={hub.metrics[key]} suffix={hub.metricMinimums?.includes(key) ? "+" : ""} />
             </dd>
           </div>
         ))}

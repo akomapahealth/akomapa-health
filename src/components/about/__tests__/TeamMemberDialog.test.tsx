@@ -10,7 +10,7 @@ const member: TeamMember = {
   name: "Ama Mensah",
   title: "Clinical Lead",
   affiliation: "Akomapa Health Foundation",
-  image: "/images/team/placeholder.jpg",
+  image: "/images/team/ama.jpg",
   socialLinks: {
     email: "ama@example.com",
     linkedin: "https://www.linkedin.com/in/ama-mensah",

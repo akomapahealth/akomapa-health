@@ -1,7 +1,6 @@
 import ClosingCall from "@/components/shared/ClosingCall";
 import { EditorialButton } from "@/components/shared/EditorialPrimitives";
 import { CONTACT } from "@/config/contact";
-import OpenIntakeCta from "@/components/intake/OpenIntakeCta";
 
 export default function GetInvolvedCTA() {
   return (
@@ -22,12 +21,12 @@ export default function GetInvolvedCTA() {
       }
       actionNodes={
         <>
-          <OpenIntakeCta
-            request={{ formType: "get_involved", pathway: "other", contextId: "undecided" }}
+          <EditorialButton
+            href="/contact#contact-form"
             variant="amber"
           >
             Contact Us
-          </OpenIntakeCta>
+          </EditorialButton>
           <EditorialButton href={CONTACT.email.href} variant="outline-light" external>
             Email Us
           </EditorialButton>

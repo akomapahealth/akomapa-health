@@ -19,6 +19,23 @@
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .reading-note::details-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 280ms var(--ease-ui), opacity 200ms var(--ease-ui),
+      content-visibility 280ms allow-discrete;
+  }
+  .reading-note[open]::details-content {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+  .reading-note > :not(summary) {
+    min-height: 0;
+    overflow: hidden;
+  }
+}
 .reading-note summary {
   display: flex;
   align-items: center;
@@ -637,6 +654,7 @@ html:has(.field-viewer[open]) {
     padding-inline: 0.8rem;
   }
   .opening-path > svg {
+    stroke-width: 3.5;
     height: 2rem;
   }
 }

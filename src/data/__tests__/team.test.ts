@@ -16,13 +16,13 @@ import type { PersonProfile } from "@/lib/types";
 
 const expectedDepartments = [
   ["Education", ["Nana Ama Ocran", "Jeanelle Forson"]],
-  ["Research", ["Bernard Mensah", "Erinda Aidoo"]],
+  ["Research", ["Bernard Mensah", "Gilgal Ansah", "Francis Hehemeku", "Erinda Aidoo"]],
   ["Technology", ["Prince Agyei Tuffour", "Sylvester Bempong", "Mighty Doffoe"]],
   ["Onboarding, Training and Standards", ["Wilfred Obeng"]],
-  ["Partnerships", ["Sedem Dankwa", "Dr. Patrick Ampofo", "Gabrielle Nartey", "Kelvin Fiifi Ocran", "Darren Markwei"]],
+  ["Partnerships", ["Sedem Dankwa", "Gabrielle Nartey", "Kelvin Fiifi Ocran", "Darren Markwei"]],
   ["Finance", ["Adwoa Danso-Dodoo", "Bernard Kartey Larbi", "Davida Afriyie"]],
   ["Legal", ["Samuel Kumi"]],
-  ["Internal Affairs", ["Jade Kissi"]],
+  ["Internal Affairs", ["Patrick Ampofo, MD"]],
 ] as const;
 
 describe("canonical people directory", () => {
@@ -60,9 +60,7 @@ describe("canonical people directory", () => {
     for (const slug of ["derek-tuoyire", "martins-ekor", "alfred-yawson", "esi-berkoh", "patrick-ampofo", "jeremy-schwartz", "stacy-uchendu"]) {
       expect(getPersonBySlug(slug), slug).toBeDefined();
     }
-    expect(getPersonById("executive-jade-kissi")?.image).toBe(
-      "/images/team/jade_kissi.heif",
-    );
+    expect(getPersonBySlug("patrick-ampofo")?.name).toBe("Patrick Ampofo, MD");
     expect(getPersonById("darren-markwei")?.image).toBe(
       "/images/team/darren_markwei.HEIC",
     );
@@ -79,7 +77,7 @@ describe("canonical people directory", () => {
   });
 
   it("selects every eligible pictured team member for the hero network", () => {
-    expect(teamHeroPeople).toHaveLength(22);
+    expect(teamHeroPeople).toHaveLength(21);
     expect(teamHeroPeople.map(({ name }) => name)).toEqual([
       "Brian Amu Fleischer, MD",
       "Esi Bon Berkoh",
@@ -89,12 +87,11 @@ describe("canonical people directory", () => {
       "Nana Ama Ocran",
       "Wilfred Obeng",
       "Gabrielle Nartey",
-      "Dr. Patrick Ampofo",
+      "Patrick Ampofo, MD",
       "Kelvin Fiifi Ocran",
       "Samuel Kumi",
       "Jeanelle Forson",
       "Bernard Mensah",
-      "Jade Kissi",
       "Erinda Aidoo",
       "Sylvester Bempong",
       "Mighty Doffoe",

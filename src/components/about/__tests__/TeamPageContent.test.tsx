@@ -50,7 +50,7 @@ describe("TeamPageContent", () => {
     ).toHaveLength(2);
     expect(
       container.querySelectorAll('[data-team-role-category="member"]'),
-    ).toHaveLength(18);
+    ).toHaveLength(19);
     expect(
       container.querySelectorAll('[data-team-role-category="advisor"]'),
     ).toHaveLength(8);

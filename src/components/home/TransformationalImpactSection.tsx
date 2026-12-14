@@ -110,7 +110,7 @@ export default function TransformationalImpactSection() {
                 <summary className="text-sm text-gold-light">
                   {question}
                 </summary>
-                <p className="max-w-xl pb-5 leading-relaxed">{explanation}</p>
+                <div><p className="max-w-xl pb-5 leading-relaxed">{explanation}</p></div>
               </details>
             </div>
           ))}

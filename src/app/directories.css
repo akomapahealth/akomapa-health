@@ -269,15 +269,21 @@
   .hub-story-list h3 svg {
     transition: rotate 0.24s var(--ease-ui);
   }
-  .hub-story-list li div:not([hidden]) {
-    animation: preview-in 0.28s var(--ease-ui);
+  .story-panel {
+    transition: grid-template-rows 280ms var(--ease-ui), opacity 200ms var(--ease-ui);
   }
 }
-@keyframes preview-in {
-  from {
-    opacity: 0;
-    transform: translateY(0.4rem);
-  }
+.story-panel {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+.story-panel[inert] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+.story-panel > div {
+  min-height: 0;
+  overflow: hidden;
 }
 
 /* Reading navigation and policy illustrations */

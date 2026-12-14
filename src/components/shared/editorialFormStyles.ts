@@ -3,12 +3,12 @@ import { cn } from "@/lib/utils";
 /** Shared field chrome for conversion-family forms (contact + donate). */
 export const editorialFieldClassName = cn(
   "h-12 min-h-12 w-full rounded-md border border-teal/45 bg-paper px-4 font-body text-base text-night shadow-none",
-  "placeholder:text-ink/45",
+  "placeholder:text-ink/65",
   "transition-[border-color,box-shadow,background-color] duration-200 ease-out",
   "hover:border-teal/75 hover:bg-white",
   "focus-visible:border-gold focus-visible:bg-white focus-visible:ring-2 focus-visible:ring-focus/45 focus-visible:ring-offset-2",
   "disabled:cursor-not-allowed disabled:opacity-60",
-  "dark:border-teal-light/45 dark:bg-night-deep dark:text-paper dark:placeholder:text-mist/45",
+  "dark:border-teal-light/45 dark:bg-night-deep dark:text-paper dark:placeholder:text-mist/65",
   "dark:hover:border-teal-light/75 dark:hover:bg-night",
   "dark:focus-visible:border-gold-light dark:focus-visible:bg-night dark:focus-visible:ring-gold-light/40",
 );

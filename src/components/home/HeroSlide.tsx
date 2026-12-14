@@ -20,8 +20,9 @@ type Props = {
   isPrimary?: boolean;
 };
 
-// Clinical steps and the leadership track link into the same section.
-// Phosphor Light: thin strokes that match the pulse line, set in the text colour.
+// Both strokes use the same coordinate system so the draw reaches the right edge.
+const STRIP_PATH = "M0 49H291Q305 49 311 40T333 49H348L356 63L369 9L379 85L393 49H672Q683 49 690 40T711 49H727L735 63L748 9L758 85L772 49H1019Q1030 49 1037 40T1058 49H1074L1082 63L1095 9L1105 85L1119 49H1440";
+
 const CARE_PATHWAY = [
   { label: "Screen early", href: "#screening", Icon: PiStethoscopeLight },
   { label: "Link to care", href: "#linkage", Icon: PiPathLight },
@@ -112,10 +113,9 @@ export default function HeroSlide({ content, isPrimary = false }: Props) {
         >
           <path
             pathLength="1"
-            vectorEffect="non-scaling-stroke"
-            d="M0 49H291Q305 49 311 40T333 49H348L356 63L369 9L379 85L393 49H672Q683 49 690 40T711 49H727L735 63L748 9L758 85L772 49H1019Q1030 49 1037 40T1058 49H1074L1082 63L1095 9L1105 85L1119 49H1440"
+            d={STRIP_PATH}
           />
-          <path className="pulse-trace pulse-trace--strip" d="M0 49H291Q305 49 311 40T333 49H348L356 63L369 9L379 85L393 49H672Q683 49 690 40T711 49H727L735 63L748 9L758 85L772 49H1019Q1030 49 1037 40T1058 49H1074L1082 63L1095 9L1105 85L1119 49H1440" />
+          <path className="pulse-trace pulse-trace--strip" d={STRIP_PATH} />
         </svg>
       </div>
     </div>

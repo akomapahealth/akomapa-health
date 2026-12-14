@@ -30,7 +30,7 @@ export default function Content() {
         }
       />
 
-      <section aria-labelledby="contact-form-heading" className="bg-surface-alt">
+      <section id="contact-form" aria-labelledby="contact-form-heading" className="scroll-mt-20 bg-surface-alt">
         <div className="site-container mx-auto grid gap-14 px-4 py-20 md:py-28 lg:grid-cols-12 lg:gap-16">
           <FadeIn className="lg:col-span-7">
             <h2 id="contact-form-heading" className="sr-only">

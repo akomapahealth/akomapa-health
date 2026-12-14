@@ -47,6 +47,7 @@ export default function ScrollDirector() {
             { strokeDasharray: 1, strokeDashoffset: 1 },
             {
               strokeDashoffset: 0,
+              clearProps: "strokeDasharray,strokeDashoffset",
               duration: 2.4,
               ease: "power2.inOut",
               scrollTrigger: { trigger: path, start: "top 95%", toggleActions: "play none none none" },

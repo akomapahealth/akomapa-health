@@ -66,6 +66,8 @@ test.describe("canonical contact details", () => {
     const contactForm = page.getByRole("region", { name: "Send us a message" });
     await contactForm.getByLabel("Full name").fill("Ama Mensah");
     await contactForm.getByLabel("Email address").fill("ama@example.com");
+    await expect(contactForm.getByPlaceholder("you@example.com")).toBeVisible();
+    await expect(contactForm.getByText(/allow 24 to 48 hours/i)).toBeVisible();
     await contactForm.getByLabel("Subject").fill("Volunteer inquiry");
     await contactForm
       .getByLabel("Message")

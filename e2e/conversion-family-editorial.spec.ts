@@ -123,8 +123,8 @@ test.describe("conversion family editorial contracts", () => {
       page.getByRole("link", { name: /Explore Pathways/i }).first(),
     ).toHaveAttribute("href", "#pathways");
     await expect(
-      page.getByRole("button", { name: /Contact Us/i }).first(),
-    ).toBeVisible();
+      page.locator("main").getByRole("link", { name: /Contact Us/i }).first(),
+    ).toHaveAttribute("href", "/contact#contact-form");
 
     await page.goto("/donate", { waitUntil: "domcontentloaded" });
     await expect(

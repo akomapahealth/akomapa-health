@@ -3,9 +3,9 @@ import { test } from "./media/playwright";
 import { announcementCampaign } from "../src/data/announcements";
 import { BRAND } from "../src/config/brand";
 
-const homepageTitle = "Building Ethical Global Health Leaders | Akomapa Health";
+const homepageTitle = "Community Health and Leadership Training in Ghana | Akomapa Health";
 const homepageDescription =
-  "Akomapa develops ethical, community-centered leaders through healthcare service, leadership training, research, and equitable partnerships.";
+  "Akomapa works with communities in Ghana to screen for chronic disease, connect people to follow-up care and train the next generation of health leaders.";
 
 const quickLinks = [
   { label: "Our Philosophy", href: "/philosophy" },

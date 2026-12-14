@@ -8,7 +8,6 @@ import {
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
-import { CONTACT } from "@/config/contact";
 
 export default function Content() {
   return (
@@ -100,9 +99,8 @@ export default function Content() {
                 Donate
               </EditorialButton>
               <EditorialButton
-                href={CONTACT.email.href}
+                href="/contact#contact-form"
                 variant="outline-light"
-                external
               >
                 Contact Us
               </EditorialButton>

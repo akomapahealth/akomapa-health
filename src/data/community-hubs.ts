@@ -405,11 +405,12 @@ export const communityHubs: CommunityHub[] = [
     status: "active",
     missions: hubMissions,
     metrics: {
-      communityMembersServed: 0,
+      communityMembersServed: 200,
       studentsTrained: 50,
-      communitiesReached: 0,
+      communitiesReached: 2,
       partnersEngaged: 4,
     },
+    metricMinimums: ["communityMembersServed", "studentsTrained"],
     communityStories: ugCommunityStories,
     studentStories: ugStudentStories,
     facultyMentorship: {
