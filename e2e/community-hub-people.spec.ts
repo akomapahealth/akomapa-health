@@ -120,6 +120,8 @@ for (const scenario of [
     expect(firstLeaderUrl.searchParams.get("tr")).toMatch(
       /(?:^|,)w-\d+(?:,|$)/,
     );
+    await expect(firstLeaderImage).toHaveAttribute("sizes", "(min-width: 1024px) 21vw, 46vw");
+    await leadership.getByRole("button", { name: "List", exact: true }).click();
     await expect(firstLeaderImage).toHaveAttribute("sizes", "80px");
   });
 }
@@ -431,7 +433,8 @@ test("UCC directory filters people across views and stories keep the full reader
   const search = directory.getByRole("textbox");
   await search.fill("finance");
   await expect(directory.locator("[data-hub-leader]")).toHaveCount(2);
-  await directory.getByRole("button", { name: "Portraits" }).click();
+  await expect(directory.getByRole("button", { name: "Portraits" })).toHaveAttribute("aria-pressed", "true");
+  await directory.getByRole("button", { name: "List", exact: true }).click();
   await expect(directory.locator("[data-hub-leader]")).toHaveCount(2);
   const first = directory
     .getByRole("button", { name: /Open biography/ })

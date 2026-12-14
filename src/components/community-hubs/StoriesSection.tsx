@@ -74,7 +74,7 @@ export default function StoriesSection({
                     </button>
                   </h3>
                   <p className="text-sm">— {story.author}</p>
-                  <div id={bodyId} inert={!expanded} className="story-panel">
+                  <div id={bodyId} aria-hidden={!expanded} inert={!expanded} className="story-panel">
                     <div>
                       <p className="mt-4 leading-relaxed">{story.excerpt}</p>
                       <button

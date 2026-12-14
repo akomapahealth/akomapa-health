@@ -76,7 +76,8 @@ export default function GetInvolvedFAQ() {
                 id={panelId}
                 role="region"
                 aria-labelledby={buttonId}
-                inert={!isOpen ? true : undefined}
+                aria-hidden={!isOpen}
+                inert={!isOpen}
                 className={cn(
                   "grid transition-[grid-template-rows] duration-300 ease-[cubic-bezier(0.25,0.4,0.25,1)] motion-reduce:transition-none",
                   isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
