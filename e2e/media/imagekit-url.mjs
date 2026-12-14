@@ -37,6 +37,7 @@ export function isRealMediaCdnRequest(url) {
   if (!isImageKitHostname(parsed.hostname)) return false;
 
   if (/\/images\/team\/jade_kissi\.heif$/i.test(parsed.pathname)) return true;
+  if (/\/images\/team\/patrick-ampofo\.jpg$/i.test(parsed.pathname)) return true;
   if (/\/images\/team\/darren_markwei\.heic$/i.test(parsed.pathname)) return true;
 
   const transform = parsed.searchParams.get("tr") ?? "";

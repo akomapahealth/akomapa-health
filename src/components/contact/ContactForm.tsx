@@ -193,8 +193,7 @@ function ContactFormContent({ showDetails = true }: { showDetails?: boolean }) {
           Message received
         </h3>
         <p className="mx-auto mt-2 max-w-lg leading-7 text-ink/80 dark:text-mist/80">
-          Your inquiry was safely stored. Our team will review it and respond as
-          soon as practical.
+          Thanks for writing to us. Please allow 24 to 48 hours for a reply.
         </p>
         <Button
           type="button"
@@ -209,14 +208,15 @@ function ContactFormContent({ showDetails = true }: { showDetails?: boolean }) {
   }
 
   return (
-    <div className={editorialFormShellClassName}>
+    <div className={cn(editorialFormShellClassName, "rounded-2xl border-t-4 border-t-teal-deep dark:border-t-gold-light sm:p-10")}>
       <div className="mb-8">
         <h3 className="mb-2 font-heading text-2xl font-medium sm:text-3xl">
-          Get in touch
+          Write to our team
         </h3>
         <p className="max-w-xl leading-7 text-ink/80 dark:text-mist/80">
-          Ask a general question here. For partnership, program, or volunteer
-          requests, use the purpose-specific form on the relevant page.
+          Ask us about <Link className="underline underline-offset-4" href="/programs">programs</Link>,{" "}
+          <Link className="underline underline-offset-4" href="/partnerships">partnerships</Link> or{" "}
+          <Link className="underline underline-offset-4" href="/get-involved">volunteering</Link>. We’ll put you in touch with the right person.
         </p>
       </div>
 
@@ -263,6 +263,7 @@ function ContactFormContent({ showDetails = true }: { showDetails?: boolean }) {
                     <Input
                       {...field}
                       autoComplete="name"
+                      placeholder="Your full name"
                       className={editorialFieldClassName}
                     />
                   </FormControl>
@@ -284,6 +285,7 @@ function ContactFormContent({ showDetails = true }: { showDetails?: boolean }) {
                       type="email"
                       inputMode="email"
                       autoComplete="email"
+                      placeholder="you@example.com"
                       className={editorialFieldClassName}
                     />
                   </FormControl>
@@ -308,6 +310,7 @@ function ContactFormContent({ showDetails = true }: { showDetails?: boolean }) {
                     {...field}
                     type="tel"
                     autoComplete="tel"
+                    placeholder="Include your country code"
                     className={editorialFieldClassName}
                   />
                 </FormControl>
@@ -324,7 +327,7 @@ function ContactFormContent({ showDetails = true }: { showDetails?: boolean }) {
                   Subject
                 </FormLabel>
                 <FormControl>
-                  <Input {...field} className={editorialFieldClassName} />
+                  <Input {...field} placeholder="What would you like to ask about?" className={editorialFieldClassName} />
                 </FormControl>
                 <FormMessage role="alert" />
               </FormItem>
@@ -342,6 +345,7 @@ function ContactFormContent({ showDetails = true }: { showDetails?: boolean }) {
                   <Textarea
                     {...field}
                     rows={6}
+                    placeholder="Tell us a little more so we can help."
                     className={editorialTextareaClassName}
                   />
                 </FormControl>
@@ -396,7 +400,7 @@ function ContactFormContent({ showDetails = true }: { showDetails?: boolean }) {
           <Button
             type="submit"
             disabled={form.formState.isSubmitting}
-            className={cn(editorialPrimaryButtonClassName, "w-full sm:w-auto")}
+            className={cn(editorialPrimaryButtonClassName, "w-full rounded-full sm:w-auto")}
           >
             {form.formState.isSubmitting ? (
               <>
@@ -410,6 +414,10 @@ function ContactFormContent({ showDetails = true }: { showDetails?: boolean }) {
               </>
             )}
           </Button>
+          <p className="text-sm leading-6 text-fg-muted">
+            <span aria-hidden="true" className="font-bold text-teal-deep dark:text-gold-light">*</span>{" "}
+            Please allow 24 to 48 hours for a reply.
+          </p>
         </form>
       </Form>
       {showDetails ? <ContactDetails /> : null}

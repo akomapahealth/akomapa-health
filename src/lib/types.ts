@@ -155,6 +155,7 @@ export interface CommunityHub {
   innovations?: InnovationItem[];
   roster?: HubRoster;
   metrics: HubMetrics;
+  metricMinimums?: (keyof HubMetrics)[];
   /** Optional hero CTA (e.g. Apply now). Omitted hubs render no button. */
   cta?: {
     label: string;

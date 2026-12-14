@@ -61,6 +61,12 @@ export default function TeamMemberDialog({
   const isAdvisor = appearance === "advisor";
   const isCompact = appearance !== "executive";
 
+  const initials = !isAdvisor && member.image === "/images/team/placeholder.jpg" ? (
+    <span aria-hidden="true" className="absolute inset-0 grid place-items-center bg-teal-deep font-heading text-6xl text-gold-light">
+      {member.name.split(" ").map((word) => word[0]).join("")}
+    </span>
+  ) : null;
+
   const contactClass = cn(
     "inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2",
     isAdvisor
@@ -83,17 +89,19 @@ export default function TeamMemberDialog({
           className={cn("person-card-button", isAdvisor && "bg-night")}
         >
           <span data-team-portrait className={cn("relative block overflow-hidden", isCompact ? "aspect-[4/5]" : "aspect-[4/5] lg:aspect-[3/4]")}>
-            <Image
-              src={member.image}
-              alt={`Headshot of ${member.name}, ${member.title}`}
-              fill
-              className="object-cover object-center"
-              sizes={
-                isCompact
-                  ? "(min-width: 1024px) 17vw, (min-width: 640px) 30vw, 46vw"
-                  : "(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
-              }
-            />
+            {initials ?? (
+              <Image
+                src={member.image}
+                alt={`Headshot of ${member.name}, ${member.title}`}
+                fill
+                className="object-cover object-center"
+                sizes={
+                  isCompact
+                    ? "(min-width: 1024px) 17vw, (min-width: 640px) 30vw, 46vw"
+                    : "(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
+                }
+              />
+            )}
           </span>
           <span className="person-card-open" aria-hidden="true">
             <Plus className="h-4 w-4" strokeWidth={2} />
@@ -170,13 +178,15 @@ export default function TeamMemberDialog({
                 </button>
 
                 <div className="relative aspect-[5/4] shrink-0 bg-surface-alt">
-                  <Image
-                    src={member.image}
-                    alt={`Headshot of ${member.name}, ${member.title}`}
-                    fill
-                    className="object-cover object-[50%_25%]"
-                    sizes="(min-width: 640px) 36rem, 100vw"
-                  />
+                  {initials ?? (
+                    <Image
+                      src={member.image}
+                      alt={`Headshot of ${member.name}, ${member.title}`}
+                      fill
+                      className="object-cover object-[50%_25%]"
+                      sizes="(min-width: 640px) 36rem, 100vw"
+                    />
+                  )}
                 </div>
 
                 <div className="flex-1 p-6 sm:p-9">

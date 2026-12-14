@@ -248,7 +248,7 @@ test("roadmap preserves phase chronology and CTA destinations", async ({
   ).toHaveAttribute("href", "/partnerships");
   await expect(
     ctaRegion.getByRole("link", { name: /Contact Us/i }),
-  ).toHaveAttribute("href", "mailto:info@akomapa.org");
+  ).toHaveAttribute("href", "/contact#contact-form");
 });
 
 test("keeps akomapa-ghip redirect unchanged", async ({ page }) => {

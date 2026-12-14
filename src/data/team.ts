@@ -132,11 +132,11 @@ const canonicalPeople: PersonProfile[] = [
     id: "executive-patrick-ampofo",
     featuredInTeamHero: true,
     slug: "patrick-ampofo",
-    name: "Dr. Patrick Ampofo",
+    name: "Patrick Ampofo, MD",
     affiliation: "Yale School of Public Health",
     image: "/images/team/patrick-ampofo.jpg",
     socialLinks: { linkedin: "https://linkedin.com/in/patrick-ampofo" },
-    bio: "Dr. Patrick Ampofo, an alumnus of UGMS and a first-year MPH student at Yale School of Public Health, currently serves as the UG expansion lead. He has a passion for bridging the gap in healthcare access disparities through evidence-based approaches and community-based interventions. In his current role, Dr. Ampofo is focused on helping establish the UG chapter of Akomapa by actively engaging key personnel and mobilizing medical students.",
+    bio: "Patrick Ampofo, MD, leads Internal Affairs at Akomapa and mentors students at the University of Ghana Community Health Hub. He is a graduate of the University of Ghana Medical School and studied public health at Yale.",
   },
   {
     id: "executive-kelvin-ocran",
@@ -194,16 +194,18 @@ const canonicalPeople: PersonProfile[] = [
     },
   },
   {
-    id: "executive-jade-kissi",
-    featuredInTeamHero: true,
-    name: "Jade Kissi",
+    id: "gilgal-ansah",
+    name: "Gilgal Ansah",
     affiliation: "Akomapa Health Foundation",
-    image: "/images/team/jade_kissi.heif",
-    bio: "Jade Kissi, MPH, RN, is a Registered Nurse, Lean and Pediatric Nurse Practitioner in training at Yale School of Nursing. Dedicated to serving under-resourced populations; her background combines bedside clinical care with health policy research, advocacy for under resourced communities, and quality improvement. She leverages expertise in clinical operations and healthcare management to advance health equity and build sustainable, high-quality care systems for underserved groups.",
-    socialLinks: {
-      email: "kakrakissi@gmail.com",
-      linkedin: "https://www.linkedin.com/in/jadekissi/",
-    },
+    image: "/images/team/placeholder.jpg",
+    bio: "Gilgal Ansah is the research lead for metrics in Akomapa Health Foundation’s Research Department.",
+  },
+  {
+    id: "francis-hehemeku",
+    name: "Francis Hehemeku",
+    affiliation: "Akomapa Health Foundation",
+    image: "/images/team/placeholder.jpg",
+    bio: "Francis Hehemeku is the research lead for follow-up in Akomapa Health Foundation’s Research Department.",
   },
   {
     id: "member-erinda-aidoo",
@@ -757,6 +759,16 @@ export const departmentMemberships = [
   },
   {
     departmentId: "research",
+    personId: "gilgal-ansah",
+    title: "Research Lead - Metrics",
+  },
+  {
+    departmentId: "research",
+    personId: "francis-hehemeku",
+    title: "Research Lead - Follow-up",
+  },
+  {
+    departmentId: "research",
     personId: "member-erinda-aidoo",
     title: "Research Team Member",
   },
@@ -784,11 +796,6 @@ export const departmentMemberships = [
     departmentId: "partnerships",
     personId: "executive-sedem-dankwa",
     title: "Global Partnerships Lead",
-  },
-  {
-    departmentId: "partnerships",
-    personId: "executive-patrick-ampofo",
-    title: "UG Expansion Lead",
   },
   {
     departmentId: "partnerships",
@@ -827,7 +834,7 @@ export const departmentMemberships = [
   },
   {
     departmentId: "internal-affairs",
-    personId: "executive-jade-kissi",
+    personId: "executive-patrick-ampofo",
     title: "Head of Internal Affairs",
   },
 ] as const satisfies readonly DepartmentMembership[];

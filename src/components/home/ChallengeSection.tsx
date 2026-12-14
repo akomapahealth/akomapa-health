@@ -60,7 +60,7 @@ export default function ChallengeSection() {
           </HomeLead>
           <details className="reading-note mt-6 border-y border-hairline">
             <summary>Why continuity of care matters</summary>
-            <div className="space-y-5 pb-6">
+            <div className="space-y-5 after:block after:h-1">
               <HomeLead>
                 Noncommunicable diseases—including hypertension, diabetes,
                 cardiovascular disease, and chronic kidney disease—are
@@ -97,7 +97,7 @@ export default function ChallengeSection() {
         data-motion="words"
         className="care-gap-close mt-20 max-w-5xl font-heading text-fg md:mt-28"
       >
-        That&apos;s the gap Akomapa was created to close.
+        A screening should be the beginning of care. Too often, it’s the end.
       </p>
     </HomeBand>
   );

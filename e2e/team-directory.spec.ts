@@ -82,15 +82,15 @@ test.describe("team directory hierarchy", () => {
       await page.locator("[data-team-node-portrait]").count(),
     ).toBeGreaterThanOrEqual(20);
 
-    const jadePortrait = page.locator(
-      '[data-team-node-portrait="executive-jade-kissi"] img',
+    const patrickPortrait = page.locator(
+      '[data-team-node-portrait="executive-patrick-ampofo"] img',
     );
-    const jadePortraitUrl = resolveRenderedImageKitUrl((await jadePortrait.getAttribute("src"))!);
-    expect(jadePortraitUrl.pathname).toMatch(/\/images\/team\/jade_kissi\.heif$/);
-    expect(jadePortraitUrl.searchParams.get("tr")).toMatch(
+    const patrickPortraitUrl = resolveRenderedImageKitUrl((await patrickPortrait.getAttribute("src"))!);
+    expect(patrickPortraitUrl.pathname).toMatch(/\/images\/team\/patrick-ampofo\.jpg$/);
+    expect(patrickPortraitUrl.searchParams.get("tr")).toMatch(
       /(?:^|,)f-auto(?:,|$)/,
     );
-    // Browser decode of this HEIF source is covered by e2e/real-media.spec.ts.
+    // Browser decode of this JPEG source is covered by e2e/real-media.spec.ts.
   });
 
   test("points the HEIC portrait at an auto-format ImageKit URL", async ({
@@ -156,17 +156,14 @@ test.describe("team directory hierarchy", () => {
     await page.keyboard.press("Escape");
     await expect(page.getByRole("dialog")).toHaveCount(0);
 
-    const jadeCard = page.locator('[data-team-member="Jade Kissi"]');
-    await jadeCard.scrollIntoViewIfNeeded();
-    await jadeCard.getByRole("button", { name: "Read Jade Kissi's bio" }).click();
-    const jade = page.getByRole("dialog");
-    await expect(jade.getByRole("link", { name: "Email Jade Kissi" })).toHaveAttribute(
-      "href",
-      "mailto:kakrakissi@gmail.com",
-    );
+    const patrickCard = page.locator('[data-team-member="Patrick Ampofo, MD"]');
+    await patrickCard.scrollIntoViewIfNeeded();
+    await patrickCard.getByRole("button", { name: "Read Patrick Ampofo, MD's bio" }).click();
+    const patrick = page.getByRole("dialog");
+    await expect(patrick.getByText("Head of Internal Affairs")).toBeVisible();
     await expect(
-      jade.getByRole("link", { name: "View Jade Kissi on LinkedIn" }),
-    ).toHaveAttribute("href", "https://www.linkedin.com/in/jadekissi/");
+      patrick.getByRole("link", { name: "View Patrick Ampofo, MD on LinkedIn" }),
+    ).toHaveAttribute("href", "https://linkedin.com/in/patrick-ampofo");
     await page.keyboard.press("Escape");
     await expect(page.getByRole("dialog")).toHaveCount(0);
 

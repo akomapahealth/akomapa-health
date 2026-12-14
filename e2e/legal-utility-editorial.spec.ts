@@ -162,7 +162,7 @@ test.describe("legal utility editorial contracts", () => {
       page.getByRole("link", { name: "Back to Homepage" }),
     ).toHaveAttribute("href", "/");
     await expect(
-      page.getByRole("link", { name: "Contact us" }),
+      page.locator("main").getByRole("link", { name: "Contact us" }),
     ).toHaveAttribute("href", "/contact");
     await expect(page.locator("[data-route-not-found-state]")).toBeVisible();
 

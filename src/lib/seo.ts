@@ -19,14 +19,9 @@ export type { SeoRoute, SeoRouteImage };
 
 export const SITE_URL = "https://akomapa.org";
 export const SITE_NAME = "Akomapa Health";
-export const DEFAULT_TITLE =
-  "Akomapa Health - Building Ethical Global Health Leaders";
-export const DEFAULT_DESCRIPTION =
-  "Akomapa develops ethical, community-centered global health leaders through healthcare service, leadership training, research, and equitable partnerships.";
-export const DEFAULT_OG_IMAGE = "/images/og-homepage.jpg";
-export const DEFAULT_OG_IMAGE_ALT =
-  "Akomapa homepage: community clinic care with the headline Care that continues. Leaders who serve. and Explore Our Academy and Partner With Us";
-
+export const DEFAULT_TITLE = withSiteName(getRouteSeo("/").title);
+export const DEFAULT_DESCRIPTION = getRouteSeo("/").description;
+export const DEFAULT_OG_IMAGE = cardPath(["static", "home"]);
 
 export function absoluteUrl(path = "/"): string {
   if (path.startsWith("http://") || path.startsWith("https://")) {
@@ -59,14 +54,7 @@ export function defaultSocialImage(): SocialImage {
   });
 }
 
-/**
- * Curated image when the route declares one, otherwise that route's own
- * generated card. The homepage screenshot is only ever used by `/`.
- */
 export function socialImageForRoute(route: SeoRoute): SocialImage {
-  if (route.image) {
-    return resolveSocialImage(route.image);
-  }
   const card = staticSocialCard(route.path);
   if (!card) {
     throw new Error(`Missing social card for route: ${route.path}`);
@@ -88,6 +76,7 @@ export function buildPageMetadata(path: string): Metadata {
     },
     openGraph: {
       type: "website",
+      locale: "en_US",
       url,
       siteName: SITE_NAME,
       title: socialTitle,
@@ -130,6 +119,7 @@ export function buildNoindexMetadata(path: string): Metadata {
     },
     openGraph: {
       type: "website",
+      locale: "en_US",
       siteName: SITE_NAME,
       title: withSiteName(route.title),
       description: route.description,
@@ -164,17 +154,17 @@ export function buildArticleMetadata({
   /** Intrinsic size when `image` is a committed public/ file. */
   imageWidth?: number;
   imageHeight?: number;
-  /** Generated card for this record, used when it has no image of its own. */
+  /** Branded social card for this record. Article schema retains the source image. */
   fallbackCard?: SocialCardSpec;
   publishedTime?: string | null;
   authors?: string[];
 }): Metadata {
   const url = absoluteUrl(path);
   const socialTitle = withSiteName(title);
-  const socialImage: SocialImage = image
-    ? resolveSocialImage({ src: image, alt: imageAltOverride ?? title, width: imageWidth, height: imageHeight })
-    : fallbackCard
-      ? resolveSocialImage({ src: cardPath(fallbackCard.key), alt: fallbackCard.alt })
+  const socialImage: SocialImage = fallbackCard
+    ? resolveSocialImage({ src: cardPath(fallbackCard.key), alt: fallbackCard.alt })
+    : image
+      ? resolveSocialImage({ src: image, alt: imageAltOverride ?? title, width: imageWidth, height: imageHeight })
       : defaultSocialImage();
 
   return {
@@ -185,6 +175,7 @@ export function buildArticleMetadata({
     },
     openGraph: {
       type: "article",
+      locale: "en_US",
       url,
       siteName: SITE_NAME,
       title: socialTitle,
@@ -224,11 +215,13 @@ export function buildOrganizationJsonLd() {
     "@id": `${SITE_URL}/#organization`,
     name: SITE_NAME,
     url: SITE_URL,
+    legalName: "Akomapa Health Foundation",
+    image: absoluteUrl(DEFAULT_OG_IMAGE),
     logo: absoluteUrl("/images/akomapa-logo.png"),
     sameAs: [
       "https://www.facebook.com/people/Akomapa-health/100070235658941/",
       "https://www.instagram.com/akomapahealth/",
-      "https://www.linkedin.com/company/akomapahealth/posts/?feedView=all",
+      "https://www.linkedin.com/company/akomapahealth/",
       "https://www.tiktok.com/@akomapahealth",
     ],
     description: DEFAULT_DESCRIPTION,
@@ -257,6 +250,8 @@ export function buildWebPageJsonLd(path: string) {
     "@id": `${absoluteUrl(path)}#webpage`,
     url: absoluteUrl(path),
     name: route.title,
+    inLanguage: "en",
+    image: socialImageForRoute(route).url,
     description: route.description,
     isPartOf: {
       "@id": `${SITE_URL}/#website`,

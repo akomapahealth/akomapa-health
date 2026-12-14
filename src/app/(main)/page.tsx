@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import HeroSection from "@/components/home/HeroSection";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata, buildWebPageJsonLd, serializeJsonLd } from "@/lib/seo";
 
 import ChallengeSection from "@/components/home/ChallengeSection";
 import WhyAkomapaSection from "@/components/home/WhyAkomapaSection";
@@ -18,6 +18,7 @@ export const metadata: Metadata = buildPageMetadata("/");
 export default function Home() {
   return (
     <div className="flex flex-col">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildWebPageJsonLd("/")) }} />
       <HeroSection />
       <ChallengeSection />
       <WhyAkomapaSection />

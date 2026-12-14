@@ -83,7 +83,7 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h3 className={columnHeading}>Contact Us</h3>
+            <h3 className={columnHeading}><Link href="/contact#contact-form" className="hover:underline">Contact Us</Link></h3>
             <ul className="space-y-1.5 font-body text-base">
               <li>
                 <Link href="/contact" className={footerLinkClass}>

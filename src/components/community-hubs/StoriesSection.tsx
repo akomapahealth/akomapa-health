@@ -74,23 +74,21 @@ export default function StoriesSection({
                     </button>
                   </h3>
                   <p className="text-sm">— {story.author}</p>
-                  <div id={bodyId} hidden={!expanded}>
-                    {expanded && (
-                      <>
-                        <p className="mt-4 leading-relaxed">{story.excerpt}</p>
-                        <button
-                          type="button"
-                          className="story-read"
-                          data-testid={`story-read-more-${story.id}`}
-                          data-story-read-more={story.id}
-                          onClick={() => setOpenIndex(index)}
-                          aria-haspopup="dialog"
-                          aria-label={`Read more about ${story.title}`}
-                        >
-                          Read more
-                        </button>
-                      </>
-                    )}
+                  <div id={bodyId} aria-hidden={!expanded} inert={!expanded} className="story-panel">
+                    <div>
+                      <p className="mt-4 leading-relaxed">{story.excerpt}</p>
+                      <button
+                        type="button"
+                        className="story-read"
+                        data-testid={`story-read-more-${story.id}`}
+                        data-story-read-more={story.id}
+                        onClick={() => setOpenIndex(index)}
+                        aria-haspopup="dialog"
+                        aria-label={`Read more about ${story.title}`}
+                      >
+                        Read more
+                      </button>
+                    </div>
                   </div>
                 </li>
               );

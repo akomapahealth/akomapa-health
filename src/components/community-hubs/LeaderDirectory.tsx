@@ -15,7 +15,7 @@ export default function LeaderDirectory({
 }) {
   const search = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
-  const [portraits, setPortraits] = useState(false);
+  const [portraits, setPortraits] = useState(true);
   const terms = query.trim().toLowerCase().split(/\s+/);
   const matches = leaders.filter(({ name, role, affiliation }) => {
     const text = [name, role, affiliation].join(" ").toLowerCase();

@@ -11,7 +11,7 @@ const paragraphs = [
   "But the challenge extends beyond access to care. Health systems need stronger community-based models that guide people from screening to diagnosis, treatment, and lifelong care. They also need a new generation of health professionals equipped to lead that transformation through ethical, interprofessional, and community-centred practice.",
 ] as const;
 
-const emphasis = "That's the gap Akomapa was created to close.";
+const emphasis = "A screening should be the beginning of care. Too often, it’s the end.";
 
 const metrics = [
   {

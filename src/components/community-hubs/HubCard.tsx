@@ -57,13 +57,13 @@ export default function HubCard({ hub }: HubCardProps) {
             <div>
               <dt className="text-fg-muted">Served</dt>
               <dd className="mt-1 font-heading text-xl font-medium text-fg">
-                {hub.metrics.communityMembersServed.toLocaleString()}
+                {hub.metrics.communityMembersServed.toLocaleString()}{hub.metricMinimums?.includes("communityMembersServed") && "+"}
               </dd>
             </div>
             <div>
               <dt className="text-fg-muted">Students</dt>
               <dd className="mt-1 font-heading text-xl font-medium text-fg">
-                {hub.metrics.studentsTrained.toLocaleString()}
+                {hub.metrics.studentsTrained.toLocaleString()}{hub.metricMinimums?.includes("studentsTrained") && "+"}
               </dd>
             </div>
           </dl>

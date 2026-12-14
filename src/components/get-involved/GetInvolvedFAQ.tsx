@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import Link from "next/link";
 import { Plus } from "lucide-react";
 import { FadeIn } from "@/components/animations";
 import {
@@ -75,7 +76,8 @@ export default function GetInvolvedFAQ() {
                 id={panelId}
                 role="region"
                 aria-labelledby={buttonId}
-                inert={!isOpen ? true : undefined}
+                aria-hidden={!isOpen}
+                inert={!isOpen}
                 className={cn(
                   "grid transition-[grid-template-rows] duration-300 ease-[cubic-bezier(0.25,0.4,0.25,1)] motion-reduce:transition-none",
                   isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
@@ -89,6 +91,9 @@ export default function GetInvolvedFAQ() {
                     )}
                   >
                     {faq.answer}
+                    {faq.id === "how-to-start" && (
+                      <>{" "}<Link href="/contact#contact-form" className="font-semibold underline underline-offset-4">Contact us</Link> and we’ll help you choose.</>
+                    )}
                   </p>
                 </div>
               </div>

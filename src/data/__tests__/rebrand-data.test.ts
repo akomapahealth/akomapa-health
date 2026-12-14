@@ -138,6 +138,11 @@ describe("rebrand content data", () => {
 
   it("keeps hub missions, statuses, metrics, and map locations consistent", () => {
     expect(communityHubs).toHaveLength(3);
+    expect(communityHubs.find((hub) => hub.routeSlug === "ug")).toMatchObject({
+      metrics: { communityMembersServed: 200, studentsTrained: 50, communitiesReached: 2, partnersEngaged: 4 },
+      metricMinimums: ["communityMembersServed", "studentsTrained"],
+      facultyMentorship: { mentors: expect.arrayContaining(["patrick-ampofo"]) },
+    });
     expect(hubActivities).toHaveLength(8);
     expect(whyHubsMatter).toHaveLength(5);
     expect(hubMissions.map(({ title }) => title)).toEqual([
@@ -380,9 +385,9 @@ describe("get involved content", () => {
     }
   });
 
-  it("marks exactly the two primary pathways as featured", () => {
+  it("marks only the student leader pathway as featured", () => {
     const featured = getInvolvedPathways.filter((pathway) => pathway.featured);
-    expect(featured.map(({ id }) => id)).toEqual(["student-leader", "academy"]);
+    expect(featured.map(({ id }) => id)).toEqual(["student-leader"]);
   });
 
   it("lists current opportunities with valid calls to action", () => {

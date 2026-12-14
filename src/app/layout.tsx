@@ -82,6 +82,8 @@ export const metadata: Metadata = {
     default: DEFAULT_TITLE,
   },
   description: DEFAULT_DESCRIPTION,
+  applicationName: SITE_NAME,
+  robots: { index: true, follow: true, googleBot: { 'max-image-preview': 'large' } },
   keywords: [
     'global health leadership',
     'ethical health leaders',
@@ -105,9 +107,7 @@ export const metadata: Metadata = {
     apple: [
       { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
     ],
-    other: [
-      { rel: 'manifest', url: '/site.webmanifest' },
-    ],
+    shortcut: '/favicon-32x32.png',
   },
   manifest: '/site.webmanifest',
   openGraph: {
@@ -117,8 +117,6 @@ export const metadata: Metadata = {
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
     siteName: SITE_NAME,
-    // Routes without their own metadata get the generated brand card, never
-    // the homepage screenshot, so a page can't masquerade as the homepage.
     images: [defaultSocialImage()],
   },
   twitter: {

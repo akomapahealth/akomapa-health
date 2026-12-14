@@ -3,7 +3,6 @@ import type {
   GetInvolvedOpportunity,
   Pathway,
 } from "@/lib/types";
-import { CONTACT } from "@/config/contact";
 import { UG_TRAINING_FORM_URL } from "@/config/links";
 
 // ---------------------------------------------------------------------------
@@ -50,7 +49,6 @@ export const getInvolvedPathways: Pathway[] = [
     ctaLabel: "Explore the Academy",
     ctaHref: "/academy",
     accent: "#eeba2b",
-    featured: true,
   },
   {
     id: "faculty-mentor",
@@ -184,6 +182,6 @@ export const getInvolvedFaqs: GetInvolvedFaq[] = [
     id: "how-to-start",
     question: "What's the best way to start?",
     answer:
-      `Choose the pathway that matches your goals and follow its call to action. Still deciding? Email us at ${CONTACT.email.display} or visit our contact page and we'll point you in the right direction.`,
+      "Choose the pathway that matches your goals and follow the steps on that page. Still deciding?",
   },
 ];
