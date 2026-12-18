@@ -56,3 +56,10 @@ next-env.d.ts
 # sentry
 .sentryclirc
 .env.sentry-build-plugin
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
+
+# Agent skills installer output
+.agents/
+skills-lock.json
+.claude/skills/

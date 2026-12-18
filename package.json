@@ -59,6 +59,8 @@
     "@radix-ui/react-slot": "^1.5.3",
     "@radix-ui/react-tabs": "^1.2.4",
     "@sentry/nextjs": "^10.78.0",
+    "@upstash/ratelimit": "^2.2.4",
+    "@upstash/redis": "^1.41.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "framer-motion": "^12.43.0",

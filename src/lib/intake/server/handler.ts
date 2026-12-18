@@ -10,7 +10,7 @@ import {
 import { deliverIntakeRecord } from "@/lib/intake/server/deliver";
 import { providerErrorCategory } from "@/lib/intake/server/errors";
 import {
-  createInMemoryRateLimiter,
+  createRateLimiter,
   getRequestClientAddress,
   noStoreJson,
   readSecureJson,
@@ -21,7 +21,8 @@ const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1_000;
 const RATE_LIMIT_MAX_REQUESTS = 5;
 const RATE_LIMIT_MAX_ENTRIES = 1_000;
 
-const intakeRateLimiter = createInMemoryRateLimiter({
+const intakeRateLimiter = createRateLimiter({
+  prefix: "intake",
   maxEntries: RATE_LIMIT_MAX_ENTRIES,
   maxRequests: RATE_LIMIT_MAX_REQUESTS,
   windowMs: RATE_LIMIT_WINDOW_MS,
@@ -46,7 +47,7 @@ export function createIntakePostHandler<T extends IntakeFormType>({
     const payload = await readSecureJson(request, MAX_BODY_BYTES);
     if (!payload.ok) return payload.response;
 
-    if (intakeRateLimiter.isLimited(getClientKey(request, formType))) {
+    if (await intakeRateLimiter.isLimited(getClientKey(request, formType))) {
       return noStoreJson(
         { error: "Too many requests. Please try again later." },
         429,
