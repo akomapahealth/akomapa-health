@@ -21,7 +21,13 @@ export type UpsertSubscriberParams = {
 
 export type NormalizedMailerLiteError = {
   status: number | null;
-  kind: "unauthorized" | "validation" | "rate_limited" | "network" | "unknown";
+  kind:
+    | "unauthorized"
+    | "forbidden"
+    | "validation"
+    | "rate_limited"
+    | "network"
+    | "unknown";
 };
 
 type MailerLiteClient = {
@@ -76,6 +82,11 @@ export function normalizeMailerLiteError(
 
   if (status === 401) {
     return { status, kind: "unauthorized" };
+  }
+
+  // 403: account or token denied (e.g. the MailerLite account email is unverified)
+  if (status === 403) {
+    return { status, kind: "forbidden" };
   }
 
   if (status === 422) {

@@ -14,8 +14,21 @@ import {
   NEWSLETTER_RATE_LIMIT_WINDOW_MS,
   newsletterRateLimiter,
 } from "@/lib/newsletter/security";
+import { captureException } from "@/lib/sentry";
 
 const MAX_BODY_BYTES = 2_048;
+const UNAVAILABLE_MESSAGE =
+  "Newsletter signup is temporarily unavailable. Please try again later.";
+
+// Log status and kind only: the raw provider error carries the API key and the visitor's email.
+function reportFailure(status: number | null, kind: string) {
+  console.error("Newsletter signup failed", { status, kind });
+  void captureException(new Error("MailerLite newsletter signup failed"), {
+    status,
+    kind,
+  });
+}
+
 const newsletterSchema = z
   .object({ email: z.string().trim().email().max(254) })
   .strict();
@@ -46,15 +59,16 @@ export async function POST(request: NextRequest) {
 
     const mailerlite = await getMailerLiteClient();
     if (!mailerlite) {
-      return noStoreJson(
-        { error: "Newsletter service is currently unavailable" },
-        503,
-      );
+      reportFailure(null, "missing_api_key");
+      return noStoreJson({ error: UNAVAILABLE_MESSAGE }, 503);
     }
 
+    // Group membership is what triggers the welcome automation; unset means no group.
+    const groupId = process.env.MAILERLITE_NEWSLETTER_GROUP_ID;
     await upsertSubscriber(mailerlite, {
       email,
       status: "active",
+      ...(groupId && { groups: [groupId] }),
     });
     return noStoreJson(
       { message: "Successfully subscribed to newsletter" },
@@ -62,10 +76,11 @@ export async function POST(request: NextRequest) {
     );
   } catch (error: unknown) {
     const normalized = normalizeMailerLiteError(error);
+    reportFailure(normalized.status, normalized.kind);
 
     if (normalized.kind === "validation") {
       return noStoreJson(
-        { error: "This email is already subscribed or invalid" },
+        { error: "Please check your email address and try again." },
         400,
       );
     }
@@ -78,11 +93,8 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    if (normalized.kind === "unauthorized") {
-      return noStoreJson(
-        { error: "Newsletter service is currently unavailable" },
-        503,
-      );
+    if (normalized.kind === "unauthorized" || normalized.kind === "forbidden") {
+      return noStoreJson({ error: UNAVAILABLE_MESSAGE }, 503);
     }
 
     return noStoreJson(
