@@ -38,7 +38,7 @@ export async function POST(request: NextRequest) {
   if (!payload.ok) return payload.response;
 
   if (
-    newsletterRateLimiter.isLimited(
+    await newsletterRateLimiter.isLimited(
       `newsletter:${getRequestClientAddress(request)}`,
     )
   ) {
