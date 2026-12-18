@@ -63,9 +63,12 @@ export async function POST(request: NextRequest) {
       return noStoreJson({ error: UNAVAILABLE_MESSAGE }, 503);
     }
 
+    // Group membership is what triggers the welcome automation; unset means no group.
+    const groupId = process.env.MAILERLITE_NEWSLETTER_GROUP_ID;
     await upsertSubscriber(mailerlite, {
       email,
       status: "active",
+      ...(groupId && { groups: [groupId] }),
     });
     return noStoreJson(
       { message: "Successfully subscribed to newsletter" },

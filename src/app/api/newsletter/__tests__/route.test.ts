@@ -48,6 +48,7 @@ describe("newsletter route security", () => {
 
   afterEach(() => {
     vi.clearAllMocks();
+    vi.unstubAllEnvs();
   });
 
   it("accepts valid submissions without echoing personal data", async () => {
@@ -112,5 +113,19 @@ describe("newsletter route security", () => {
     const reported = JSON.stringify(vi.mocked(captureException).mock.calls);
     expect(reported).not.toContain("person@example.com");
     expect(reported).not.toContain("provider-secret");
+  });
+
+  it("adds subscribers to the newsletter group only when one is configured", async () => {
+    vi.stubEnv("MAILERLITE_NEWSLETTER_GROUP_ID", "");
+    await POST(request({ email: "person@example.com" }));
+    expect(vi.mocked(upsertSubscriber).mock.calls[0][1]).not.toHaveProperty(
+      "groups",
+    );
+
+    vi.stubEnv("MAILERLITE_NEWSLETTER_GROUP_ID", "156622915733816828");
+    await POST(request({ email: "person@example.com" }));
+    expect(vi.mocked(upsertSubscriber).mock.calls[1][1]).toMatchObject({
+      groups: ["156622915733816828"],
+    });
   });
 });
