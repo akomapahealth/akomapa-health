@@ -229,20 +229,16 @@ test.describe("Akomapa rebrand foundation", () => {
     await emailInput.fill("leader@example.com");
     await subscribeButton.click();
     await expect(
-      newsletter.getByRole("heading", {
-        name: "Thank you for subscribing!",
-      }),
+      newsletter.getByText("Thanks for subscribing!", { exact: false }),
     ).toBeVisible();
+    await expect(
+      newsletter.getByRole("button", { name: "Subscribed" }),
+    ).toBeDisabled();
 
-    await newsletter
-      .getByRole("button", { name: "Subscribe another email" })
-      .click();
-    await newsletter
-      .getByRole("textbox", { name: "Email address" })
-      .fill("failure@example.com");
-    await newsletter
-      .getByRole("button", { name: "Subscribe", exact: true })
-      .click();
+    // The button morphs back to "Subscribe" after the success hold.
+    await expect(subscribeButton).toBeEnabled({ timeout: 5_000 });
+    await emailInput.fill("failure@example.com");
+    await subscribeButton.click();
     await expect(newsletter.getByRole("alert")).toContainText(
       "Newsletter service unavailable",
     );

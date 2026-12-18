@@ -4,6 +4,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { POST } from "@/app/api/newsletter/route";
 import { getMailerLiteClient, upsertSubscriber } from "@/lib/mailerlite";
 import { resetNewsletterRateLimitForTests } from "@/lib/newsletter/security";
+import { captureException } from "@/lib/sentry";
+
+vi.mock("@/lib/sentry", () => ({ captureException: vi.fn() }));
 
 vi.mock("@/lib/mailerlite", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/lib/mailerlite")>();
@@ -85,5 +88,29 @@ describe("newsletter route security", () => {
     expect(response.status).toBe(503);
     expect(body).not.toContain("provider-secret");
     expect(body).not.toContain("upstream detail");
+  });
+
+  it("reports a MailerLite 403 as temporarily unavailable without leaking data", async () => {
+    vi.mocked(upsertSubscriber).mockRejectedValue({
+      status: 403,
+      response: {
+        data: { message: "Please verify your email address to continue." },
+        config: { headers: { Authorization: "Bearer provider-secret" } },
+      },
+    });
+    const response = await POST(request({ email: "person@example.com" }));
+    const body = await response.json();
+
+    expect(response.status).toBe(503);
+    expect(body.error).toBe(
+      "Newsletter signup is temporarily unavailable. Please try again later.",
+    );
+    expect(captureException).toHaveBeenCalledWith(expect.any(Error), {
+      status: 403,
+      kind: "forbidden",
+    });
+    const reported = JSON.stringify(vi.mocked(captureException).mock.calls);
+    expect(reported).not.toContain("person@example.com");
+    expect(reported).not.toContain("provider-secret");
   });
 });
