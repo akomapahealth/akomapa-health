@@ -62,3 +62,4 @@ next-env.d.ts
 # Agent skills installer output
 .agents/
 skills-lock.json
+.claude/skills/
