@@ -15,7 +15,7 @@ export const BRAND = {
   // Hero content
   heroHeadline: "Care that continues. Leaders who serve.",
   heroSubheadline:
-    "In Ghana, Akomapa works with communities, universities, and health systems to prevent and manage chronic disease while training ethical health leaders",
+    "Akomapa works with communities, universities, and health systems to prevent and manage chronic disease while training ethical health leaders",
 
   // Hero CTA buttons
   heroPrimaryCTA: { label: "Explore Our Academy", href: "/academy" },

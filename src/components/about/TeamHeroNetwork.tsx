@@ -89,7 +89,7 @@ export function buildConstellation(people: readonly ConstellationPerson[]) {
 }
 
 export default function TeamHeroNetwork({ people }: { people: readonly ConstellationPerson[] }) {
-  const { nodes, arcs, groups } = buildConstellation(people);
+  const { nodes, arcs } = buildConstellation(people);
   const [active, setActive] = useState<PlacedNode | null>(null);
   const leaderSpokes = nodes.filter((n) => n.ring === 1);
 
@@ -154,10 +154,6 @@ export default function TeamHeroNetwork({ people }: { people: readonly Constella
           </span>
         ) : null}
       </div>
-      <p className="constellation-legend" aria-hidden="true">
-        <span>Leadership at the centre</span>
-        <span>{groups.length} departments around it</span>
-      </p>
     </div>
   );
 }
