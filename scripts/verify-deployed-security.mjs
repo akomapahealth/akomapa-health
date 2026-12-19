@@ -54,10 +54,6 @@ export function parseVercelDeploymentUrl(rawUrl) {
   return url;
 }
 
-// Which response header carries the nonce policy. Becomes the enforced header
-// once src/config/security-headers.ts flips CSP_ENFORCED (issue #361).
-const NONCE_CSP_HEADER = "content-security-policy-report-only";
-
 function cspDirectiveValues(policy, directive) {
   const normalizedDirective = directive.toLowerCase();
   for (const rawDirective of policy.split(";")) {
@@ -147,14 +143,18 @@ function extractFirstPartyScripts(html, baseUrl) {
   return [...scripts];
 }
 
-// Returns the nonce so the caller can check it against the same response's HTML.
-export function assertApprovedCspHeaders(enforcedCsp, nonceCsp) {
+// Takes the enforced Content-Security-Policy header, which may hold the static
+// baseline and the proxy's nonce policy joined by ", " (commas cannot occur
+// inside a policy). Returns the nonce to check against the same response's HTML.
+export function assertApprovedCspHeaders(enforcedCsp) {
+  const policies = enforcedCsp.split(/,\s*/);
+  const nonceCsp = policies.find((policy) => cspDirectiveValues(policy, "script-src").length) ?? "";
   for (const [directive, expectedValue] of [
     ["object-src", "'none'"],
     ["base-uri", "'self'"],
     ["frame-ancestors", "'none'"],
   ]) {
-    if (!hasCspDirectiveValue(enforcedCsp, directive, expectedValue)) {
+    if (!policies.some((policy) => hasCspDirectiveValue(policy, directive, expectedValue))) {
       throw new Error(`Enforced CSP is missing ${directive} ${expectedValue}.`);
     }
   }
@@ -247,9 +247,12 @@ export async function verifyDeployment(rawUrl) {
       throw new Error(`${key} is missing or differs from the approved value.`);
     }
   }
-  const enforcedCsp = headerResponse.headers.get("content-security-policy") ?? "";
-  const nonceCsp = headerResponse.headers.get(NONCE_CSP_HEADER) ?? "";
-  const nonce = assertApprovedCspHeaders(enforcedCsp, nonceCsp);
+  if (headerResponse.headers.has("content-security-policy-report-only")) {
+    throw new Error("CSP is still report-only; the nonce policy must be enforced.");
+  }
+  const nonce = assertApprovedCspHeaders(
+    headerResponse.headers.get("content-security-policy") ?? "",
+  );
   assertDocumentUsesNonce(await headerResponse.text(), nonce);
   if (!headerResponse.headers.get("reporting-endpoints")?.includes("csp-endpoint=")) {
     throw new Error("Reporting-Endpoints header is missing the CSP endpoint.");

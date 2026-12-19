@@ -65,29 +65,31 @@ test("accepts the CSP emitted by the deployed application", () => {
     "default-src 'self'",
     "base-uri 'self'",
     "object-src 'none'",
+    "frame-ancestors 'none'",
     "script-src 'self' 'nonce-YWJjMTIz' 'strict-dynamic' https://www.googletagmanager.com",
     "frame-src 'self' https://embed.fillout.com https://www.youtube.com",
     "report-uri https://o1.ingest.us.sentry.io/api/2/security/?sentry_key=k",
     "report-to csp-endpoint",
   ].join("; ");
 
-  assert.equal(assertApprovedCspHeaders(enforced, nonceCsp), "YWJjMTIz");
+  // One enforced header, or the static baseline and nonce policy joined by fetch.
+  assert.equal(assertApprovedCspHeaders(nonceCsp), "YWJjMTIz");
+  assert.equal(assertApprovedCspHeaders(`${enforced}, ${nonceCsp}`), "YWJjMTIz");
+  assert.throws(() => assertApprovedCspHeaders(enforced), /Nonce CSP is missing/);
   assert.throws(
     () =>
       assertApprovedCspHeaders(
-        enforced,
         nonceCsp.replace("https://embed.fillout.com", "https://forms.fillout.com"),
       ),
     /Fillout frame origin/,
   );
   assert.throws(
-    () => assertApprovedCspHeaders(enforced, nonceCsp.replace("'nonce-YWJjMTIz' ", "")),
+    () => assertApprovedCspHeaders(nonceCsp.replace("'nonce-YWJjMTIz' ", "")),
     /missing a nonce/,
   );
   assert.throws(
     () =>
       assertApprovedCspHeaders(
-        enforced,
         nonceCsp.replace("'strict-dynamic'", "'strict-dynamic' 'unsafe-inline'"),
       ),
     /unsafe script sources/,
@@ -95,7 +97,6 @@ test("accepts the CSP emitted by the deployed application", () => {
   assert.throws(
     () =>
       assertApprovedCspHeaders(
-        enforced,
         nonceCsp.replace("o1.ingest.us.sentry.io", "sentry.io.attacker.example"),
       ),
     /report violations to Sentry/,

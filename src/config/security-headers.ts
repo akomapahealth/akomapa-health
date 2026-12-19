@@ -8,10 +8,15 @@ export const GLOBAL_SECURITY_ROUTE = "/:path*" as const;
 export const GOOGLE_TAG_ORIGIN = "https://www.googletagmanager.com";
 export const GOOGLE_ANALYTICS_ORIGINS = "https://*.google-analytics.com";
 const GOOGLE_ANALYTICS_CONNECT_ORIGINS = `${GOOGLE_TAG_ORIGIN} ${GOOGLE_ANALYTICS_ORIGINS} https://*.google.com`;
+// The donate page's Givebutter widget calls its API and loads its own images.
+export const GIVEBUTTER_CONNECT_ORIGINS = "https://givebutter.com https://widgets.givebutter.com";
+const GIVEBUTTER_IMG_ORIGINS = "https://givebutter.com https://givebuttercdn.com";
+// Basemap tiles for the impact page map.
+const MAP_TILE_ORIGIN = "https://server.arcgisonline.com";
 
-// Report-only until a release cycle of Sentry reports is clean (issue #361);
-// flipping this enforces the nonce policy that src/proxy.ts sends.
-export const CSP_ENFORCED = false;
+// Enforced after a clean report-only cycle in Sentry (issue #361). Set to false
+// to drop back to report-only if a release starts blocking something real.
+export const CSP_ENFORCED = true;
 export const CSP_HEADER_NAME = CSP_ENFORCED
   ? "Content-Security-Policy"
   : "Content-Security-Policy-Report-Only";
@@ -40,9 +45,11 @@ export function buildContentSecurityPolicy({
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' ${GOOGLE_TAG_ORIGIN}${isDev ? " 'unsafe-eval'" : ""}`,
     // framer-motion writes inline style attributes; scripts are the XSS vector.
     "style-src 'self' 'unsafe-inline'",
-    `img-src 'self' data: blob: https://*.imagekit.io https://img.youtube.com https://i.ytimg.com ${GOOGLE_TAG_ORIGIN} ${GOOGLE_ANALYTICS_ORIGINS}`,
+    `img-src 'self' data: blob: https://*.imagekit.io https://img.youtube.com https://i.ytimg.com ${GOOGLE_TAG_ORIGIN} ${GOOGLE_ANALYTICS_ORIGINS} ${GIVEBUTTER_IMG_ORIGINS} ${MAP_TILE_ORIGIN}`,
+    // The immersion hero video streams from ImageKit.
+    "media-src 'self' https://*.imagekit.io",
     "font-src 'self' data:",
-    `connect-src 'self' https://*.sentry.io https://*.ingest.sentry.io ${GOOGLE_ANALYTICS_CONNECT_ORIGINS}`,
+    `connect-src 'self' https://*.sentry.io https://*.ingest.sentry.io ${GOOGLE_ANALYTICS_CONNECT_ORIGINS} ${GIVEBUTTER_CONNECT_ORIGINS}`,
     `frame-src 'self' ${FILLOUT_EMBED_ORIGIN} https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://givebutter.com`,
     "worker-src 'self' blob:",
     ...(reportUri ? [`report-uri ${reportUri}`, `report-to ${CSP_REPORT_GROUP}`] : []),
