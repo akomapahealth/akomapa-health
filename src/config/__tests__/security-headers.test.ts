@@ -6,6 +6,7 @@ import {
   CSP_HEADER_NAME,
   GLOBAL_SECURITY_HEADERS,
   GLOBAL_SECURITY_ROUTE,
+  GIVEBUTTER_CONNECT_ORIGINS,
   GOOGLE_ANALYTICS_ORIGINS,
   GOOGLE_TAG_ORIGIN,
 } from "@/config/security-headers";
@@ -43,7 +44,7 @@ describe("shared security headers", () => {
     expect(
       value(GLOBAL_SECURITY_HEADERS, "Content-Security-Policy-Report-Only"),
     ).toBeUndefined();
-    expect(CSP_HEADER_NAME).toBe("Content-Security-Policy-Report-Only");
+    expect(CSP_HEADER_NAME).toBe("Content-Security-Policy");
   });
 
   describe("nonce policy", () => {
@@ -74,8 +75,10 @@ describe("shared security headers", () => {
       expect(directive("frame-src")).toContain(`'self' ${FILLOUT_EMBED_ORIGIN}`);
       expect(directive("frame-src")).toContain("https://givebutter.com");
       expect(directive("img-src")).toContain(GOOGLE_ANALYTICS_ORIGINS);
+      expect(directive("media-src")).toBe("media-src 'self' https://*.imagekit.io");
       expect(directive("connect-src")).toContain(GOOGLE_TAG_ORIGIN);
       expect(directive("connect-src")).toContain(GOOGLE_ANALYTICS_ORIGINS);
+      expect(directive("connect-src")).toContain(GIVEBUTTER_CONNECT_ORIGINS);
       expect(directive("report-uri")).toBe(`report-uri ${reportUri}`);
       expect(directive("report-to")).toBe("report-to csp-endpoint");
     });

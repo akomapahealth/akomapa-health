@@ -25,7 +25,7 @@ nvm use 22
 npm run security:verify-deployment -- https://DEPLOYMENT.vercel.app/
 ```
 
-The verifier checks representative pages, critical navigation, security headers, enforced and report-only CSP behavior, client bundles, public source maps, API method/origin/content-type/body-size handling, bounded validation, rate limiting, and safe errors. It uses invalid newsletter payloads and does not create a subscriber.
+The verifier checks representative pages, critical navigation, security headers, the enforced nonce CSP (no `'unsafe-inline'` scripts, Sentry violation reporting, and the same nonce on the page's scripts), client bundles, public source maps, API method/origin/content-type/body-size handling, bounded validation, rate limiting, and safe errors. It uses invalid newsletter payloads and does not create a subscriber.
 
 If the verifier reports that the deployment is protected by Vercel
 Authentication, confirm the protection setting above, then redeploy or rerun
@@ -38,7 +38,7 @@ After the automated check passes:
 
 1. Open `/`, `/programs`, `/global-health-immersion-program`, and `/contact` in a private browser session.
 2. Confirm the primary navigation and one internal link work without console errors that block user actions.
-3. On the immersion page, confirm the Fillout frame loads. Record any report-only CSP violations and distinguish application traffic from browser-extension traffic.
+3. On the immersion page, confirm the Fillout frame loads. Check the console and Sentry for CSP violations: the policy is enforced, so a violation from application traffic means something was blocked. Ignore browser-extension traffic.
 4. Confirm Vercel lists the expected source commit and branch for the deployment.
 5. Record the deployment URL, commit SHA, verifier run URL, operator, UTC time, and result in the Issue #194 observation table.
 
