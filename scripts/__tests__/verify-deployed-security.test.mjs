@@ -3,6 +3,7 @@ import test from "node:test";
 
 import {
   assertApprovedCspHeaders,
+  assertDocumentUsesNonce,
   assertRateLimitStatusSequence,
   assertSourceMapNotPublic,
   hasCspDirectiveValue,
@@ -60,24 +61,54 @@ test("matches CSP directive values as exact tokens", () => {
 
 test("accepts the CSP emitted by the deployed application", () => {
   const enforced = "base-uri 'self'; object-src 'none'; frame-ancestors 'none';";
-  const reportOnly = [
+  const nonceCsp = [
     "default-src 'self'",
     "base-uri 'self'",
     "object-src 'none'",
+    "script-src 'self' 'nonce-YWJjMTIz' 'strict-dynamic' https://www.googletagmanager.com",
     "frame-src 'self' https://embed.fillout.com https://www.youtube.com",
+    "report-uri https://o1.ingest.us.sentry.io/api/2/security/?sentry_key=k",
+    "report-to csp-endpoint",
   ].join("; ");
 
-  assert.doesNotThrow(() => assertApprovedCspHeaders(enforced, reportOnly));
+  assert.equal(assertApprovedCspHeaders(enforced, nonceCsp), "YWJjMTIz");
   assert.throws(
     () =>
       assertApprovedCspHeaders(
         enforced,
-        reportOnly.replace(
-          "https://embed.fillout.com",
-          "https://forms.fillout.com",
-        ),
+        nonceCsp.replace("https://embed.fillout.com", "https://forms.fillout.com"),
       ),
     /Fillout frame origin/,
+  );
+  assert.throws(
+    () => assertApprovedCspHeaders(enforced, nonceCsp.replace("'nonce-YWJjMTIz' ", "")),
+    /missing a nonce/,
+  );
+  assert.throws(
+    () =>
+      assertApprovedCspHeaders(
+        enforced,
+        nonceCsp.replace("'strict-dynamic'", "'strict-dynamic' 'unsafe-inline'"),
+      ),
+    /unsafe script sources/,
+  );
+  assert.throws(
+    () =>
+      assertApprovedCspHeaders(
+        enforced,
+        nonceCsp.replace("o1.ingest.us.sentry.io", "sentry.io.attacker.example"),
+      ),
+    /report violations to Sentry/,
+  );
+});
+
+test("requires the response's nonce on the document scripts", () => {
+  assert.doesNotThrow(() =>
+    assertDocumentUsesNonce('<script nonce="YWJj" src="/a.js"></script>', "YWJj"),
+  );
+  assert.throws(
+    () => assertDocumentUsesNonce('<script nonce="other"></script>', "YWJj"),
+    /CSP nonce/,
   );
 });
 

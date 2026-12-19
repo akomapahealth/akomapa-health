@@ -54,12 +54,21 @@ export function parseVercelDeploymentUrl(rawUrl) {
   return url;
 }
 
-export function hasCspDirectiveValue(policy, directive, expectedValue) {
+// Which response header carries the nonce policy. Becomes the enforced header
+// once src/config/security-headers.ts flips CSP_ENFORCED (issue #361).
+const NONCE_CSP_HEADER = "content-security-policy-report-only";
+
+function cspDirectiveValues(policy, directive) {
   const normalizedDirective = directive.toLowerCase();
-  return policy.split(";").some((rawDirective) => {
+  for (const rawDirective of policy.split(";")) {
     const [name = "", ...values] = rawDirective.trim().split(/\s+/);
-    return name.toLowerCase() === normalizedDirective && values.includes(expectedValue);
-  });
+    if (name.toLowerCase() === normalizedDirective) return values;
+  }
+  return [];
+}
+
+export function hasCspDirectiveValue(policy, directive, expectedValue) {
+  return cspDirectiveValues(policy, directive).includes(expectedValue);
 }
 
 export function isVercelAuthenticationRedirect(rawLocation, requestUrl) {
@@ -138,7 +147,8 @@ function extractFirstPartyScripts(html, baseUrl) {
   return [...scripts];
 }
 
-export function assertApprovedCspHeaders(enforcedCsp, reportOnlyCsp) {
+// Returns the nonce so the caller can check it against the same response's HTML.
+export function assertApprovedCspHeaders(enforcedCsp, nonceCsp) {
   for (const [directive, expectedValue] of [
     ["object-src", "'none'"],
     ["base-uri", "'self'"],
@@ -149,16 +159,42 @@ export function assertApprovedCspHeaders(enforcedCsp, reportOnlyCsp) {
     }
   }
   if (
-    !hasCspDirectiveValue(reportOnlyCsp, "default-src", "'self'") ||
-    !hasCspDirectiveValue(
-      reportOnlyCsp,
-      "frame-src",
-      FILLOUT_EMBED_ORIGIN,
-    )
+    !hasCspDirectiveValue(nonceCsp, "default-src", "'self'") ||
+    !hasCspDirectiveValue(nonceCsp, "frame-src", FILLOUT_EMBED_ORIGIN)
   ) {
     throw new Error(
-      "Report-only CSP is missing the approved broad policy or Fillout frame origin.",
+      "Nonce CSP is missing the approved broad policy or Fillout frame origin.",
     );
+  }
+
+  const scriptSources = cspDirectiveValues(nonceCsp, "script-src");
+  const nonce = scriptSources
+    .find((source) => /^'nonce-[A-Za-z0-9+/=_-]+'$/.test(source))
+    ?.slice("'nonce-".length, -1);
+  if (!nonce || !scriptSources.includes("'strict-dynamic'")) {
+    throw new Error("Nonce CSP script-src is missing a nonce or 'strict-dynamic'.");
+  }
+  if (scriptSources.includes("'unsafe-inline'") || scriptSources.includes("'unsafe-eval'")) {
+    throw new Error("Nonce CSP script-src still allows unsafe script sources.");
+  }
+
+  const [reportUri] = cspDirectiveValues(nonceCsp, "report-uri");
+  let reportHost = "";
+  try {
+    reportHost = new URL(reportUri).hostname;
+  } catch {
+    // Reported below.
+  }
+  if (!/^[a-z0-9-]+\.ingest\.(?:[a-z]+\.)?sentry\.io$/.test(reportHost)) {
+    throw new Error("Nonce CSP does not report violations to Sentry.");
+  }
+
+  return nonce;
+}
+
+export function assertDocumentUsesNonce(html, nonce) {
+  if (!html.includes(`nonce="${nonce}"`)) {
+    throw new Error("Document scripts do not carry the CSP nonce from the same response.");
   }
 }
 
@@ -212,9 +248,12 @@ export async function verifyDeployment(rawUrl) {
     }
   }
   const enforcedCsp = headerResponse.headers.get("content-security-policy") ?? "";
-  const reportOnlyCsp =
-    headerResponse.headers.get("content-security-policy-report-only") ?? "";
-  assertApprovedCspHeaders(enforcedCsp, reportOnlyCsp);
+  const nonceCsp = headerResponse.headers.get(NONCE_CSP_HEADER) ?? "";
+  const nonce = assertApprovedCspHeaders(enforcedCsp, nonceCsp);
+  assertDocumentUsesNonce(await headerResponse.text(), nonce);
+  if (!headerResponse.headers.get("reporting-endpoints")?.includes("csp-endpoint=")) {
+    throw new Error("Reporting-Endpoints header is missing the CSP endpoint.");
+  }
 
   const scripts = extractFirstPartyScripts(homeHtml, baseUrl);
   if (scripts.length === 0) throw new Error("No first-party client scripts were discovered.");

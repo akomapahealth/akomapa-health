@@ -1,4 +1,5 @@
 import localFont from "next/font/local";
+import { headers } from "next/headers";
 import { SITE_INTRO_SCRIPT } from "@/components/motion/SiteIntro";
 import './globals.css';
 import type { Metadata } from 'next';
@@ -127,17 +128,19 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  // Set by src/proxy.ts. Reading headers() makes every page render per request, which the CSP nonce requires.
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
   const siteJsonLd = [buildOrganizationJsonLd(), buildWebsiteJsonLd()];
 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: SITE_INTRO_SCRIPT }} />
+        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: SITE_INTRO_SCRIPT }} />
         {/* framer-motion server-renders entrance states as inline opacity:0;
             without JS that content would never appear. */}
         <noscript
