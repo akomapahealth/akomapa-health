@@ -67,16 +67,15 @@ export default defineConfig({
     timeout: 120 * 1000,
     stdout: 'ignore',
     stderr: 'pipe',
-    // CI starts the verified production artifact. Keep VERCEL_ENV=production so
-    // next.config does not flip NEXT_PUBLIC_IMAGEKIT_USE_FIXTURES back to "1".
-    ...(process.env.CI
-      ? {
-          env: {
-            ...process.env,
-            VERCEL_ENV: 'production',
-            NEXT_PUBLIC_IMAGEKIT_USE_FIXTURES: '0',
-          },
-        }
-      : {}),
+    env: {
+      ...process.env,
+      // Keep test traffic out of Sentry, including CSP violation reports.
+      SENTRY_ENABLED: 'false',
+      // CI starts the verified production artifact. Keep VERCEL_ENV=production so
+      // next.config does not flip NEXT_PUBLIC_IMAGEKIT_USE_FIXTURES back to "1".
+      ...(process.env.CI
+        ? { VERCEL_ENV: 'production', NEXT_PUBLIC_IMAGEKIT_USE_FIXTURES: '0' }
+        : {}),
+    },
   },
 });

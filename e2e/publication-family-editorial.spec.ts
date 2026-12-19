@@ -160,11 +160,15 @@ test("resources explorer supports labeled search and empty results", async ({
   await expect(page.getByLabel("Search resources")).toBeVisible();
   await expect(page.getByLabel("Category")).toBeVisible();
 
-  await page.getByLabel("Search resources").fill("zzzz-no-match-query");
-  await page.getByRole("button", { name: "Search" }).click();
-  await expect(
-    page.getByRole("heading", { name: "No Resources Found" }),
-  ).toBeVisible();
+  // The page renders per request (CSP nonces), so the form is in the HTML before
+  // React hydrates it; retry until the submit is handled client-side.
+  await expect(async () => {
+    await page.getByLabel("Search resources").fill("zzzz-no-match-query");
+    await page.getByRole("button", { name: "Search" }).click();
+    await expect(
+      page.getByRole("heading", { name: "No Resources Found" }),
+    ).toBeVisible({ timeout: 1_000 });
+  }).toPass();
 });
 
 test("news and blog remain distinguishable while sharing publication patterns", async ({

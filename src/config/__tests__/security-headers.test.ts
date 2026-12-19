@@ -46,12 +46,6 @@ describe("shared security headers", () => {
     expect(CSP_HEADER_NAME).toBe("Content-Security-Policy-Report-Only");
   });
 
-  it("declares the Sentry CSP reporting endpoint", () => {
-    expect(value(GLOBAL_SECURITY_HEADERS, "Reporting-Endpoints")).toMatch(
-      /^csp-endpoint="https:\/\/[^"]+\/api\/\d+\/security\/\?sentry_key=[^"]+"$/,
-    );
-  });
-
   describe("nonce policy", () => {
     const reportUri = "https://o1.ingest.sentry.io/api/2/security/?sentry_key=k";
     const policy = buildContentSecurityPolicy({ nonce: "abc123", reportUri });
@@ -84,6 +78,13 @@ describe("shared security headers", () => {
       expect(directive("connect-src")).toContain(GOOGLE_ANALYTICS_ORIGINS);
       expect(directive("report-uri")).toBe(`report-uri ${reportUri}`);
       expect(directive("report-to")).toBe("report-to csp-endpoint");
+    });
+
+    it("omits reporting when no endpoint is given", () => {
+      const quiet = buildContentSecurityPolicy({ nonce: "n" });
+      expect(quiet).not.toContain("report-uri");
+      expect(quiet).not.toContain("report-to");
+      expect(quiet.endsWith("worker-src 'self' blob:;")).toBe(true);
     });
   });
 

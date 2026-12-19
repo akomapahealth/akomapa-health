@@ -1,5 +1,4 @@
 import { FILLOUT_EMBED_ORIGIN } from "../lib/intake/immersion-registry";
-import { getSentryCspReportUri } from "../lib/sentry-config";
 
 export const GLOBAL_SECURITY_ROUTE = "/:path*" as const;
 
@@ -21,13 +20,14 @@ export const CSP_REPORT_GROUP = "csp-endpoint";
 type ContentSecurityPolicyOptions = {
   nonce: string;
   isDev?: boolean;
+  // Omitted when Sentry is off (local and e2e runs) so test traffic is not reported.
   reportUri?: string;
 };
 
 export function buildContentSecurityPolicy({
   nonce,
   isDev = false,
-  reportUri = getSentryCspReportUri(),
+  reportUri,
 }: ContentSecurityPolicyOptions) {
   return [
     "default-src 'self'",
@@ -45,8 +45,7 @@ export function buildContentSecurityPolicy({
     `connect-src 'self' https://*.sentry.io https://*.ingest.sentry.io ${GOOGLE_ANALYTICS_CONNECT_ORIGINS}`,
     `frame-src 'self' ${FILLOUT_EMBED_ORIGIN} https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://givebutter.com`,
     "worker-src 'self' blob:",
-    `report-uri ${reportUri}`,
-    `report-to ${CSP_REPORT_GROUP}`,
+    ...(reportUri ? [`report-uri ${reportUri}`, `report-to ${CSP_REPORT_GROUP}`] : []),
   ].join("; ") + ";";
 }
 
@@ -68,10 +67,6 @@ export function composeSecurityHeaders({
 
   return [
     { key: "Content-Security-Policy", value: `${enforcedCsp};` },
-    {
-      key: "Reporting-Endpoints",
-      value: `${CSP_REPORT_GROUP}="${getSentryCspReportUri()}"`,
-    },
     { key: "X-Content-Type-Options", value: "nosniff" },
     { key: "X-Frame-Options", value: "DENY" },
     { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
