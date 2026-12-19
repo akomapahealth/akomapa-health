@@ -1,3 +1,4 @@
+import { z } from "zod";
 import { loadSentry } from "@/lib/sentry";
 import {
   getSentryBaseOptions,
@@ -5,6 +6,10 @@ import {
   SENTRY_APPLICATION_KEY,
   SENTRY_REPLAY_PRIVACY_OPTIONS,
 } from "@/lib/sentry-config";
+
+// Zod's JIT probes `new Function` on first parse; a strict CSP reports that
+// probe as an eval violation even though Zod catches it. Runs before app code.
+z.config({ jitless: true });
 
 const isSentryEnabled = isSentryClientEnabled();
 
