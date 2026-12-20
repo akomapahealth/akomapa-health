@@ -198,18 +198,24 @@ test.describe("conversion family editorial contracts", () => {
     });
     await page.goto("/contact", { waitUntil: "domcontentloaded" });
     const contactForm = page.getByRole("region", { name: "Send us a message" });
-    await contactForm.getByLabel("Full name").fill("Ama Mensah");
-    await contactForm.getByLabel("Email address").fill("ama@example.com");
-    await contactForm.getByLabel("Subject").fill("Partnership inquiry");
-    await contactForm
-      .getByLabel("Message")
-      .fill("I would like to discuss a corporate partnership.");
-    await contactForm.getByRole("checkbox").check();
-    await contactForm.getByRole("button", { name: "Send message" }).click();
     const contactError = page.getByTestId("contact-form-error");
-    await expect(contactError).toContainText(
-      "We could not submit your inquiry",
-    );
+    // The form hydrates late (behind a Suspense boundary). react-hook-form
+    // resets each field when it registers, wiping anything typed earlier,
+    // so refill and resubmit until the hydrated form handles the submit.
+    await expect(async () => {
+      await contactForm.getByLabel("Full name").fill("Ama Mensah");
+      await contactForm.getByLabel("Email address").fill("ama@example.com");
+      await contactForm.getByLabel("Subject").fill("Partnership inquiry");
+      await contactForm
+        .getByLabel("Message")
+        .fill("I would like to discuss a corporate partnership.");
+      await contactForm.getByRole("checkbox").check();
+      await contactForm.getByRole("button", { name: "Send message" }).click();
+      await expect(contactError).toContainText(
+        "We could not submit your inquiry",
+        { timeout: 2_000 },
+      );
+    }).toPass({ timeout: 30_000 });
 
     await page.unroute("**/api/contact");
     await page.route("**/api/contact", async (route) => {
