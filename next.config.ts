@@ -97,6 +97,32 @@ const nextConfig: NextConfig = {
         destination: "/get-involved",
         statusCode: 301,
       },
+      // News stories were addressed by numeric id before they moved to slugs.
+      {
+        source: "/news/1",
+        destination: "/news/akomapa-yale-global-health-recognition",
+        statusCode: 301,
+      },
+      {
+        source: "/news/2",
+        destination: "/news/akomapa-academy-ethical-leadership-program",
+        statusCode: 301,
+      },
+      {
+        source: "/news/3",
+        destination: "/news/nkwapa-emr-launch",
+        statusCode: 301,
+      },
+      {
+        source: "/news/4",
+        destination: "/news/akomapa-university-of-ghana-clinic-launch",
+        statusCode: 301,
+      },
+      {
+        source: "/news/5",
+        destination: "/news/ucc-expansion-four-additional-communities",
+        statusCode: 301,
+      },
       // Nkwapa story renamed once the platform left beta
       {
         source: "/news/nkwapa-emr-public-beta",

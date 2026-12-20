@@ -1,8 +1,7 @@
 "use client";
 
-import { Suspense, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import { X } from "lucide-react";
 import { FadeIn, motionDurations } from "@/components/animations";
 import {
@@ -37,9 +36,12 @@ const filterOptions: BlogFilterOption[] = [
   })),
 ];
 
-function BlogListingContent() {
-  const searchParams = useSearchParams();
-  const authorFilter = searchParams.get("author");
+type BlogListingProps = {
+  /** From the `?author=` query, read on the server so the listing hydrates with the page. */
+  authorFilter?: string | null;
+};
+
+export function BlogListing({ authorFilter = null }: BlogListingProps) {
   const [activeCategory, setActiveCategory] = useState<string>(ALL);
 
   // Author view: everything by a single author, no category pills.
@@ -171,17 +173,5 @@ function BlogListingContent() {
         </div>
       </EditorialBand>
     </>
-  );
-}
-
-/**
- * Client-side blog listing: hero, featured post, category filter, and the
- * responsive post grid. Wrapped in Suspense because it reads search params.
- */
-export function BlogListing() {
-  return (
-    <Suspense fallback={null}>
-      <BlogListingContent />
-    </Suspense>
   );
 }

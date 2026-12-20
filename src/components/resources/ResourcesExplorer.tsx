@@ -1,7 +1,6 @@
 "use client";
 
-import { useState, Suspense } from "react";
-import { useSearchParams } from "next/navigation";
+import { useState } from "react";
 import { FadeIn } from "@/components/animations";
 import PageIntro from "@/components/shared/PageIntro";
 import ResourceGrid from "@/components/resources/ResourceGrid";
@@ -9,9 +8,12 @@ import ResourceFilter from "@/components/resources/ResourceFilter";
 import { EditorialBand } from "@/components/shared/EditorialPrimitives";
 import { resources } from "@/data/resources";
 
-function ResourcesExplorerInner() {
-  const searchParams = useSearchParams();
-  const initialProgram = searchParams.get("program");
+type ResourcesExplorerProps = {
+  /** From the `?program=` query, read on the server so the page hydrates in one pass. */
+  initialProgram?: string | null;
+};
+
+export default function ResourcesExplorer({ initialProgram = null }: ResourcesExplorerProps) {
 
   const [filters, setFilters] = useState({
     category: initialProgram ? "program" : "all",
@@ -75,27 +77,5 @@ function ResourcesExplorerInner() {
         </div>
       </EditorialBand>
     </div>
-  );
-}
-
-export default function ResourcesExplorer() {
-  return (
-    <Suspense
-      fallback={
-        <div
-          className="flex min-h-[50vh] items-center justify-center bg-paper dark:bg-night-deep"
-          role="status"
-        >
-          <div className="text-center">
-            <span className="mx-auto block h-8 w-8 animate-spin rounded-full border-2 border-teal/20 border-b-teal motion-reduce:animate-none" />
-            <p className="mt-4 text-sm font-medium text-ink dark:text-mist">
-              Loading resources…
-            </p>
-          </div>
-        </div>
-      }
-    >
-      <ResourcesExplorerInner />
-    </Suspense>
   );
 }

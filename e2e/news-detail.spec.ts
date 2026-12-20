@@ -196,6 +196,28 @@ test.describe("News Detail Pages", () => {
     ).toBeVisible({ timeout: 15000 });
   });
 
+  test("old numeric news links redirect to the story slug", async ({
+    page,
+  }) => {
+    const response = await page.goto("/news/3", {
+      waitUntil: "domcontentloaded",
+    });
+
+    expect(response?.request().redirectedFrom()?.url()).toMatch(/\/news\/3$/);
+    await expect(page).toHaveURL(/\/news\/nkwapa-emr-launch$/);
+    await expect(
+      page.getByRole("heading", { level: 1, name: /nkwapa is live/i }),
+    ).toBeVisible({ timeout: 15000 });
+  });
+
+  test("unknown news ids still return the not-found page", async ({ page }) => {
+    const response = await page.goto("/news/999", {
+      waitUntil: "domcontentloaded",
+    });
+
+    expect(response?.status()).toBe(404);
+  });
+
   test("Nkwapa story card on /news links to its detail page", async ({
     page,
   }) => {
