@@ -4,6 +4,12 @@ import ResourcesExplorer from "@/components/resources/ResourcesExplorer";
 
 export const metadata: Metadata = buildPageMetadata("/resources");
 
-export default function ResourcesPage() {
-  return <ResourcesExplorer />;
+type ResourcesPageProps = {
+  searchParams: Promise<{ program?: string | string[] }>;
+};
+
+export default async function ResourcesPage({ searchParams }: ResourcesPageProps) {
+  const { program } = await searchParams;
+
+  return <ResourcesExplorer initialProgram={Array.isArray(program) ? program[0] : program} />;
 }
