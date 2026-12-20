@@ -284,11 +284,14 @@ test.describe("desktop header dropdown keyboard accessibility", () => {
 
   test("an open dropdown closes when the route changes", async ({ page }) => {
     // A client-side navigation, so Back is a router change, not a page load.
-    await page.locator("header").first().getByRole("link", { name: "Donate" }).click();
-    await expect(page).toHaveURL(/\/donate$/);
+    // (Not Donate: with donations enabled it rewrites its own query string.)
+    const openMenus = page.locator('[role="menu"]');
+    await page.locator("header nav button", { hasText: "About" }).click();
+    await page.getByRole("menuitem", { name: "Our Team" }).click();
+    await expect(page).toHaveURL(/\/about\/team$/);
+    await expect(openMenus).toHaveCount(0);
 
     const ourWorkTrigger = page.locator("header nav button", { hasText: "Our Work" });
-    const openMenus = page.locator('[role="menu"]');
     await ourWorkTrigger.click();
     await expect(openMenus).toHaveCount(1);
 
