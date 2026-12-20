@@ -92,14 +92,18 @@ function NavDropdownNode({
 function NavDropdown({
   item,
   pathname,
+  open,
+  onOpenChange,
 }: {
   item: NavigationGroup;
   pathname: string;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
 }) {
   const isActive = isNavigationItemActive(pathname, item);
 
   return (
-    <DropdownMenu>
+    <DropdownMenu open={open} onOpenChange={onOpenChange}>
       <DropdownMenuTrigger asChild>
         <button
           type="button"
@@ -127,6 +131,22 @@ export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const pathname = usePathname();
+  // One dropdown at a time. The floating masthead keeps its controls clickable
+  // while a menu is open, so uncontrolled menus would stack. The open menu is
+  // tied to the route it was opened on, so any navigation closes it.
+  const [openDropdown, setOpenDropdown] = useState<{
+    pathname: string;
+    name: string;
+  } | null>(null);
+  const openDropdownName =
+    openDropdown?.pathname === pathname ? openDropdown.name : null;
+
+  const handleDropdownOpenChange = (name: string, open: boolean) => {
+    setOpenDropdown((current) => {
+      if (open) return { pathname, name };
+      return current?.name === name ? null : current;
+    });
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -157,7 +177,15 @@ export default function Header() {
           >
             {mainNavigation.map((item) =>
               isNavigationGroup(item) ? (
-                <NavDropdown key={item.name} item={item} pathname={pathname} />
+                <NavDropdown
+                  key={item.name}
+                  item={item}
+                  pathname={pathname}
+                  open={openDropdownName === item.name}
+                  onOpenChange={(open) =>
+                    handleDropdownOpenChange(item.name, open)
+                  }
+                />
               ) : (
                 <Link
                   key={item.name}
