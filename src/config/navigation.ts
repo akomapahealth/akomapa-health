@@ -38,6 +38,7 @@ export const mainNavigation: readonly NavigationItem[] = [
     name: "Our Work",
     children: [
       { name: "Research & Innovation", href: "/research" },
+      { name: "Resources", href: "/resources" },
       { name: "Impact", href: "/impact" },
       {
         name: "Learning Experiences",

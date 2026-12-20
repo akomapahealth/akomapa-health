@@ -69,6 +69,7 @@ describe("main navigation structure", () => {
     const ourWork = asGroup("Our Work");
     expect(ourWork.children.map(({ name }) => name)).toEqual([
       "Research & Innovation",
+      "Resources",
       "Impact",
       "Learning Experiences",
       "News",
@@ -77,6 +78,11 @@ describe("main navigation structure", () => {
     expect(
       asGroup("Learning Experiences").children.map(({ name }) => name),
     ).toEqual(["Akomapa Academy", "Global Health Immersion Program"]);
+  });
+
+  it("links Resources to /resources under Our Work", () => {
+    const resourcesLink = findNode(asGroup("Our Work").children, "Resources");
+    expect(resourcesLink).toEqual({ name: "Resources", href: "/resources" });
   });
 
   it("links News to /news under Our Work", () => {

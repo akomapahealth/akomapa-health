@@ -306,9 +306,9 @@ export const canonicalSeoRoutes = [
   },
   {
     path: "/resources",
-    title: "Healthcare Resources",
+    title: "Resources",
     description:
-      "Access Akomapa educational resources, research publications, program tools, and materials supporting community health learning.",
+      "Read and download research and materials from Akomapa's community health hubs in Ghana, free to share with students, clinicians and partners.",
     changeFrequency: "monthly",
     priority: 0.6,
   },

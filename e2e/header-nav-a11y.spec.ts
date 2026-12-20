@@ -145,6 +145,10 @@ test.describe("desktop header dropdown keyboard accessibility", () => {
       page.getByRole("menuitem", { name: "Community Health Hubs" }),
     ).toHaveCount(0);
     await page.keyboard.press("ArrowDown");
+    await expect(
+      page.getByRole("menuitem", { name: "Resources", exact: true }),
+    ).toBeFocused();
+    await page.keyboard.press("ArrowDown");
     await expect(impactLink).toBeFocused();
 
     await page.keyboard.press("Enter");
@@ -205,6 +209,10 @@ test.describe("desktop header dropdown keyboard accessibility", () => {
       workTrigger,
       page.getByRole("menuitem", { name: "Research & Innovation" }),
     );
+    await page.keyboard.press("ArrowDown");
+    await expect(
+      page.getByRole("menuitem", { name: "Resources", exact: true }),
+    ).toBeFocused();
     await page.keyboard.press("ArrowDown");
     await expect(
       page.getByRole("menuitem", { name: "Impact", exact: true }),
@@ -341,6 +349,9 @@ test.describe("mobile grouped navigation", () => {
     await expect(
       drawer.getByRole("link", { name: "Research & Innovation" }),
     ).toBeVisible();
+    await expect(
+      drawer.getByRole("link", { name: "Resources", exact: true }),
+    ).toHaveAttribute("href", "/resources");
     await expect(
       drawer.getByRole("link", { name: "Impact", exact: true }),
     ).toBeVisible();

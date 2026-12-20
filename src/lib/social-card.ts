@@ -51,6 +51,8 @@ function sectionForPath(path: string) {
       return "Learning Experiences";
     case "research":
       return "Research & Innovation";
+    case "resources":
+      return "Resources";
     case "impact":
     case "ncd-impact":
       return "Our Impact";
