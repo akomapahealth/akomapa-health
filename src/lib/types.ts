@@ -15,17 +15,30 @@ export interface Program {
 }
 
 export interface Resource {
-  catalogOnly?: boolean;
   id: string;
   title: string;
-  description: string;
+  summary: string;
+  /** Library shelf, e.g. "Research" or "Training guides". Filters appear once there are two. */
   category: string;
-  type: string;
-  image?: string;
-  url: string;
-  downloadUrl?: string;
-  programs: string[];
+  /** What the item is, e.g. "Peer-reviewed article", "Toolkit" or "Video". */
+  format: string;
+  authors?: string;
+  /** Journal, publisher or team that produced it. */
+  source?: string;
+  /** Human-readable date, e.g. "September 21, 2026". */
   date: string;
+  /** ISO 8601 date for the `<time>` element. */
+  publishedAt?: string;
+  /** Cover or preview image. */
+  image?: string;
+  /** Detail page on this site. */
+  href?: string;
+  /** The original at a publisher or partner site. */
+  externalUrl?: string;
+  /** Label for `externalUrl`, e.g. the journal name. */
+  externalLabel?: string;
+  /** A committed file under `public/`. */
+  downloadUrl?: string;
 }
 
 export interface News {

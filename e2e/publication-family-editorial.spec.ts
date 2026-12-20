@@ -147,7 +147,7 @@ test("research listing preserves paper metadata and contact mailto", async ({
   ).toBeVisible();
 });
 
-test("resources explorer supports labeled search and empty results", async ({
+test("resources library lists the real papers with working actions", async ({
   page,
 }) => {
   await preparePage(page, "light");
@@ -155,20 +155,28 @@ test("resources explorer supports labeled search and empty results", async ({
   await page.goto("/resources", { waitUntil: "domcontentloaded" });
 
   await expect(
-    page.getByRole("heading", { level: 1, name: "Healthcare Resources" }),
+    page.getByRole("heading", { level: 1, name: "Resources for community care." }),
   ).toBeVisible();
-  await expect(page.getByLabel("Search resources")).toBeVisible();
-  await expect(page.getByLabel("Category")).toBeVisible();
+  const entries = page.locator("[data-resource-entry]");
+  await expect(entries).toHaveCount(researchPapers.length);
 
-  // The page renders per request (CSP nonces), so the form is in the HTML before
-  // React hydrates it; retry until the submit is handled client-side.
-  await expect(async () => {
-    await page.getByLabel("Search resources").fill("zzzz-no-match-query");
-    await page.getByRole("button", { name: "Search" }).click();
+  for (const paper of researchPapers) {
+    const entry = page.getByRole("article", { name: paper.title });
     await expect(
-      page.getByRole("heading", { name: "No Resources Found" }),
-    ).toBeVisible({ timeout: 1_000 });
-  }).toPass();
+      entry.getByRole("link", { name: `Read the paper: ${paper.title}` }),
+    ).toHaveAttribute("href", `/research/${paper.slug}`);
+    await expect(
+      entry.getByRole("link", { name: `Download PDF: ${paper.title}` }),
+    ).toHaveAttribute("href", paper.pdfUrl);
+  }
+
+  // Two papers in one collection: filters and search stay out of the way.
+  await expect(page.getByRole("group", { name: /filter resources/i })).toHaveCount(0);
+  await expect(page.getByLabel("Search resources")).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Share a resource" })).toHaveAttribute(
+    "href",
+    "/contact?type=resource#contact-form",
+  );
 });
 
 test("news and blog remain distinguishable while sharing publication patterns", async ({

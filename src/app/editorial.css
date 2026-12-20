@@ -2100,6 +2100,8 @@ svg .pulse-trace--heart {
 }
 .paper-spread > span:first-child {left: 15%; rotate:-7deg; z-index:1;}
 .paper-spread > span:last-child {right: 15%; rotate:7deg; top:19%;}
+/* Resources opens on the papers, so they get a taller frame beside the headline. */
+.resources-spread .paper-spread { aspect-ratio: 1.45; }
 @media (max-width: 44rem) {
   .paper-spread, .nkwapa-stage { aspect-ratio: 1.5; }
 }
