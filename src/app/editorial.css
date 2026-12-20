@@ -1735,15 +1735,6 @@ html:has(.field-viewer[open]) {
   font-weight: 500;
   font-size: 0.95rem;
 }
-.constellation-legend {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.35rem 1.25rem;
-  margin-top: 1.5rem;
-  font-size: 0.85rem;
-  color: var(--color-fg-muted);
-}
 @media (prefers-reduced-motion: no-preference) {
   .constellation-node {
     animation: node-arrive 900ms var(--ease-out-expo) both;
