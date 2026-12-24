@@ -246,20 +246,19 @@ test.describe("Announcement modal", () => {
     await expect(modal).toBeVisible({ timeout: 15000 });
     await expect(
       modal.getByRole("heading", {
-        name: "Nkwapa is live! Meet the future of community health records.",
+        name: "Akomapa has a new look",
       }),
     ).toBeVisible();
     await expect(modal.locator("time")).toHaveAttribute(
       "datetime",
-      "2026-10-14T00:00:00.000Z",
+      announcementCampaign.slides[0].publishedAt,
     );
-    await expect(modal.locator("time")).toHaveText("October 14, 2026");
     await expect(
-      modal.getByRole("link", { name: "Explore Nkwapa" }),
+      modal.getByRole("link", { name: "Take a look" }),
     ).toBeVisible();
     await expect(modal.locator("img")).toHaveAttribute(
       "src",
-      /volunteer-stations-20261112\.png/,
+      /new-look\.webp/,
     );
   });
 

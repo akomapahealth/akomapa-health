@@ -15,8 +15,26 @@ const ANNOUNCEMENT_LIFETIME_MS =
   ANNOUNCEMENT_LIFETIME_DAYS * 24 * 60 * 60 * 1000;
 
 export const announcementCampaign: AnnouncementCampaign = {
-  version: "2026-10-plos-publication-v1",
+  version: "2026-12-rebrand-launch-v1",
   slides: [
+    {
+      id: "rebrand-launch",
+      // Set to the day the redesign goes live; the slide shows for 14 days.
+      publishedAt: "2026-12-24T00:00:00.000Z",
+      tag: "New website",
+      tagColor: "skobeloff",
+      title: "Akomapa has a new look",
+      description:
+        "We’ve redesigned our website to show more clearly how community care, ethical leadership and research come together at Akomapa. Take a look around, meet our community health hubs and find where you fit in.",
+      image: "/static/rebrand/new-look.webp",
+      ctaText: "Take a look",
+      ctaLink: "/",
+      isExternal: false,
+      secondaryCtaText: "Meet our hubs",
+      secondaryCtaLink: "/community-hubs",
+      secondaryCtaIsExternal: false,
+      celebration: "confetti",
+    },
     {
       id: "nkwapa-emr-launch",
       publishedAt: "2026-10-14T00:00:00.000Z",
