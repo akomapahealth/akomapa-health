@@ -156,7 +156,8 @@ To intentionally test Sentry locally:
 1. Run `nvm use 22`.
 2. Set `SENTRY_ENABLED=true` and `NEXT_PUBLIC_SENTRY_ENABLED=true`.
 3. Confirm `NEXT_PUBLIC_SENTRY_DSN` is available.
-4. Start the app and visit `/sentry-example-page`.
+4. Start the app with `npm run dev` and visit `/sentry-example-page`. The page
+   returns 404 in production builds, including previews.
 5. Trigger the sample frontend/API error and confirm it appears in the expected
    Sentry environment.
 
