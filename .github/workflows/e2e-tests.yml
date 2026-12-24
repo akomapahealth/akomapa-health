@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   test:
-    timeout-minutes: 30
+    timeout-minutes: 40
     runs-on: ubuntu-latest
 
     steps:
@@ -85,7 +85,8 @@ jobs:
           NEXT_PUBLIC_GA_MEASUREMENT_ID: G-E2ETEST000
           PLAYWRIGHT_TEST_BASE_URL: http://127.0.0.1:3000
         continue-on-error: false
-        timeout-minutes: 20
+        # The suite runs serially in CI and takes 15-20 minutes, so leave headroom.
+        timeout-minutes: 30
 
       - name: Upload test report
         if: always()
