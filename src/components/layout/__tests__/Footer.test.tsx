@@ -78,6 +78,34 @@ describe("Footer", () => {
     ).toHaveAttribute("href", "/cookie-policy");
   });
 
+  it("lists each directory destination once, including pages with no other home", () => {
+    renderFooter();
+
+    const footer = screen.getByRole("contentinfo");
+    const directory = footer.querySelector("[data-footer-grid]")!;
+    const hrefs = Array.from(directory.querySelectorAll("a"), (link) =>
+      link.getAttribute("href"),
+    );
+    expect(new Set(hrefs).size).toBe(hrefs.length);
+
+    for (const [name, href] of [
+      ["Academy", "/academy"],
+      ["Immersion Program", "/global-health-immersion-program"],
+      ["Roadmap", "/roadmap"],
+      ["Resources", "/resources"],
+    ]) {
+      expect(within(footer).getByRole("link", { name })).toHaveAttribute("href", href);
+    }
+    expect(within(footer).queryByRole("link", { name: "Programs" })).toBeNull();
+  });
+
+  it("exposes the social links as a named group", () => {
+    renderFooter();
+
+    const group = screen.getByRole("group", { name: "Follow Akomapa Health" });
+    expect(within(group).getAllByRole("link")).toHaveLength(4);
+  });
+
   it("lets visitors revisit their cookie choice from every page", async () => {
     const user = userEvent.setup();
     renderFooter();

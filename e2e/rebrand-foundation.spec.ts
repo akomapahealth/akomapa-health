@@ -9,15 +9,17 @@ const homepageDescription =
 
 const quickLinks = [
   { label: "Our Philosophy", href: "/philosophy" },
-  { label: "Academy", href: "/academy" },
   { label: "NCD Impact", href: "/ncd-impact" },
   { label: "Partnerships", href: "/partnerships" },
   { label: "Impact", href: "/impact" },
+  { label: "Roadmap", href: "/roadmap" },
+  { label: "Resources", href: "/resources" },
 ] as const;
 
 const initiativeLinks = [
   { label: "Community Health Hubs", href: "/community-hubs" },
   { label: "Academy", href: "/academy" },
+  { label: "Immersion Program", href: "/global-health-immersion-program" },
   { label: "Research & Innovation", href: "/research" },
   { label: "Get Involved", href: "/get-involved" },
 ] as const;

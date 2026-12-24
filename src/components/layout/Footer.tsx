@@ -4,23 +4,26 @@ import { BRAND } from "@/config/brand";
 import { CONTACT } from "@/config/contact";
 import CookieSettingsButton from "@/components/consent/CookieSettingsButton";
 
-const footerLinkClass =
-  "footer-link inline-flex min-h-8 items-center text-paper/80 transition-colors hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-light focus-visible:ring-offset-2 focus-visible:ring-offset-teal-midnight";
+const footerFocusClass =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-light focus-visible:ring-offset-2 focus-visible:ring-offset-teal-midnight";
 
-const footerSocialLinkClass =
-  "footer-link inline-flex min-h-10 items-center gap-3 text-paper/80 transition-colors hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-light focus-visible:ring-offset-2 focus-visible:ring-offset-teal-midnight [&_svg]:h-4 [&_svg]:w-4";
+const footerLinkClass = `footer-link inline-flex min-h-8 items-center text-paper/80 transition-colors hover:text-paper ${footerFocusClass}`;
+
+const footerSocialLinkClass = `footer-link inline-flex min-h-10 items-center gap-3 text-paper/80 transition-colors hover:text-paper ${footerFocusClass} [&_svg]:h-4 [&_svg]:w-4`;
 
 const quickLinks = [
   { href: "/philosophy", label: "Our Philosophy" },
-  { href: "/academy", label: "Academy" },
   { href: "/ncd-impact", label: "NCD Impact" },
   { href: "/partnerships", label: "Partnerships" },
   { href: "/impact", label: "Impact" },
+  { href: "/roadmap", label: "Roadmap" },
+  { href: "/resources", label: "Resources" },
 ] as const;
 
 const initiativeLinks = [
   { href: "/community-hubs", label: "Community Health Hubs" },
   { href: "/academy", label: "Academy" },
+  { href: "/global-health-immersion-program", label: "Immersion Program" },
   { href: "/research", label: "Research & Innovation" },
   { href: "/blog", label: "Thought Leadership" },
   { href: "/get-involved", label: "Get Involved" },
@@ -83,7 +86,14 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h3 className={columnHeading}><Link href="/contact#contact-form" className="hover:underline">Contact Us</Link></h3>
+            <h3 className={columnHeading}>
+              <Link
+                href="/contact#contact-form"
+                className={`hover:underline ${footerFocusClass}`}
+              >
+                Contact Us
+              </Link>
+            </h3>
             <ul className="space-y-1.5 font-body text-base">
               <li>
                 <Link href="/contact" className={footerLinkClass}>
@@ -107,7 +117,11 @@ export default function Footer() {
           </div>
           <div>
             <h3 className={columnHeading}>Follow</h3>
-            <div aria-label="Follow Akomapa Health" className="grid gap-0.5 font-body text-base">
+            <div
+              role="group"
+              aria-label="Follow Akomapa Health"
+              className="grid gap-0.5 font-body text-base"
+            >
               <a
                 href="https://www.facebook.com/people/Akomapa-health/100070235658941/"
                 target="_blank"

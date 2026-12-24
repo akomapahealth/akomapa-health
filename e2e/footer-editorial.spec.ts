@@ -129,4 +129,30 @@ test.describe("editorial site footer", () => {
       });
     }
   }
+
+  test("gives the Contact Us heading the same focus ring as other links", async ({
+    page,
+  }) => {
+    await preparePage(page, "light");
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+
+    const footer = page.locator("[data-site-footer]");
+    const heading = footer.getByRole("link", { name: "Contact Us" });
+    const message = footer.getByRole("link", { name: "Send us a message" });
+
+    const ring = (link: Locator) =>
+      link.evaluate((element) => getComputedStyle(element).boxShadow);
+    const resting = await ring(heading);
+
+    // Reach both by keyboard, so :focus-visible applies.
+    await footer.getByRole("link", { name: "Get Involved" }).focus();
+    await page.keyboard.press("Tab");
+    await expect(heading).toBeFocused();
+    const headingRing = await ring(heading);
+    await page.keyboard.press("Tab");
+    await expect(message).toBeFocused();
+
+    expect(headingRing).not.toBe(resting);
+    expect(headingRing).toBe(await ring(message));
+  });
 });
