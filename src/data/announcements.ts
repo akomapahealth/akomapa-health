@@ -19,8 +19,9 @@ export const announcementCampaign: AnnouncementCampaign = {
   slides: [
     {
       id: "rebrand-launch",
-      // Set to the day the redesign goes live; the slide shows for 14 days.
-      publishedAt: "2026-12-24T00:00:00.000Z",
+      // The day the redesign goes live; the slide stays hidden until then and
+      // shows for 14 days.
+      publishedAt: "2027-01-01T00:00:00.000Z",
       tag: "New website",
       tagColor: "skobeloff",
       title: "Akomapa has a new look",
