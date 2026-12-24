@@ -17,8 +17,6 @@ const pages = [
     path: '/global-health-immersion-program',
     title: 'Global Health Immersion Program',
   },
-  { path: '/programs', title: 'Programs' },
-  { path: '/programs/akomapa-young-advocates', title: 'Young Advocates' },
   { path: '/community-hubs', title: 'Community Health Hubs' },
   { path: '/ncd-impact', title: 'NCD Impact' },
   { path: '/impact', title: 'Impact' },

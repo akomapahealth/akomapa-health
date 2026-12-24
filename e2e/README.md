@@ -17,7 +17,6 @@ The test suite (`pages-render.spec.ts`) performs basic smoke tests on all main p
 - `/about/team`
 - `/philosophy`
 - `/academy`
-- `/programs`
 - `/community-hubs` (legacy `/clinics` redirects here)
 - `/ncd-impact`
 - `/impact`

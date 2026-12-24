@@ -23,7 +23,7 @@ const internalAnnouncement: Announcement = {
   description: "Description text",
   image: "/test/poster.jpg",
   ctaText: "Learn More",
-  ctaLink: "/programs/akomapa-ghltp",
+  ctaLink: "/academy",
   isExternal: false,
 };
 
@@ -50,7 +50,7 @@ describe("AnnouncementCard", () => {
     const { container } = render(<AnnouncementCard item={internalAnnouncement} />);
     const anchor = container.querySelector("a");
     expect(anchor).not.toBeNull();
-    expect(anchor).toHaveAttribute("href", "/programs/akomapa-ghltp");
+    expect(anchor).toHaveAttribute("href", "/academy");
     expect(anchor).not.toHaveAttribute("target");
   });
 

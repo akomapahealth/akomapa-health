@@ -149,7 +149,7 @@ test.describe("SEO metadata", () => {
       { path: "/about", kind: "generated card" },
       { path: "/community-hubs/ug", kind: "generated card" },
       { path: "/privacy", kind: "generated card" },
-      { path: "/programs/akomapa-foods", kind: "generated card" },
+      { path: "/roadmap", kind: "generated card" },
       { path: "/global-health-immersion-program/payment-terms", kind: "generated card" },
       { path: "/research/stakeholder-support-student-run-free-clinics-ghana", kind: "generated card" },
       { path: "/news/nkwapa-emr-launch", kind: "generated card" },

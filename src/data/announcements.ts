@@ -136,7 +136,7 @@ export const announcementCampaign: AnnouncementCampaign = {
         "Launching our flagship program to develop the next generation of ethical health leaders — combining clinical training with governance, equity, and community engagement.",
       image: "/highlights/Akomapa-68.jpg",
       ctaText: "Learn More",
-      ctaLink: "/programs/akomapa-ghltp",
+      ctaLink: "/academy",
       isExternal: false,
     },
     {

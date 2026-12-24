@@ -154,6 +154,34 @@ const nextConfig: NextConfig = {
         destination: "/global-health-immersion-program",
         statusCode: 301,
       },
+      // The leadership training program became Akomapa Academy.
+      {
+        source: "/programs/akomapa-ghltp",
+        destination: "/academy",
+        statusCode: 301,
+      },
+      // Programs pages were retired. Temporary, so browsers do not cache the
+      // redirects if any of these pages is rebuilt.
+      {
+        source: "/programs",
+        destination: "/get-involved",
+        permanent: false,
+      },
+      {
+        source: "/programs/akomapa-network",
+        destination: "/partnerships",
+        permanent: false,
+      },
+      {
+        source: "/programs/akomapa-young-advocates",
+        destination: "/get-involved",
+        permanent: false,
+      },
+      {
+        source: "/programs/akomapa-foods",
+        destination: "/get-involved",
+        permanent: false,
+      },
     ];
   },
   images: {
