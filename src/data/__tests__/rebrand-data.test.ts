@@ -174,7 +174,7 @@ describe("rebrand content data", () => {
       const mapLocation = mapById.get(hub.id);
       expect(mapLocation).toBeDefined();
       expect(mapLocation?.type).toBe(
-        hub.status === "in-development" ? "planned-hub" : "active-hub",
+        hub.status === "active" ? "active-hub" : "planned-hub",
       );
       expect(mapLocation?.href).toBe(getHubHref(hub));
     }
@@ -182,11 +182,13 @@ describe("rebrand content data", () => {
     // Active hubs on the map and hub pages must match, so counts stay honest.
     expect(
       mapLocations.filter(({ type }) => type === "active-hub").map(({ id }) => id),
-    ).toEqual(communityHubs.map(({ id }) => id));
-    expect(connectedHubCount).toBe(communityHubs.length);
+    ).toEqual(
+      communityHubs.filter(({ status }) => status === "active").map(({ id }) => id),
+    );
+    expect(connectedHubCount).toBe(2);
     expect(
       mapLocations.filter(({ type }) => type === "planned-hub").map(({ id }) => id),
-    ).toEqual(["knust-hub", "uhas-hub"]);
+    ).toEqual(["nhp-yale-hub", "knust-hub", "uhas-hub"]);
 
     for (const location of mapLocations) {
       expect(location.coordinates.lat).toBeGreaterThanOrEqual(-90);

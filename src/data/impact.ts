@@ -6,7 +6,7 @@ import type {
 
 /*
  * Sources: hub counts are derived from `mapLocations`, which a test keeps in
- * step with `communityHubs`. The other figures are entered by hand and await
+ * step with each hub's status in `communityHubs`. The other figures are entered by hand and await
  * confirmation from the team (#356). Add a "last verified" date here once done.
  */
 
@@ -33,9 +33,9 @@ export const mapLocations: MapLocation[] = [
     id: "nhp-yale-hub",
     name: "Akomapa–NHP Yale Community Health Hub",
     coordinates: { lat: 41.3083, lng: -72.9279 },
-    type: "active-hub",
+    type: "planned-hub",
     description:
-      "An active New Haven hub using trusted barbershops and salons for community-based screening and health education.",
+      "A projected New Haven hub that will use trusted barbershops and salons for community-based screening and health education. It is not open yet.",
     href: "/community-hubs/nhp",
   },
   {

@@ -171,14 +171,16 @@ describe("Impact editorial system", () => {
     expect(targets?.tagName).toBe("DL");
     expect(targets?.querySelectorAll("dt")).toHaveLength(futureVision.length);
 
-    expect(within(section).getByText("Today: 3")).toBeVisible();
-    expect(within(section).getByText("Projected: 2 more")).toBeVisible();
+    const hubs = within(section).getByText("Connected Hubs").closest("dt")!
+      .parentElement as HTMLElement;
+    expect(within(hubs).getByText("Today: 2")).toBeVisible();
+    expect(within(hubs).getByText("Projected: 3 more")).toBeVisible();
 
     for (const target of futureVision) {
       expect(within(section).getByText(target.label)).toBeVisible();
       if (target.currentValue) {
         expect(
-          within(section).getByText(`Today: ${target.currentValue}`),
+          within(section).getAllByText(`Today: ${target.currentValue}`)[0],
         ).toBeVisible();
       }
     }
