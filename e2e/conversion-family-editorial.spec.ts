@@ -314,7 +314,9 @@ test.describe("conversion family editorial contracts", () => {
                 ) {
                   return false;
                 }
-                return rect.width < 44 || rect.height < 44;
+                // Entrance transforms can report a 44px box as 43.99998px.
+                const minTarget = 44 - 0.01;
+                return rect.width < minTarget || rect.height < minTarget;
               })
               .map((control) => {
                 const rect = control.getBoundingClientRect();
