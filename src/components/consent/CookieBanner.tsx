@@ -15,6 +15,18 @@ import {
   consentTextButtonClassName,
 } from "@/components/consent/styles";
 
+// Phones get tighter type so each choice stays on one line. Accept and reject
+// share the class, so neither can end up more prominent.
+const bannerChoiceButtonClassName = cn(
+  consentChoiceButtonClassName,
+  "min-h-11 px-2 py-2 text-[0.8125rem] tracking-tight sm:min-h-12 sm:px-3 sm:py-3 sm:text-sm sm:tracking-normal",
+);
+
+const bannerTextButtonClassName = cn(
+  consentTextButtonClassName,
+  "min-h-9 text-[0.8125rem] sm:min-h-11 sm:text-sm",
+);
+
 type BannerPhase = "hidden" | "prompt" | "confirmed";
 
 /**
@@ -87,13 +99,13 @@ export default function CookieBanner() {
             consentSurfaceClassName,
             // Height stays below the sticky header (~4.5rem) on short screens.
             "fixed inset-x-0 bottom-0 z-[45] max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain rounded-t-3xl border-b-0",
-            "px-4 pt-5 pb-[max(1rem,calc(0.75rem+env(safe-area-inset-bottom)))]",
+            "px-4 pt-4 pb-[max(0.5rem,env(safe-area-inset-bottom))]",
             "sm:inset-x-auto sm:bottom-4 sm:left-4 sm:max-h-[calc(100dvh-6rem)] sm:w-[min(33rem,calc(100vw-2rem))] sm:rounded-3xl sm:border sm:p-6 lg:left-6",
           )}
         >
           {phase === "prompt" ? (
-            <div className="space-y-3">
-              <div className="space-y-2">
+            <div className="space-y-2.5 sm:space-y-3">
+              <div className="space-y-1.5 sm:space-y-2">
                 <h2
                   id={headingId}
                   className="consent-question font-heading"
@@ -101,10 +113,10 @@ export default function CookieBanner() {
                   <Cookie size={30} strokeWidth={1.5} aria-hidden />
                   Can we use optional analytics cookies?
                 </h2>
-                <p className={consentBodyClassName}>
-                  We use necessary storage to keep this site working. With your
-                  permission, Google Analytics cookies would help us understand
-                  which pages are useful. We don&apos;t use advertising cookies.
+                <p className={cn(consentBodyClassName, "leading-snug sm:leading-relaxed")}>
+                  Necessary storage keeps this site working. With your
+                  permission, Google Analytics cookies would show us which
+                  pages are useful. We don&apos;t use advertising cookies.
                 </p>
               </div>
 
@@ -112,29 +124,29 @@ export default function CookieBanner() {
                 <button
                   type="button"
                   onClick={acceptOptional}
-                  className={consentChoiceButtonClassName}
+                  className={bannerChoiceButtonClassName}
                 >
                   Accept optional cookies
                 </button>
                 <button
                   type="button"
                   onClick={rejectOptional}
-                  className={consentChoiceButtonClassName}
+                  className={bannerChoiceButtonClassName}
                 >
                   Reject optional cookies
                 </button>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-x-3 border-t border-hairline pt-1">
+              <div className="flex flex-wrap items-center justify-between gap-x-3 sm:border-t sm:border-hairline sm:pt-1">
                 <button
                   type="button"
                   aria-haspopup="dialog"
                   onClick={openSettings}
-                  className={consentTextButtonClassName}
+                  className={bannerTextButtonClassName}
                 >
                   Cookie settings
                 </button>
-                <Link href="/cookie-policy" className={consentTextButtonClassName}>
+                <Link href="/cookie-policy" className={bannerTextButtonClassName}>
                   Cookie Policy
                 </Link>
               </div>
