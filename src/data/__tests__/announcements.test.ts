@@ -64,6 +64,43 @@ describe("announcement lifecycle", () => {
   });
 });
 
+describe("active campaign check", () => {
+  // Warns instead of failing: an empty campaign can be a deliberate choice, and
+  // expiry must not break unrelated pull requests. GitHub shows the line as an
+  // annotation on the run.
+  it("flags when no announcement is showing", () => {
+    if (getActiveAnnouncementCampaign().slides.length === 0) {
+      process.stderr.write(
+        "\n::warning file=src/data/announcements.ts,title=No active announcements::Every announcement has expired or is not published yet, so the bell and modal are hidden. Add a slide and a new campaign version, or leave it empty on purpose.\n",
+      );
+    }
+    expect(announcementCampaign.slides.length).toBeGreaterThan(0);
+  });
+});
+
+describe("rebrand launch announcement", () => {
+  const launch = announcementCampaign.slides[0];
+
+  it("leads a new campaign, so returning visitors see it", () => {
+    expect(launch.id).toBe("rebrand-launch");
+    expect(launch.title).toBe("Akomapa has a new look");
+    expect(launch.celebration).toBe("confetti");
+    expect(announcementCampaign.version).toBe("2026-12-rebrand-launch-v1");
+    expect(
+      getActiveAnnouncementCampaign(new Date(launch.publishedAt)).slides.map(
+        ({ id }) => id,
+      ),
+    ).toEqual(["rebrand-launch"]);
+  });
+
+  it("uses a committed image and internal links", () => {
+    expect(isImageKitSrc(launch.image!)).toBe(false);
+    expect(existsSync(join(process.cwd(), "public", launch.image!))).toBe(true);
+    expect(launch.ctaLink).toBe("/");
+    expect(launch.secondaryCtaLink).toBe("/community-hubs");
+  });
+});
+
 describe("Nkwapa launch announcement", () => {
   const nkwapa = announcementCampaign.slides.find(
     ({ id }) => id === "nkwapa-emr-launch",
@@ -87,9 +124,6 @@ describe("Nkwapa launch announcement", () => {
   });
 
   it("leads the campaign alongside the donate slide at the start of its rollout", () => {
-    expect(announcementCampaign.slides[0].id).toBe("nkwapa-emr-launch");
-    expect(announcementCampaign.version).toBe("2026-10-plos-publication-v1");
-
     expect(
       getActiveAnnouncementCampaign(
         new Date("2026-10-14T00:00:00.000Z"),
@@ -116,9 +150,6 @@ describe("PLOS Global Public Health publication announcement", () => {
     "https://journals.plos.org/globalpublichealth/article?id=10.1371/journal.pgph.0005092";
 
   it("announces the published paper and links to the article page", () => {
-    expect(announcementCampaign.slides[1].id).toBe(
-      "plos-global-public-health-publication",
-    );
     expect(publication.tag).toBe("Publication");
     expect(publication.title).toBe(
       "Akomapa research published in PLOS Global Public Health",

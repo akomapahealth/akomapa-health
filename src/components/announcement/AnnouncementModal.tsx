@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, ChevronLeft, ChevronRight } from "lucide-react";
+import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { MOTION_EASE, motionDurations } from "@/lib/motion/tokens";
 import { formatAnnouncementDate } from "@/data/announcements";
@@ -12,6 +12,7 @@ import AnnouncementConfetti from "@/components/announcement/AnnouncementConfetti
 import {
   EditorialArrowLink,
   EditorialButton,
+  EditorialChevron,
   EditorialPlay,
 } from "@/components/shared/EditorialPrimitives";
 import { getAnnouncementPosterSrc, parseVideoUrl } from "@/lib/video-utils";
@@ -22,7 +23,7 @@ const STORAGE_KEY = ANNOUNCEMENTS_DISMISSED_STORAGE_KEY;
 const AUTO_ADVANCE_MS = 6000;
 
 const mediaControlClassName =
-  "inline-flex h-11 w-11 items-center justify-center rounded-md bg-paper text-night shadow-sm transition-colors hover:bg-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 dark:bg-night dark:text-paper dark:hover:bg-teal-deep dark:focus-visible:ring-gold-light";
+  "inline-flex h-11 w-11 items-center justify-center rounded-full border border-hairline bg-paper text-night transition-colors hover:bg-gold hover:text-night focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 dark:bg-night dark:text-paper dark:hover:bg-gold dark:hover:text-night dark:focus-visible:ring-gold-light";
 
 const slideCtaClassName =
   "min-w-0 flex-1 justify-center px-3 py-2.5 text-center leading-tight sm:flex-none sm:px-6 sm:py-3";
@@ -273,7 +274,7 @@ export default function AnnouncementModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             transition={{ duration: motionDurations.enter, ease: [...MOTION_EASE] }}
-            className="relative flex h-[min(90dvh,max-content)] max-h-[90dvh] min-h-0 w-full flex-col overflow-hidden rounded-t-md border border-night/10 bg-paper pb-[env(safe-area-inset-bottom)] shadow-2xl outline-none dark:border-paper/12 dark:bg-night sm:h-[min(88dvh,40rem,max-content)] sm:max-h-[min(88dvh,40rem)] sm:max-w-[680px] sm:rounded-md"
+            className="relative flex h-[min(90dvh,max-content)] max-h-[90dvh] min-h-0 w-full flex-col overflow-hidden rounded-t-[2rem] border border-hairline bg-canvas pb-[env(safe-area-inset-bottom)] text-fg shadow-[0_24px_48px_-24px_rgb(6_29_35/0.45)] outline-none dark:bg-surface sm:h-[min(88dvh,46rem,max-content)] sm:max-h-[min(88dvh,46rem)] sm:max-w-[680px] sm:rounded-[2rem]"
             onClick={(e) => e.stopPropagation()}
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
@@ -290,7 +291,7 @@ export default function AnnouncementModal({
             <button
               type="button"
               onClick={close}
-              className={cn(mediaControlClassName, "absolute top-3 right-3 z-20")}
+              className={cn(mediaControlClassName, "absolute top-5 right-5 z-20")}
               aria-label="Close announcements"
             >
               <X className="h-5 w-5" aria-hidden="true" />
@@ -299,6 +300,7 @@ export default function AnnouncementModal({
             <div
               ref={scrollRef}
               data-testid="announcement-modal-scroll"
+              data-lenis-prevent=""
               className="min-h-0 flex-1 overflow-y-auto overscroll-contain"
             >
               <AnimatePresence mode="wait" custom={direction}>
@@ -316,7 +318,7 @@ export default function AnnouncementModal({
                   {hasMedia ? (
                     <div
                       className={cn(
-                        "relative aspect-[16/9] max-h-[min(40dvh,14rem)] w-full overflow-hidden sm:aspect-[2/1] lg:max-h-none",
+                        "relative mx-2.5 mt-2.5 aspect-[16/9] max-h-[min(40dvh,14rem)] w-[calc(100%-1.25rem)] overflow-hidden rounded-[1.5rem] bg-teal-midnight sm:aspect-[2/1] lg:max-h-none",
                         currentSlide.imageFit === "contain" && "bg-white",
                       )}
                     >
@@ -337,7 +339,7 @@ export default function AnnouncementModal({
                             fill
                             className={
                               currentSlide.imageFit === "contain"
-                                ? "object-contain px-14 sm:px-16"
+                                ? "object-contain p-3"
                                 : "object-cover"
                             }
                             sizes="(max-width: 640px) 100vw, 680px"
@@ -353,7 +355,7 @@ export default function AnnouncementModal({
                               className="absolute inset-0 z-10 flex items-center justify-center"
                               aria-label="Play video"
                             >
-                              <span className="inline-flex h-14 w-14 items-center justify-center rounded-md bg-paper text-teal shadow-sm transition-colors hover:bg-gold hover:text-night sm:h-16 sm:w-16">
+                              <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-gold text-night transition-colors hover:bg-gold-light sm:h-16 sm:w-16">
                                 <EditorialPlay className="ml-0.5 h-5 w-5 sm:h-6 sm:w-6" />
                               </span>
                             </button>
@@ -366,7 +368,7 @@ export default function AnnouncementModal({
                       {currentSlide.tag && !videoPlaying ? (
                         <span
                           className={cn(
-                            "absolute top-3 left-3 z-10 rounded-full bg-paper/95 px-3 py-1 text-sm font-medium dark:bg-night/95",
+                            "absolute top-3 left-3 z-10 rounded-full border border-hairline bg-paper px-3.5 py-1.5 text-sm font-semibold dark:bg-night",
                             currentSlide.tagColor === "amber"
                               ? "text-gold-deep dark:text-gold-light"
                               : "text-teal-deep dark:text-teal-light",
@@ -377,41 +379,32 @@ export default function AnnouncementModal({
                       ) : null}
 
                       {showNavigation && !videoPlaying ? (
-                        <span className="absolute bottom-3 right-3 rounded-md bg-paper/95 px-2.5 py-1 font-subheading text-xs font-semibold tracking-wide text-night dark:bg-night/95 dark:text-paper">
-                          {currentIndex + 1} / {slides.length}
-                        </span>
-                      ) : null}
-
-                      {showNavigation ? (
-                        <>
+                        <div className="absolute right-3 bottom-3 z-20 flex items-center gap-2">
+                          <span className="rounded-full border border-hairline bg-paper px-3 py-1.5 text-xs font-semibold tabular-nums text-night dark:bg-night dark:text-paper">
+                            {currentIndex + 1} / {slides.length}
+                          </span>
                           <button
                             type="button"
                             onClick={goToPrevious}
-                            className={cn(
-                              mediaControlClassName,
-                              "absolute left-2 top-1/2 z-20 -translate-y-1/2",
-                            )}
+                            className={mediaControlClassName}
                             aria-label="Previous announcement"
                           >
-                            <ChevronLeft className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
+                            <EditorialChevron />
                           </button>
                           <button
                             type="button"
                             onClick={goToNext}
-                            className={cn(
-                              mediaControlClassName,
-                              "absolute right-2 top-1/2 z-20 -translate-y-1/2",
-                            )}
+                            className={mediaControlClassName}
                             aria-label="Next announcement"
                           >
-                            <ChevronRight className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
+                            <EditorialChevron className="rotate-180" />
                           </button>
-                        </>
+                        </div>
                       ) : null}
                     </div>
                   ) : null}
 
-                  <div className="relative p-5 sm:p-8">
+                  <div className="relative px-5 pt-3 pb-6 sm:px-8 sm:pt-5 sm:pb-8">
                     {hasMedia ? null : confetti}
 
                     {currentSlide.tag &&
@@ -431,16 +424,16 @@ export default function AnnouncementModal({
 
                     <time
                       dateTime={currentSlide.publishedAt}
-                      className="mb-2 block font-subheading text-sm font-semibold tracking-normal text-ink/58 dark:text-mist/58"
+                      className="mb-2 block text-sm font-medium text-fg-muted"
                     >
                       {formatAnnouncementDate(currentSlide.publishedAt)}
                     </time>
 
-                    <h2 className="mb-2 font-heading text-xl font-medium leading-tight text-night dark:text-paper sm:mb-3 sm:text-2xl">
+                    <h2 className="mb-3 font-heading text-[clamp(1.6rem,4vw,2.25rem)] font-medium leading-[1.06] tracking-[-0.034em] text-balance">
                       {currentSlide.title}
                     </h2>
 
-                    <p className="max-w-xl text-sm leading-relaxed text-ink/80 dark:text-mist/80 sm:text-base">
+                    <p className="max-w-[62ch] text-[0.95rem] leading-relaxed text-fg-muted sm:text-base">
                       {currentSlide.description}
                     </p>
                   </div>
@@ -448,7 +441,7 @@ export default function AnnouncementModal({
               </AnimatePresence>
             </div>
 
-            <div className="relative z-20 shrink-0 border-t border-night/15 bg-paper px-4 pt-4 pb-5 dark:border-paper/20 dark:bg-night sm:px-8">
+            <div className="relative z-20 shrink-0 border-t border-hairline bg-canvas px-5 pt-4 pb-4 dark:bg-surface sm:px-8">
               {hasPrimaryCta || hasSecondaryCta ? (
                 <div
                   data-testid="announcement-modal-ctas"
@@ -525,16 +518,16 @@ export default function AnnouncementModal({
                 <button
                   type="button"
                   onClick={close}
-                  className="inline-flex min-h-11 items-center rounded-md px-3 text-sm text-ink/55 transition-colors hover:text-night focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 dark:text-paper/45 dark:hover:text-paper"
+                  className="inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold text-fg-muted transition-colors hover:bg-fg/[0.06] hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
                 >
                   Dismiss
                 </button>
               </div>
 
               {showNavigation ? (
-                <div className="flex justify-center pt-4">
+                <div className="flex justify-center pt-2">
                   <div
-                    className="flex items-center gap-2"
+                    className="flex items-center gap-1"
                     role="tablist"
                     aria-label="Announcement slides"
                   >
@@ -548,13 +541,18 @@ export default function AnnouncementModal({
                         role="tab"
                         aria-selected={index === currentIndex}
                         aria-label={`Go to announcement ${index + 1}: ${slide.title}`}
-                        className={cn(
-                          "h-1.5 rounded-sm transition-[width,background-color] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2",
-                          index === currentIndex
-                            ? "w-6 bg-teal dark:bg-teal-light"
-                            : "w-2 bg-night/15 hover:bg-night/30 dark:bg-paper/15 dark:hover:bg-paper/30",
-                        )}
-                      />
+                        className="group/dot inline-flex h-6 min-w-6 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={cn(
+                            "h-1.5 rounded-full transition-[width,background-color] duration-300",
+                            index === currentIndex
+                              ? "w-6 bg-teal-deep dark:bg-teal-light"
+                              : "w-2 bg-fg/20 group-hover/dot:bg-fg/40",
+                          )}
+                        />
+                      </button>
                     ))}
                   </div>
                 </div>
