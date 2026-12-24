@@ -129,7 +129,7 @@ jobs:
     name: E2E
     needs: build
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 55
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -165,7 +165,8 @@ jobs:
           NEXT_PUBLIC_GIVEBUTTER_DONATIONS_ENABLED: "true"
           NEXT_PUBLIC_GA_MEASUREMENT_ID: G-E2ETEST000
           PLAYWRIGHT_TEST_BASE_URL: http://127.0.0.1:3000
-        timeout-minutes: 20
+        # The suite runs serially in CI and takes 15-20 minutes, so leave headroom.
+        timeout-minutes: 30
 
       - name: Run real ImageKit media check
         run: npm run test:e2e:real-media
