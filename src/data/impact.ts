@@ -6,8 +6,11 @@ import type {
 
 /*
  * Sources: hub counts are derived from `mapLocations`, which a test keeps in
- * step with each hub's status in `communityHubs`. The other figures are entered by hand and await
- * confirmation from the team (#356). Add a "last verified" date here once done.
+ * step with each hub's status in `communityHubs`. The other figures are entered
+ * by hand.
+ *
+ * Last verified with the team: 2026-12-24 (#356), for countries, communities
+ * reached, Academy graduates, student leaders and faculty mentors.
  */
 
 export const mapLocations: MapLocation[] = [
