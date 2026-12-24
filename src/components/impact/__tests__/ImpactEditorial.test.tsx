@@ -177,10 +177,12 @@ describe("Impact editorial system", () => {
     expect(within(hubs).getByText("Projected: 3 more")).toBeVisible();
 
     for (const target of futureVision) {
-      expect(within(section).getByText(target.label)).toBeVisible();
+      const label = within(section).getByText(target.label);
+      expect(label).toBeVisible();
       if (target.currentValue) {
+        const row = label.closest("dt")!.parentElement as HTMLElement;
         expect(
-          within(section).getAllByText(`Today: ${target.currentValue}`)[0],
+          within(row).getByText(`Today: ${target.currentValue}`),
         ).toBeVisible();
       }
     }
