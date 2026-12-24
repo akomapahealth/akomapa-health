@@ -36,7 +36,7 @@ is Vercel's `/sso-api` is the protection layer, not an application response.
 
 After the automated check passes:
 
-1. Open `/`, `/programs`, `/global-health-immersion-program`, and `/contact` in a private browser session.
+1. Open `/`, `/academy`, `/global-health-immersion-program`, and `/contact` in a private browser session.
 2. Confirm the primary navigation and one internal link work without console errors that block user actions.
 3. On the immersion page, confirm the Fillout frame loads. Check the console and Sentry for CSP violations: the policy is enforced, so a violation from application traffic means something was blocked. Ignore browser-extension traffic.
 4. Confirm Vercel lists the expected source commit and branch for the deployment.

@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 export const recoveryLinks = [
   { href: "/get-involved", label: "Get Involved" },
   { href: "/community-hubs", label: "Community Health Hubs" },
-  { href: "/programs", label: "Programs" },
+  { href: "/academy", label: "Akomapa Academy" },
   { href: "/contact", label: "Contact" },
 ] as const;
 

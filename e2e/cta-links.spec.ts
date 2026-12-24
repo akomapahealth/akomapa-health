@@ -49,18 +49,4 @@ test.describe("Program CTA links", () => {
     ).toHaveCount(0);
     await expect(page.locator("[data-intake-intent]")).toHaveCount(0);
   });
-
-  test("GHLTP Become a Mentor CTA points to /contact", async ({ page }) => {
-    await page.goto("/programs/akomapa-ghltp", {
-      waitUntil: "domcontentloaded",
-    });
-
-    const mentorLink = page.getByRole("link", {
-      name: "Become a Mentor",
-      exact: true,
-    });
-
-    await expect(mentorLink).toBeVisible();
-    await expect(mentorLink).toHaveAttribute("href", "/contact");
-  });
 });

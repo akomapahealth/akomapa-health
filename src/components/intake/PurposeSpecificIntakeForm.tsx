@@ -61,7 +61,6 @@ type Field = {
 const programOptions = [
   ["global-health-immersion-program", "Global Health Immersion Program"],
   ["akomapa-academy", "Akomapa Academy"],
-  ["akomapa-ghltp", "Global Health Leadership Training Program"],
   ["akomapa-young-advocates", "Young Advocates"],
   ["akomapa-network", "Akomapa Network"],
   ["akomapa-foods", "Akomapa Foods"],

@@ -46,7 +46,6 @@ function sectionForPath(path: string) {
     case "community-hubs":
       return "Community Health Hubs";
     case "academy":
-    case "programs":
     case "global-health-immersion-program":
       return "Learning Experiences";
     case "research":

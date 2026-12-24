@@ -236,22 +236,6 @@ export const canonicalSeoRoutes = [
     priority: 0.7,
   },
   {
-    path: "/programs",
-    title: "Programs",
-    description:
-      "Explore Akomapa programs connecting community health hubs, leadership training, immersion, youth advocacy, research, and sustainable care.",
-    changeFrequency: "monthly",
-    priority: 0.7,
-  },
-  {
-    path: "/programs/akomapa-ghltp",
-    title: "Global Health Leadership Training",
-    description:
-      "Learn about Akomapa's certificate-bearing global health leadership training for ethical, community-centered emerging professionals.",
-    changeFrequency: "monthly",
-    priority: 0.7,
-  },
-  {
     path: "/global-health-immersion-program",
     title: "Global Health Immersion Program",
     description:
@@ -266,30 +250,6 @@ export const canonicalSeoRoutes = [
       "Deposit, balance, and refund terms for Akomapa's January 2027 Global Health Immersion Program, including payment deadlines and the refund request cutoff.",
     changeFrequency: "yearly",
     priority: 0.3,
-  },
-  {
-    path: "/programs/akomapa-young-advocates",
-    title: "Akomapa Young Advocates",
-    description:
-      "Empower high school students with NCD prevention, mental wellness, mentorship, and leadership through Akomapa Young Advocates.",
-    changeFrequency: "monthly",
-    priority: 0.7,
-  },
-  {
-    path: "/programs/akomapa-network",
-    title: "Akomapa Network",
-    description:
-      "Connect student-powered clinics and partners through Akomapa's global network for mentorship, research, and community health learning.",
-    changeFrequency: "monthly",
-    priority: 0.7,
-  },
-  {
-    path: "/programs/akomapa-foods",
-    title: "Akomapa Foods & Stores",
-    description:
-      "Learn how Akomapa Foods and Stores link food security, economic empowerment, nutrition, and sustainable community health funding.",
-    changeFrequency: "monthly",
-    priority: 0.7,
   },
   {
     path: "/news",

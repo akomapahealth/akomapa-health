@@ -19,7 +19,6 @@ function BreadcrumbContent() {
     const formatSegment = (value: string) => {
       // Special handling for known acronyms
       const acronyms: Record<string, string> = {
-        'ghltp': 'GHLTP',
         'ghip': 'GHIP',
       };
 

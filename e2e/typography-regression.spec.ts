@@ -27,7 +27,6 @@ const pages = [
   { path: "/about", headingSelector: "main h1" },
   { path: "/about/team", headingSelector: "main h1" },
   { path: "/philosophy", headingSelector: "main h1" },
-  { path: "/programs", headingSelector: "main h1" },
   { path: "/global-health-immersion-program", headingSelector: "main h1" },
   { path: "/contact", headingSelector: "main h1" },
   { path: "/privacy", headingSelector: "main h1" },

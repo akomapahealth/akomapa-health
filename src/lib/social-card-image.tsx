@@ -72,7 +72,6 @@ function photoFor(spec: SocialCardSpec) {
   if (spec.kind === "research") return "Akomapa-61";
   if (spec.kind === "blog" || spec.key[1] === "contact") return "Akomapa-47";
   if (spec.key[1] === "about--team") return "Akomapa-69";
-  if (spec.key[1]?.startsWith("programs")) return "Akomapa-73";
   return "Akomapa-10";
 }
 

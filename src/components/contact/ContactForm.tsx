@@ -214,7 +214,7 @@ function ContactFormContent({ showDetails = true }: { showDetails?: boolean }) {
           Write to our team
         </h3>
         <p className="max-w-xl leading-7 text-ink/80 dark:text-mist/80">
-          Ask us about <Link className="underline underline-offset-4" href="/programs">programs</Link>,{" "}
+          Ask us about <Link className="underline underline-offset-4" href="/academy">our Academy</Link>,{" "}
           <Link className="underline underline-offset-4" href="/partnerships">partnerships</Link> or{" "}
           <Link className="underline underline-offset-4" href="/get-involved">volunteering</Link>. We’ll put you in touch with the right person.
         </p>

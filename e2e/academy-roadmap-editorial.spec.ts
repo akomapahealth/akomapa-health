@@ -6,11 +6,6 @@ import { phases } from "../src/components/roadmap/phases";
 
 const routes = [
   "/academy",
-  "/programs",
-  "/programs/akomapa-foods",
-  "/programs/akomapa-ghltp",
-  "/programs/akomapa-network",
-  "/programs/akomapa-young-advocates",
   "/roadmap",
 ] as const;
 
@@ -64,7 +59,7 @@ async function expectElementInViewport(locator: Locator) {
 
 for (const viewport of viewports) {
   for (const theme of themes) {
-    test(`${viewport.name} · ${theme} · Academy/Programs/Roadmap editorial contracts`, async ({
+    test(`${viewport.name} · ${theme} · Academy/Roadmap editorial contracts`, async ({
       page,
     }) => {
       test.setTimeout(90_000);
@@ -173,57 +168,6 @@ test("academy preserves curriculum order, certification, and apply destination",
   await expect(interestDialog).toBeHidden();
 });
 
-test("programs listing preserves destinations and impact labels", async ({
-  page,
-}) => {
-  await preparePage(page, "light");
-  await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto("/programs", { waitUntil: "domcontentloaded" });
-
-  await expect(
-    page.getByRole("link", { name: /Explore Akomapa Clinics/i }),
-  ).toHaveAttribute("href", "/community-hubs");
-  await expect(
-    page.getByRole("link", { name: /Discover the Akomapa Network/i }),
-  ).toHaveAttribute("href", "/programs/akomapa-network");
-  await expect(
-    page.getByRole("link", { name: /Join the Leadership Program/i }),
-  ).toHaveAttribute("href", "/programs/akomapa-ghltp");
-  await expect(
-    page.getByRole("link", { name: /Join the Akomapa Young Advocates/i }),
-  ).toHaveAttribute("href", "/programs/akomapa-young-advocates");
-  await expect(
-    page.getByRole("link", { name: /Discover the Akomapa Foods & Stores/i }),
-  ).toHaveAttribute("href", "/programs/akomapa-foods");
-
-  await expect(
-    page.getByText("Students Trained", { exact: true }),
-  ).toBeVisible();
-  await expect(
-    page.getByText("Partner Clinics", { exact: true }),
-  ).toBeVisible();
-  await expect(page.getByText("Global Mentors", { exact: true })).toBeVisible();
-});
-
-test("GHLTP preserves mentor CTA, facts, and carousel region", async ({
-  page,
-}) => {
-  await preparePage(page, "light");
-  await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto("/programs/akomapa-ghltp", { waitUntil: "domcontentloaded" });
-
-  await expect(
-    page.getByRole("link", { name: /Become a Mentor/i }).first(),
-  ).toHaveAttribute("href", "/contact");
-  await expect(
-    page.getByRole("link", { name: /Download Program Overview/i }),
-  ).toHaveAttribute("href", "/programs");
-  await expect(page.locator("[data-program-fact-summary]")).toHaveCount(1);
-  await expect(
-    page.getByRole("region", { name: "Participant testimonial carousel" }),
-  ).toBeVisible();
-});
-
 test("roadmap preserves phase chronology and CTA destinations", async ({
   page,
 }) => {
@@ -282,16 +226,16 @@ test("supports reduced motion and narrow reflow across family routes", async ({
   await context.close();
 });
 
-test("preserves visible keyboard focus on program listing CTA", async ({
+test("preserves visible keyboard focus on the roadmap CTA", async ({
   page,
 }) => {
   await preparePage(page, "dark");
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto("/programs", { waitUntil: "domcontentloaded" });
+  await page.goto("/roadmap", { waitUntil: "domcontentloaded" });
   await page.waitForLoadState("networkidle");
 
   const cta = page
-    .getByRole("link", { name: /Explore Akomapa Clinics/i })
+    .getByRole("link", { name: /Partner With Us/i })
     .first();
   await cta.focus();
   await expect(cta).toBeFocused();

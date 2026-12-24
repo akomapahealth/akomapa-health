@@ -5,7 +5,7 @@ const REQUEST_TIMEOUT_MS = 15_000;
 const REPRESENTATIVE_ROUTES = [
   "/",
   "/about",
-  "/programs",
+  "/academy",
   "/global-health-immersion-program",
 ];
 const FORBIDDEN_BUNDLE_MARKERS = [

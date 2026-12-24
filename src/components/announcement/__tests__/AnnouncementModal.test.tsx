@@ -56,7 +56,7 @@ const twoCtaCampaign: AnnouncementCampaign = {
       description: "A follow-up update with a single CTA.",
       image: "/highlights/ug.jpg",
       ctaText: "Learn More",
-      ctaLink: "/programs/akomapa-ghltp",
+      ctaLink: "/academy",
       isExternal: false,
     },
   ],
@@ -182,7 +182,7 @@ describe("AnnouncementModal", () => {
     });
 
     const cta = screen.getByRole("link", { name: "Learn More" });
-    expect(cta).toHaveAttribute("href", "/programs/akomapa-ghltp");
+    expect(cta).toHaveAttribute("href", "/academy");
 
     fireEvent.click(cta);
     expect(onOpenChange).toHaveBeenCalledWith(false);

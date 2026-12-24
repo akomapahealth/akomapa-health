@@ -51,7 +51,6 @@ const routes: ReadonlyArray<{ path: string; name: string }> = [
   { path: "/blog", name: "blog" },
   { path: "/about", name: "about" },
   { path: "/about/team", name: "team" },
-  { path: "/programs", name: "programs" },
   {
     path: "/global-health-immersion-program",
     name: "global-health-immersion-program",
