@@ -93,6 +93,19 @@ describe("rebrand launch announcement", () => {
     ).toEqual(["rebrand-launch"]);
   });
 
+  it("shows for 14 days from launch day, January 1, 2027", () => {
+    const shownAt = (now: string) =>
+      getActiveAnnouncementCampaign(new Date(now)).slides.some(
+        ({ id }) => id === launch.id,
+      );
+
+    expect(formatAnnouncementDate(launch.publishedAt)).toBe("January 1, 2027");
+    expect(shownAt("2026-12-31T23:59:59.000Z")).toBe(false);
+    expect(shownAt("2027-01-01T00:00:00.000Z")).toBe(true);
+    expect(shownAt("2027-01-14T23:59:59.000Z")).toBe(true);
+    expect(shownAt("2027-01-15T00:00:00.000Z")).toBe(false);
+  });
+
   it("uses a committed image and internal links", () => {
     expect(isImageKitSrc(launch.image!)).toBe(false);
     expect(existsSync(join(process.cwd(), "public", launch.image!))).toBe(true);
