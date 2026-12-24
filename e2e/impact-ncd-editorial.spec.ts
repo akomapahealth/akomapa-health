@@ -306,7 +306,8 @@ test("preserves visible keyboard focus on impact CTA links", async ({
   await preparePage(page, "dark");
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/impact", { waitUntil: "domcontentloaded" });
-  await page.waitForLoadState("networkidle");
+  // Not "networkidle": third-party map tiles can keep loading for a long time.
+  await page.waitForLoadState("load");
 
   const getInvolved = page.getByRole("link", { name: /Get Involved/i }).last();
   await getInvolved.focus();
