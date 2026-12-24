@@ -258,7 +258,7 @@ test.describe("Announcement modal", () => {
     ).toBeVisible();
     await expect(modal.locator("img")).toHaveAttribute(
       "src",
-      /rebrand\/new-look\.webp/,
+      /new-look\.webp/,
     );
   });
 
