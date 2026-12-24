@@ -212,17 +212,14 @@ test.describe("SEO metadata", () => {
     }
   });
 
-  test("presents noindex routes honestly instead of as the homepage", async ({ page }) => {
-    await page.goto("/sentry-example-page", { waitUntil: "domcontentloaded" });
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
-    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
-      "content",
-      "Sentry Diagnostics | Akomapa Health",
-    );
-    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
-      "content",
-      `${canonicalOrigin}/og/default-v2.jpg`,
-    );
-    await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+  test("does not serve development-only routes in production", async ({ request }) => {
+    for (const path of [
+      "/sentry-example-page",
+      "/api/sentry-example-api",
+      "/api/.well-known/appspecific/com.chrome.devtools.json",
+    ]) {
+      const response = await request.get(path);
+      expect(response.status(), path).toBe(404);
+    }
   });
 });
