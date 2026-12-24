@@ -24,6 +24,7 @@ import {
   studentsChangedContent,
 } from "@/data/homepage-narrative";
 import {
+  connectedHubCount,
   futureVision,
   healthImpact,
   impactCategories,
@@ -177,6 +178,15 @@ describe("rebrand content data", () => {
       );
       expect(mapLocation?.href).toBe(getHubHref(hub));
     }
+
+    // Active hubs on the map and hub pages must match, so counts stay honest.
+    expect(
+      mapLocations.filter(({ type }) => type === "active-hub").map(({ id }) => id),
+    ).toEqual(communityHubs.map(({ id }) => id));
+    expect(connectedHubCount).toBe(communityHubs.length);
+    expect(
+      mapLocations.filter(({ type }) => type === "planned-hub").map(({ id }) => id),
+    ).toEqual(["knust-hub", "uhas-hub"]);
 
     for (const location of mapLocations) {
       expect(location.coordinates.lat).toBeGreaterThanOrEqual(-90);

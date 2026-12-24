@@ -4,6 +4,73 @@ import type {
   MapLocation,
 } from "@/lib/types";
 
+/*
+ * Sources: hub counts are derived from `mapLocations`, which a test keeps in
+ * step with `communityHubs`. The other figures are entered by hand and await
+ * confirmation from the team (#356). Add a "last verified" date here once done.
+ */
+
+export const mapLocations: MapLocation[] = [
+  {
+    id: "ucc-hub",
+    name: "Akomapa–UCC Community Health Hub",
+    coordinates: { lat: 5.1036, lng: -1.2825 },
+    type: "active-hub",
+    description:
+      "An active community health and leadership hub serving Abeadze Dominase and Abura in Ghana's Central Region.",
+    href: "/community-hubs/ucc",
+  },
+  {
+    id: "ug-hub",
+    name: "Akomapa–UG Community Health Hub",
+    coordinates: { lat: 5.6505, lng: -0.1862 },
+    type: "active-hub",
+    description:
+      "An active community health and interprofessional learning hub at the University of Ghana, now open and accepting General Training Programme applications.",
+    href: "/community-hubs/ug",
+  },
+  {
+    id: "nhp-yale-hub",
+    name: "Akomapa–NHP Yale Community Health Hub",
+    coordinates: { lat: 41.3083, lng: -72.9279 },
+    type: "active-hub",
+    description:
+      "An active New Haven hub using trusted barbershops and salons for community-based screening and health education.",
+    href: "/community-hubs/nhp",
+  },
+  {
+    id: "knust-hub",
+    name: "Kwame Nkrumah University of Science and Technology",
+    coordinates: { lat: 6.6786, lng: -1.5711 },
+    type: "planned-hub",
+    description:
+      "A projected community health hub in Kumasi, in Ghana's Ashanti Region. It is not open yet.",
+  },
+  {
+    id: "uhas-hub",
+    name: "University of Health and Allied Sciences",
+    coordinates: { lat: 6.6033, lng: 0.4759 },
+    type: "planned-hub",
+    description:
+      "A projected community health hub in Ho, in Ghana's Volta Region. It is not open yet.",
+  },
+  {
+    id: "ucla-partner",
+    name: "UCLA — Partner Institution",
+    coordinates: { lat: 34.0689, lng: -118.4452 },
+    type: "partner",
+    description:
+      "A university partner supporting research, mentorship, and the exchange of ethical global health leadership.",
+  },
+];
+
+const countLocations = (type: MapLocation["type"]) =>
+  mapLocations.filter((location) => location.type === type).length;
+
+/** Every public hub count reads from here, so it always matches the map. */
+export const connectedHubCount = countLocations("active-hub");
+export const projectedHubCount = countLocations("planned-hub");
+
 export const healthImpact: ImpactCategory = {
   id: "health-impact",
   title: "Health Impact",
@@ -123,7 +190,8 @@ export const futureVision: FutureVisionTarget[] = [
     id: "connected-hubs",
     label: "Connected Hubs",
     value: "30+",
-    currentValue: "4",
+    currentValue: String(connectedHubCount),
+    projectedValue: String(projectedHubCount),
     icon: "Network",
   },
   {
@@ -146,43 +214,5 @@ export const futureVision: FutureVisionTarget[] = [
     value: "30+",
     currentValue: "5+",
     icon: "Handshake",
-  },
-];
-
-export const mapLocations: MapLocation[] = [
-  {
-    id: "ucc-hub",
-    name: "Akomapa–UCC Community Health Hub",
-    coordinates: { lat: 5.1036, lng: -1.2825 },
-    type: "active-hub",
-    description:
-      "An active community health and leadership hub serving Abeadze Dominase and Abura in Ghana's Central Region.",
-    href: "/community-hubs/ucc",
-  },
-  {
-    id: "ug-hub",
-    name: "Akomapa–UG Community Health Hub",
-    coordinates: { lat: 5.6505, lng: -0.1862 },
-    type: "active-hub",
-    description:
-      "An active community health and interprofessional learning hub at the University of Ghana, now open and accepting General Training Programme applications.",
-    href: "/community-hubs/ug",
-  },
-  {
-    id: "nhp-yale-hub",
-    name: "Akomapa–NHP Yale Community Health Hub",
-    coordinates: { lat: 41.3083, lng: -72.9279 },
-    type: "active-hub",
-    description:
-      "An active New Haven hub using trusted barbershops and salons for community-based screening and health education.",
-    href: "/community-hubs/nhp",
-  },
-  {
-    id: "ucla-partner",
-    name: "UCLA — Partner Institution",
-    coordinates: { lat: 34.0689, lng: -118.4452 },
-    type: "partner",
-    description:
-      "A university partner supporting research, mentorship, and the exchange of ethical global health leadership.",
   },
 ];

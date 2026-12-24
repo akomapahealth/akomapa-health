@@ -82,6 +82,11 @@ export default function FutureVisionSection() {
                       <span className="font-semibold text-paper">
                         Today: {target.currentValue}
                       </span>
+                      {target.projectedValue ? (
+                        <span className="ml-3 inline-flex rounded-full border border-gold-light/60 px-2.5 py-0.5 text-xs font-semibold text-gold-light">
+                          Projected: {target.projectedValue} more
+                        </span>
+                      ) : null}
                     </p>
                   ) : null}
                   {target.currentValue ? (

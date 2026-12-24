@@ -104,7 +104,7 @@ describe("Impact editorial system", () => {
     const legend = section.querySelector("[data-impact-map-legend]");
     expect(legend).not.toBeNull();
     expect(within(legend as HTMLElement).getByText("Active hub")).toBeVisible();
-    expect(within(legend as HTMLElement).getByText("Planned hub")).toBeVisible();
+    expect(within(legend as HTMLElement).getByText("Projected hub")).toBeVisible();
     expect(within(legend as HTMLElement).getByText("Partner")).toBeVisible();
     expect(
       legend?.querySelectorAll("[data-legend-shape]").length,
@@ -170,6 +170,9 @@ describe("Impact editorial system", () => {
     const targets = section.querySelector("[data-future-vision-targets]");
     expect(targets?.tagName).toBe("DL");
     expect(targets?.querySelectorAll("dt")).toHaveLength(futureVision.length);
+
+    expect(within(section).getByText("Today: 3")).toBeVisible();
+    expect(within(section).getByText("Projected: 2 more")).toBeVisible();
 
     for (const target of futureVision) {
       expect(within(section).getByText(target.label)).toBeVisible();

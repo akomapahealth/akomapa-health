@@ -357,6 +357,8 @@ export interface FutureVisionTarget {
   value: string;
   /** Optional present-day baseline for a current → target comparison. */
   currentValue?: string;
+  /** Optional count that is planned but not yet active, tagged "Projected". */
+  projectedValue?: string;
   icon?: string;
 }
 

@@ -1,13 +1,14 @@
 import { AnimatedMetric } from "@/components/motion/AnimatedMetric";
 import { IntroFacts } from "@/components/shared/PageIntro";
 import { HalftoneHero } from "@/components/shared/PageCovers";
+import { connectedHubCount } from "@/data/impact";
 import { parseMetricDisplayValue } from "@/lib/impact/parseMetricValue";
 
 const heroStats = [
   { id: "screened", value: "3,000+", label: "Community members screened" },
   { id: "leaders", value: "300+", label: "Student leaders trained" },
-  { id: "hubs", value: "4", label: "Community health hubs" },
-] as const;
+  { id: "hubs", value: String(connectedHubCount), label: "Community health hubs" },
+];
 
 export default function ImpactHero() {
   return (

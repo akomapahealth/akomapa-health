@@ -25,7 +25,7 @@ const ENGLISH_BASEMAP_URL =
 
 const typeLabels: Record<MapLocation["type"], string> = {
   "active-hub": "Active hub",
-  "planned-hub": "Planned hub",
+  "planned-hub": "Projected hub",
   partner: "Partner",
 };
 
