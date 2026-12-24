@@ -205,7 +205,7 @@ test.describe("server-rendered homepage", () => {
   test("impact counts remain available without JavaScript", async ({ page }) => {
     await page.goto("/");
     const metrics = page.locator("[data-impact-metrics] dd [aria-hidden]");
-    await expect(metrics).toHaveText(["3,000+", "600+", "75%+", "80%+", "4", "300+"]);
+    await expect(metrics).toHaveText(["3,000+", "600+", "75%+", "80%+", "2", "300+"]);
     await expect(metrics.first()).toBeVisible();
   });
 });

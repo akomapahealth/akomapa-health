@@ -33,9 +33,9 @@ const typeMeta: Record<MapLocation["type"], LocationTypeMeta> = {
     badge: "text-teal-deep dark:text-teal-light",
   },
   "planned-hub": {
-    label: "Planned hub",
+    label: "Projected hub",
     shape: "square-filled",
-    shapeClass: "rounded-sm bg-gold border-2 border-gold",
+    shapeClass: "rounded-[2px] bg-gold border-2 border-gold",
     badge: "text-gold-deep dark:text-gold-light",
   },
   partner: {
@@ -119,7 +119,7 @@ export default function ImpactMap() {
       </FadeIn>
 
       <FadeInStagger
-        className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
+        className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
         staggerDelay={0.08}
       >
         {mapLocations.map((location) => {

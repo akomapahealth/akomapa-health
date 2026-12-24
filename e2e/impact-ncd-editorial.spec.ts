@@ -161,12 +161,15 @@ test("/impact preserves verified metrics, tones, and future distinction", async 
   await expect(page.getByText(/not yet achieved/i).first()).toBeVisible();
   await expect(page.getByText(/By 2028 — not yet achieved/i)).toBeVisible();
   for (const target of futureVision) {
-    await expect(
-      futureTargets.getByText(target.label, { exact: true }),
-    ).toBeVisible();
+    const label = futureTargets.getByText(target.label, { exact: true });
+    await expect(label).toBeVisible();
     if (target.currentValue) {
+      // Two targets can share a value, so look only beside this label.
+      const row = futureTargets
+        .locator("div:has(> dt)")
+        .filter({ has: page.getByText(target.label, { exact: true }) });
       await expect(
-        futureTargets.getByText(`Today: ${target.currentValue}`, {
+        row.getByText(`Today: ${target.currentValue}`, {
           exact: true,
         }),
       ).toBeVisible();
@@ -303,7 +306,8 @@ test("preserves visible keyboard focus on impact CTA links", async ({
   await preparePage(page, "dark");
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/impact", { waitUntil: "domcontentloaded" });
-  await page.waitForLoadState("networkidle");
+  // Not "networkidle": third-party map tiles can keep loading for a long time.
+  await page.waitForLoadState("load");
 
   const getInvolved = page.getByRole("link", { name: /Get Involved/i }).last();
   await getInvolved.focus();

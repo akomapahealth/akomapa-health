@@ -1,5 +1,6 @@
 import { AnimatedMetric } from "@/components/motion/AnimatedMetric";
 import { HomeArrowLink, HomeHeading } from "@/components/home/_home-ui";
+import { connectedHubCount } from "@/data/impact";
 
 const impactMetrics = [
   {
@@ -25,7 +26,7 @@ const impactMetrics = [
       "Patients successfully followed through community outreach and home visits",
   },
   {
-    value: 4,
+    value: connectedHubCount,
     suffix: "",
     label: "Community Learning & Care Hubs",
   },
