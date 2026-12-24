@@ -492,6 +492,18 @@
 .consent-sheet button {
   cursor: pointer;
 }
+@media (max-width: 39.99rem) {
+  .consent-question {
+    gap: 0.5rem;
+    font-size: 1.125rem;
+    letter-spacing: -0.03em;
+  }
+  .consent-question svg {
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0.3rem;
+  }
+}
 @media (max-height: 30rem) {
   [data-cookie-banner] {
     padding-block: 0.75rem;
