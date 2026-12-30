@@ -606,12 +606,11 @@ html:has(.field-viewer[open]) {
 
 /* Care links share one continuous stroke. */
 .opening-path {
+  position: relative;
   padding-block: clamp(2rem, 4.5vw, 5rem) 1.25rem;
 }
-.opening-path li {
+.opening-path-step {
   padding-inline: 1rem;
-}
-.opening-path a {
   font-size: clamp(1.05rem, 1.6vw, 1.9rem);
   display: flex;
   flex-direction: column;
@@ -636,6 +635,34 @@ html:has(.field-viewer[open]) {
 .opening-path a:is(:hover, :focus-visible) .opening-path-icon {
   color: var(--color-gold-light);
 }
+.opening-path-pulse {
+  position: absolute;
+  inset: 0 0 auto;
+  padding-top: inherit;
+  color: var(--color-gold);
+  pointer-events: none;
+  mask: linear-gradient(90deg, transparent, #000 35%, #000 65%, transparent) -21.43% 0 / 16% 100% no-repeat;
+  animation: opening-path-pulse 4.8s linear 2.4s infinite;
+}
+.opening-path-pulse .opening-path-icon {
+  color: inherit;
+}
+/* Keeps the band centred over .pulse-trace--strip, which slows sideways as it climbs each beat. */
+@keyframes opening-path-pulse {
+  0% { mask-position: -21.43% 0; }
+  2.76% { mask-position: -9.52% 0; }
+  13.45% { mask-position: 14.54% 0; }
+  22.73% { mask-position: 22.96% 0; }
+  32.98% { mask-position: 46.04% 0; }
+  42.18% { mask-position: 54.3% 0; }
+  51.26% { mask-position: 74.71% 0; }
+  60.47% { mask-position: 82.99% 0; }
+  72.24% { mask-position: 109.52% 0; }
+  75%, 100% { mask-position: 121.43% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .opening-path-pulse { display: none; }
+}
 .opening-path > svg {
   width: 100%;
   height: clamp(3rem, 6.5vw, 7rem);
@@ -645,13 +672,10 @@ html:has(.field-viewer[open]) {
   fill: none;
 }
 @media (max-width: 48rem) {
-  .opening-path a {
+  .opening-path-step {
     font-size: 1rem;
     gap: 0.45rem;
-    padding-block: 0.75rem;
-  }
-  .opening-path li {
-    padding-inline: 0.8rem;
+    padding: 0.75rem 0.8rem;
   }
   .opening-path > svg {
     stroke-width: 3.5;
@@ -1542,9 +1566,9 @@ html:has(.field-viewer[open]) {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.dark .pulse-rule path,
-.bg-teal-deep .pulse-rule path,
-.bg-night-deep .pulse-rule path {
+.dark .pulse-rule path:not(.pulse-trace),
+.bg-teal-deep .pulse-rule path:not(.pulse-trace),
+.bg-night-deep .pulse-rule path:not(.pulse-trace) {
   stroke: var(--color-teal-light);
 }
 
@@ -1796,7 +1820,7 @@ html:has(.field-viewer[open]) {
   grid-column: 1 / -1;
 }
 
-/* Heartbeat trace: a bright segment sweeps the line after it draws, then rests, like a monitor.
+/* Heartbeat trace: a bright segment sweeps the line, then rests, like a monitor.
    Dashes are in user units of each path's measured length: Chrome mis-scales pathLength dashes
    on these stretched SVGs, and var() inside keyframes stops the offset interpolating. */
 svg .pulse-trace {

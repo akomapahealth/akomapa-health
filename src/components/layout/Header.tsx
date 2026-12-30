@@ -27,10 +27,10 @@ import {
 } from "@/config/navigation";
 
 const navLinkClass = (isActive: boolean) =>
-  `relative flex min-h-11 items-center gap-1 whitespace-nowrap px-2.5 font-subheading text-[0.9375rem] font-medium leading-none transition-colors duration-200 after:absolute after:inset-x-2.5 after:bottom-1.5 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 after:ease-[var(--ease-out-expo)] hover:after:scale-x-100 data-[state=open]:after:scale-x-100 ${
+  `relative flex min-h-11 items-center gap-1 whitespace-nowrap px-2.5 font-subheading text-[0.9375rem] font-medium leading-none transition-colors duration-200 after:absolute after:inset-x-2.5 after:bottom-1.5 after:origin-left after:transition-transform after:duration-300 after:ease-[var(--ease-out-expo)] hover:after:scale-x-100 data-[state=open]:after:scale-x-100 ${
     isActive
-      ? "text-teal after:scale-x-100 dark:text-teal-light"
-      : "text-fg/80 hover:text-fg"
+      ? "text-fg after:h-0.5 after:scale-x-100 after:bg-gold dark:text-gold-light dark:after:bg-gold-light"
+      : "text-fg/80 after:h-px after:scale-x-0 after:bg-current hover:text-fg"
   }`;
 
 const dropdownPanelClass =
@@ -39,7 +39,7 @@ const dropdownPanelClass =
 const dropdownItemClass = (isActive: boolean) =>
   `flex min-h-11 items-center rounded-xl px-3.5 py-2.5 text-[0.9375rem] font-body cursor-pointer outline-none transition-colors ${
     isActive
-      ? "bg-teal/8 font-medium text-teal dark:bg-teal-light/12 dark:text-teal-light"
+      ? "bg-gold/20 font-medium text-fg focus:bg-gold/30 dark:bg-gold/12 dark:text-gold-light dark:focus:bg-gold/20"
       : "text-fg/85 hover:bg-surface-alt hover:text-fg focus:bg-surface-alt focus:text-fg"
   }`;
 

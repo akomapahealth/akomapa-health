@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import HeroSlide, { type HeroSlideContent } from "@/components/home/HeroSlide";
 import { BRAND } from "@/config/brand";
 
@@ -30,5 +30,17 @@ describe("HeroSlide", () => {
         name: new RegExp(BRAND.heroSecondaryCTA.label, "i"),
       }),
     ).toHaveAttribute("href", "/partnerships");
+  });
+
+  it("exposes each care step once and keeps the gold pulse copy hidden", () => {
+    const { container } = render(<HeroSlide content={brandSlide} isPrimary />);
+    const steps = screen.getByRole("list", { name: "The Akomapa model of care" });
+    expect(within(steps).getAllByRole("link")).toHaveLength(4);
+
+    const pulse = container.querySelector(".opening-path-pulse");
+    expect(pulse).toHaveAttribute("aria-hidden", "true");
+    expect(pulse?.querySelector("a")).toBeNull();
+    // The line itself must not wait for a scroll-triggered draw.
+    expect(container.querySelector(".opening-path [data-motion]")).toBeNull();
   });
 });

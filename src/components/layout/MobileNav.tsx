@@ -46,7 +46,7 @@ function MobileNavigationNodes({
             <p
               className={`px-3 py-1 font-subheading text-sm font-semibold ${
                 isNavigationItemActive(pathname, item)
-                  ? "text-teal-strong dark:text-teal-light"
+                  ? "text-gold-ink dark:text-gold-light"
                   : "text-[#3F4443] dark:text-paper/85"
               }`}
             >
@@ -69,7 +69,7 @@ function MobileNavigationNodes({
             }
             className={`flex min-h-11 items-center rounded-md px-3 py-2 font-body text-sm leading-snug transition-colors ${
               isNavigationPathActive(pathname, item.href)
-                ? "bg-teal/10 font-medium text-teal-strong dark:bg-teal-light/12 dark:text-teal-light"
+                ? "bg-gold/20 font-medium text-fg dark:bg-gold/12 dark:text-gold-light"
                 : "text-ink hover:bg-gold/10 hover:text-gold-ink dark:text-paper dark:hover:bg-gold/12 dark:hover:text-gold-light"
             }`}
           >
@@ -148,7 +148,7 @@ function MobileNavContent({ isOpen, onClose, navigation }: MobileNavProps) {
                         }
                         className={`flex min-h-11 items-center rounded-md px-3 py-2.5 font-subheading text-[15px] font-medium leading-none ${
                           isNavigationItemActive(pathname, item)
-                            ? "bg-teal/10 text-teal-strong dark:bg-teal-light/12 dark:text-teal-light"
+                            ? "bg-gold/20 text-fg dark:bg-gold/12 dark:text-gold-light"
                             : "text-ink hover:bg-gold/10 hover:text-gold-ink dark:text-paper dark:hover:bg-gold/12 dark:hover:text-gold-light"
                         }`}
                       >
@@ -158,7 +158,7 @@ function MobileNavContent({ isOpen, onClose, navigation }: MobileNavProps) {
                       <p
                         className={`px-3 font-subheading text-sm font-semibold leading-5 tracking-normal ${
                           isNavigationItemActive(pathname, item)
-                            ? "text-teal-strong dark:text-teal-light"
+                            ? "text-gold-ink dark:text-gold-light"
                             : "text-ink-muted dark:text-paper/70"
                         }`}
                       >
