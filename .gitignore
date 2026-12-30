@@ -63,3 +63,6 @@ next-env.d.ts
 .agents/
 skills-lock.json
 .claude/skills/
+
+# Email designs live locally and in MailerLite, not in the site
+/emails/
