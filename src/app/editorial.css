@@ -1566,9 +1566,9 @@ html:has(.field-viewer[open]) {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.dark .pulse-rule path,
-.bg-teal-deep .pulse-rule path,
-.bg-night-deep .pulse-rule path {
+.dark .pulse-rule path:not(.pulse-trace),
+.bg-teal-deep .pulse-rule path:not(.pulse-trace),
+.bg-night-deep .pulse-rule path:not(.pulse-trace) {
   stroke: var(--color-teal-light);
 }
 
@@ -1820,7 +1820,7 @@ html:has(.field-viewer[open]) {
   grid-column: 1 / -1;
 }
 
-/* Heartbeat trace: a bright segment sweeps the line after it draws, then rests, like a monitor.
+/* Heartbeat trace: a bright segment sweeps the line, then rests, like a monitor.
    Dashes are in user units of each path's measured length: Chrome mis-scales pathLength dashes
    on these stretched SVGs, and var() inside keyframes stops the offset interpolating. */
 svg .pulse-trace {

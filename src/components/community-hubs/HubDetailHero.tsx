@@ -60,7 +60,7 @@ export default function HubDetailHero({ hub }: HubDetailHeroProps) {
               >
                 {hub.name}
               </h1>
-              <PulseRule className="mt-8 [&_path]:!stroke-teal-light" />
+              <PulseRule className="mt-8 [&_path:not(.pulse-trace)]:!stroke-teal-light" />
               <div className="mt-6 grid gap-6 lg:grid-cols-12">
                 <div className="lg:col-span-7 lg:col-start-6">
                   <p className="text-base font-semibold text-paper/90 sm:text-lg">
