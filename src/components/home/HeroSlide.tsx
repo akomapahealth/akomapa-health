@@ -20,7 +20,7 @@ type Props = {
   isPrimary?: boolean;
 };
 
-// Both strokes use the same coordinate system so the draw reaches the right edge.
+// 1891 units long: the pulse keyframes in editorial.css are measured from this path.
 const STRIP_PATH = "M0 49H291Q305 49 311 40T333 49H348L356 63L369 9L379 85L393 49H672Q683 49 690 40T711 49H727L735 63L748 9L758 85L772 49H1019Q1030 49 1037 40T1058 49H1074L1082 63L1095 9L1105 85L1119 49H1440";
 
 const CARE_PATHWAY = [
@@ -98,23 +98,30 @@ export default function HeroSlide({ content, isPrimary = false }: Props) {
         >
           {CARE_PATHWAY.map((step) => (
             <li key={step.href}>
-              <a href={step.href} className="font-heading">
+              <a href={step.href} className="opening-path-step font-heading">
                 <step.Icon aria-hidden="true" className="opening-path-icon" />
                 {step.label}
               </a>
             </li>
           ))}
         </ol>
+        {/* Gold copy of the steps, revealed only where the pulse is passing. */}
+        <div aria-hidden="true" className="opening-path-pulse">
+          <div className="site-container mx-auto grid grid-cols-2 md:grid-cols-4">
+            {CARE_PATHWAY.map((step) => (
+              <div key={step.href} className="opening-path-step font-heading">
+                <step.Icon className="opening-path-icon" />
+                {step.label}
+              </div>
+            ))}
+          </div>
+        </div>
         <svg
           aria-hidden="true"
-          data-motion="draw"
           viewBox="0 0 1440 96"
           preserveAspectRatio="none"
         >
-          <path
-            pathLength="1"
-            d={STRIP_PATH}
-          />
+          <path d={STRIP_PATH} />
           <path className="pulse-trace pulse-trace--strip" d={STRIP_PATH} />
         </svg>
       </div>
