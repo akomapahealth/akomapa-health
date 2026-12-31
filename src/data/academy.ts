@@ -1,8 +1,8 @@
-import { advisoryBoardMembers } from "@/data/team";
+import { getPersonById } from "@/data/team";
 import type {
   AcademyCurriculum,
   FacultyMember,
-  TeamMember,
+  PersonProfile,
   Testimonial,
 } from "@/lib/types";
 
@@ -168,6 +168,7 @@ export const academyCurriculum: AcademyCurriculum = {
 type FacultyProfile = {
   teamMemberId: string;
   id: string;
+  title: string;
   institution: string;
   specialties: string[];
 };
@@ -175,6 +176,7 @@ type FacultyProfile = {
 const facultyProfiles: FacultyProfile[] = [
   {
     teamMemberId: "28",
+    title: "Head of Community Medicine",
     id: "derek-tuoyire",
     institution: "University of Cape Coast",
     specialties: [
@@ -185,6 +187,7 @@ const facultyProfiles: FacultyProfile[] = [
   },
   {
     teamMemberId: "31",
+    title: "Associate Professor of Medicine",
     id: "jeremy-schwartz",
     institution: "Yale University",
     specialties: [
@@ -195,6 +198,7 @@ const facultyProfiles: FacultyProfile[] = [
   },
   {
     teamMemberId: "34",
+    title: "Provost, College of Health Sciences",
     id: "alfred-yawson",
     institution: "University of Ghana",
     specialties: [
@@ -205,6 +209,7 @@ const facultyProfiles: FacultyProfile[] = [
   },
   {
     teamMemberId: "30",
+    title: "Co-Founder",
     id: "emily-sheldon",
     institution: "African Health Innovation Center",
     specialties: [
@@ -215,6 +220,7 @@ const facultyProfiles: FacultyProfile[] = [
   },
   {
     teamMemberId: "33",
+    title: "Chief & Chair of Pediatrics",
     id: "elijah-paintsil",
     institution: "Boston Medical Center",
     specialties: [
@@ -225,7 +231,7 @@ const facultyProfiles: FacultyProfile[] = [
   },
 ];
 
-/** GHELP instructors. They teach in the Academy and are not advisory-board members. */
+/** GHELP instructors, listed here without the fuller faculty profiles above. */
 export const academyInstructors: FacultyMember[] = [
   {
     id: "osei-boateng",
@@ -266,12 +272,12 @@ export const academyInstructors: FacultyMember[] = [
 
 function toFacultyMember(
   profile: FacultyProfile,
-  member: TeamMember,
+  member: PersonProfile,
 ): FacultyMember {
   return {
     id: profile.id,
     name: member.name,
-    title: member.title,
+    title: profile.title,
     institution: profile.institution,
     bio: member.bio,
     image: member.image,
@@ -289,13 +295,11 @@ function toFacultyMember(
 
 export const academyFaculty: FacultyMember[] = [
   ...facultyProfiles.map((profile) => {
-    const member = advisoryBoardMembers.find(
-      (teamMember) => teamMember.id === profile.teamMemberId,
-    );
+    const member = getPersonById(profile.teamMemberId);
 
     if (!member) {
       throw new Error(
-        `Academy faculty source ${profile.teamMemberId} must reference an advisory-board member.`,
+        `Academy faculty source ${profile.teamMemberId} must reference a person profile.`,
       );
     }
 

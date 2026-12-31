@@ -143,10 +143,6 @@ export default function TeamPageContent() {
                   >
                     {department.name}
                   </h3>
-                  <p className="mt-1 text-sm text-fg-muted">
-                    {department.members.length}{" "}
-                    {department.members.length === 1 ? "person" : "people"}
-                  </p>
                 </div>
                 <FadeInStagger className="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 xl:grid-cols-4">
                   {department.members.map((member) => (
@@ -172,7 +168,7 @@ export default function TeamPageContent() {
             title="Advisory Board"
             lead="Faculty and leaders from partner institutions who keep the work clinically sound and academically rigorous."
           />
-          <FadeInStagger className="mt-14 grid grid-cols-2 gap-x-5 gap-y-12 sm:grid-cols-3 lg:grid-cols-4">
+          <FadeInStagger className="mt-14 grid grid-cols-2 gap-x-5 gap-y-12 sm:grid-cols-3 lg:grid-cols-5">
             {advisoryBoardMembers.map((member) => (
               <FadeInStaggerItem key={member.id} className="h-full">
                 <TeamMemberDialog member={member} appearance="advisor" />

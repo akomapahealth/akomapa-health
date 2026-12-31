@@ -17,7 +17,7 @@ import type { PersonProfile } from "@/lib/types";
 const expectedDepartments = [
   ["Education", ["Nana Ama Ocran", "Jeanelle Forson"]],
   ["Research", ["Bernard Mensah", "Gilgal Ansah", "Francis Hehemeku", "Erinda Aidoo"]],
-  ["Technology", ["Prince Agyei Tuffour", "Sylvester Bempong", "Mighty Doffoe"]],
+  ["Technology", ["Prince Agyei Tuffour", "Sylvester Bempong", "Mighty Doffoe", "Jared Amoako"]],
   ["Onboarding, Training and Standards", ["Wilfred Obeng"]],
   ["Partnerships", ["Sedem Dankwa", "Gabrielle Nartey", "Kelvin Fiifi Ocran", "Darren Markwei"]],
   ["Finance", ["Adwoa Danso-Dodoo", "Bernard Kartey Larbi", "Davida Afriyie"]],
@@ -37,7 +37,13 @@ describe("canonical people directory", () => {
       ["Getwell Ebiram Essuman", "Country Manager (Ghana)"],
     ]);
     expect(teamDepartments.map(({ name, members }) => [name, members.map(({ name: memberName }) => memberName)])).toEqual(expectedDepartments);
-    expect(advisoryBoardMembers).toHaveLength(8);
+    expect(advisoryBoardMembers.map(({ name, title }) => [name, title])).toEqual([
+      ["Mrs. Florence Adei Ohene", "Board Chair"],
+      ["Dr. Jeremy Schwartz", "Associate Professor of Medicine"],
+      ["Freda Yawson", "Founder"],
+      ["Prof. Derek Anamaale Tuoyire", "Head of Community Medicine"],
+      ["Dr. Shadrack Frimpong", "Founder"],
+    ]);
     const renderedIds = [
       ...executiveLeadership,
       ...internationalLeadership,
@@ -95,11 +101,11 @@ describe("canonical people directory", () => {
       "Erinda Aidoo",
       "Sylvester Bempong",
       "Mighty Doffoe",
+      "Jared Amoako",
+      "Mrs. Florence Adei Ohene",
+      "Dr. Shadrack Frimpong",
       "Prof. Derek Anamaale Tuoyire",
-      "Prof. Martins Ekor",
-      "Emily Sheldon",
       "Dr. Jeremy Schwartz",
-      "Dr. Elijah Paintsil",
     ]);
     expect(teamHeroPeople.every(({ image }) => image && !image.includes("placeholder"))).toBe(true);
   });

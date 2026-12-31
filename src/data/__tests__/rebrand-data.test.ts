@@ -123,14 +123,17 @@ describe("rebrand content data", () => {
     expect(academyInstructors).toHaveLength(7);
     expect(academyFaculty).toHaveLength(12);
 
-    for (const instructor of academyInstructors) {
-      expect(
-        advisors.some(({ name }) => name === instructor.name),
-      ).toBe(false);
-    }
+    expect(
+      academyInstructors
+        .filter(({ name }) => advisors.some((advisor) => advisor.name === name))
+        .map(({ name }) => name),
+    ).toEqual(["Dr. Shadrack Frimpong"]);
 
     for (const facultyMember of academyFaculty) {
-      if (advisors.some(({ name }) => name === facultyMember.name)) {
+      if (
+        !academyInstructors.includes(facultyMember) &&
+        advisors.some(({ name }) => name === facultyMember.name)
+      ) {
         expect(facultyMember.specialties?.length ?? 0).toBeGreaterThanOrEqual(3);
         expect(facultyMember.image).toBeTruthy();
       }
