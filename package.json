@@ -122,7 +122,7 @@
     "source-map-js": "1.2.2",
     "terser": "^5.51.3",
     "@sentry/bundler-plugins": {
-      "glob": "14.0.9"
+      "glob": "15.0.14"
     }
   }
 }
