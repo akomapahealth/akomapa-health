@@ -50,10 +50,10 @@ describe("TeamPageContent", () => {
     ).toHaveLength(2);
     expect(
       container.querySelectorAll('[data-team-role-category="member"]'),
-    ).toHaveLength(19);
+    ).toHaveLength(20);
     expect(
       container.querySelectorAll('[data-team-role-category="advisor"]'),
-    ).toHaveLength(8);
+    ).toHaveLength(5);
     expect(
       screen.getByRole("link", { name: "Meet with Us" }),
     ).toHaveAttribute("href", "/contact");
