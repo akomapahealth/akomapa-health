@@ -229,7 +229,7 @@ const canonicalPeople: PersonProfile[] = [
       email: "sylvesterobese6665@gmail.com",
       linkedin: "https://www.linkedin.com/in/sylvester-bempong/",
     },
-    bio: "Sylvester Bempong is a Software Engineer at Akomapa Health Foundation and a former Research Fellow at Normatech Ghana Limited. He is passionate about artificial intelligence, software engineering, and applying technology to improve healthcare and agriculture. He is currently pursuing a Bachelor’s degree in Agricultural Engineering at the University of Cape Coast.",
+    bio: "Sylvester Bempong is a Software Engineer at Akomapa Health Foundation and a former Research Fellow at Normatech Ghana Limited. He is passionate about artificial intelligence, software engineering, and applying technology to improve healthcare and agriculture. He is currently pursuing a Bachelor’s degree in Agricultural & Mechanical Engineering at the University of Cape Coast.",
   },
   {
     id: "member-mighty-doffoe",
