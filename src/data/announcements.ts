@@ -15,8 +15,27 @@ const ANNOUNCEMENT_LIFETIME_MS =
   ANNOUNCEMENT_LIFETIME_DAYS * 24 * 60 * 60 * 1000;
 
 export const announcementCampaign: AnnouncementCampaign = {
-  version: "2026-10-plos-publication-v1",
+  version: "2026-12-rebrand-launch-v1",
   slides: [
+    {
+      id: "rebrand-launch",
+      // The day the redesign goes live; the slide stays hidden until then and
+      // shows for 14 days.
+      publishedAt: "2027-01-01T00:00:00.000Z",
+      tag: "New website",
+      tagColor: "skobeloff",
+      title: "Akomapa has a new look",
+      description:
+        "We’ve redesigned our website to show more clearly how community care, ethical leadership and research come together at Akomapa. Take a look around, meet our community health hubs and find where you fit in.",
+      image: "/static/rebrand/new-look.webp",
+      ctaText: "Take a look",
+      ctaLink: "/",
+      isExternal: false,
+      secondaryCtaText: "Meet our hubs",
+      secondaryCtaLink: "/community-hubs",
+      secondaryCtaIsExternal: false,
+      celebration: "confetti",
+    },
     {
       id: "nkwapa-emr-launch",
       publishedAt: "2026-10-14T00:00:00.000Z",
@@ -26,7 +45,8 @@ export const announcementCampaign: AnnouncementCampaign = {
       titleHighlights: ["Nkwapa is live!"],
       description:
         "The wait is over—Nkwapa Beta is now fully launched at nkwapa.app! Built by Akomapa for real-world care in resource-limited settings, Nkwapa brings offline-first digital records to the work of our clinics. This is a major milestone in building more resilient, community-centered care. Explore Nkwapa and see what’s possible.",
-      image: "/static/nkwapa/nkwapa-live.webp",
+      image: "/static/nkwapa/volunteer-stations-20261112.png",
+      imageFit: "contain",
       ctaText: "Explore Nkwapa",
       ctaLink: NKWAPA_URL,
       isExternal: true,
@@ -135,7 +155,7 @@ export const announcementCampaign: AnnouncementCampaign = {
         "Launching our flagship program to develop the next generation of ethical health leaders — combining clinical training with governance, equity, and community engagement.",
       image: "/highlights/Akomapa-68.jpg",
       ctaText: "Learn More",
-      ctaLink: "/programs/akomapa-ghltp",
+      ctaLink: "/academy",
       isExternal: false,
     },
     {

@@ -1,4 +1,5 @@
 // @vitest-environment node
+import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 import { listSocialCardKeys } from "@/lib/social-card";
 import { GET, generateStaticParams } from "@/app/og/[...key]/route";
@@ -9,54 +10,49 @@ function request(key: string[]) {
   });
 }
 
-function pngSize(buffer: Buffer) {
-  // IHDR: width at bytes 16-19, height at 20-23.
-  return { width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20) };
-}
-
-describe("/og/[...key].png", () => {
-  it("prerenders exactly the keys the data produces, each with a .png suffix", () => {
+describe("/og/[...key]-v2.jpg", () => {
+  it("prerenders exactly the keys the data produces, each with a .jpg suffix", () => {
     const params = generateStaticParams();
     const listed = listSocialCardKeys();
     expect(params).toHaveLength(listed.length);
     for (const { key } of params) {
-      expect(key[key.length - 1]).toMatch(/\.png$/);
+      expect(key[key.length - 1]).toMatch(/\.jpg$/);
     }
   });
 
-  it("renders a 1200x630 PNG for a known key", async () => {
-    const response = await request(["static", "about.png"]);
+  it("renders a 1200x630 JPEG for a known key", async () => {
+    const response = await request(["static", "about-v2.jpg"]);
 
     expect(response.status).toBe(200);
-    expect(response.headers.get("content-type")).toBe("image/png");
-    expect(response.headers.get("cache-control")).toContain("immutable");
+    expect(response.headers.get("content-type")).toBe("image/jpeg");
+    expect(response.headers.get("cache-control")).toContain("must-revalidate");
 
     const buffer = Buffer.from(await response.arrayBuffer());
-    expect(buffer.subarray(1, 4).toString("ascii")).toBe("PNG");
-    expect(pngSize(buffer)).toEqual({ width: 1200, height: 630 });
+    expect(await sharp(buffer).metadata()).toMatchObject({ format: "jpeg", width: 1200, height: 630 });
+    expect(buffer.byteLength).toBeLessThan(300_000);
   });
 
   it("renders detail and default cards", async () => {
     for (const key of [
-      ["default.png"],
-      ["blog", `${listSocialCardKeys().find(([k]) => k === "blog")![1]}.png`],
-      ["news", "nkwapa-emr-launch.png"],
-      ["research", "stakeholder-support-student-run-free-clinics-ghana.png"],
+      ["default-v2.jpg"],
+      ["blog", `${listSocialCardKeys().find(([k]) => k === "blog")![1]}-v2.jpg`],
+      ["news", "nkwapa-emr-launch-v2.jpg"],
+      ["research", "stakeholder-support-student-run-free-clinics-ghana-v2.jpg"],
     ]) {
       const response = await request(key);
       expect(response.status, key.join("/")).toBe(200);
-      expect(response.headers.get("content-type"), key.join("/")).toBe("image/png");
+      expect(response.headers.get("content-type"), key.join("/")).toBe("image/jpeg");
     }
   });
 
   it("refuses keys that are not backed by data", async () => {
     for (const key of [
-      ["static", "evil.png"],
-      ["blog", "phishing.png"],
+      ["static", "evil-v2.jpg"],
+      ["blog", "phishing-v2.jpg"],
       ["static", "about"],
       ["static", "about.jpg"],
-      ["about.png"],
-      ["static", "about", "deeper.png"],
+      ["about-v2.jpg"],
+      ["static", "about", "deeper-v2.jpg"],
     ]) {
       await expect(request(key), key.join("/")).rejects.toThrow();
     }

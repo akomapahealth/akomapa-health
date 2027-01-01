@@ -14,7 +14,7 @@ import {
 } from "@/components/home/_home-ui";
 
 describe("EditorialPrimitives", () => {
-  it("renders a semantic flat band with a hidden editorial marker", () => {
+  it("renders a semantic flat band without decorative section numbers", () => {
     render(
       <EditorialBand
         tone="teal"
@@ -31,13 +31,10 @@ describe("EditorialPrimitives", () => {
       name: "Shared editorial language",
     });
     expect(band).toHaveAttribute("data-editorial-tone", "teal");
-    expect(band).toHaveClass("bg-[#0097b2]");
+    expect(band).toHaveClass("bg-teal-deep");
     expect(band.className).not.toContain("gradient");
-
-    const marker = band.querySelector("[data-editorial-band-marker]");
-    expect(marker).toHaveTextContent("02");
-    expect(marker).toHaveAttribute("aria-hidden", "true");
-    expect(marker).toHaveAttribute("data-home-band-marker");
+    expect(band.querySelector("[data-editorial-band-marker]")).toBeNull();
+    expect(band).not.toHaveTextContent("02");
   });
 
   it("gives standalone links and buttons durable focus and target sizing", () => {
@@ -52,7 +49,7 @@ describe("EditorialPrimitives", () => {
     );
 
     for (const link of screen.getAllByRole("link")) {
-      expect(link).toHaveClass("min-h-11");
+      expect(link.className).toMatch(/\bmin-h-1[12]\b/);
       expect(link.className).toContain("focus-visible:ring-2");
     }
 
@@ -78,7 +75,7 @@ describe("EditorialPrimitives", () => {
 
     const link = screen.getByRole("link", { name: "Link action" });
     const button = screen.getByRole("button", { name: "Button action" });
-    expect(button).toHaveClass("min-h-11", "w-full", "focus-visible:ring-2");
+    expect(button).toHaveClass("min-h-12", "w-full", "focus-visible:ring-2");
     expect(button.className).toBe(`${link.className} w-full`);
   });
 

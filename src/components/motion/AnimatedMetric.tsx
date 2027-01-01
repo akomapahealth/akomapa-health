@@ -21,17 +21,18 @@ export function AnimatedMetric({
   prefix = "",
   className,
   style,
-  durationMs = 2000,
+  durationMs = 750,
   viewport = { once: true, amount: 0.6 },
 }: AnimatedMetricProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, viewport);
   const display = useAnimatedInteger(value, isInView, durationMs);
-  const formatted = `${prefix}${display.toLocaleString()}${suffix}`;
+  const formatted = `${prefix}${display.toLocaleString("en-US")}${suffix}`;
 
   return (
     <span ref={ref} className={cn(className)} style={style}>
-      {formatted}
+      <span className="sr-only">{prefix}{value.toLocaleString("en-US")}{suffix}</span>
+      <span aria-hidden="true">{formatted}</span>
     </span>
   );
 }

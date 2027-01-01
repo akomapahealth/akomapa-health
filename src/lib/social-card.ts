@@ -1,3 +1,4 @@
+import { BRAND } from "@/config/brand";
 import { blogPosts, getCategoryLabel } from "@/data/blog";
 import { news } from "@/data/news";
 import { researchPapers } from "@/data/research-papers";
@@ -16,6 +17,8 @@ export type SocialCardSpec = {
   kind: SocialCardKind;
   /** URL segments under /og/, e.g. ["static", "about"] or ["blog", "<slug>"]. */
   key: string[];
+  photo?: string;
+  headline?: string;
   eyebrow: string;
   title: string;
   description: string;
@@ -43,11 +46,12 @@ function sectionForPath(path: string) {
     case "community-hubs":
       return "Community Health Hubs";
     case "academy":
-    case "programs":
     case "global-health-immersion-program":
       return "Learning Experiences";
     case "research":
       return "Research & Innovation";
+    case "resources":
+      return "Resources";
     case "impact":
     case "ncd-impact":
       return "Our Impact";
@@ -65,18 +69,21 @@ function sectionForPath(path: string) {
   }
 }
 
+// Version the filename because earlier cards were cached as immutable.
+export const CARD_SUFFIX = "-v2.jpg";
+
 export function cardPath(key: string[]) {
-  return `${SOCIAL_CARD_ROUTE_PREFIX}/${key.join("/")}.png`;
+  return `${SOCIAL_CARD_ROUTE_PREFIX}/${key.join("/")}${CARD_SUFFIX}`;
 }
 
 export const defaultSocialCard: SocialCardSpec = {
   kind: "default",
   key: ["default"],
   eyebrow: "Akomapa Health",
-  title: "Building Ethical Global Health Leaders",
+  title: BRAND.heroHeadline,
   description:
     "Community-driven care, leadership development, and equitable partnerships for non-communicable disease prevention in Ghana.",
-  alt: "Akomapa Health: Building Ethical Global Health Leaders",
+  alt: `Akomapa Health: ${BRAND.heroHeadline}`,
 };
 
 export function staticSocialCard(path: string): SocialCardSpec | undefined {
@@ -86,9 +93,11 @@ export function staticSocialCard(path: string): SocialCardSpec | undefined {
     kind: "static",
     key: ["static", staticKey(path)],
     eyebrow: sectionForPath(path),
+    headline: path === "/" ? BRAND.heroHeadline : route.title,
+    photo: route.image?.src,
     title: route.title,
     description: route.description,
-    alt: `${route.title} — Akomapa Health`,
+    alt: [path === "/" ? BRAND.heroHeadline : route.title, "Akomapa Health", route.image?.alt].filter(Boolean).join(" · "),
   };
 }
 
@@ -100,6 +109,7 @@ export function blogSocialCard(slug: string): SocialCardSpec | undefined {
     key: ["blog", post.slug],
     eyebrow: `Thought Leadership · ${getCategoryLabel(post.category)}`,
     title: post.title,
+    photo: post.image,
     description: post.excerpt,
     alt: `${post.title} — Akomapa Thought Leadership`,
   };
@@ -113,6 +123,7 @@ export function newsSocialCard(slug: string): SocialCardSpec | undefined {
     key: ["news", item.slug],
     eyebrow: `News · ${item.category}`,
     title: item.title,
+    photo: item.image,
     description: item.excerpt,
     alt: `${item.title} — Akomapa News`,
   };
@@ -126,6 +137,11 @@ export function researchSocialCard(slug: string): SocialCardSpec | undefined {
     key: ["research", paper.slug],
     eyebrow: paper.journal ? `Research · ${paper.journal}` : "Research & Innovation",
     title: paper.title,
+    headline: paper.slug === "student-led-interventions"
+      ? "Student-led care for chronic disease in Ghana"
+      : paper.slug === "stakeholder-support-student-run-free-clinics-ghana"
+        ? "Support for student-run free clinics in Ghana"
+        : paper.title,
     description: paper.summary ?? paper.abstract,
     alt: `${paper.title} — Akomapa Research`,
   };

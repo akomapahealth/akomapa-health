@@ -69,24 +69,24 @@ test.afterAll(async () => {
   );
 });
 
-test("decodes representative HEIF and HEIC portraits from ImageKit", async ({
+test("decodes representative JPEG and HEIC portraits from ImageKit", async ({
   page,
 }) => {
   await preparePage(page);
   await allowOnlyRealMedia(page);
   await page.goto("/about/team", { waitUntil: "domcontentloaded" });
 
-  const jadePortrait = page.locator(
-    '[data-team-node-portrait="executive-jade-kissi"] img',
+  const patrickPortrait = page.locator(
+    '[data-team-node-portrait="executive-patrick-ampofo"] img',
   );
-  const jadePortraitUrl = new URL((await jadePortrait.getAttribute("src"))!);
-  expect(jadePortraitUrl.pathname).toMatch(/\/images\/team\/jade_kissi\.heif$/);
-  expect(jadePortraitUrl.searchParams.get("tr")).toMatch(
+  const patrickPortraitUrl = new URL((await patrickPortrait.getAttribute("src"))!);
+  expect(patrickPortraitUrl.pathname).toMatch(/\/images\/team\/patrick-ampofo\.jpg$/);
+  expect(patrickPortraitUrl.searchParams.get("tr")).toMatch(
     /(?:^|,)f-auto(?:,|$)/,
   );
   await expect
     .poll(() =>
-      jadePortrait.evaluate((image: HTMLImageElement) => image.naturalWidth),
+      patrickPortrait.evaluate((image: HTMLImageElement) => image.naturalWidth),
     )
     .toBeGreaterThan(0);
 
@@ -111,7 +111,7 @@ test("decodes representative HEIF and HEIC portraits from ImageKit", async ({
     .toBeGreaterThan(0);
 
   expect(
-    deliveries.some((delivery) => /jade_kissi\.heif/i.test(delivery.url)),
+    deliveries.some((delivery) => /patrick-ampofo\.jpg/i.test(delivery.url)),
   ).toBe(true);
   expect(
     deliveries.some((delivery) => /darren_markwei\.heic/i.test(delivery.url)),
@@ -119,7 +119,7 @@ test("decodes representative HEIF and HEIC portraits from ImageKit", async ({
   expect(
     deliveries.every(
       (delivery) =>
-        /jade_kissi\.heif/i.test(delivery.url) ||
+        /patrick-ampofo\.jpg/i.test(delivery.url) ||
         /darren_markwei\.heic/i.test(delivery.url),
     ),
   ).toBe(true);

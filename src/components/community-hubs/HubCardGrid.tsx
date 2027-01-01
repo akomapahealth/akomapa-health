@@ -4,7 +4,6 @@ import { FadeIn, FadeInStagger, FadeInStaggerItem } from "@/components/animation
 import HubCard from "@/components/community-hubs/HubCard";
 import {
   EditorialBand,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -20,20 +19,17 @@ export default function HubCardGrid() {
     >
       <FadeIn>
         <div className="max-w-3xl">
-          <EditorialEyebrow className="text-[#0F4C5C] dark:text-[#66C4DC]">
-            Our Hubs
-          </EditorialEyebrow>
-          <EditorialHeading id="our-hubs-heading" className="mt-4">
+          <EditorialHeading id="our-hubs-heading">
             Three Platforms, One Movement
           </EditorialHeading>
           <EditorialLead className="mt-5">
-            Explore Akomapa&apos;s community health hubs across Ghana and the
-            United States — from active chapters to hubs preparing to launch.
+            Hubs across Ghana and the United States, from active chapters to
+            hubs preparing to launch.
           </EditorialLead>
         </div>
       </FadeIn>
 
-      <FadeInStagger className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <FadeInStagger className="mt-14 grid gap-x-6 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
         {communityHubs.map((hub) => (
           <FadeInStaggerItem key={hub.id} direction="up" className="h-full">
             <HubCard hub={hub} />

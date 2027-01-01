@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Breadcrumb from "@/components/layout/Breadcrumb";
 import AcademyHero from "@/components/academy/AcademyHero";
 import WhyEthicalLeadership from "@/components/academy/WhyEthicalLeadership";
 import CurriculumSection from "@/components/academy/CurriculumSection";
@@ -14,9 +13,6 @@ export const metadata: Metadata = buildPageMetadata("/academy");
 export default function AcademyPage() {
   return (
     <div data-rebrand-page className="bg-background text-foreground">
-      <div className="site-container mx-auto">
-        <Breadcrumb />
-      </div>
       <AcademyHero />
       <WhyEthicalLeadership />
       <CurriculumSection />

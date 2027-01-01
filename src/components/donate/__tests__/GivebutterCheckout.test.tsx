@@ -71,7 +71,7 @@ describe("GivebutterCheckout", () => {
     }
     expect(screen.getAllByTestId("givebutter-checkout-partner")[0]).toHaveClass(
       "border",
-      "lg:px-10",
+      "border-hairline",
     );
     expect(screen.getAllByTestId("givebutter-widget-host")[0]).toHaveClass(
       "mx-auto",

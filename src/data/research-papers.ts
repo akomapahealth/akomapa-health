@@ -47,7 +47,7 @@ export const researchPapers: ResearchPaper[] = [
     doi: PLOS_GLOBAL_PUBLIC_HEALTH_DOI,
     publisherUrl: `https://journals.plos.org/globalpublichealth/article?id=${PLOS_GLOBAL_PUBLIC_HEALTH_DOI}`,
     pdfUrl: "/documents/journal.pgph.0005092.pdf",
-    image: "/highlights/Akomapa-66.jpg",
+    image: "/static/research/journal.pgph.0005092.png",
     slug: "stakeholder-support-student-run-free-clinics-ghana",
   },
   {
@@ -62,7 +62,7 @@ export const researchPapers: ResearchPaper[] = [
     publisherName: "EliScholar",
     publisherUrl: "https://elischolar.library.yale.edu/ymtdl/4313",
     pdfUrl: "/documents/research.pdf",
-    image: "/highlights/Akomapa-28.jpg",
+    image: "/static/research/research.png",
     slug: "student-led-interventions",
   },
 ];

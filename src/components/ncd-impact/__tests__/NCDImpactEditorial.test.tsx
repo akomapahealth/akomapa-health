@@ -24,14 +24,14 @@ describe("NCD Impact editorial system", () => {
 
     const heading = screen.getByRole("heading", {
       level: 1,
-      name: ncdHeroContent.heading,
+      name: ncdHeroContent.subtitle,
     });
     const hero = heading.closest("section");
-    expect(hero).toHaveAttribute("data-editorial-tone", "teal");
+    expect(hero).toHaveAttribute("data-page-intro");
     expect(hero?.className).not.toContain("gradient");
     expect(document.querySelectorAll("h1")).toHaveLength(1);
     expect(screen.getByText(/External evidence/i)).toBeVisible();
-    expect(screen.getByText(ncdHeroContent.keyStat.label)).toBeVisible();
+    expect(screen.getByText(new RegExp(ncdHeroContent.keyStat.label))).toBeVisible();
     expect(
       screen.getByRole("link", { name: ncdHeroContent.ctas[0].label }),
     ).toHaveAttribute("href", ncdHeroContent.ctas[0].href);

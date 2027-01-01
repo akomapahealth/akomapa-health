@@ -1,4 +1,3 @@
-import { ExternalLink } from "lucide-react";
 import {
   FadeIn,
   FadeInStagger,
@@ -10,7 +9,6 @@ import {
   MediaFrame,
   PublicCta,
   PublicSection,
-  SectionEyebrow,
 } from "@/components/shared/PublicPagePrimitives";
 import { silentEpidemicContent } from "@/data/homepage-narrative";
 
@@ -34,21 +32,20 @@ export default function SilentEpidemicSection() {
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#121514]/65 via-transparent to-transparent"
+                className="absolute inset-0 bg-gradient-to-t from-night-deep/65 via-transparent to-transparent"
               />
             </MediaFrame>
           </FadeIn>
 
           <div className="lg:col-span-7">
             <FadeIn>
-              <SectionEyebrow tone="gold">Why We Began</SectionEyebrow>
               <h2
                 id={headingId}
-                className="font-heading text-4xl font-bold leading-tight text-[#FCFAEF] md:text-5xl lg:text-6xl"
+                className="font-heading text-4xl font-medium leading-tight text-paper md:text-5xl lg:text-6xl"
               >
                 {silentEpidemicContent.heading}
               </h2>
-              <p className="mt-6 text-lg leading-relaxed text-[#FCFAEF]/85 md:text-xl">
+              <p className="mt-6 text-lg leading-relaxed text-paper/85 md:text-xl">
                 {silentEpidemicContent.body}
               </p>
             </FadeIn>
@@ -66,7 +63,7 @@ export default function SilentEpidemicSection() {
                     >
                       <dd
                         aria-label={accessibleValue}
-                        className="font-heading text-3xl font-bold text-[#F5C94D] lg:text-4xl"
+                        className="font-heading text-3xl font-medium text-gold-light lg:text-4xl"
                       >
                         <AnimatedMetric
                           value={metric.value}
@@ -74,7 +71,7 @@ export default function SilentEpidemicSection() {
                           suffix={metric.suffix}
                         />
                       </dd>
-                      <dt className="mt-2 text-sm leading-snug text-[#FCFAEF]/80">
+                      <dt className="mt-2 text-sm leading-snug text-paper/80">
                         {metric.label}
                       </dt>
                     </dl>
@@ -88,10 +85,9 @@ export default function SilentEpidemicSection() {
                 href={silentEpidemicContent.source.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm text-[#FCFAEF]/75 underline decoration-[#FCFAEF]/35 underline-offset-4 hover:text-[#F5C94D]"
+                className="inline-flex items-center gap-2 text-sm text-paper/75 underline decoration-paper/35 underline-offset-4 hover:text-gold-light"
               >
                 {silentEpidemicContent.source.label}
-                <ExternalLink className="h-4 w-4" aria-hidden="true" />
                 <span className="sr-only">(opens in a new tab)</span>
               </a>
             </FadeIn>

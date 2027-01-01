@@ -1,148 +1,81 @@
-# E2E Testing
+# E2E tests
 
-Simple end-to-end tests for Akomapa Health using Playwright. Tests verify that all main pages render correctly without errors.
+Playwright tests for the Akomapa Health site. They run against a **production build**, not `next dev`.
 
-## Test Coverage
+## Setup
 
-The test suite (`pages-render.spec.ts`) performs basic smoke tests on all main pages:
-- Verifies pages load without errors
-- Checks page titles
-- Validates header and main content are visible
-- Ensures no critical console errors
-
-### Pages Tested
-
-- `/` (Home)
-- `/about`
-- `/about/team`
-- `/philosophy`
-- `/academy`
-- `/programs`
-- `/community-hubs` (legacy `/clinics` redirects here)
-- `/ncd-impact`
-- `/impact`
-- `/research`
-- `/contact`
-- `/donate`
-- `/get-involved` (legacy `/join` redirects here)
-- `/partnerships` (legacy `/partner` redirects here)
-- `/roadmap`
-- `/resources`
-- `/news`
-- `/blog`
-- `/privacy`
-- `/terms`
-
-## Running Tests
-
-### Run All Tests
 ```bash
+npm ci
+npx playwright install chromium firefox webkit
+```
+
+## Run the tests
+
+Playwright starts `next start` itself on port 3000, so build first and leave that port free.
+
+```bash
+npm run build
 npm run test:e2e
 ```
 
-### Run Tests in UI Mode (Recommended for Development)
+| Command | Use it to |
+|---|---|
+| `npm run test:e2e` | Run everything |
+| `npx playwright test e2e/donate.spec.ts` | Run one spec |
+| `npx playwright test -g "focus ring"` | Run tests by name |
+| `npm run test:e2e:ui` | Explore and re-run tests in Playwright's UI |
+| `npm run test:e2e:headed` | Watch the browser |
+| `npm run test:e2e:debug` | Step through a test |
+| `npm run test:e2e:real-media` | Check real ImageKit delivery (uses CDN bandwidth) |
+| `npx playwright show-report` | Open the last HTML report |
+
+Rebuild after changing anything under `src/`, or the tests will run against the old build.
+
+To use another port, set `PLAYWRIGHT_TEST_BASE_URL`, for example `http://127.0.0.1:3100`.
+
+### Match CI
+
+Some behaviour is fixed at build time. If a test passes locally but fails in CI, build and test with the same public settings:
+
 ```bash
-npm run test:e2e:ui
+export NEXT_PUBLIC_GIVEBUTTER_DONATIONS_ENABLED=true
+export NEXT_PUBLIC_GA_MEASUREMENT_ID=G-E2ETEST000
+npm run build && npm run test:e2e
 ```
 
-### Run Tests in Headed Mode (See Browser)
-```bash
-npm run test:e2e:headed
-```
+Without the GA ID, the Google Analytics checks in `cookie-consent.spec.ts` are skipped.
 
-### Run Tests in Debug Mode
-```bash
-npm run test:e2e:debug
-```
+## Browsers
 
-## Test Configuration
+Chromium runs the whole suite. Firefox and WebKit run `research-carousel.spec.ts` only. See `playwright.config.ts`.
 
-Tests are configured in `playwright.config.ts`:
-- **Browser**: Chromium only
-- **Reporter**: HTML and list
-- **Retries**: 2 retries in CI, 0 locally
-- **Screenshots**: On failure only
+## Write a test
 
-## Test Results
+- Import `test` from `./media/playwright`. It serves local image fixtures instead of calling ImageKit, and starts with the cookie banner already answered. Use `test.use({ cookieConsent: "unset" })` to see the banner.
+- Announcements expire. Use `freezeClockInAnnouncementWindow` from `helpers.ts` when a test needs one, or mark the campaign as dismissed when it doesn't.
+- Wait for a visible state with `expect(...)`, not a fixed delay.
+- Add new public pages to `pages-render.spec.ts`.
 
-### Local Testing
+Related docs: [cookie consent](../docs/privacy/cookie-consent.md) and [ImageKit bandwidth](../docs/performance/e2e-imagekit-bandwidth.md).
 
-After running tests locally, view the HTML report:
-```bash
-npx playwright show-report
-```
+## CI
 
-Test results are saved in:
-- `test-results/` - Test execution results and screenshots
-- `playwright-report/` - HTML test report (generated after test run)
+Two workflows run the suite on pull requests and on pushes to `main` and `dev`:
 
-### GitHub Actions
+- `.github/workflows/ci.yml` also comments a results summary on the pull request.
+- `.github/workflows/e2e-tests.yml` drives the badge in the root README.
 
-Test results are automatically generated when tests run in GitHub Actions.
+CI uses one worker and retries a failed test twice. Open the run from the [Actions tab](https://github.com/akomapahealth/akomapa-health/actions) and download the `playwright-report` or `test-results` artifact. They are kept for 3 days.
 
-#### Viewing Test Results on GitHub
+The pre-push hook runs the same suite locally.
 
-1. **Navigate to Actions**: Go to the "Actions" tab in your GitHub repository
-2. **Select Workflow Run**: Click on the latest "E2E Tests" workflow run
-3. **Download Artifacts**: 
-   - Scroll down to the "Artifacts" section
-   - Download `playwright-report` to view the HTML test report
-   - Download `test-results` for screenshots and detailed results
-
-#### Viewing the HTML Test Report
-
-After downloading the `playwright-report` artifact:
-
-1. Extract the zip file
-2. Open `index.html` in your web browser
-3. View detailed test results including:
-   - Test execution timeline
-   - Pass/fail status for each test
-   - Screenshots (on failures)
-   - Test traces (on retries)
-
-#### Test Results in Pull Requests
-
-When tests run on pull requests, a comment is automatically posted with:
-- Test status (PASSED/FAILED)
-- Link to the workflow run
-- Instructions for viewing test artifacts
-
-## CI/CD Integration
-
-Tests run automatically on:
-- Push to `main` or `develop` branches
-- Pull requests to `main` or `develop` branches
-- Manual workflow dispatch
-
-### CI Configuration
-
-- **Browser**: Chromium only
-- **OS**: Ubuntu Latest
-- **Retries**: 2 automatic retries on failure
-- **Screenshots**: Captured on test failures
-- **Artifacts**: Test reports retained for 30 days
+For emails about failed runs, turn on Actions notifications in your [GitHub notification settings](https://github.com/settings/notifications).
 
 ## Troubleshooting
 
-### Tests Fail to Start
-- Ensure the dev server is running: `npm run dev`
-- Check that port 3000 is available
-- Verify Playwright browsers are installed: `npx playwright install chromium`
-
-### Tests Fail Locally
-- Check that the application builds successfully: `npm run build`
-- Verify environment variables are set correctly
-- Review console errors in the test output
-
-### Viewing Test Results
-- Use `npx playwright show-report` to view local test results
-- Download artifacts from GitHub Actions to view CI test results
-- Check the workflow run logs for detailed error messages
-
-## Notes
-
-- Tests are minimal smoke tests focused on page rendering
-- No image testing is performed (to avoid unnecessary API calls)
-- Tests verify basic page structure and no critical errors
-- Focus is on "does the page render without errors" rather than detailed feature testing
+| Problem | Try |
+|---|---|
+| Port 3000 is in use | Stop the other server, or set `PLAYWRIGHT_TEST_BASE_URL` |
+| "Could not find a production build" | Run `npm run build` |
+| Browser executable is missing | Run `npx playwright install chromium firefox webkit` |
+| Fails in CI only | Build with the CI settings above, then check the trace in the report |

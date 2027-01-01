@@ -30,6 +30,8 @@ async function hasHorizontalOverflow(page: Page) {
   );
 }
 
+const PHILOSOPHY_HEADING = /^Care rooted in\s+ethics/;
+
 test.describe("Our Philosophy page", () => {
   test.beforeEach(async ({ page }) => {
     await preparePage(page);
@@ -50,8 +52,7 @@ test.describe("Our Philosophy page", () => {
     await expect(
       page.getByRole("heading", {
         level: 1,
-        name: "Our Philosophy",
-        exact: true,
+        name: PHILOSOPHY_HEADING,
       }),
     ).toHaveCount(1);
     await expect(
@@ -151,7 +152,7 @@ test.describe("Our Philosophy page", () => {
     await expect(page.locator("html")).toHaveClass(/dark/);
     await expect(page.locator("[data-rebrand-page]")).toBeVisible();
     await expect(
-      page.getByRole("heading", { name: "Our Philosophy", level: 1 }),
+      page.getByRole("heading", { name: PHILOSOPHY_HEADING, level: 1 }),
     ).toBeVisible();
     await expect(
       page.getByRole("heading", { name: philosophySections[0].title, level: 2 }),

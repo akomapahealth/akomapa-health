@@ -3,6 +3,7 @@ import type { Instrumentation } from "next";
 
 import {
   createBeforeSend,
+  getSentryCspReportUri,
   isKnownDonateRouterStateSkewError,
   isSentryClientEnabled,
   isSentryServerEnabled,
@@ -447,5 +448,23 @@ describe("Sentry configuration", () => {
         isKnownDonateRouterStateSkewError(error, request, context, env)
       ).toBe(false);
     });
+  });
+});
+
+describe("getSentryCspReportUri", () => {
+  it("maps the DSN to Sentry's security endpoint with environment and release", () => {
+    const uri = new URL(
+      getSentryCspReportUri({
+        NEXT_PUBLIC_SENTRY_DSN: "https://pubkey@o9.ingest.us.sentry.io/42",
+        VERCEL_ENV: "preview",
+        SENTRY_RELEASE: "abc",
+      }),
+    );
+
+    expect(uri.origin).toBe("https://o9.ingest.us.sentry.io");
+    expect(uri.pathname).toBe("/api/42/security/");
+    expect(uri.searchParams.get("sentry_key")).toBe("pubkey");
+    expect(uri.searchParams.get("sentry_environment")).toBe("preview");
+    expect(uri.searchParams.get("sentry_release")).toBe("abc");
   });
 });

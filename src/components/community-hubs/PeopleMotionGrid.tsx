@@ -1,7 +1,7 @@
 "use client";
 
 import { Children, type ReactNode } from "react";
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { MOTION_EASE } from "@/lib/motion/tokens";
 
 /**
@@ -37,17 +37,17 @@ export default function PeopleMotionGrid({
   children,
   className,
 }: PeopleMotionGridProps) {
-  const shouldReduceMotion = useReducedMotion();
-
   return (
     <ul className={`${className} motion-reduce:!transform-none motion-reduce:!opacity-100`}>
       {Children.map(children, (child, index) => (
         <motion.li
           data-people-grid-item
           custom={index}
-          initial={shouldReduceMotion ? false : "hidden"}
-          whileInView={shouldReduceMotion ? undefined : "visible"}
-          variants={shouldReduceMotion ? undefined : itemVariants}
+          // Unconditional so server and client markup match; the
+          // motion-reduce classes keep items visible under reduced motion.
+          initial="hidden"
+          whileInView="visible"
+          variants={itemVariants}
           viewport={ITEM_VIEWPORT}
           className="min-w-0 motion-reduce:!transform-none motion-reduce:!opacity-100"
         >

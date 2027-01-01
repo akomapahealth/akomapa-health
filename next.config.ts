@@ -97,6 +97,32 @@ const nextConfig: NextConfig = {
         destination: "/get-involved",
         statusCode: 301,
       },
+      // News stories were addressed by numeric id before they moved to slugs.
+      {
+        source: "/news/1",
+        destination: "/news/akomapa-yale-global-health-recognition",
+        statusCode: 301,
+      },
+      {
+        source: "/news/2",
+        destination: "/news/akomapa-academy-ethical-leadership-program",
+        statusCode: 301,
+      },
+      {
+        source: "/news/3",
+        destination: "/news/nkwapa-emr-launch",
+        statusCode: 301,
+      },
+      {
+        source: "/news/4",
+        destination: "/news/akomapa-university-of-ghana-clinic-launch",
+        statusCode: 301,
+      },
+      {
+        source: "/news/5",
+        destination: "/news/ucc-expansion-four-additional-communities",
+        statusCode: 301,
+      },
       // Nkwapa story renamed once the platform left beta
       {
         source: "/news/nkwapa-emr-public-beta",
@@ -127,6 +153,34 @@ const nextConfig: NextConfig = {
         source: "/programs/akomapa-ghip",
         destination: "/global-health-immersion-program",
         statusCode: 301,
+      },
+      // The leadership training program became Akomapa Academy.
+      {
+        source: "/programs/akomapa-ghltp",
+        destination: "/academy",
+        statusCode: 301,
+      },
+      // Programs pages were retired. Temporary, so browsers do not cache the
+      // redirects if any of these pages is rebuilt.
+      {
+        source: "/programs",
+        destination: "/get-involved",
+        permanent: false,
+      },
+      {
+        source: "/programs/akomapa-network",
+        destination: "/partnerships",
+        permanent: false,
+      },
+      {
+        source: "/programs/akomapa-young-advocates",
+        destination: "/get-involved",
+        permanent: false,
+      },
+      {
+        source: "/programs/akomapa-foods",
+        destination: "/get-involved",
+        permanent: false,
       },
     ];
   },

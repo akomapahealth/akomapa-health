@@ -1,7 +1,7 @@
+import type { CSSProperties } from "react";
 import { FadeIn } from "@/components/animations";
 import {
   EditorialBand,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -20,8 +20,7 @@ export default function CommunityModel() {
     >
       <FadeIn>
         <div className="max-w-3xl">
-          <EditorialEyebrow>{communityModelContent.eyebrow}</EditorialEyebrow>
-          <EditorialHeading id="community-model-heading" className="mt-4">
+          <EditorialHeading id="community-model-heading">
             {communityModelContent.heading}
           </EditorialHeading>
           <EditorialLead className="mt-5">
@@ -30,36 +29,42 @@ export default function CommunityModel() {
         </div>
       </FadeIn>
 
+      {/* Staircase: each stage builds on the one before, so the tiles step upward. */}
       <ol
         data-ncd-community-model
-        className="mt-14 space-y-0 border-t border-[#1C1F1E]/15 dark:border-[#FCFAEF]/20"
+        data-motion="stagger"
+        className="mt-14 grid gap-3 md:grid-cols-2 lg:grid-cols-5 lg:items-end"
       >
         {stages.map((stage, index) => (
           <li
             key={stage.id}
-            className="border-b border-[#1C1F1E]/15 py-8 dark:border-[#FCFAEF]/20 lg:py-10"
+            data-motion-item
+            style={{ "--step": index } as CSSProperties}
+            className={`care-step relative flex flex-col justify-between overflow-hidden rounded-[1.75rem] p-6 md:p-7 ${
+              index === stages.length - 1 ? "bg-teal-deep text-paper" : "bg-surface-alt text-fg"
+            }`}
           >
-            <FadeIn>
-              <div className="grid gap-4 sm:grid-cols-[5rem_1fr] sm:gap-8">
-                <span
-                  aria-hidden="true"
-                  className="font-heading text-3xl font-semibold tracking-tight text-[#0097b2]/55 dark:text-[#66C4DC]/65"
-                >
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <h3 className="font-heading text-lg font-semibold text-[#1C1F1E] dark:text-[#FCFAEF] md:text-xl">
-                    {stage.title}
-                  </h3>
-                  <p className="mt-1 font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#0097b2] dark:text-[#66C4DC]">
-                    {stage.who}
-                  </p>
-                  <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#2F3332]/75 dark:text-[#E6E7E7]/75 md:text-base">
-                    {stage.description}
-                  </p>
-                </div>
-              </div>
-            </FadeIn>
+            <span
+              aria-hidden="true"
+              className={`font-heading text-[3.25rem] font-medium leading-none tracking-[-0.06em] ${
+                index === stages.length - 1 ? "text-gold-light" : "text-teal-deep/25 dark:text-teal-light/30"
+              }`}
+            >
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <div className="mt-10">
+              <h3 className="font-heading text-2xl font-medium leading-tight tracking-[-0.025em]">{stage.title}</h3>
+              <p
+                className={`mt-2 font-subheading text-sm font-semibold tracking-normal ${
+                  index === stages.length - 1 ? "text-gold-light" : "text-teal-deep dark:text-teal-light"
+                }`}
+              >
+                {stage.who}
+              </p>
+              <p className={`mt-3 text-sm leading-relaxed ${index === stages.length - 1 ? "text-paper/80" : "text-fg-muted"}`}>
+                {stage.description}
+              </p>
+            </div>
           </li>
         ))}
       </ol>

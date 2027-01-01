@@ -46,6 +46,22 @@ async function expectReachableInDialog(locator: Locator, dialog: Locator) {
   );
 }
 
+test("opens on a first visit with the site's current look", async ({ page }) => {
+  await freezeClockInAnnouncementWindow(page);
+  await page.goto("/about", { waitUntil: "load" });
+
+  const modal = page.locator('[role="dialog"][aria-label="Announcements"]');
+  await expect(modal).toBeVisible({ timeout: 20_000 });
+  await expect(
+    modal.getByRole("heading", { name: "Akomapa has a new look" }),
+  ).toBeVisible();
+  await expect(modal).toHaveCSS("border-top-left-radius", "32px");
+
+  await modal.getByRole("link", { name: "Meet our hubs" }).click();
+  await expect(page).toHaveURL(/\/community-hubs$/);
+  await expect(modal).toHaveCount(0);
+});
+
 test.describe("Announcement modal on short viewports", () => {
   for (const viewport of viewports) {
     test(`keeps CTAs and Dismiss reachable at ${viewport.name}`, async ({
@@ -59,7 +75,7 @@ test.describe("Announcement modal on short viewports", () => {
       const modal = await openAnnouncementModal(page);
 
       const explore = modal.getByRole("link", {
-        name: "Explore Nkwapa",
+        name: "Take a look",
         exact: true,
       });
       const viewAll = modal.getByRole("link", { name: /View All Updates/i });
@@ -68,6 +84,12 @@ test.describe("Announcement modal on short viewports", () => {
       await expectReachableInDialog(explore, modal);
       await expectReachableInDialog(viewAll, modal);
       await expectReachableInDialog(dismiss, modal);
+
+      const poster = modal.locator("img").first().locator("..");
+      await poster.scrollIntoViewIfNeeded();
+      const posterBox = await poster.boundingBox();
+      const modalBox = await modal.boundingBox();
+      expect(posterBox!.width).toBeGreaterThan(modalBox!.width * 0.9);
 
       const viewAllBox = await viewAll.boundingBox();
       const dismissBox = await dismiss.boundingBox();

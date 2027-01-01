@@ -38,10 +38,10 @@ export function BlogCategoryFilter({
             onClick={() => onChange(option.value)}
             className={cn(
               "min-h-11 border px-4 py-2 text-sm font-semibold transition-colors duration-200",
-              "focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0097b2] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FCFAEF] dark:focus-visible:ring-offset-[#1C1F1E]",
+              "focus:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 focus-visible:ring-offset-paper dark:focus-visible:ring-offset-night",
               isActive
-                ? "border-[#0F4C5C] bg-[#0F4C5C] text-[#FCFAEF] dark:border-[#66C4DC] dark:bg-[#66C4DC] dark:text-[#121514]"
-                : "border-[#B8B5A8] bg-transparent text-[#2F3332] hover:border-[#0F4C5C] hover:text-[#0F4C5C] dark:border-[#3E555A] dark:text-[#E6E7E7] dark:hover:border-[#66C4DC] dark:hover:text-[#66C4DC]",
+                ? "border-teal-deep bg-teal-deep text-paper dark:border-teal-light dark:bg-teal-light dark:text-night-deep"
+                : "border-paper-dim bg-transparent text-ink hover:border-teal-deep hover:text-teal-deep dark:border-[#3E555A] dark:text-mist dark:hover:border-teal-light dark:hover:text-teal-light",
             )}
           >
             {option.label}

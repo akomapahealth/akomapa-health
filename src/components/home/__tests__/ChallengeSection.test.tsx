@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import ChallengeSection from "@/components/home/ChallengeSection";
 
 const heading =
-  "The world's fastest-growing health crisis demands a better system of care.";
+  "What happens after screening?";
 
 const paragraphs = [
   "Noncommunicable diseases—including hypertension, diabetes, cardiovascular disease, and chronic kidney disease—are responsible for 74% of deaths worldwide. Their burden is rising fastest in low- and middle-income countries, where communities face growing rates of chronic illness but often lack reliable access to prevention, early diagnosis, and continuous primary care.",
@@ -11,7 +11,7 @@ const paragraphs = [
   "But the challenge extends beyond access to care. Health systems need stronger community-based models that guide people from screening to diagnosis, treatment, and lifelong care. They also need a new generation of health professionals equipped to lead that transformation through ethical, interprofessional, and community-centred practice.",
 ] as const;
 
-const emphasis = "That's the gap Akomapa was created to close.";
+const emphasis = "A screening should be the beginning of care. Too often, it’s the end.";
 
 const metrics = [
   {
@@ -42,7 +42,6 @@ describe("ChallengeSection", () => {
 
     const section = screen.getByRole("region", { name: heading });
 
-    expect(within(section).getByText("The Care Gap")).toBeVisible();
     expect(
       within(section).getByRole("heading", { level: 2, name: heading }),
     ).toBeVisible();
@@ -50,7 +49,12 @@ describe("ChallengeSection", () => {
     for (const paragraph of paragraphs) {
       expect(section).toHaveTextContent(paragraph);
     }
-    expect(within(section).getByText(emphasis)).toBeVisible();
+    // The closing word is italicised, so match the statement's whole text.
+    expect(
+      within(section).getByText(
+        (_, element) => element?.tagName === "P" && element.textContent === emphasis,
+      ),
+    ).toBeVisible();
 
     const definitionList = section.querySelector("dl");
     expect(definitionList).not.toBeNull();

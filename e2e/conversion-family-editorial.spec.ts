@@ -3,12 +3,12 @@ import { test } from "./media/playwright";
 import { announcementCampaign } from "../src/data/announcements";
 
 const conversionRoutes = [
-  { path: "/partnerships", heading: "Our Partnerships" },
+  { path: "/partnerships", heading: "Building Together, Not For" },
   {
     path: "/partnerships/corporate-sponsorship",
     heading: "Partner with Purpose. Build Health. Leave a Legacy.",
   },
-  { path: "/get-involved", heading: "Get Involved" },
+  { path: "/get-involved", heading: "Find your place in the work." },
   { path: "/donate", heading: "Every act of generosity saves a life." },
   { path: "/contact", heading: "Get in touch with us." },
 ] as const;
@@ -123,8 +123,8 @@ test.describe("conversion family editorial contracts", () => {
       page.getByRole("link", { name: /Explore Pathways/i }).first(),
     ).toHaveAttribute("href", "#pathways");
     await expect(
-      page.getByRole("button", { name: /Contact Us/i }).first(),
-    ).toBeVisible();
+      page.locator("main").getByRole("link", { name: /Contact Us/i }).first(),
+    ).toHaveAttribute("href", "/contact#contact-form");
 
     await page.goto("/donate", { waitUntil: "domcontentloaded" });
     await expect(
@@ -198,18 +198,24 @@ test.describe("conversion family editorial contracts", () => {
     });
     await page.goto("/contact", { waitUntil: "domcontentloaded" });
     const contactForm = page.getByRole("region", { name: "Send us a message" });
-    await contactForm.getByLabel("Full name").fill("Ama Mensah");
-    await contactForm.getByLabel("Email address").fill("ama@example.com");
-    await contactForm.getByLabel("Subject").fill("Partnership inquiry");
-    await contactForm
-      .getByLabel("Message")
-      .fill("I would like to discuss a corporate partnership.");
-    await contactForm.getByRole("checkbox").check();
-    await contactForm.getByRole("button", { name: "Send message" }).click();
     const contactError = page.getByTestId("contact-form-error");
-    await expect(contactError).toContainText(
-      "We could not submit your inquiry",
-    );
+    // The form hydrates late (behind a Suspense boundary). react-hook-form
+    // resets each field when it registers, wiping anything typed earlier,
+    // so refill and resubmit until the hydrated form handles the submit.
+    await expect(async () => {
+      await contactForm.getByLabel("Full name").fill("Ama Mensah");
+      await contactForm.getByLabel("Email address").fill("ama@example.com");
+      await contactForm.getByLabel("Subject").fill("Partnership inquiry");
+      await contactForm
+        .getByLabel("Message")
+        .fill("I would like to discuss a corporate partnership.");
+      await contactForm.getByRole("checkbox").check();
+      await contactForm.getByRole("button", { name: "Send message" }).click();
+      await expect(contactError).toContainText(
+        "We could not submit your inquiry",
+        { timeout: 2_000 },
+      );
+    }).toPass({ timeout: 30_000 });
 
     await page.unroute("**/api/contact");
     await page.route("**/api/contact", async (route) => {
@@ -259,8 +265,9 @@ test.describe("conversion family editorial contracts", () => {
           await expectElementInViewport(page.locator("main h1"));
           await expectNoOverflow(page);
 
-          const bands = page.locator("[data-editorial-band]");
-          await expect(bands.first()).toBeVisible();
+          await expect(
+            page.locator("[data-page-intro], [data-editorial-band]").first(),
+          ).toBeVisible();
 
           const standaloneControls = page.locator(
             "[data-editorial-band] a, [data-editorial-band] button",
@@ -307,7 +314,9 @@ test.describe("conversion family editorial contracts", () => {
                 ) {
                   return false;
                 }
-                return rect.width < 44 || rect.height < 44;
+                // Entrance transforms can report a 44px box as 43.99998px.
+                const minTarget = 44 - 0.01;
+                return rect.width < minTarget || rect.height < minTarget;
               })
               .map((control) => {
                 const rect = control.getBoundingClientRect();

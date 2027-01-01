@@ -56,3 +56,13 @@ next-env.d.ts
 # sentry
 .sentryclirc
 .env.sentry-build-plugin
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
+
+# Agent skills installer output
+.agents/
+skills-lock.json
+.claude/skills/
+
+# Email designs live locally and in MailerLite, not in the site
+/emails/

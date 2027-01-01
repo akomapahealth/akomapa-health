@@ -112,8 +112,6 @@ export default function ImpactMetrics() {
     <PublicSection tone="cream" withTexture>
       <FadeIn duration={motionDurations.enter}>
         <PublicSectionHeader
-          eyebrow="Our Impact"
-          eyebrowTone="gold"
           title="Community health impact, leadership development, and momentum"
           description="Akomapa measures progress through healthier communities, stronger referral pathways, and students prepared to lead with skill, humility, and a good heart."
           className="mb-16"
@@ -141,12 +139,12 @@ export default function ImpactMetrics() {
         amount={0.6}
         duration={motionDurations.enter}
       >
-        <div className="rounded-xl border border-[#0097b2]/15 bg-gradient-to-r from-[#0097b2]/[0.06] via-white/80 to-[#F5C94D]/[0.08] px-6 py-8 text-center shadow-sm backdrop-blur md:px-8 md:py-10 dark:border-[#2F3332] dark:from-[#2F3332] dark:via-[#1C1F1E] dark:to-[#2F3332]">
-          <div className="inline-flex items-center justify-center rounded-full bg-[#0097b2]/10 px-4 py-2 text-sm font-medium text-[#0097b2] dark:bg-[#66C4DC]/10 dark:text-[#66C4DC]">
+        <div className="rounded-xl border border-teal/15 bg-gradient-to-r from-teal/[0.06] via-white/80 to-gold-light/[0.08] px-6 py-8 text-center shadow-sm backdrop-blur md:px-8 md:py-10 dark:border-ink dark:from-ink dark:via-night dark:to-ink">
+          <div className="inline-flex items-center justify-center rounded-full bg-teal/10 px-4 py-2 text-sm font-medium text-teal dark:bg-teal-light/10 dark:text-teal-light">
             <Target className="mr-2 h-4 w-4" aria-hidden="true" />
             By 2028
           </div>
-          <p className="mx-auto mt-4 max-w-3xl text-lg text-[#2F3332]/80 dark:text-[#E6E7E7]/80">
+          <p className="mx-auto mt-4 max-w-3xl text-lg text-ink/80 dark:text-mist/80">
             Akomapa is building toward {healthFutureLeadValue} community
             members screened and {leadershipFutureLeadValue} student leaders
             trained through community health hubs, leadership education, and

@@ -64,11 +64,11 @@ function isDraftEmpty(data: GeneralInquiryDraft) {
 
 function ContactDetails() {
   return (
-    <div className="mt-8 border-t border-[#1C1F1E]/10 pt-8 dark:border-[#FCFAEF]/15">
+    <div className="mt-8 border-t border-night/10 pt-8 dark:border-paper/15">
       <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
         <div className="flex items-start">
           <Mail
-            className="mr-3 mt-0.5 h-5 w-5 shrink-0 text-[#0097b2] dark:text-[#66C4DC]"
+            className="mr-3 mt-0.5 h-5 w-5 shrink-0 text-teal dark:text-teal-light"
             aria-hidden="true"
           />
           <div className="min-w-0 flex-1">
@@ -87,7 +87,7 @@ function ContactDetails() {
         {CONTACT.offices.map((office) => (
           <div key={office.id} className="flex items-start">
             <MapPin
-              className="mr-3 mt-0.5 h-5 w-5 shrink-0 text-[#0097b2] dark:text-[#66C4DC]"
+              className="mr-3 mt-0.5 h-5 w-5 shrink-0 text-teal dark:text-teal-light"
               aria-hidden="true"
             />
             <div className="min-w-0 flex-1">
@@ -117,7 +117,7 @@ function ContactDetails() {
   );
 }
 
-function ContactFormContent() {
+function ContactFormContent({ showDetails = true }: { showDetails?: boolean }) {
   const searchParams = useSearchParams();
   const [state, setState] = useState<"idle" | "success" | "error">("idle");
   const form = useForm<GeneralInquiryFormValues, unknown, GeneralInquiryInput>({
@@ -186,15 +186,14 @@ function ContactFormContent() {
         className={cn(editorialFormShellClassName, "text-center")}
       >
         <CheckCircle
-          className="mx-auto mb-4 h-12 w-12 text-[#0097b2] dark:text-[#66C4DC]"
+          className="mx-auto mb-4 h-12 w-12 text-teal dark:text-teal-light"
           aria-hidden="true"
         />
-        <h3 className="font-heading text-2xl font-semibold">
+        <h3 className="font-heading text-2xl font-medium">
           Message received
         </h3>
-        <p className="mx-auto mt-2 max-w-lg leading-7 text-[#2F3332]/80 dark:text-[#E6E7E7]/80">
-          Your inquiry was safely stored. Our team will review it and respond as
-          soon as practical.
+        <p className="mx-auto mt-2 max-w-lg leading-7 text-ink/80 dark:text-mist/80">
+          Thanks for writing to us. Please allow 24 to 48 hours for a reply.
         </p>
         <Button
           type="button"
@@ -203,21 +202,21 @@ function ContactFormContent() {
         >
           Send another message
         </Button>
-        <ContactDetails />
+        {showDetails ? <ContactDetails /> : null}
       </div>
     );
   }
 
   return (
-    <div className={editorialFormShellClassName}>
+    <div className={cn(editorialFormShellClassName, "rounded-2xl border-t-4 border-t-teal-deep dark:border-t-gold-light sm:p-10")}>
       <div className="mb-8">
-        <p className={editorialLabelClassName}>General inquiry</p>
-        <h3 className="mb-2 mt-3 font-heading text-2xl font-bold sm:text-3xl">
-          Get in touch
+        <h3 className="mb-2 font-heading text-2xl font-medium sm:text-3xl">
+          Write to our team
         </h3>
-        <p className="max-w-xl leading-7 text-[#2F3332]/80 dark:text-[#E6E7E7]/80">
-          Ask a general question here. For partnership, program, or volunteer
-          requests, use the purpose-specific form on the relevant page.
+        <p className="max-w-xl leading-7 text-ink/80 dark:text-mist/80">
+          Ask us about <Link className="underline underline-offset-4" href="/academy">our Academy</Link>,{" "}
+          <Link className="underline underline-offset-4" href="/partnerships">partnerships</Link> or{" "}
+          <Link className="underline underline-offset-4" href="/get-involved">volunteering</Link>. We’ll put you in touch with the right person.
         </p>
       </div>
 
@@ -240,7 +239,7 @@ function ContactFormContent() {
             <p
               role="alert"
               data-testid="contact-form-error"
-              className="border-l-4 border-destructive bg-destructive/10 p-4 text-sm text-destructive"
+              className="rounded-md border border-destructive/40 bg-destructive/10 p-4 text-sm text-destructive"
             >
               We could not submit your inquiry. Your draft remains on this
               device. Try again or email{" "}
@@ -264,6 +263,7 @@ function ContactFormContent() {
                     <Input
                       {...field}
                       autoComplete="name"
+                      placeholder="Your full name"
                       className={editorialFieldClassName}
                     />
                   </FormControl>
@@ -285,6 +285,7 @@ function ContactFormContent() {
                       type="email"
                       inputMode="email"
                       autoComplete="email"
+                      placeholder="you@example.com"
                       className={editorialFieldClassName}
                     />
                   </FormControl>
@@ -309,6 +310,7 @@ function ContactFormContent() {
                     {...field}
                     type="tel"
                     autoComplete="tel"
+                    placeholder="Include your country code"
                     className={editorialFieldClassName}
                   />
                 </FormControl>
@@ -325,7 +327,7 @@ function ContactFormContent() {
                   Subject
                 </FormLabel>
                 <FormControl>
-                  <Input {...field} className={editorialFieldClassName} />
+                  <Input {...field} placeholder="What would you like to ask about?" className={editorialFieldClassName} />
                 </FormControl>
                 <FormMessage role="alert" />
               </FormItem>
@@ -343,6 +345,7 @@ function ContactFormContent() {
                   <Textarea
                     {...field}
                     rows={6}
+                    placeholder="Tell us a little more so we can help."
                     className={editorialTextareaClassName}
                   />
                 </FormControl>
@@ -397,7 +400,7 @@ function ContactFormContent() {
           <Button
             type="submit"
             disabled={form.formState.isSubmitting}
-            className={cn(editorialPrimaryButtonClassName, "w-full sm:w-auto")}
+            className={cn(editorialPrimaryButtonClassName, "w-full rounded-full sm:w-auto")}
           >
             {form.formState.isSubmitting ? (
               <>
@@ -411,21 +414,25 @@ function ContactFormContent() {
               </>
             )}
           </Button>
+          <p className="text-sm leading-6 text-fg-muted">
+            <span aria-hidden="true" className="font-bold text-teal-deep dark:text-gold-light">*</span>{" "}
+            Please allow 24 to 48 hours for a reply.
+          </p>
         </form>
       </Form>
-      <ContactDetails />
+      {showDetails ? <ContactDetails /> : null}
     </div>
   );
 }
 
-export default function ContactForm() {
+export default function ContactForm({ showDetails = true }: { showDetails?: boolean } = {}) {
   return (
     <Suspense
       fallback={
         <div className={editorialFormShellClassName}>Loading contact form…</div>
       }
     >
-      <ContactFormContent />
+      <ContactFormContent showDetails={showDetails} />
     </Suspense>
   );
 }

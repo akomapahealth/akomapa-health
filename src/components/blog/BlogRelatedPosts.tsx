@@ -6,7 +6,6 @@ import {
 } from "@/components/animations";
 import {
   EditorialBand,
-  EditorialEyebrow,
   EditorialHeading,
 } from "@/components/shared/EditorialPrimitives";
 import type { BlogPost } from "@/lib/types";
@@ -26,13 +25,10 @@ export function BlogRelatedPosts({ posts }: BlogRelatedPostsProps) {
     <EditorialBand
       tone="white"
       aria-labelledby="blog-related-heading"
-      className="border-t border-[#1C1F1E]/8 dark:border-[#FCFAEF]/10"
+      className="border-t border-night/8 dark:border-paper/10"
     >
       <FadeIn duration={motionDurations.enter}>
-        <EditorialEyebrow className="text-[#0F4C5C] dark:text-[#66C4DC]">
-          Keep Reading
-        </EditorialEyebrow>
-        <EditorialHeading id="blog-related-heading" className="mt-4">
+        <EditorialHeading id="blog-related-heading">
           More from Thought Leadership
         </EditorialHeading>
       </FadeIn>

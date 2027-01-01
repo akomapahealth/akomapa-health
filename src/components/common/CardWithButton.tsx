@@ -32,7 +32,7 @@ export default function CardWithButton({
       </div>
       
       <div className="p-6">
-        <h3 className="mb-3 font-heading text-xl font-bold leading-tight text-skobeloff dark:text-floralwhite">
+        <h3 className="mb-3 font-heading text-xl font-medium leading-tight text-skobeloff dark:text-floralwhite">
           {title}
         </h3>
         <p className="text-onyx-600 dark:text-floralwhite/90 mb-4 font-body">

@@ -1,8 +1,7 @@
 import type { MetadataRoute } from "next";
 
 /**
- * A curated share image for a route. Omit it and the route gets a generated
- * branded card instead; no route silently inherits another page's image.
+ * Source photography for branded previews. The renderer uses bundled crops.
  */
 export type SeoRouteImage = {
   /** Committed public/ path, ImageKit path, or absolute URL. */
@@ -25,17 +24,14 @@ export type SeoRoute = {
 export const canonicalSeoRoutes = [
   {
     path: "/",
-    title: "Building Ethical Global Health Leaders",
+    title: "Community Health and Leadership Training in Ghana",
     description:
-      "Akomapa develops ethical, community-centered leaders through healthcare service, leadership training, research, and equitable partnerships.",
+      "Akomapa works with communities in Ghana to screen for chronic disease, connect people to follow-up care and train the next generation of health leaders.",
     changeFrequency: "weekly",
     priority: 1,
     image: {
-      src: "/images/og-homepage.jpg",
-      alt:
-        "Akomapa homepage: community clinic care with the headline Advancing Noncommunicable Disease Prevention & Care and Explore Our Academy and Partner With Us",
-      width: 1200,
-      height: 630,
+      src: "/highlights/Akomapa-10.jpg",
+      alt: "Akomapa volunteers speaking with a community member at a screening table",
     },
   },
   {
@@ -55,7 +51,7 @@ export const canonicalSeoRoutes = [
     path: "/about/team",
     title: "Our Team",
     description:
-      "Meet the student leaders, faculty mentors, and advisors driving Akomapa's mission forward through service, research, and partnership.",
+      "Meet the students, clinicians, researchers and advisors behind Akomapa’s community health hubs, training and research in Ghana.",
     changeFrequency: "monthly",
     priority: 0.8,
   },
@@ -82,7 +78,7 @@ export const canonicalSeoRoutes = [
     image: {
       src: "/highlights/Akomapa-68.jpg",
       alt:
-        "Akomapa Academy scholars collaborating in a learning session",
+        "Akomapa team members in blue and yellow shirts gathered outdoors",
     },
   },
   {
@@ -115,7 +111,7 @@ export const canonicalSeoRoutes = [
     path: "/community-hubs/ug",
     title: "UG Community Health Hub",
     description:
-      "Akomapa's University of Ghana Community Health Hub is open and accepting General Training Programme applications from students across all UG campuses.",
+      "At the University of Ghana Community Health Hub, 50+ students and 4 partners have served 200+ people across 2 communities in Greater Accra.",
     changeFrequency: "monthly",
     priority: 0.8,
     image: {
@@ -209,7 +205,7 @@ export const canonicalSeoRoutes = [
     path: "/get-involved",
     title: "Get Involved",
     description:
-      "Join Akomapa as a student leader, academy scholar, faculty mentor, researcher, partner, or supporter advancing ethical health leadership.",
+      "Become a student leader with Akomapa in Ghana. Explore ways to join a community health hub, mentor students, support research or partner with us.",
     changeFrequency: "monthly",
     priority: 0.9,
     image: {
@@ -235,23 +231,7 @@ export const canonicalSeoRoutes = [
     path: "/contact",
     title: "Contact Us",
     description:
-      "Get in touch with Akomapa Health Foundation about programs, partnerships, research, giving, media, or ways to join the movement.",
-    changeFrequency: "monthly",
-    priority: 0.7,
-  },
-  {
-    path: "/programs",
-    title: "Programs",
-    description:
-      "Explore Akomapa programs connecting community health hubs, leadership training, immersion, youth advocacy, research, and sustainable care.",
-    changeFrequency: "monthly",
-    priority: 0.7,
-  },
-  {
-    path: "/programs/akomapa-ghltp",
-    title: "Global Health Leadership Training",
-    description:
-      "Learn about Akomapa's certificate-bearing global health leadership training for ethical, community-centered emerging professionals.",
+      "Contact Akomapa Health Foundation about student leadership, community health programs, research or partnerships. Please allow 24 to 48 hours for a reply.",
     changeFrequency: "monthly",
     priority: 0.7,
   },
@@ -272,30 +252,6 @@ export const canonicalSeoRoutes = [
     priority: 0.3,
   },
   {
-    path: "/programs/akomapa-young-advocates",
-    title: "Akomapa Young Advocates",
-    description:
-      "Empower high school students with NCD prevention, mental wellness, mentorship, and leadership through Akomapa Young Advocates.",
-    changeFrequency: "monthly",
-    priority: 0.7,
-  },
-  {
-    path: "/programs/akomapa-network",
-    title: "Akomapa Network",
-    description:
-      "Connect student-powered clinics and partners through Akomapa's global network for mentorship, research, and community health learning.",
-    changeFrequency: "monthly",
-    priority: 0.7,
-  },
-  {
-    path: "/programs/akomapa-foods",
-    title: "Akomapa Foods & Stores",
-    description:
-      "Learn how Akomapa Foods and Stores link food security, economic empowerment, nutrition, and sustainable community health funding.",
-    changeFrequency: "monthly",
-    priority: 0.7,
-  },
-  {
     path: "/news",
     title: "Akomapa News",
     description:
@@ -310,9 +266,9 @@ export const canonicalSeoRoutes = [
   },
   {
     path: "/resources",
-    title: "Healthcare Resources",
+    title: "Resources",
     description:
-      "Access Akomapa educational resources, research publications, program tools, and materials supporting community health learning.",
+      "Read and download research and materials from Akomapa's community health hubs in Ghana, free to share with students, clinicians and partners.",
     changeFrequency: "monthly",
     priority: 0.6,
   },

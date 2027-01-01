@@ -1,30 +1,28 @@
-export interface Program {
-  id: string;
-  title: string;
-  slug: string;
-  description: string;
-  fullDescription: string;
-  approach: string;
-  category: string;
-  image: string;
-  established: string;
-  locations: string[];
-  peopleServed: string;
-  keyPoints: string[];
-  impacts: string[];
-}
-
 export interface Resource {
   id: string;
   title: string;
-  description: string;
+  summary: string;
+  /** Library shelf, e.g. "Research" or "Training guides". Filters appear once there are two. */
   category: string;
-  type: string;
-  image?: string;
-  url: string;
-  downloadUrl?: string;
-  programs: string[];
+  /** What the item is, e.g. "Peer-reviewed article", "Toolkit" or "Video". */
+  format: string;
+  authors?: string;
+  /** Journal, publisher or team that produced it. */
+  source?: string;
+  /** Human-readable date, e.g. "September 21, 2026". */
   date: string;
+  /** ISO 8601 date for the `<time>` element. */
+  publishedAt?: string;
+  /** Cover or preview image. */
+  image?: string;
+  /** Detail page on this site. */
+  href?: string;
+  /** The original at a publisher or partner site. */
+  externalUrl?: string;
+  /** Label for `externalUrl`, e.g. the journal name. */
+  externalLabel?: string;
+  /** A committed file under `public/`. */
+  downloadUrl?: string;
 }
 
 export interface News {
@@ -154,6 +152,7 @@ export interface CommunityHub {
   innovations?: InnovationItem[];
   roster?: HubRoster;
   metrics: HubMetrics;
+  metricMinimums?: (keyof HubMetrics)[];
   /** Optional hero CTA (e.g. Apply now). Omitted hubs render no button. */
   cta?: {
     label: string;
@@ -342,6 +341,8 @@ export interface FutureVisionTarget {
   value: string;
   /** Optional present-day baseline for a current → target comparison. */
   currentValue?: string;
+  /** Optional count that is planned but not yet active, tagged "Projected". */
+  projectedValue?: string;
   icon?: string;
 }
 

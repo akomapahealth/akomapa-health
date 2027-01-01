@@ -6,7 +6,6 @@ import { FadeIn } from "@/components/animations";
 import {
   EditorialBand,
   EditorialChevron,
-  EditorialEyebrow,
   EditorialHeading,
   EditorialLead,
 } from "@/components/shared/EditorialPrimitives";
@@ -28,7 +27,7 @@ function ModuleAccordion({ modules }: { modules: AcademyModule[] }) {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <ol className="w-full border-t border-[#FCFAEF]/25">
+    <ol className="w-full border-t border-paper/25">
       {modules.map((module) => {
         const isOpen = openId === module.id;
         const panelId = `module-content-${module.id}`;
@@ -37,28 +36,28 @@ function ModuleAccordion({ modules }: { modules: AcademyModule[] }) {
         return (
           <li
             key={module.id}
-            className="border-b border-[#FCFAEF]/25"
+            className="border-b border-paper/25"
             value={module.order}
           >
             <button
               id={buttonId}
               type="button"
               onClick={() => setOpenId(isOpen ? null : module.id)}
-              className="flex min-h-11 w-full items-start justify-between gap-4 py-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F4C5C] sm:items-center sm:py-6"
+              className="flex min-h-11 w-full items-start justify-between gap-4 py-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-teal-deep sm:items-center sm:py-6"
               aria-expanded={isOpen}
               aria-controls={panelId}
             >
               <div className="min-w-0 flex-1">
-                <span className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#F5C94D]">
+                <span className="font-subheading text-sm font-semibold tracking-normal text-gold-light">
                   Module {String(module.order).padStart(2, "0")}
                 </span>
-                <h3 className="mt-2 font-heading text-lg font-semibold leading-tight text-[#FCFAEF] sm:text-xl md:text-2xl">
+                <h3 className="mt-2 font-heading text-lg font-medium leading-tight text-paper sm:text-xl md:text-2xl">
                   {module.title}
                 </h3>
               </div>
               <EditorialChevron
-                className={`mt-1 h-5 w-5 shrink-0 text-[#FCFAEF] transition-transform duration-200 motion-reduce:transition-none ${
-                  isOpen ? "rotate-[-90deg]" : "rotate-90"
+                className={`mt-1 h-5 w-5 shrink-0 text-paper transition-transform duration-200 motion-reduce:transition-none ${
+                  isOpen ? "rotate-90" : "rotate-[-90deg]"
                 }`}
               />
             </button>
@@ -88,19 +87,19 @@ function ModuleAccordion({ modules }: { modules: AcademyModule[] }) {
                   style={{ overflow: "hidden" }}
                 >
                   <div className="max-w-3xl space-y-5 pb-6">
-                    <p className="text-sm leading-relaxed text-[#FCFAEF]/85 sm:text-base">
+                    <p className="text-sm leading-relaxed text-paper/85 sm:text-base">
                       {module.description}
                     </p>
 
                     <div>
-                      <h4 className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#F5C94D]">
+                      <h4 className="font-subheading text-sm font-semibold tracking-normal text-gold-light">
                         Learning Objectives
                       </h4>
-                      <ul className="mt-3 space-y-2 border-l border-[#FCFAEF]/25 pl-4">
+                      <ul className="mt-3 space-y-2 border-l border-paper/25 pl-4">
                         {module.learningObjectives.map((objective) => (
                           <li
                             key={objective}
-                            className="text-sm leading-relaxed text-[#FCFAEF]/85"
+                            className="text-sm leading-relaxed text-paper/85"
                           >
                             {objective}
                           </li>
@@ -108,17 +107,17 @@ function ModuleAccordion({ modules }: { modules: AcademyModule[] }) {
                       </ul>
                     </div>
 
-                    <dl className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-[#FCFAEF]/80">
+                    <dl className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-paper/80">
                       {module.duration ? (
                         <div>
-                          <dt className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#FCFAEF]/60">
+                          <dt className="font-subheading text-sm font-semibold tracking-normal text-teal-soft">
                             Duration
                           </dt>
                           <dd className="mt-1">{module.duration}</dd>
                         </div>
                       ) : null}
                       <div>
-                        <dt className="font-subheading text-xs font-bold uppercase tracking-[0.2em] text-[#FCFAEF]/60">
+                        <dt className="font-subheading text-sm font-semibold tracking-normal text-teal-soft">
                           Faculty
                         </dt>
                         <dd className="mt-1">
@@ -144,21 +143,19 @@ export default function CurriculumSection() {
       marker="02"
       id="curriculum"
       aria-labelledby="curriculum-heading"
-      className="scroll-mt-20 border-y border-[#FCFAEF]/15 bg-[#0F4C5C]"
+      className="overflow-clip scroll-mt-20 border-y border-paper/15 bg-teal-deep"
+      containerClassName="chapter-layout"
     >
       <FadeIn>
         <div className="max-w-3xl">
-          <EditorialEyebrow tone="gold" className="text-[#F5C94D]">
-            Curriculum
-          </EditorialEyebrow>
           <EditorialHeading
             id="curriculum-heading"
-            className="mt-4 text-[#FCFAEF]"
+            className="text-paper"
           >
             {academyCurriculum.modules.length} Modules. One Transformative
             Journey.
           </EditorialHeading>
-          <EditorialLead className="mt-5 text-[#FCFAEF]/85 dark:text-[#FCFAEF]/85">
+          <EditorialLead className="mt-5 text-paper/85 dark:text-paper/85">
             A {academyCurriculum.totalDuration} program covering Akomapa ethos,
             NCD systems, ethical leadership, community-driven care, research
             stewardship, and closing reflection.
@@ -166,7 +163,7 @@ export default function CurriculumSection() {
         </div>
       </FadeIn>
 
-      <div className="mt-12">
+      <div>
         <ModuleAccordion modules={academyCurriculum.modules} />
       </div>
     </EditorialBand>

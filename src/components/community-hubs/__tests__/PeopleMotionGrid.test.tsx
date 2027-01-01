@@ -2,6 +2,9 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+import VolunteerPortraitGrid from "@/components/community-hubs/VolunteerPortraitGrid";
+import { uccHubRoster } from "@/data/community-hubs";
 import PeopleMotionGrid from "@/components/community-hubs/PeopleMotionGrid";
 
 const COMPONENT_DIR = join(process.cwd(), "src/components/community-hubs");
@@ -78,10 +81,24 @@ describe("community hub scroll-reveal lists", () => {
     expect(offenders).toEqual([]);
   });
 
-  it("reveal roster surfaces on any intersection", () => {
+  it("reveals leadership on any intersection and shows volunteers before hydration", () => {
     const people = sourceFiles().find(({ name }) => name === "PeopleMotionGrid.tsx")!;
-    const volunteers = sourceFiles().find(({ name }) => name === "VolunteerPortraitGrid.tsx")!;
     expect(people.source).toMatch(/amount:\s*"some"/);
-    expect(volunteers.source).toMatch(/viewport=\{\{\s*once:\s*true,\s*amount:\s*"some"\s*\}\}/);
+
+    // A quick scroll can pass the whole volunteer grid before observers attach.
+    const host = document.createElement("div");
+    host.innerHTML = renderToStaticMarkup(
+      <VolunteerPortraitGrid hubName="UCC" portraits={uccHubRoster.volunteers} />,
+    );
+    document.body.append(host);
+    try {
+      const grid = host.querySelector("[data-hub-volunteer-grid]");
+      expect(grid).toBeVisible();
+      const triggers = host.querySelectorAll("[data-volunteer-portrait-trigger]");
+      expect(triggers).toHaveLength(8);
+      for (const portrait of triggers) expect(portrait).toBeVisible();
+    } finally {
+      host.remove();
+    }
   });
 });

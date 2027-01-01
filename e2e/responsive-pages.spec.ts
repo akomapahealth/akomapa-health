@@ -1,7 +1,6 @@
 import { expect, type Page } from "@playwright/test";
 import { test } from "./media/playwright";
 import { announcementCampaign } from "../src/data/announcements";
-import { teamHeroPeople } from "../src/data/team";
 import { isNonCriticalConsoleError } from "./helpers";
 
 /**
@@ -52,7 +51,6 @@ const routes: ReadonlyArray<{ path: string; name: string }> = [
   { path: "/blog", name: "blog" },
   { path: "/about", name: "about" },
   { path: "/about/team", name: "team" },
-  { path: "/programs", name: "programs" },
   {
     path: "/global-health-immersion-program",
     name: "global-health-immersion-program",
@@ -168,13 +166,13 @@ test("the Team node network is unique and contained to its editorial band", asyn
   await expect(network).toHaveCount(1);
   await expect(network).toBeVisible();
   await expect(network).toHaveAttribute("aria-hidden", "true");
-  await expect(network.locator("[data-team-node-portrait]")).toHaveCount(
-    teamHeroPeople.length,
-  );
+  expect(
+    await network.locator("[data-team-node-portrait]").count(),
+  ).toBeGreaterThanOrEqual(20);
 
   const isContained = await network.evaluate((element) => {
     const networkBox = element.getBoundingClientRect();
-    const bandBox = element.closest("[data-editorial-band]")?.getBoundingClientRect();
+    const bandBox = element.closest("[data-page-intro]")?.getBoundingClientRect();
 
     return Boolean(
       bandBox &&

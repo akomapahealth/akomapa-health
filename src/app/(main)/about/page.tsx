@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Breadcrumb from "@/components/layout/Breadcrumb";
 import AboutHero from "@/components/about/AboutHero";
 import MissionVisionSection from "@/components/about/MissionVisionSection";
 import OrganizationalTimeline from "@/components/about/OrganizationalTimeline";
@@ -12,9 +11,6 @@ export const metadata: Metadata = buildPageMetadata("/about");
 export default function AboutPage() {
   return (
     <div data-rebrand-page className="bg-background text-foreground">
-      <div className="site-container mx-auto">
-        <Breadcrumb />
-      </div>
       <AboutHero />
       <MissionVisionSection />
       <OrganizationalTimeline />

@@ -1,12 +1,12 @@
 import { createHash } from "node:crypto";
 import { NextRequest } from "next/server";
-import { createInMemoryRateLimiter, getRequestClientAddress, noStoreJson, readSecureJson } from "@/lib/http/public-api-security";
+import { createRateLimiter, getRequestClientAddress, noStoreJson, readSecureJson } from "@/lib/http/public-api-security";
 import { getResendConfig } from "@/lib/intake/server/config";
 import { findInvitee, getImmersionConfig, signInviteToken } from "@/lib/payments/immersion";
 
 export const runtime = "nodejs";
-const perIp = createInMemoryRateLimiter({ maxEntries: 5000, maxRequests: 10, windowMs: 60 * 60 * 1000 });
-const perEmail = createInMemoryRateLimiter({ maxEntries: 5000, maxRequests: 3, windowMs: 60 * 60 * 1000 });
+const perIp = createRateLimiter({ prefix: "immersion:ip", maxEntries: 5000, maxRequests: 10, windowMs: 60 * 60 * 1000 });
+const perEmail = createRateLimiter({ prefix: "immersion:email", maxEntries: 5000, maxRequests: 3, windowMs: 60 * 60 * 1000 });
 const genericMessage = "If this address is on the selected cohort list, a verification link is on its way. Please check your inbox. If it does not arrive and you think there is a mistake, contact Akomapa. We would love to welcome you to a future cohort.";
 
 export async function POST(request: NextRequest) {
@@ -19,9 +19,9 @@ export async function POST(request: NextRequest) {
   if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return noStoreJson({ error: "Enter a valid email address" }, 400);
   }
-  if (perIp.isLimited(getRequestClientAddress(request))) return noStoreJson({ error: "Please try again later" }, 429);
+  if (await perIp.isLimited(getRequestClientAddress(request))) return noStoreJson({ error: "Please try again later" }, 429);
   const emailKey = createHash("sha256").update(email).digest("hex");
-  if (perEmail.isLimited(emailKey)) return noStoreJson({ message: genericMessage }, 200);
+  if (await perEmail.isLimited(emailKey)) return noStoreJson({ message: genericMessage }, 200);
   const person = findInvitee(config.roster, email);
   if (person) {
     const token = signInviteToken(email, "email", config.secret, 15 * 60);

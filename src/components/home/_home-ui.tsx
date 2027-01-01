@@ -9,7 +9,6 @@ export {
   EditorialBand as HomeBand,
   EditorialButton as HomeButton,
   EditorialChevron as InlineChevron,
-  EditorialEyebrow as HomeEyebrow,
   EditorialHeading as HomeHeading,
   EditorialLead as HomeLead,
   EditorialPlay as InlinePlay,

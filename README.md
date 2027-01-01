@@ -132,36 +132,16 @@ The website is fully responsive and optimized for:
 
 ### E2E Tests
 
-This project includes comprehensive end-to-end tests using Playwright to ensure the homepage works correctly across all browsers and devices.
+Playwright tests cover page rendering, navigation, forms, consent, SEO metadata and responsive layouts against a production build.
 
-![E2E Tests](https://github.com/akomapahealth/akomapa-health/workflows/E2E%20Tests/badge.svg)
+[![Lint, typecheck, build, and E2E](https://github.com/akomapahealth/akomapa-health/actions/workflows/e2e-tests.yml/badge.svg?branch=dev)](https://github.com/akomapahealth/akomapa-health/actions/workflows/e2e-tests.yml)
 
-**Test Coverage:**
-- Responsive design across 8 viewport sizes (mobile, tablet, desktop)
-- Interactive features (carousels, counters, modals, galleries)
-- Content verification and accessibility
-- Cross-browser compatibility (Chrome, Firefox, Safari)
-- Visual regression testing
-
-**Run Tests:**
 ```bash
-# Run all tests
+npm run build
 npm run test:e2e
-
-# Run tests in UI mode (recommended)
-npm run test:e2e:ui
-
-# Run specific test suites
-npm run test:e2e:responsive
-npm run test:e2e:interactive
-npm run test:e2e:content
 ```
 
-**Test Documentation:**
-- See `e2e/README.md` for detailed documentation
-- See `e2e/DEPLOYMENT_GUIDE.md` for online test deployment options
-- See `e2e/SETUP_GITHUB_ACTIONS.md` for GitHub Actions setup
-- Repository: [https://github.com/akomapahealth/akomapa-health](https://github.com/akomapahealth/akomapa-health)
+See [`e2e/README.md`](e2e/README.md) for setup, options, CI and troubleshooting.
 
 ## 🔒 Security & Privacy
 

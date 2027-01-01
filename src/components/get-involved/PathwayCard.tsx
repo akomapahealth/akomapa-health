@@ -1,28 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  FlaskConical,
-  GraduationCap,
-  Handshake,
-  Heart,
-  Stethoscope,
-  User,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import OpenIntakeCta from "@/components/intake/OpenIntakeCta";
-import { cn } from "@/lib/utils";
-
-const iconMap: Record<string, LucideIcon> = {
-  User,
-  GraduationCap,
-  Stethoscope,
-  FlaskConical,
-  Handshake,
-  Heart,
-};
 
 export interface PathwayCardProps {
   id: string;
@@ -40,7 +20,6 @@ export interface PathwayCardProps {
 
 export default function PathwayCard({
   id,
-  icon,
   title,
   description,
   audience,
@@ -50,50 +29,33 @@ export default function PathwayCard({
   opensImmersionInterest = false,
   featured = false,
 }: PathwayCardProps) {
-  const Icon = iconMap[icon];
-
   const ctaClassName =
-    "mt-6 inline-flex min-h-11 items-center font-subheading text-sm font-bold uppercase tracking-[0.14em] text-[#0097b2] transition-colors hover:text-[#0F4C5C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] focus-visible:ring-offset-2 dark:text-[#66C4DC] dark:hover:text-[#F5C94D]";
+    "inline-flex min-h-12 items-center rounded-full border border-fg/25 px-6 py-2 text-sm font-semibold text-fg transition-colors hover:border-teal-deep hover:bg-teal-deep hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus dark:hover:border-teal-light dark:hover:bg-teal-light dark:hover:text-night";
 
   return (
     <article
-      className={cn(
-        "group relative flex h-full flex-col border-t-2 pt-6",
-        featured
-          ? "border-[#eeba2b] md:col-span-1"
-          : "border-[#0097b2]/40 dark:border-[#66C4DC]/40",
-      )}
+      data-pathway={id}
+      className="group grid gap-4 border-b border-hairline py-9 md:grid-cols-12 md:gap-8 md:py-11"
     >
-      <div className="flex items-start justify-between gap-3">
-        <span
-          aria-hidden="true"
-          className="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-[#0097b2]/30 text-[#0097b2] dark:border-[#66C4DC]/35 dark:text-[#66C4DC]"
-        >
-          {Icon ? <Icon className="h-5 w-5" /> : null}
-        </span>
+      <div className="md:col-span-5">
+        <h3 className="font-heading text-[clamp(1.75rem,3vw,2.6rem)] font-medium leading-[1.04] tracking-[-0.032em] text-fg">
+          {title}
+        </h3>
         {featured ? (
-          <span className="inline-flex min-h-8 items-center border border-[#eeba2b]/50 px-3 py-1 font-subheading text-[11px] font-bold uppercase tracking-[0.14em] text-[#C9920F] dark:text-[#F5C94D]">
+          <span className="mt-4 inline-flex min-h-8 items-center gap-2 rounded-full bg-gold/15 px-3 text-xs font-semibold text-gold-deep dark:text-gold-light">
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-gold" />
             Primary pathway
           </span>
         ) : null}
       </div>
+      <div className="md:col-span-4">
+        <p className="max-w-[52ch] text-base leading-relaxed text-fg-muted md:text-lg">{description}</p>
+        <p className="mt-3 text-sm leading-relaxed text-fg-muted">
+          <span className="font-semibold text-fg">For:</span> {audience}
+        </p>
+      </div>
 
-      <h3 className="mt-5 font-heading text-xl font-semibold text-[#1C1F1E] dark:text-[#FCFAEF]">
-        {title}
-      </h3>
-
-      <p className="mt-3 text-base leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7]/75">
-        {description}
-      </p>
-
-      <p className="mt-4 border-l-2 border-[#1C1F1E]/15 pl-3 text-sm leading-relaxed text-[#2F3332]/70 dark:border-[#FCFAEF]/20 dark:text-[#E6E7E7]/65">
-        <span className="font-semibold text-[#1C1F1E] dark:text-[#FCFAEF]">
-          For:
-        </span>{" "}
-        {audience}
-      </p>
-
-      <div className="mt-auto">
+      <div className="md:col-span-3 md:justify-self-end [&_a]:whitespace-nowrap [&_button]:whitespace-nowrap">
         {id === "student-leader" || opensImmersionInterest ? (
           <OpenIntakeCta
             request={{
@@ -101,8 +63,8 @@ export default function PathwayCard({
               pathway: "student_leadership",
               contextId: "student-leader",
             }}
-            appearance="text-link"
-            className="mt-6"
+            variant="outline"
+            className="rounded-full px-6"
           >
             {ctaLabel}
           </OpenIntakeCta>
@@ -113,8 +75,8 @@ export default function PathwayCard({
               pathway: "faculty_mentorship",
               contextId: "faculty-mentor",
             }}
-            appearance="text-link"
-            className="mt-6"
+            variant="outline"
+            className="rounded-full px-6"
           >
             {ctaLabel}
           </OpenIntakeCta>
@@ -122,11 +84,11 @@ export default function PathwayCard({
           <a
             href={ctaHref}
             target="_blank"
+            title="Opens in a new tab"
             rel="noopener noreferrer"
             className={ctaClassName}
           >
             {ctaLabel}
-            <ArrowUpRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
           </a>
         ) : ctaHref ? (
           <Link href={ctaHref} className={ctaClassName}>

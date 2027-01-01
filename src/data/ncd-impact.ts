@@ -55,7 +55,7 @@ export const whyNCDsMatterContent = {
       { label: "Cancer", percentage: 23, color: "#0F4C5C" },
       { label: "Chronic Respiratory", percentage: 10, color: "#eeba2b" },
       { label: "Diabetes", percentage: 5, color: "#F5C94D" },
-      { label: "Other NCDs", percentage: 18, color: "#66C4DC" },
+      { label: "Other NCDs", percentage: 18, color: "#8DC1CF" },
     ] satisfies NCDBarChartItem[],
   },
 } as const;
@@ -167,7 +167,7 @@ export const communityModelContent = {
       description:
         "Data collected across all stages drives evidence generation, quality improvement, and innovation in NCD care delivery.",
       who: "Student scholars, research faculty",
-      color: "#66C4DC",
+      color: "#8DC1CF",
     },
   ] satisfies CareStage[],
 } as const;

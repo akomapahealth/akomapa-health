@@ -35,6 +35,12 @@ const contactIntents = {
     message:
       "Please send me the latest available information about the Akomapa Global Health Immersion Program.",
   },
+  resource: {
+    subject: "Resource Suggestion",
+    partnershipType: "General Inquiry",
+    message:
+      "I have a resource I'd like to share or suggest for the Akomapa resources library.",
+  },
 } as const satisfies Record<string, ContactIntent>;
 
 export type ContactIntentKey = keyof typeof contactIntents;

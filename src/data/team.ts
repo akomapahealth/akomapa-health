@@ -132,11 +132,11 @@ const canonicalPeople: PersonProfile[] = [
     id: "executive-patrick-ampofo",
     featuredInTeamHero: true,
     slug: "patrick-ampofo",
-    name: "Dr. Patrick Ampofo",
+    name: "Patrick Ampofo, MD",
     affiliation: "Yale School of Public Health",
     image: "/images/team/patrick-ampofo.jpg",
     socialLinks: { linkedin: "https://linkedin.com/in/patrick-ampofo" },
-    bio: "Dr. Patrick Ampofo, an alumnus of UGMS and a first-year MPH student at Yale School of Public Health, currently serves as the UG expansion lead. He has a passion for bridging the gap in healthcare access disparities through evidence-based approaches and community-based interventions. In his current role, Dr. Ampofo is focused on helping establish the UG chapter of Akomapa by actively engaging key personnel and mobilizing medical students.",
+    bio: "Patrick Ampofo, MD, leads Internal Affairs at Akomapa and mentors students at the University of Ghana Community Health Hub. He is a graduate of the University of Ghana Medical School and studied public health at Yale.",
   },
   {
     id: "executive-kelvin-ocran",
@@ -194,16 +194,18 @@ const canonicalPeople: PersonProfile[] = [
     },
   },
   {
-    id: "executive-jade-kissi",
-    featuredInTeamHero: true,
-    name: "Jade Kissi",
+    id: "gilgal-ansah",
+    name: "Gilgal Ansah",
     affiliation: "Akomapa Health Foundation",
-    image: "/images/team/jade_kissi.heif",
-    bio: "Jade Kissi, MPH, RN, is a Registered Nurse, Lean and Pediatric Nurse Practitioner in training at Yale School of Nursing. Dedicated to serving under-resourced populations; her background combines bedside clinical care with health policy research, advocacy for under resourced communities, and quality improvement. She leverages expertise in clinical operations and healthcare management to advance health equity and build sustainable, high-quality care systems for underserved groups.",
-    socialLinks: {
-      email: "kakrakissi@gmail.com",
-      linkedin: "https://www.linkedin.com/in/jadekissi/",
-    },
+    image: "/images/team/placeholder.jpg",
+    bio: "Gilgal Ansah is the research lead for metrics in Akomapa Health Foundation’s Research Department.",
+  },
+  {
+    id: "francis-hehemeku",
+    name: "Francis Hehemeku",
+    affiliation: "Akomapa Health Foundation",
+    image: "/images/team/placeholder.jpg",
+    bio: "Francis Hehemeku is the research lead for follow-up in Akomapa Health Foundation’s Research Department.",
   },
   {
     id: "member-erinda-aidoo",
@@ -227,7 +229,7 @@ const canonicalPeople: PersonProfile[] = [
       email: "sylvesterobese6665@gmail.com",
       linkedin: "https://www.linkedin.com/in/sylvester-bempong/",
     },
-    bio: "Sylvester Bempong is a Software Engineer at Akomapa Health Foundation and a Research Fellow at Normatech Ghana Limited. He is passionate about artificial intelligence, software engineering, and applying technology to improve healthcare and agriculture. He is currently pursuing a Bachelor’s degree in Agricultural Engineering at the University of Cape Coast.",
+    bio: "Sylvester Bempong is a Software Engineer at Akomapa Health Foundation and a former Research Fellow at Normatech Ghana Limited. He is passionate about artificial intelligence, software engineering, and applying technology to improve healthcare and agriculture. He is currently pursuing a Bachelor’s degree in Agricultural & Mechanical Engineering at the University of Cape Coast.",
   },
   {
     id: "member-mighty-doffoe",
@@ -240,6 +242,14 @@ const canonicalPeople: PersonProfile[] = [
       linkedin: "https://linkedin.com/in/mighty-doffoe",
     },
     bio: "Mighty Doffoe graduated with a BSc in Computer Science at Bridgewater College. He currrently serves as a Software Engineer for Akomapa. In his role, he makes contributions to software related issues at Akomapa, and helps with the development of the Akomapa website. He joined the team to help make quailty healthcare more accessible to communities.",
+  },
+  {
+    id: "member-jared-amoako",
+    featuredInTeamHero: true,
+    name: "Jared Amoako",
+    affiliation: "Temple University",
+    image: "/jared.jpeg",
+    bio: "Jared Amoako is a Software Engineer at Akomapa Health Foundation and an Electrical and Computer Engineering student at Temple University, where he is pursuing an accelerated master’s degree. He is passionate about applying technology to improve healthcare in underserved communities. At Akomapa, he works with the tech team that supports the organization’s work, drawing on his experience co-founding Covid Aid, a COVID-19 tracking app, and research experience. Outside Akomapa, Jared is deeply interested in hardware systems engineering and entrepreneurship. He is committed to building solutions that bring quality care closer to the people who need it most, guided by the spirit of akomapa.",
   },
   {
     id: "member-getwell-essuman",
@@ -402,6 +412,22 @@ const canonicalPeople: PersonProfile[] = [
   },
 
   {
+    id: "florence-adei-ohene",
+    featuredInTeamHero: true,
+    name: "Mrs. Florence Adei Ohene",
+    affiliation: "Consolidated Bank Ghana",
+    image: "/florence.png",
+    bio: "Mrs. Florence Adei Ohene is the Deputy Managing Director of Consolidated Bank Ghana and chairs Akomapa’s Advisory Board.",
+  },
+  {
+    id: "shadrack-frimpong",
+    featuredInTeamHero: true,
+    name: "Dr. Shadrack Frimpong",
+    affiliation: "Cocoa360",
+    image: "/shadrack.webp",
+    bio: "Dr. Shadrack Frimpong advises Akomapa on community-led global health and sustainable financing. He is the founder of Cocoa360, which uses community cocoa farms to fund education and healthcare in rural Ghana, and holds a PhD in Public Health and Primary Care from the University of Cambridge, where he was a Gates Cambridge Scholar.",
+  },
+  {
     id: "28",
     featuredInTeamHero: true,
     slug: "derek-tuoyire",
@@ -412,7 +438,6 @@ const canonicalPeople: PersonProfile[] = [
   },
   {
     id: "29",
-    featuredInTeamHero: true,
     slug: "martins-ekor",
     name: "Prof. Martins Ekor",
     affiliation: "University of Cape Coast",
@@ -421,7 +446,6 @@ const canonicalPeople: PersonProfile[] = [
   },
   {
     id: "30",
-    featuredInTeamHero: true,
     name: "Emily Sheldon",
     affiliation: "African Health Innovation Center",
     image: "/images/team/emily-sheldon.png",
@@ -445,7 +469,6 @@ const canonicalPeople: PersonProfile[] = [
   },
   {
     id: "33",
-    featuredInTeamHero: true,
     name: "Dr. Elijah Paintsil",
     affiliation: "Boston Medical Center",
     image: "/images/team/elijah-paintsil.avif",
@@ -757,6 +780,16 @@ export const departmentMemberships = [
   },
   {
     departmentId: "research",
+    personId: "gilgal-ansah",
+    title: "Research Lead - Metrics",
+  },
+  {
+    departmentId: "research",
+    personId: "francis-hehemeku",
+    title: "Research Lead - Follow-up",
+  },
+  {
+    departmentId: "research",
     personId: "member-erinda-aidoo",
     title: "Research Team Member",
   },
@@ -776,6 +809,11 @@ export const departmentMemberships = [
     title: "Software Engineer",
   },
   {
+    departmentId: "technology",
+    personId: "member-jared-amoako",
+    title: "Software Engineer",
+  },
+  {
     departmentId: "onboarding-training-standards",
     personId: "executive-wilfred-obeng",
     title: "Clinical Standards Lead",
@@ -784,11 +822,6 @@ export const departmentMemberships = [
     departmentId: "partnerships",
     personId: "executive-sedem-dankwa",
     title: "Global Partnerships Lead",
-  },
-  {
-    departmentId: "partnerships",
-    personId: "executive-patrick-ampofo",
-    title: "UG Expansion Lead",
   },
   {
     departmentId: "partnerships",
@@ -813,7 +846,7 @@ export const departmentMemberships = [
   {
     departmentId: "finance",
     personId: "bernard-kartey-larbi",
-    title: "Research & Financial Officer",
+    title: "Research & Financial Officer and Cybersecurity Analyst",
   },
   {
     departmentId: "finance",
@@ -827,20 +860,17 @@ export const departmentMemberships = [
   },
   {
     departmentId: "internal-affairs",
-    personId: "executive-jade-kissi",
+    personId: "executive-patrick-ampofo",
     title: "Head of Internal Affairs",
   },
 ] as const satisfies readonly DepartmentMembership[];
 
 export const advisoryBoardConfig = [
-  { personId: "28", title: "Head of Community Medicine" },
-  { personId: "29", title: "Provost, College of Health and Allied Sciences" },
-  { personId: "30", title: "Co-Founder" },
+  { personId: "florence-adei-ohene", title: "Board Chair" },
   { personId: "31", title: "Associate Professor of Medicine" },
-  { personId: "32", title: "Assistant Clinical Professor" },
-  { personId: "33", title: "Chief & Chair of Pediatrics" },
-  { personId: "34", title: "Provost, College of Health Sciences" },
   { personId: "35", title: "Founder" },
+  { personId: "28", title: "Head of Community Medicine" },
+  { personId: "shadrack-frimpong", title: "Founder" },
 ] as const satisfies readonly PersonPlacement[];
 
 function createPeopleMap(profiles: readonly PersonProfile[]) {

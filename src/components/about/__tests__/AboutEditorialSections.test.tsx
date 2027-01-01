@@ -23,12 +23,12 @@ describe("About editorial sections", () => {
     });
     const hero = heading.closest("section");
 
-    expect(hero).toHaveAttribute("data-editorial-tone", "teal");
+    expect(hero).toHaveAttribute("data-page-intro");
     expect(hero?.className).not.toContain("gradient");
     expect(screen.getByText(aboutHero.openingParagraph)).toBeVisible();
     expect(
       screen.getByRole("img", {
-        name: /akomapa student leaders and community partners/i,
+        name: /akomapa ucc outreach team in abeadze/i,
       }),
     ).toBeVisible();
   });
@@ -51,10 +51,9 @@ describe("About editorial sections", () => {
     const section = screen.getByRole("region", {
       name: "Organizational Story",
     });
-    const list = section.querySelector("ol");
-    expect(list).not.toBeNull();
+    expect(section.querySelector("ol")).not.toBeNull();
 
-    const events = list?.querySelectorAll("[data-timeline-event]");
+    const events = section.querySelectorAll("[data-timeline-event]");
     expect(events).toHaveLength(timeline.length);
     expect(
       Array.from(events ?? []).map((event) =>
@@ -88,7 +87,7 @@ describe("About editorial sections", () => {
     const explore = screen.getByRole("region", {
       name: "Learn About Our Foundation",
     });
-    expect(explore).toHaveAttribute("data-editorial-tone", "onyx");
+    expect(explore.querySelector("ul")).not.toBeNull();
     for (const card of exploreMoreCards) {
       expect(
         within(explore).getByRole("link", { name: new RegExp(card.title) }),

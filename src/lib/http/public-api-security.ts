@@ -1,3 +1,5 @@
+import { Ratelimit } from "@upstash/ratelimit";
+import { Redis } from "@upstash/redis";
 import { NextRequest, NextResponse } from "next/server";
 
 type RateLimiterOptions = {
@@ -84,6 +86,13 @@ export async function readSecureJson(
 }
 
 export function getRequestClientAddress(request: NextRequest) {
+  // On Vercel only x-vercel-forwarded-for is set by the platform; callers can forge the others.
+  if (process.env.VERCEL) {
+    return (
+      request.headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim() ||
+      "unknown"
+    );
+  }
   return (
     request.headers.get("x-real-ip") ??
     request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
@@ -119,6 +128,71 @@ export function createInMemoryRateLimiter({
     },
     reset() {
       entries.clear();
+    },
+  };
+}
+
+function getRedisCredentials() {
+  const url =
+    process.env.KV_REST_API_URL ?? process.env.UPSTASH_REDIS_REST_URL;
+  const token =
+    process.env.KV_REST_API_TOKEN ?? process.env.UPSTASH_REDIS_REST_TOKEN;
+  return url && token ? { url, token } : null;
+}
+
+/**
+ * Shared limiter backed by Upstash Redis when its env vars are set, so counts
+ * hold across serverless instances. Without them (tests, local dev), or when
+ * Redis fails, it falls back to the per-instance in-memory limiter.
+ */
+export function createRateLimiter({
+  prefix,
+  ...options
+}: RateLimiterOptions & { prefix: string }) {
+  const memory = createInMemoryRateLimiter(options);
+  let shared: Ratelimit | null | undefined;
+  let warned = false;
+
+  function getShared() {
+    if (shared !== undefined) return shared;
+    const credentials = getRedisCredentials();
+    shared = credentials
+      ? new Ratelimit({
+          redis: new Redis(credentials),
+          limiter: Ratelimit.fixedWindow(
+            options.maxRequests,
+            `${options.windowMs} ms`,
+          ),
+          prefix: `ratelimit:${prefix}`,
+          analytics: false,
+          timeout: 2_000,
+        })
+      : null;
+    return shared;
+  }
+
+  return {
+    async isLimited(clientKey: string) {
+      const limiter = getShared();
+      if (limiter) {
+        try {
+          const { success } = await limiter.limit(clientKey);
+          return !success;
+        } catch (error) {
+          if (!warned) {
+            warned = true;
+            console.error("Shared rate limiter unavailable; using in-memory", {
+              prefix,
+              name: error instanceof Error ? error.name : "unknown",
+            });
+          }
+        }
+      }
+      return memory.isLimited(clientKey);
+    },
+    reset() {
+      memory.reset();
+      shared = undefined;
     },
   };
 }

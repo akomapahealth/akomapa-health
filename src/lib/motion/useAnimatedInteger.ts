@@ -17,7 +17,7 @@ export function useAnimatedInteger(
   durationMs = 2000
 ): number {
   const reducedMotion = useReducedMotion();
-  const [value, setValue] = useState(0);
+  const [value, setValue] = useState(target);
 
   useEffect(() => {
     if (!isActive) return;
@@ -58,7 +58,7 @@ export function useAnimatedMetricValues<T extends MetricLike>(
   durationMs = 2000
 ): number[] {
   const reducedMotion = useReducedMotion();
-  const [counts, setCounts] = useState(() => metrics.map(() => 0));
+  const [counts, setCounts] = useState(() => metrics.map((metric) => metric.value));
 
   useEffect(() => {
     if (!isInView) return;

@@ -12,10 +12,10 @@ describe("AkomapaMeaningSection", () => {
     });
 
     expect(section).toHaveAttribute("data-values-section");
-    expect(section).toHaveClass("bg-[#FCFAEF]");
+    expect(section).toHaveClass("bg-canvas");
     expect(
       within(section).getByRole("img", {
-        name: /health professionals offering compassionate community care/i,
+        name: /volunteer wearing a yellow Akomapa shirt/i,
       }),
     ).toBeVisible();
     expect(
@@ -40,7 +40,7 @@ describe("VisionSection", () => {
     });
 
     expect(section).toHaveAttribute("data-vision-section");
-    expect(section).toHaveClass("bg-white");
+    expect(section).toHaveClass("bg-surface-alt");
     expect(
       within(section).getByRole("heading", {
         level: 2,

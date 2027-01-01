@@ -5,7 +5,7 @@ export const phases = [
     period: "October 2025–October 2026",
     focus: "Deliver excellent care, build trust, and lay the legal and strategic foundation.",
     goal: "Deliver care to our first 500 patients and build strong organizational roots.",
-    color: "bg-[#0097b2]",
+    color: "bg-teal",
     icon: "Target" as const,
     achievements: [
       "Launch free clinic services (screenings, counseling, follow-up)",
@@ -26,7 +26,7 @@ export const phases = [
     period: "October 2026–October 2027",
     focus: "Test social enterprise models and strengthen clinical impact.",
     goal: "Test bold, community-driven solutions that support long-term care.",
-    color: "bg-[#eeba2b]",
+    color: "bg-gold",
     icon: "TrendingUp" as const,
     achievements: [
       "Launch pilot Akomapa Pharmacy (affordable meds with reinvestment)",
@@ -42,7 +42,7 @@ export const phases = [
     period: "October 2027–October 2028",
     focus: "Build lasting systems, expand impact, and share lessons learned.",
     goal: "Establish Akomapa as a replicable, sustainable care model in Africa.",
-    color: "bg-[#2F3332]",
+    color: "bg-ink",
     icon: "Globe" as const,
     achievements: [
       "Open a fully functioning Akomapa Pharmacy",

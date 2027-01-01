@@ -145,6 +145,10 @@ test.describe("desktop header dropdown keyboard accessibility", () => {
       page.getByRole("menuitem", { name: "Community Health Hubs" }),
     ).toHaveCount(0);
     await page.keyboard.press("ArrowDown");
+    await expect(
+      page.getByRole("menuitem", { name: "Resources", exact: true }),
+    ).toBeFocused();
+    await page.keyboard.press("ArrowDown");
     await expect(impactLink).toBeFocused();
 
     await page.keyboard.press("Enter");
@@ -207,6 +211,10 @@ test.describe("desktop header dropdown keyboard accessibility", () => {
     );
     await page.keyboard.press("ArrowDown");
     await expect(
+      page.getByRole("menuitem", { name: "Resources", exact: true }),
+    ).toBeFocused();
+    await page.keyboard.press("ArrowDown");
+    await expect(
       page.getByRole("menuitem", { name: "Impact", exact: true }),
     ).toBeFocused();
     await page.keyboard.press("ArrowDown");
@@ -258,6 +266,47 @@ test.describe("desktop header dropdown keyboard accessibility", () => {
     await expect(page).toHaveURL(/\/partnerships$/);
     await joinTrigger.click();
     await expect(partnershipsLink).toHaveAttribute("aria-current", "page");
+  });
+
+  test("only one dropdown stays open while moving across the tabs", async ({
+    page,
+  }) => {
+    // Real pointer clicks: the floating masthead keeps its triggers clickable
+    // while a modal menu is open, which used to stack every menu (#348).
+    const header = page.locator("header").first();
+    // Not getByRole: an open modal menu marks earlier menus aria-hidden, so
+    // stacked menus would be invisible to role queries.
+    const openMenus = page.locator('[role="menu"]');
+
+    for (const name of ["About", "Community Health Hubs", "Our Work", "Join Us"]) {
+      const box = await header.locator("nav button", { hasText: name }).boundingBox();
+      expect(box).not.toBeNull();
+      await page.mouse.click(box!.x + box!.width / 2, box!.y + box!.height / 2);
+      await expect(openMenus).toHaveCount(1);
+    }
+
+    await expect(
+      page.getByRole("menuitem", { name: "Partnerships" }),
+    ).toBeVisible();
+  });
+
+  test("an open dropdown closes when the route changes", async ({ page }) => {
+    // A client-side navigation, so Back is a router change, not a page load.
+    // (Not Donate: with donations enabled it rewrites its own query string.)
+    const openMenus = page.locator('[role="menu"]');
+    await page.locator("header nav button", { hasText: "About" }).click();
+    await page.getByRole("menuitem", { name: "Our Team" }).click();
+    await expect(page).toHaveURL(/\/about\/team$/);
+    await expect(openMenus).toHaveCount(0);
+
+    const ourWorkTrigger = page.locator("header nav button", { hasText: "Our Work" });
+    await ourWorkTrigger.click();
+    await expect(openMenus).toHaveCount(1);
+
+    await page.goBack();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(openMenus).toHaveCount(0);
+    await expect(ourWorkTrigger).toHaveAttribute("data-state", "closed");
   });
 
   test("desktop navigation is spacious and overflow-free at its breakpoint", async ({
@@ -341,6 +390,9 @@ test.describe("mobile grouped navigation", () => {
     await expect(
       drawer.getByRole("link", { name: "Research & Innovation" }),
     ).toBeVisible();
+    await expect(
+      drawer.getByRole("link", { name: "Resources", exact: true }),
+    ).toHaveAttribute("href", "/resources");
     await expect(
       drawer.getByRole("link", { name: "Impact", exact: true }),
     ).toBeVisible();

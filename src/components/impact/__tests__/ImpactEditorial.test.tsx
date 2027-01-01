@@ -24,7 +24,7 @@ describe("Impact editorial system", () => {
       name: "Our Impact",
     });
     const hero = heading.closest("section");
-    expect(hero).toHaveAttribute("data-editorial-tone", "teal");
+    expect(hero).toHaveAttribute("data-page-intro");
     expect(hero?.className).not.toContain("gradient");
     expect(document.querySelectorAll("h1")).toHaveLength(1);
 
@@ -58,6 +58,7 @@ describe("Impact editorial system", () => {
 
     for (const metric of healthImpact.metrics) {
       expect(within(section).getByText(metric.label)).toBeVisible();
+      if (!metric.futureValue) continue;
       expect(
         within(section).getByText(`Target ${metric.futureValue}`, {
           exact: false,
@@ -103,7 +104,7 @@ describe("Impact editorial system", () => {
     const legend = section.querySelector("[data-impact-map-legend]");
     expect(legend).not.toBeNull();
     expect(within(legend as HTMLElement).getByText("Active hub")).toBeVisible();
-    expect(within(legend as HTMLElement).getByText("Planned hub")).toBeVisible();
+    expect(within(legend as HTMLElement).getByText("Projected hub")).toBeVisible();
     expect(within(legend as HTMLElement).getByText("Partner")).toBeVisible();
     expect(
       legend?.querySelectorAll("[data-legend-shape]").length,
@@ -162,7 +163,6 @@ describe("Impact editorial system", () => {
       name: "Where we are headed",
     });
     expect(section).toHaveAttribute("data-editorial-tone", "teal");
-    expect(within(section).getByText("Future targets")).toBeVisible();
     expect(
       within(section).getByText(/By 2028 — not yet achieved/i),
     ).toBeVisible();
@@ -171,11 +171,18 @@ describe("Impact editorial system", () => {
     expect(targets?.tagName).toBe("DL");
     expect(targets?.querySelectorAll("dt")).toHaveLength(futureVision.length);
 
+    const hubs = within(section).getByText("Connected Hubs").closest("dt")!
+      .parentElement as HTMLElement;
+    expect(within(hubs).getByText("Today: 2")).toBeVisible();
+    expect(within(hubs).getByText("Projected: 3 more")).toBeVisible();
+
     for (const target of futureVision) {
-      expect(within(section).getByText(target.label)).toBeVisible();
+      const label = within(section).getByText(target.label);
+      expect(label).toBeVisible();
       if (target.currentValue) {
+        const row = label.closest("dt")!.parentElement as HTMLElement;
         expect(
-          within(section).getByText(`Today: ${target.currentValue}`),
+          within(row).getByText(`Today: ${target.currentValue}`),
         ).toBeVisible();
       }
     }

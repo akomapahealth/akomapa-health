@@ -66,15 +66,6 @@ test.describe("About page", () => {
     });
 
     await expect(heroSection.getByText(aboutHero.openingParagraph)).toBeVisible();
-    await expect(
-      heroSection.getByText(/non-communicable diseases/i),
-    ).toBeVisible();
-    await expect(
-      heroSection.getByText(/students are not just the leaders of tomorrow/i),
-    ).toBeVisible();
-    await expect(
-      heroSection.getByText(/ethical, community-centered leadership/i),
-    ).toBeVisible();
 
     await expect(page.getByText(BRAND.mission)).toBeVisible();
     await expect(page.getByText(BRAND.vision)).toBeVisible();
@@ -83,7 +74,8 @@ test.describe("About page", () => {
       await expect(
         page.locator("#our-journey").getByRole("heading", {
           level: 3,
-          name: event.title,
+          // Each event heading carries its year for screen readers, e.g. "2024: Problem Observed".
+          name: `${event.year}: ${event.title}`,
           exact: true,
         }),
       ).toBeVisible();

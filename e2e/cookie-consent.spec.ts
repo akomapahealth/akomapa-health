@@ -335,9 +335,37 @@ test.describe("Google Analytics network gating", () => {
 });
 
 test.describe("Cookie banner layout", () => {
+  for (const theme of ["light", "dark"] as const) {
+    test(`leaves most of a phone's first screen readable in ${theme}`, async ({ page }) => {
+      const height = 844;
+      await page.setViewportSize({ width: 390, height });
+      await preparePage(page, theme);
+      await page.goto("/", { waitUntil: "domcontentloaded" });
+
+      const region = banner(page);
+      await expect(region).toBeVisible();
+      await expect(async () => expectInsideViewport(page, region)).toPass();
+      await page.evaluate(() => document.fonts.ready);
+      expect((await region.boundingBox())!.height).toBeLessThanOrEqual(height * 0.3);
+
+      // Each choice keeps to one line and a comfortable touch target.
+      for (const name of ["Accept optional cookies", "Reject optional cookies"]) {
+        const button = region.getByRole("button", { name });
+        const lines = await button.evaluate((element) => {
+          const range = document.createRange();
+          range.selectNodeContents(element);
+          return new Set(Array.from(range.getClientRects(), (rect) => Math.round(rect.top))).size;
+        });
+        expect(lines, name).toBe(1);
+        expect((await button.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+      }
+    });
+  }
+
   const layouts = [
     { name: "phone-320", width: 320, height: 568 },
     { name: "phone-375", width: 375, height: 812 },
+    { name: "phone-390", width: 390, height: 844 },
     { name: "landscape-short", width: 640, height: 360 },
     // 1280×800 at 200% browser zoom is a 640×400 CSS viewport.
     { name: "zoom-200", width: 640, height: 400 },
@@ -374,7 +402,7 @@ test.describe("Cookie banner layout", () => {
         }
 
         const surface = await region.evaluate((element) => getComputedStyle(element).backgroundColor);
-        expect(surface).toBe(theme === "dark" ? "rgb(28, 31, 30)" : "rgb(252, 250, 239)");
+        expect(surface).toBe(theme === "dark" ? "rgb(11, 37, 44)" : "rgb(250, 249, 244)");
       });
     }
   }

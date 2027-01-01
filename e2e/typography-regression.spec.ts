@@ -27,7 +27,6 @@ const pages = [
   { path: "/about", headingSelector: "main h1" },
   { path: "/about/team", headingSelector: "main h1" },
   { path: "/philosophy", headingSelector: "main h1" },
-  { path: "/programs", headingSelector: "main h1" },
   { path: "/global-health-immersion-program", headingSelector: "main h1" },
   { path: "/contact", headingSelector: "main h1" },
   { path: "/privacy", headingSelector: "main h1" },
@@ -91,6 +90,8 @@ async function assertHeadingsFit(page: Page) {
         // Swiper loop mode clones slides for buffering; clones sit off-screen and
         // still match heading selectors (see hero-slider.spec.ts — avoid duplicates).
         if (htmlElement.closest(".swiper-slide-duplicate")) return false;
+        // Screen-reader-only headings are 1px boxes by design.
+        if (htmlElement.closest(".sr-only")) return false;
         // Fade/stacked slides keep inactive headings in the DOM; only check the active slide.
         const slide = htmlElement.closest(".swiper-slide");
         if (slide && !slide.classList.contains("swiper-slide-active")) return false;

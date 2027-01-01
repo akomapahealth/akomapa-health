@@ -61,32 +61,28 @@ export function EditorialPlay({ className }: { className?: string }) {
   );
 }
 
-export type EditorialBandTone = "cream" | "white" | "teal" | "onyx";
+export type EditorialBandTone = "cream" | "white" | "aqua" | "teal" | "onyx";
 
 const bandToneClasses: Record<EditorialBandTone, string> = {
-  cream: "bg-[#FCFAEF] text-[#1C1F1E] dark:bg-[#121514] dark:text-[#FCFAEF]",
-  white: "bg-white text-[#1C1F1E] dark:bg-[#1C1F1E] dark:text-[#FCFAEF]",
-  teal: "bg-[#0097b2] text-[#FCFAEF]",
-  onyx: "bg-[#121514] text-[#FCFAEF]",
-};
-
-const markerToneClasses: Record<EditorialBandTone, string> = {
-  cream: "text-[#0097b2]/55 ring-[#0097b2]/20",
-  white: "text-[#0097b2]/55 ring-[#0097b2]/20",
-  teal: "text-[#FCFAEF]/70 ring-[#FCFAEF]/30",
-  onyx: "text-[#FCFAEF]/60 ring-[#FCFAEF]/25",
+  cream: "bg-canvas text-fg",
+  white: "bg-surface-alt text-fg",
+  /** Aqua mist: the one teal-tinted light ground. Use sparingly (evidence, partners). */
+  aqua: "bg-surface-tint text-fg",
+  teal: "bg-teal-deep text-paper",
+  onyx: "bg-night-deep text-paper",
 };
 
 export type EditorialBandProps = ComponentPropsWithoutRef<"section"> & {
   tone?: EditorialBandTone;
-  /** Two-digit editorial marker shown top-right, e.g. "01". */
+  /** Deprecated: section numbers are no longer rendered. Kept for call-site compatibility. */
   marker?: string;
   containerClassName?: string;
 };
 
 export function EditorialBand({
   tone = "cream",
-  marker,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  marker: _marker,
   className,
   containerClassName,
   children,
@@ -105,56 +101,13 @@ export function EditorialBand({
     >
       <div
         className={cn(
-          "site-container relative mx-auto px-4 py-16 md:py-20 lg:py-24",
+          "site-container relative mx-auto px-4 py-20 md:py-28 lg:py-32",
           containerClassName,
         )}
       >
-        {marker ? (
-          <span
-            aria-hidden="true"
-            data-editorial-band-marker
-            data-home-band-marker
-            className={cn(
-              "pointer-events-none absolute right-4 top-6 hidden select-none rounded px-2 py-1 font-subheading text-xs font-bold tracking-[0.2em] ring-1 md:inline-block",
-              markerToneClasses[tone],
-            )}
-          >
-            {marker}
-          </span>
-        ) : null}
         {children}
       </div>
     </section>
-  );
-}
-
-export type EditorialEyebrowTone = "teal" | "gold" | "light";
-
-const eyebrowToneClasses: Record<EditorialEyebrowTone, string> = {
-  teal: "text-[#0097b2] dark:text-[#66C4DC]",
-  gold: "text-[#C9920F] dark:text-[#F5C94D]",
-  light: "text-[#FCFAEF]/75",
-};
-
-export function EditorialEyebrow({
-  children,
-  tone = "teal",
-  className,
-}: {
-  children: ReactNode;
-  tone?: EditorialEyebrowTone;
-  className?: string;
-}) {
-  return (
-    <p
-      className={cn(
-        "font-subheading text-xs font-bold uppercase tracking-[0.2em]",
-        eyebrowToneClasses[tone],
-        className,
-      )}
-    >
-      {children}
-    </p>
   );
 }
 
@@ -163,17 +116,21 @@ export function EditorialHeading({
   children,
   className,
   id,
+  motion = "lines",
 }: {
   as?: ElementType;
   children: ReactNode;
   className?: string;
   id?: string;
+  /** Scroll reveal from ScrollDirector; "none" opts out. */
+  motion?: "lines" | "none";
 }) {
   return (
     <Tag
       id={id}
+      data-motion={motion === "none" ? undefined : motion}
       className={cn(
-        "font-heading text-[1.65rem] font-semibold leading-[1.14] tracking-tight md:text-[2.1rem] lg:text-[2.4rem]",
+        "font-heading text-[clamp(2.1rem,4.2vw,3.85rem)] font-medium leading-[1.03] tracking-[-0.034em]",
         className,
       )}
     >
@@ -192,7 +149,7 @@ export function EditorialLead({
   return (
     <p
       className={cn(
-        "text-base font-normal leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7]/80 md:text-lg",
+        "max-w-[62ch] text-base font-normal leading-relaxed text-fg-muted md:text-lg",
         className,
       )}
     >
@@ -204,9 +161,9 @@ export function EditorialLead({
 export type EditorialArrowLinkTone = "teal" | "light" | "dark";
 
 const arrowLinkToneClasses: Record<EditorialArrowLinkTone, string> = {
-  teal: "text-[#0097b2] hover:text-[#0F4C5C] dark:text-[#66C4DC] dark:hover:text-[#F5C94D]",
-  light: "text-[#FCFAEF] hover:text-[#eeba2b]",
-  dark: "text-[#1C1F1E] hover:text-[#0097b2] dark:text-[#FCFAEF] dark:hover:text-[#66C4DC]",
+  teal: "text-teal decoration-teal/35 hover:text-teal-deep hover:decoration-current dark:text-teal-light dark:hover:text-teal-pale",
+  light: "text-paper decoration-paper/40 hover:decoration-gold",
+  dark: "text-fg decoration-fg/30 hover:decoration-current",
 };
 
 export function EditorialArrowLink({
@@ -227,7 +184,7 @@ export function EditorialArrowLink({
       href={href}
       onClick={onClick}
       className={cn(
-        "group inline-flex min-h-11 w-fit items-center gap-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] focus-visible:ring-offset-2",
+        "group inline-flex min-h-11 w-fit items-center gap-2 text-[0.95rem] font-semibold underline underline-offset-[0.3em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2",
         arrowLinkToneClasses[tone],
         className,
       )}
@@ -246,13 +203,14 @@ export type EditorialButtonVariant =
   | "outline-light";
 
 const buttonVariantClasses: Record<EditorialButtonVariant, string> = {
-  solid: "bg-[#0097b2] text-[#FCFAEF] hover:bg-[#eeba2b] hover:text-[#1C1F1E]",
-  amber: "bg-[#eeba2b] text-[#1C1F1E] hover:bg-[#1C1F1E] hover:text-[#FCFAEF]",
+  solid:
+    "bg-teal-deep text-paper hover:bg-teal dark:bg-teal-light dark:text-night-deep dark:hover:bg-teal-pale",
+  amber: "bg-gold text-night hover:bg-gold-light",
   outline:
-    "border border-[#1C1F1E]/20 text-[#1C1F1E] hover:border-[#0097b2] hover:text-[#0097b2] dark:border-[#FCFAEF]/25 dark:text-[#FCFAEF] dark:hover:border-[#66C4DC] dark:hover:text-[#66C4DC]",
-  light: "bg-[#FCFAEF] text-[#0097b2] hover:bg-[#eeba2b] hover:text-[#1C1F1E]",
+    "border border-fg/25 text-fg hover:border-fg hover:bg-fg/[0.04]",
+  light: "bg-paper text-teal-deep hover:bg-white",
   "outline-light":
-    "border border-[#FCFAEF]/60 text-[#FCFAEF] hover:bg-[#FCFAEF] hover:text-[#0097b2]",
+    "border border-paper/50 text-paper hover:border-paper hover:bg-paper/10",
 };
 
 /**
@@ -264,7 +222,7 @@ export function editorialButtonClassName(
   className?: string,
 ) {
   return cn(
-    "group inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-6 py-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b] focus-visible:ring-offset-2 md:text-base",
+    "group inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-[0.95rem] font-semibold transition-[color,background-color,border-color,transform] duration-200 ease-out active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-canvas motion-reduce:active:scale-100",
     buttonVariantClasses[variant],
     className,
   );

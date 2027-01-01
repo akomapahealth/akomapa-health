@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Breadcrumb from "@/components/layout/Breadcrumb";
 import PartnershipsHero from "@/components/partnerships/PartnershipsHero";
 import PartnershipPhilosophy from "@/components/partnerships/PartnershipPhilosophy";
 import PartnerCategorySection from "@/components/partnerships/PartnerCategorySection";
@@ -13,9 +12,6 @@ export const metadata: Metadata = buildPageMetadata("/partnerships");
 export default function PartnershipsPage() {
   return (
     <div data-rebrand-page className="bg-background text-foreground">
-      <div className="site-container mx-auto">
-        <Breadcrumb />
-      </div>
 
       <PartnershipsHero />
       <PartnershipPhilosophy />

@@ -124,6 +124,8 @@ describe("Immersion invite routes", () => {
   });
 
   it("accepts a private direct link for an active invitee without exposing their email in the URL", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(IMMERSION_DIRECT_INVITE_EXPIRES_AT - 60_000);
     const directSecret = "d".repeat(48);
     vi.stubEnv("IMMERSION_DIRECT_INVITE_SECRET", directSecret);
     const token = createDirectInviteToken("test@example.com", directSecret);

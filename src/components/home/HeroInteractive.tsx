@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { Play } from "lucide-react";
-import { InlineChevron } from "@/components/home/_home-ui";
 import { Button } from "@/components/ui/button";
 import { trackEvent } from "@/lib/analytics";
+import { gsap, useGSAP, MOTION_OK } from "@/lib/motion/gsap";
 
 /**
  * Set a YouTube/Vimeo URL to enable a "Watch video" control that opens
@@ -18,7 +18,7 @@ const HeroVideoModal = dynamic(() => import("@/components/home/HeroVideoModal"),
 });
 
 /**
- * Small client island for hero analytics + scroll cue (+ optional video).
+ * Small client island for hero analytics (+ optional video).
  * LCP image and copy stay in the Server Component hero path.
  */
 export default function HeroInteractive() {
@@ -33,6 +33,29 @@ export default function HeroInteractive() {
     });
   }, []);
 
+  // Scroll recede: the full-bleed opening settles into an inset card as the evidence begins.
+  useGSAP(() => {
+    const stage = document.querySelector<HTMLElement>(".home-opening .opening-stage");
+    if (!stage) return;
+    const mm = gsap.matchMedia();
+    mm.add(MOTION_OK, () => {
+      gsap
+        .timeline({
+          defaults: { ease: "none" },
+          scrollTrigger: { trigger: stage, start: "top top", end: "bottom top", scrub: true },
+        })
+        .fromTo(
+          stage,
+          { clipPath: "inset(0% 0% 0% 0% round 0rem)" },
+          { clipPath: "inset(0% 3% 7% 3% round 2.25rem)" },
+          0,
+        )
+        .to(stage.querySelector(".opening-photo"), { yPercent: 18 }, 0)
+        .to(stage.querySelector(".opening-composition"), { yPercent: -14, opacity: 0.25 }, 0);
+    });
+    return () => mm.revert();
+  });
+
   return (
     <>
       {hasHeroVideo && (
@@ -41,7 +64,7 @@ export default function HeroInteractive() {
             type="button"
             size="lg"
             onClick={() => setVideoOpen(true)}
-            className="bg-[#0097b2] text-[#FCFAEF] hover:bg-[#005A55]"
+            className="rounded-full bg-paper text-teal-deep hover:bg-white"
             aria-label="Watch hero background video"
           >
             <Play className="mr-2 h-5 w-5" aria-hidden="true" />
@@ -49,41 +72,6 @@ export default function HeroInteractive() {
           </Button>
         </div>
       )}
-
-      <div
-        className="hero-scroll-cue absolute bottom-8 right-8 z-20 hidden items-center justify-center md:flex"
-        aria-hidden
-      >
-        <div className="relative h-16 w-16">
-          <svg
-            className="absolute inset-0 h-full w-full -rotate-90"
-            viewBox="0 0 64 64"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <circle
-              cx="32"
-              cy="32"
-              r="30"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeDasharray="94 188"
-              strokeLinecap="round"
-              className="text-[#FCFAEF]/60"
-            />
-          </svg>
-          <button
-            type="button"
-            onClick={() => {
-              window.scrollTo({ top: window.innerHeight, behavior: "smooth" });
-            }}
-            className="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#FCFAEF]/80 bg-[#FCFAEF]/10 backdrop-blur-sm transition-all duration-300 hover:bg-[#FCFAEF]/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#eeba2b]"
-            aria-label="Scroll down"
-          >
-            <InlineChevron className="hero-scroll-chevron h-5 w-5 -rotate-90 text-[#FCFAEF]" />
-          </button>
-        </div>
-      </div>
 
       {hasHeroVideo && (
         <HeroVideoModal

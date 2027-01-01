@@ -28,7 +28,7 @@ export function PublicationEmptyState({
       data-publication-empty-state
       role="status"
       className={cn(
-        "max-w-2xl border-l-2 border-[#eeba2b] bg-transparent py-2 pl-6 sm:pl-8",
+        "max-w-2xl bg-transparent py-2",
         className,
       )}
     >

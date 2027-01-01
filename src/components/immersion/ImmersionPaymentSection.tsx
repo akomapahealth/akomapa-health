@@ -81,23 +81,23 @@ export default function ImmersionPaymentSection({ mode }: { mode: ImmersionMode 
   }
 
   return (
-    <section aria-labelledby="immersion-payment-title" data-immersion-payment-section className="border-b border-[#1C1F1E]/12 bg-[#F3F3E9] dark:border-[#FCFAEF]/12 dark:bg-[#1C1F1E]">
+    <section aria-labelledby="immersion-payment-title" data-immersion-payment-section className="border-b border-night/12 bg-[#F3F3E9] dark:border-paper/12 dark:bg-night">
       <div className="site-container mx-auto px-4 py-16 md:py-20"><div className="max-w-3xl">
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#007C95] dark:text-[#66C4DC]">Registration payment{mode === "test" ? " · test checkout" : ""}</p>
-        <h2 id="immersion-payment-title" className="mt-4 font-heading text-3xl font-semibold leading-tight md:text-4xl">Have you registered to experience the Immersion Program?</h2>
-        <p className="mt-5 text-base leading-7 text-[#2F3332]/80 dark:text-[#E6E7E7]/80">Selected applicants can verify their registered email to view payment options. The standard program fee is $2,299. A $1,149.50 deposit counts toward it; the remaining balance is due {IMMERSION_BALANCE_DUE_LABEL}. Deposit payers can return to this page to pay the balance. Any individual price is shown after verification. Payment alone does not confirm a place in the cohort.</p>
-        {mode === "live" && <p className="mt-4 text-sm leading-6 text-[#2F3332]/80 dark:text-[#E6E7E7]/80">The standard deadline to start a deposit or full-fee checkout is {IMMERSION_REFUND_REQUEST_CUTOFF_LABEL}. Any individual deadline extension is shown after email verification. Please contact Akomapa for any later offer.</p>}
-        <p className="mt-4 text-sm leading-6 text-[#2F3332]/80 dark:text-[#E6E7E7]/80">If you cancel, the deposit portion is nonrefundable. If you pay in full and Akomapa receives your cancellation request by {IMMERSION_REFUND_REQUEST_CUTOFF_LABEL}, the amount paid above that portion is refundable. From November 30, voluntary cancellation is not refundable. If Akomapa cancels the program or cannot offer you a place, it will refund your full program payment. Applicable legal rights still apply.</p>
-        <p className="mt-4 text-sm leading-6 text-[#2F3332]/80 dark:text-[#E6E7E7]/80">The fee includes accommodation, meals, local transport, and program activities. Akomapa will share the pilot itinerary and any additional costs directly with selected participants. Entry fees and materials are included only where the written offer says so.</p>
-        <label className="mt-7 flex max-w-2xl cursor-pointer items-start gap-3 border border-[#1C1F1E]/20 bg-white p-4 dark:border-[#FCFAEF]/20 dark:bg-[#121514]">
-          <input type="checkbox" checked={registered} onChange={(event) => setRegistered(event.target.checked)} className="mt-1 h-5 w-5 shrink-0 accent-[#0F4C5C]" />
+        <p className="text-sm font-semibold tracking-normal text-[#007C95] dark:text-teal-light">Registration payment{mode === "test" ? " · test checkout" : ""}</p>
+        <h2 id="immersion-payment-title" className="mt-4 font-heading text-3xl font-medium leading-tight md:text-4xl">Have you registered to experience the Immersion Program?</h2>
+        <p className="mt-5 text-base leading-7 text-ink/80 dark:text-mist/80">Selected applicants can verify their registered email to view payment options. The standard program fee is $2,299. A $1,149.50 deposit counts toward it; the remaining balance is due {IMMERSION_BALANCE_DUE_LABEL}. Deposit payers can return to this page to pay the balance. Any individual price is shown after verification. Payment alone does not confirm a place in the cohort.</p>
+        {mode === "live" && <p className="mt-4 text-sm leading-6 text-ink/80 dark:text-mist/80">The standard deadline to start a deposit or full-fee checkout is {IMMERSION_REFUND_REQUEST_CUTOFF_LABEL}. Any individual deadline extension is shown after email verification. Please contact Akomapa for any later offer.</p>}
+        <p className="mt-4 text-sm leading-6 text-ink/80 dark:text-mist/80">If you cancel, the deposit portion is nonrefundable. If you pay in full and Akomapa receives your cancellation request by {IMMERSION_REFUND_REQUEST_CUTOFF_LABEL}, the amount paid above that portion is refundable. From November 30, voluntary cancellation is not refundable. If Akomapa cancels the program or cannot offer you a place, it will refund your full program payment. Applicable legal rights still apply.</p>
+        <p className="mt-4 text-sm leading-6 text-ink/80 dark:text-mist/80">The fee includes accommodation, meals, local transport, and program activities. Akomapa will share the pilot itinerary and any additional costs directly with selected participants. Entry fees and materials are included only where the written offer says so.</p>
+        <label className="mt-7 flex max-w-2xl cursor-pointer items-start gap-3 border border-night/20 bg-white p-4 dark:border-paper/20 dark:bg-night-deep">
+          <input type="checkbox" checked={registered} onChange={(event) => setRegistered(event.target.checked)} className="mt-1 h-5 w-5 shrink-0 accent-teal-deep" />
           <span className="text-sm font-medium leading-6">I have submitted my Immersion Program application and understand that payment does not guarantee acceptance.</span>
         </label>
         {registered && !verified.verified && (
           <form onSubmit={requestLink} className="mt-7 max-w-xl">
             <label htmlFor="immersion-email" className="block text-sm font-semibold">Email address used for your application</label>
-            <input id="immersion-email" type="email" autoComplete="email" required maxLength={254} value={email} onChange={(event) => setEmail(event.target.value)} className="mt-2 min-h-12 w-full rounded-sm border border-[#1C1F1E]/30 bg-white px-4 text-[#1C1F1E] focus-visible:outline-2 focus-visible:outline-[#0F4C5C]" />
-            <button type="submit" disabled={busy} className="mt-3 min-h-12 bg-[#0F4C5C] px-6 py-3 text-sm font-bold text-white disabled:opacity-50">{busy ? "Sending…" : "Send verification link"}</button>
+            <input id="immersion-email" type="email" autoComplete="email" required maxLength={254} value={email} onChange={(event) => setEmail(event.target.value)} className="mt-2 min-h-12 w-full rounded-sm border border-night/30 bg-white px-4 text-night focus-visible:outline-2 focus-visible:outline-teal-deep" />
+            <button type="submit" disabled={busy} className="mt-3 min-h-12 bg-teal-deep px-6 py-3 text-sm font-bold text-white disabled:opacity-50">{busy ? "Sending…" : "Send verification link"}</button>
           </form>
         )}
         {registered && verified.verified && (
@@ -111,16 +111,16 @@ export default function ImmersionPaymentSection({ mode }: { mode: ImmersionMode 
             {verified.paymentStage === "closed" && <p role="status" className="mt-2 text-sm leading-6">Online payment for this option has closed. Please <Link href="/contact" className="underline">contact Akomapa</Link> for help.</p>}
             {(!verified.paymentStage || verified.paymentStage === "unavailable") && <p role="status" className="mt-2 text-sm leading-6">We can’t show payment options right now. Please try again shortly or <Link href="/contact" className="underline">contact us</Link> for help.</p>}
             {(verified.paymentStage === "initial" || verified.paymentStage === "balance") && <>
-              <label className="mt-5 flex max-w-2xl cursor-pointer items-start gap-3 border border-[#1C1F1E]/20 bg-white p-4 dark:border-[#FCFAEF]/20 dark:bg-[#121514]">
-                <input type="checkbox" checked={acceptedTerms} onChange={(event) => setAcceptedTerms(event.target.checked)} className="mt-1 h-5 w-5 shrink-0 accent-[#0F4C5C]" />
+              <label className="mt-5 flex max-w-2xl cursor-pointer items-start gap-3 border border-night/20 bg-white p-4 dark:border-paper/20 dark:bg-night-deep">
+                <input type="checkbox" checked={acceptedTerms} onChange={(event) => setAcceptedTerms(event.target.checked)} className="mt-1 h-5 w-5 shrink-0 accent-teal-deep" />
                 <span className="text-sm leading-6">I have read and agree to the <Link href={IMMERSION_TERMS_PATH} target="_blank" rel="noopener noreferrer" className="font-semibold underline">Immersion payment and refund terms<span className="sr-only"> (opens in a new tab)</span></Link>.</span>
               </label>
               <div className="mt-5 grid gap-3 sm:grid-cols-2">
                 {choices.map(({ choice, label }) => (
-                  <button key={choice} type="button" disabled={busy || !acceptedTerms} onClick={() => void checkout(choice)} className="inline-flex min-h-12 items-center justify-center bg-[#0F4C5C] px-5 py-3 text-center text-sm font-bold text-white transition-colors hover:bg-[#0A3C48] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F4C5C] disabled:opacity-50">{label}<span className="sr-only"> (opens Stripe in a new tab)</span></button>
+                  <button key={choice} type="button" disabled={busy || !acceptedTerms} onClick={() => void checkout(choice)} className="inline-flex min-h-12 items-center justify-center bg-teal-deep px-5 py-3 text-center text-sm font-bold text-white transition-colors hover:bg-[#0A3C48] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-deep disabled:opacity-50">{label}<span className="sr-only"> (opens Stripe in a new tab)</span></button>
                 ))}
               </div>
-              {mode === "test" && <p className="mt-5 text-sm leading-6 text-[#2F3332]/70 dark:text-[#E6E7E7]/70">Use test payment details only; no real charge will be made.</p>}
+              {mode === "test" && <p className="mt-5 text-sm leading-6 text-ink/70 dark:text-mist/70">Use test payment details only; no real charge will be made.</p>}
             </>}
           </div>
         )}

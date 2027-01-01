@@ -1,64 +1,55 @@
-import {
-  EditorialBand,
-  EditorialEyebrow,
-  EditorialHeading,
-  EditorialLead,
-} from "@/components/shared/EditorialPrimitives";
+import SectionIntro from "@/components/shared/SectionIntro";
 import { timeline } from "@/data/timeline";
 
+const years = [...new Set(timeline.map((event) => event.year))];
+
+/** Story by year: a large sticky year on the left while that year's milestones pass on the right. */
 export default function OrganizationalTimeline() {
   return (
-    <EditorialBand
-      tone="white"
-      marker="03"
-      id="our-journey"
-      aria-labelledby="timeline-heading"
-    >
-      <div className="grid gap-8 lg:grid-cols-12 lg:gap-16">
-        <div className="lg:col-span-5">
-          <EditorialEyebrow className="text-[#0F4C5C] dark:text-[#66C4DC]">
-            Our Journey
-          </EditorialEyebrow>
-          <EditorialHeading id="timeline-heading" className="mt-4">
-            Organizational Story
-          </EditorialHeading>
-        </div>
-        <EditorialLead className="max-w-3xl lg:col-span-7 lg:pt-8">
-          From identifying the NCD epidemic to building a student-powered
-          movement for ethical global health leadership.
-        </EditorialLead>
-      </div>
-
-      <ol className="mt-12 border-t border-[#1C1F1E]/15 dark:border-[#FCFAEF]/20">
-        {timeline.map((event, index) => (
-          <li
-            key={event.id}
-            data-timeline-event={event.id}
-            data-milestone={event.milestone || undefined}
-            className="grid gap-5 border-b border-[#1C1F1E]/15 py-7 sm:grid-cols-[7rem_minmax(0,1fr)] sm:gap-8 lg:grid-cols-[10rem_minmax(0,1fr)] lg:py-9 dark:border-[#FCFAEF]/20"
-          >
-            <div className="flex items-baseline gap-3 sm:block">
-              <span
+    <section id="our-journey" aria-labelledby="timeline-heading" className="overflow-clip bg-surface-alt text-fg">
+      <div className="site-container mx-auto px-4 py-20 md:py-28">
+        <SectionIntro
+          id="timeline-heading"
+          title="Organizational Story"
+          lead="From naming the NCD gap to a student-powered movement for ethical global health."
+        />
+        <div className="mt-14 border-t border-hairline">
+          {years.map((year) => (
+            <div key={year} className="grid gap-4 border-b border-hairline py-10 lg:grid-cols-12 lg:gap-12 lg:py-14">
+              <p
                 aria-hidden="true"
-                className="font-subheading text-xs font-bold tracking-[0.2em] text-[#765500] dark:text-[#F5C94D]"
+                className="font-heading text-[clamp(3.5rem,9vw,8rem)] font-medium leading-[0.85] tracking-[-0.05em] text-teal-deep/90 lg:sticky lg:top-28 lg:col-span-5 lg:self-start dark:text-teal-light"
               >
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <p className="font-heading text-2xl font-semibold text-[#0F4C5C] dark:text-[#66C4DC] sm:mt-3">
-                {event.year}
+                {year}
               </p>
+              <ol className="space-y-10 lg:col-span-7">
+                {timeline
+                  .filter((event) => event.year === year)
+                  .map((event) => (
+                    <li
+                      key={event.id}
+                      data-timeline-event={event.id}
+                      data-milestone={event.milestone || undefined}
+                      className="relative pl-8"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={`absolute left-0 top-2.5 h-3 w-3 rounded-full ${event.milestone ? "bg-gold" : "border border-teal-deep/50 dark:border-teal-light/60"}`}
+                      />
+                      <h3 className="font-heading text-2xl font-medium tracking-[-0.02em] md:text-[1.75rem]">
+                        <span className="sr-only">{event.year}: </span>
+                        {event.title}
+                      </h3>
+                      <p className="mt-2 max-w-[52ch] text-base leading-relaxed text-fg-muted md:text-lg">
+                        {event.description}
+                      </p>
+                    </li>
+                  ))}
+              </ol>
             </div>
-            <div className="max-w-3xl">
-              <h3 className="font-heading text-xl font-semibold text-[#1C1F1E] dark:text-[#FCFAEF] md:text-2xl">
-                {event.title}
-              </h3>
-              <p className="mt-3 text-base leading-relaxed text-[#2F3332]/80 dark:text-[#E6E7E7]/80 md:text-lg">
-                {event.description}
-              </p>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </EditorialBand>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }

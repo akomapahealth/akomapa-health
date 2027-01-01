@@ -179,6 +179,19 @@ export function getSentryDsn(env: Env = process.env): string {
   return env.NEXT_PUBLIC_SENTRY_DSN || SENTRY_DSN;
 }
 
+// Sentry's security endpoint ingests CSP violation reports for the DSN's project.
+// https://docs.sentry.io/security-legal-pii/security/security-policy-reporting/
+export function getSentryCspReportUri(env: Env = process.env): string {
+  const dsn = new URL(getSentryDsn(env));
+  const projectId = dsn.pathname.replace(/^\//, "");
+  const uri = new URL(`/api/${projectId}/security/`, dsn.origin);
+  uri.searchParams.set("sentry_key", dsn.username);
+  uri.searchParams.set("sentry_environment", resolveSentryEnvironment(env));
+  const release = resolveSentryRelease(env);
+  if (release) uri.searchParams.set("sentry_release", release);
+  return uri.href;
+}
+
 export function getSentryBaseOptions(env: Env = process.env) {
   const release = resolveSentryRelease(env);
 

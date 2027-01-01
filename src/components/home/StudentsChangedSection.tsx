@@ -3,7 +3,6 @@ import Image from "@/components/common/Image";
 import {
   PublicCta,
   PublicSection,
-  SectionEyebrow,
 } from "@/components/shared/PublicPagePrimitives";
 import { studentsChangedContent } from "@/data/homepage-narrative";
 
@@ -27,25 +26,24 @@ export default function StudentsChangedSection() {
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-[#121514]/58 via-transparent to-transparent"
+              className="absolute inset-0 bg-gradient-to-t from-night-deep/58 via-transparent to-transparent"
             />
           </div>
         </FadeIn>
 
         <FadeIn className="lg:col-span-7">
           <div className="max-w-3xl">
-            <SectionEyebrow tone="gold">Students as Changemakers</SectionEyebrow>
             <h2
               id={headingId}
-              className="mt-4 font-heading text-4xl font-bold leading-tight text-[#FCFAEF] md:text-5xl lg:text-6xl"
+              className="font-heading text-4xl font-medium leading-tight text-paper md:text-5xl lg:text-6xl"
             >
               {studentsChangedContent.heading}
             </h2>
             <div
               aria-hidden="true"
-              className="my-7 h-1 w-24 rounded-full bg-[#eeba2b]"
+              className="my-7 h-1 w-24 rounded-full bg-gold"
             />
-            <p className="text-lg leading-relaxed text-[#FCFAEF]/88 md:text-xl md:leading-relaxed">
+            <p className="text-lg leading-relaxed text-paper/88 md:text-xl md:leading-relaxed">
               {studentsChangedContent.body}
             </p>
             <PublicCta

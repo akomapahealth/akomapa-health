@@ -141,6 +141,12 @@ for (const routeSlug of hubRouteSlugs) {
       await expect(page.getByText("Communities reached")).toBeVisible();
       await expect(page.getByText("Partners engaged")).toBeVisible();
 
+      if (routeSlug === "ug") {
+        await expect(page.locator("[data-hub-metrics] dd .sr-only")).toHaveText(["200+", "50+", "2", "4"]);
+      }
+      if (hub.roster?.leadership.length) {
+        await expect(page.getByRole("button", { name: "Portraits", exact: true })).toHaveAttribute("aria-pressed", "true");
+      }
       await expect(page.getByText(hub.facultyMentorship!.model)).toBeVisible();
 
       const communityStories = hub.communityStories ?? [];

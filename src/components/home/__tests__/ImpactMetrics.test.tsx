@@ -6,7 +6,6 @@ import { healthImpact, leadershipImpact } from "@/data/impact";
 describe("ImpactMetrics", () => {
   it("renders the section heading and description", () => {
     render(<ImpactMetrics />);
-    expect(screen.getByText(/our impact/i)).toBeInTheDocument();
     expect(
       screen.getByRole("heading", {
         level: 2,

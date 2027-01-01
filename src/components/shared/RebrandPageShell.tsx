@@ -9,7 +9,6 @@ import {
   PublicCta,
   PublicSection,
   PublicSectionHeader,
-  SectionEyebrow,
   SurfaceCard,
 } from "@/components/shared/PublicPagePrimitives";
 
@@ -91,18 +90,17 @@ export default function RebrandPageShell({
         tone="cream"
         spacing="spacious"
         withTexture
-        className="border-y border-[#0097b2]/15 dark:border-[#FCFAEF]/10"
+        className="border-y border-teal/15 dark:border-paper/10"
       >
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-7">
-            <SectionEyebrow tone="teal">{eyebrow}</SectionEyebrow>
-            <h1 className="mt-4 font-heading text-4xl font-bold leading-tight text-[#1C1F1E] dark:text-[#FCFAEF] sm:text-5xl lg:text-6xl">
+            <h1 className="font-heading text-4xl font-medium leading-tight text-night dark:text-paper sm:text-5xl lg:text-6xl">
               {title}
             </h1>
-            <p className="mt-6 max-w-3xl font-body text-lg leading-8 text-[#2F3332]/80 dark:text-[#FCFAEF]/75 sm:text-xl">
+            <p className="mt-6 max-w-3xl font-body text-lg leading-8 text-ink/80 dark:text-paper/75 sm:text-xl">
               {description}
             </p>
-            <p className="mt-4 max-w-3xl font-body text-sm leading-6 text-[#2F3332]/65 dark:text-[#FCFAEF]/60">
+            <p className="mt-4 max-w-3xl font-body text-sm leading-6 text-fg-muted">
               {BRAND.taglineSecondary}
             </p>
             <div className="mt-8">
@@ -124,7 +122,7 @@ export default function RebrandPageShell({
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#121514]/50 via-transparent to-transparent"
+                className="absolute inset-0 bg-gradient-to-t from-night-deep/50 via-transparent to-transparent"
               />
             </MediaFrame>
           </div>
@@ -133,7 +131,6 @@ export default function RebrandPageShell({
 
       <PublicSection tone="cream">
         <PublicSectionHeader
-          eyebrow="What This Builds"
           title="Focused work. Shared standards. One mission."
           description="Each page carries the same visual language while leaving space for its own story, program, and next step."
           className="mb-10"
@@ -145,10 +142,10 @@ export default function RebrandPageShell({
                 <IconBadge className="mb-5">
                   <HeartHandshake className="h-5 w-5" aria-hidden="true" />
                 </IconBadge>
-                <h2 className="font-heading text-xl font-bold text-[#1C1F1E] dark:text-[#FCFAEF]">
+                <h2 className="font-heading text-xl font-medium text-night dark:text-paper">
                   {highlight.title}
                 </h2>
-                <p className="mt-3 font-body leading-7 text-[#2F3332]/75 dark:text-[#FCFAEF]/70">
+                <p className="mt-3 font-body leading-7 text-ink/75 dark:text-paper/70">
                   {highlight.description}
                 </p>
               </SurfaceCard>
@@ -156,9 +153,9 @@ export default function RebrandPageShell({
           ))}
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-6 rounded-xl bg-[#0097b2] p-6 text-floralwhite shadow-[0_18px_45px_rgba(0,151,178,0.22)] sm:p-8 md:flex-row md:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-6 rounded-xl bg-teal p-6 text-floralwhite shadow-[0_18px_45px_rgba(6,29,35,0.14)] sm:p-8 md:flex-row md:items-center">
           <div>
-            <h2 className="font-heading text-2xl font-bold">
+            <h2 className="font-heading text-2xl font-medium">
               Help shape what comes next
             </h2>
             <p className="mt-2 max-w-2xl font-body text-floralwhite/85">
@@ -168,7 +165,7 @@ export default function RebrandPageShell({
           </div>
           <Link
             href="/contact"
-            className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-md bg-[#eeba2b] px-5 py-3 font-body font-semibold text-[#1C1F1E] transition-colors hover:bg-[#F5C94D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-floralwhite focus-visible:ring-offset-2 focus-visible:ring-offset-[#0097b2]"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-md bg-gold px-5 py-3 font-body font-semibold text-night transition-colors hover:bg-gold-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-floralwhite focus-visible:ring-offset-2 focus-visible:ring-offset-teal"
           >
             Contact Us
             <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />

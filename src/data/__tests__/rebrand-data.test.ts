@@ -24,6 +24,7 @@ import {
   studentsChangedContent,
 } from "@/data/homepage-narrative";
 import {
+  connectedHubCount,
   futureVision,
   healthImpact,
   impactCategories,
@@ -122,14 +123,17 @@ describe("rebrand content data", () => {
     expect(academyInstructors).toHaveLength(7);
     expect(academyFaculty).toHaveLength(12);
 
-    for (const instructor of academyInstructors) {
-      expect(
-        advisors.some(({ name }) => name === instructor.name),
-      ).toBe(false);
-    }
+    expect(
+      academyInstructors
+        .filter(({ name }) => advisors.some((advisor) => advisor.name === name))
+        .map(({ name }) => name),
+    ).toEqual(["Dr. Shadrack Frimpong"]);
 
     for (const facultyMember of academyFaculty) {
-      if (advisors.some(({ name }) => name === facultyMember.name)) {
+      if (
+        !academyInstructors.includes(facultyMember) &&
+        advisors.some(({ name }) => name === facultyMember.name)
+      ) {
         expect(facultyMember.specialties?.length ?? 0).toBeGreaterThanOrEqual(3);
         expect(facultyMember.image).toBeTruthy();
       }
@@ -138,6 +142,11 @@ describe("rebrand content data", () => {
 
   it("keeps hub missions, statuses, metrics, and map locations consistent", () => {
     expect(communityHubs).toHaveLength(3);
+    expect(communityHubs.find((hub) => hub.routeSlug === "ug")).toMatchObject({
+      metrics: { communityMembersServed: 200, studentsTrained: 50, communitiesReached: 2, partnersEngaged: 4 },
+      metricMinimums: ["communityMembersServed", "studentsTrained"],
+      facultyMentorship: { mentors: expect.arrayContaining(["patrick-ampofo"]) },
+    });
     expect(hubActivities).toHaveLength(8);
     expect(whyHubsMatter).toHaveLength(5);
     expect(hubMissions.map(({ title }) => title)).toEqual([
@@ -168,10 +177,21 @@ describe("rebrand content data", () => {
       const mapLocation = mapById.get(hub.id);
       expect(mapLocation).toBeDefined();
       expect(mapLocation?.type).toBe(
-        hub.status === "in-development" ? "planned-hub" : "active-hub",
+        hub.status === "active" ? "active-hub" : "planned-hub",
       );
       expect(mapLocation?.href).toBe(getHubHref(hub));
     }
+
+    // Active hubs on the map and hub pages must match, so counts stay honest.
+    expect(
+      mapLocations.filter(({ type }) => type === "active-hub").map(({ id }) => id),
+    ).toEqual(
+      communityHubs.filter(({ status }) => status === "active").map(({ id }) => id),
+    );
+    expect(connectedHubCount).toBe(2);
+    expect(
+      mapLocations.filter(({ type }) => type === "planned-hub").map(({ id }) => id),
+    ).toEqual(["nhp-yale-hub", "knust-hub", "uhas-hub"]);
 
     for (const location of mapLocations) {
       expect(location.coordinates.lat).toBeGreaterThanOrEqual(-90);
@@ -332,13 +352,13 @@ describe("rebrand content data", () => {
     ]);
 
     for (const category of impactCategories) {
-      expect(category.metrics).toHaveLength(5);
+      expect(category.metrics.length).toBeGreaterThanOrEqual(5);
       expectUniqueIds(category.metrics);
 
       for (const metric of category.metrics) {
         expect(metric.currentValue).toBeTruthy();
-        expect(metric.futureValue).toBeTruthy();
-        expect(metric.futureYear).toBe(2028);
+        // Homepage-aligned outcome rates have no published 2028 target.
+        if (metric.futureValue) expect(metric.futureYear).toBe(2028);
         expect(metric.icon && metric.icon in LucideIcons).toBe(true);
       }
     }
@@ -380,9 +400,9 @@ describe("get involved content", () => {
     }
   });
 
-  it("marks exactly the two primary pathways as featured", () => {
+  it("marks only the student leader pathway as featured", () => {
     const featured = getInvolvedPathways.filter((pathway) => pathway.featured);
-    expect(featured.map(({ id }) => id)).toEqual(["student-leader", "academy"]);
+    expect(featured.map(({ id }) => id)).toEqual(["student-leader"]);
   });
 
   it("lists current opportunities with valid calls to action", () => {

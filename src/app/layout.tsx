@@ -1,4 +1,6 @@
 import localFont from "next/font/local";
+import { headers } from "next/headers";
+import { SITE_INTRO_SCRIPT } from "@/components/motion/SiteIntro";
 import './globals.css';
 import type { Metadata } from 'next';
 import { cn } from "@/lib/utils";
@@ -23,21 +25,33 @@ import {
 
 const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
-const chillax = localFont({
+// Display voice: Bricolage Grotesque (OFL, opsz+wght variable) replaces the
+// heavy rounded Chillax headings. Source Serif 4 italic is a rare editorial accent.
+const bricolage = localFont({
   src: [
     {
-      path: "../fonts/chillax/Chillax-Semibold.woff2",
-      weight: "600",
-      style: "normal",
-    },
-    {
-      path: "../fonts/chillax/Chillax-Bold.woff2",
-      weight: "700",
+      path: "../fonts/bricolage-grotesque/BricolageGrotesque-Latin-Variable.woff2",
+      weight: "200 800",
       style: "normal",
     },
   ],
-  variable: "--font-chillax",
+  variable: "--font-bricolage",
   display: "swap",
+  adjustFontFallback: "Arial",
+});
+
+const sourceSerif = localFont({
+  src: [
+    {
+      path: "../fonts/source-serif-4/SourceSerif4-Latin-Italic-Variable.woff2",
+      weight: "200 900",
+      style: "italic",
+    },
+  ],
+  variable: "--font-source-serif",
+  display: "swap",
+  preload: false,
+  adjustFontFallback: "Times New Roman",
 });
 
 const plusJakartaSans = localFont({
@@ -52,6 +66,16 @@ const plusJakartaSans = localFont({
   display: "swap",
 });
 
+// Neither family draws the Akan open vowels. This tiny Noto Sans subset leads each stack
+// and only claims (and only downloads for) ɛ ɔ Ɛ Ɔ. Literals: next/font requires them.
+const akanSans = localFont({
+  src: [{ path: "../fonts/akan-supplement/NotoSans-Akan.woff2", weight: "100 900", style: "normal" }],
+  variable: "--font-akan-sans",
+  declarations: [{ prop: "unicode-range", value: "U+0186, U+0190, U+0254, U+025B" }],
+  preload: false,
+  adjustFontFallback: false,
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -59,6 +83,8 @@ export const metadata: Metadata = {
     default: DEFAULT_TITLE,
   },
   description: DEFAULT_DESCRIPTION,
+  applicationName: SITE_NAME,
+  robots: { index: true, follow: true, googleBot: { 'max-image-preview': 'large' } },
   keywords: [
     'global health leadership',
     'ethical health leaders',
@@ -82,9 +108,7 @@ export const metadata: Metadata = {
     apple: [
       { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
     ],
-    other: [
-      { rel: 'manifest', url: '/site.webmanifest' },
-    ],
+    shortcut: '/favicon-32x32.png',
   },
   manifest: '/site.webmanifest',
   openGraph: {
@@ -94,8 +118,6 @@ export const metadata: Metadata = {
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
     siteName: SITE_NAME,
-    // Routes without their own metadata get the generated brand card, never
-    // the homepage screenshot, so a page can't masquerade as the homepage.
     images: [defaultSocialImage()],
   },
   twitter: {
@@ -106,16 +128,27 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  // Set by src/proxy.ts. Reading headers() makes every page render per request, which the CSP nonce requires.
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
   const siteJsonLd = [buildOrganizationJsonLd(), buildWebsiteJsonLd()];
 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: SITE_INTRO_SCRIPT }} />
+        {/* framer-motion server-renders entrance states as inline opacity:0;
+            without JS that content would never appear. */}
+        <noscript
+          dangerouslySetInnerHTML={{
+            __html:
+              '<style>main [style*="opacity:0"]{opacity:1!important;transform:none!important}</style>',
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -127,8 +160,10 @@ export default function RootLayout({
         suppressHydrationWarning
         className={cn(
           "min-h-screen bg-background font-sans antialiased",
-          chillax.variable,
-          plusJakartaSans.variable
+          bricolage.variable,
+          sourceSerif.variable,
+          plusJakartaSans.variable,
+          akanSans.variable
         )}
       >
         <ThemeProvider defaultTheme="system" storageKey={THEME_STORAGE_KEY}>

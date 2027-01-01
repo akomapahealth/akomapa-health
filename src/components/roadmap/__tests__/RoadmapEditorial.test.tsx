@@ -3,7 +3,6 @@ import { describe, expect, it } from "vitest";
 import RoadmapContent from "@/app/(main)/roadmap/Content";
 import RoadmapPhases from "@/components/roadmap/RoadmapPhases";
 import { phases } from "@/components/roadmap/phases";
-import { CONTACT } from "@/config/contact";
 
 describe("Roadmap editorial system", () => {
   it("renders a single h1 and flat hero without emoji ornamentation", () => {
@@ -14,7 +13,7 @@ describe("Roadmap editorial system", () => {
       name: "Building sustainable care, one step at a time.",
     });
     const hero = heading.closest("section");
-    expect(hero).toHaveAttribute("data-editorial-band");
+    expect(hero).toHaveAttribute("data-page-intro");
     expect(heading.textContent).not.toMatch(/🧭|📣/);
     expect(document.querySelectorAll("h1")).toHaveLength(1);
   });
@@ -51,7 +50,7 @@ describe("Roadmap editorial system", () => {
     );
     expect(screen.getByRole("link", { name: /Contact Us/i })).toHaveAttribute(
       "href",
-      CONTACT.email.href,
+      "/contact#contact-form",
     );
   });
 

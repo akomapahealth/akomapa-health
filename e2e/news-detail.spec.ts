@@ -157,7 +157,20 @@ test.describe("News Detail Pages", () => {
 
     const storyImage = page.getByRole("img", { name: /nkwapa clinic dashboard/i });
     await expect(storyImage).toBeVisible();
-    await expect(storyImage).toHaveAttribute("src", /nkwapa-dashboard\.webp/);
+    await expect(storyImage).toHaveAttribute("src", /manager-dashboard-20261112\.png/);
+
+    const demo = page.getByRole("group", { name: "Choose a demo screen" });
+    for (const [name, file] of [
+      ["Station line", "station-line-20261111.png"],
+      ["Volunteer", "volunteer-stations-20261112.png"],
+      ["Manager", "manager-dashboard-20261112.png"],
+    ]) {
+      const button = demo.getByRole("button", { name });
+      await expect(button).toBeEnabled();
+      await button.press("Enter");
+      await expect(button).toHaveAttribute("aria-pressed", "true");
+      await expect(page.getByRole("link", { name: "Enlarge " + name.toLowerCase() })).toHaveAttribute("href", "/static/nkwapa/" + file);
+    }
 
     const cta = page.getByRole("link", { name: /explore nkwapa/i });
     await expect(cta).toBeVisible();
@@ -181,6 +194,28 @@ test.describe("News Detail Pages", () => {
     await expect(
       page.getByRole("heading", { level: 1, name: /nkwapa is live/i }),
     ).toBeVisible({ timeout: 15000 });
+  });
+
+  test("old numeric news links redirect to the story slug", async ({
+    page,
+  }) => {
+    const response = await page.goto("/news/3", {
+      waitUntil: "domcontentloaded",
+    });
+
+    expect(response?.request().redirectedFrom()?.url()).toMatch(/\/news\/3$/);
+    await expect(page).toHaveURL(/\/news\/nkwapa-emr-launch$/);
+    await expect(
+      page.getByRole("heading", { level: 1, name: /nkwapa is live/i }),
+    ).toBeVisible({ timeout: 15000 });
+  });
+
+  test("unknown news ids still return the not-found page", async ({ page }) => {
+    const response = await page.goto("/news/999", {
+      waitUntil: "domcontentloaded",
+    });
+
+    expect(response?.status()).toBe(404);
   });
 
   test("Nkwapa story card on /news links to its detail page", async ({
@@ -211,20 +246,19 @@ test.describe("Announcement modal", () => {
     await expect(modal).toBeVisible({ timeout: 15000 });
     await expect(
       modal.getByRole("heading", {
-        name: "Nkwapa is live! Meet the future of community health records.",
+        name: "Akomapa has a new look",
       }),
     ).toBeVisible();
     await expect(modal.locator("time")).toHaveAttribute(
       "datetime",
-      "2026-10-14T00:00:00.000Z",
+      announcementCampaign.slides[0].publishedAt,
     );
-    await expect(modal.locator("time")).toHaveText("October 14, 2026");
     await expect(
-      modal.getByRole("link", { name: "Explore Nkwapa" }),
+      modal.getByRole("link", { name: "Take a look" }),
     ).toBeVisible();
     await expect(modal.locator("img")).toHaveAttribute(
       "src",
-      /nkwapa-live\.webp/,
+      /new-look\.webp/,
     );
   });
 

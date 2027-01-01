@@ -11,13 +11,13 @@ import {
 import { trackEvent } from "@/lib/analytics";
 
 const primaryButtonClass =
-  "group inline-flex items-center justify-center gap-2 rounded-half px-8 py-6 h-auto text-base sm:text-lg font-medium transition-all duration-300 transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 bg-[#0097b2] hover:bg-[#0097b2]/80 text-[#FCFAEF] shadow-lg hover:shadow-xl focus-visible:ring-[#8DD4E6]";
+  "group inline-flex items-center justify-center gap-2 rounded-half px-8 py-6 h-auto text-base sm:text-lg font-medium transition-all duration-300 transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 bg-teal hover:bg-teal/80 text-paper shadow-lg hover:shadow-xl focus-visible:ring-teal-pale";
 
 const outlineBlueButtonClass =
-  "group inline-flex items-center justify-center gap-2 rounded-half px-8 py-6 h-auto text-base sm:text-lg font-medium transition-all duration-300 transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 border-2 border-[#0097b2] bg-transparent text-[#0097b2] shadow-none hover:bg-[#0097b2]/10 hover:shadow-lg focus-visible:ring-[#8DD4E6] dark:text-[#8DD4E6] dark:hover:bg-[#0097b2]/20";
+  "group inline-flex items-center justify-center gap-2 rounded-half px-8 py-6 h-auto text-base sm:text-lg font-medium transition-all duration-300 transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 border-2 border-teal bg-transparent text-teal shadow-none hover:bg-teal/10 hover:shadow-lg focus-visible:ring-teal-pale dark:text-teal-pale dark:hover:bg-teal/20";
 
 const outlineGoldButtonClass =
-  "group inline-flex items-center justify-center gap-2 rounded-half px-8 py-6 h-auto text-base sm:text-lg font-medium transition-all duration-300 transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 border-2 border-[#eeba2b] bg-transparent text-[#eeba2b] shadow-none hover:bg-[#eeba2b]/10 hover:shadow-lg focus-visible:ring-[#F5C94D] dark:text-[#F5C94D] dark:hover:bg-[#eeba2b]/20";
+  "group inline-flex items-center justify-center gap-2 rounded-half px-8 py-6 h-auto text-base sm:text-lg font-medium transition-all duration-300 transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 border-2 border-gold bg-transparent text-gold shadow-none hover:bg-gold/10 hover:shadow-lg focus-visible:ring-gold-light dark:text-gold-light dark:hover:bg-gold/20";
 
 export type SecondaryButton = { label: string; href: string };
 
@@ -41,17 +41,17 @@ export default function LeadershipApplicationCTA({
   secondaryButtons = [],
 }: LeadershipApplicationCTAProps) {
   return (
-    <section className="py-16 md:py-24 bg-[#FCFAEF] dark:bg-[#1C1F1E]">
+    <section className="py-16 md:py-24 bg-paper dark:bg-night">
       <div className="site-container mx-auto px-4">
         <div className="max-w-3xl mx-auto text-center space-y-6">
-          <h2 className="text-3xl md:text-4xl font-bold text-[#1C1F1E] dark:text-[#FCFAEF]">
+          <h2 className="text-3xl md:text-4xl font-bold text-night dark:text-paper">
             {title}
           </h2>
-          <p className="text-lg text-[#2F3332] dark:text-[#E6E7E7] leading-relaxed">
+          <p className="text-lg text-ink dark:text-mist leading-relaxed">
             {shortDescription}
           </p>
           {description ? (
-            <p className="text-lg text-[#2F3332] dark:text-[#E6E7E7] leading-relaxed">
+            <p className="text-lg text-ink dark:text-mist leading-relaxed">
               {description}
             </p>
           ) : null}

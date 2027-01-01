@@ -52,3 +52,20 @@ test.describe("Homepage static hero", () => {
     await expect(page.getByRole("button", { name: /next slide/i })).toHaveCount(0);
   });
 });
+
+test("visitors can browse field photos and return to the opener", async ({ page }) => {
+  await dismissAnnouncementPopup(page);
+  await page.goto("/");
+  const opener = page.getByRole("button", { name: "View photos" });
+  await opener.click();
+  const gallery = page.getByRole("dialog", { name: "Community health photographs" });
+  await expect(gallery).toBeVisible();
+  await expect(gallery.getByRole("button", { name: "Close photos" })).toBeFocused();
+  await page.keyboard.press("ArrowLeft");
+  await expect(gallery).toContainText("4 / 4");
+  await gallery.getByRole("button", { name: "Next photo" }).click();
+  await expect(gallery).toContainText("1 / 4");
+  await page.keyboard.press("Escape");
+  await expect(gallery).toBeHidden();
+  await expect(opener).toBeFocused();
+});

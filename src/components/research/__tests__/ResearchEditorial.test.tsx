@@ -11,13 +11,12 @@ describe("Research listing editorial", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: /Evidence-based research driving healthcare innovation/i,
+        name: /Evidence that changes how care is delivered/i,
       }),
     ).toBeInTheDocument();
 
-    const bands = container.querySelectorAll("[data-editorial-band]");
-    expect(bands.length).toBeGreaterThanOrEqual(3);
-    expect(bands[0]).toHaveAttribute("data-editorial-tone", "teal");
+    expect(container.querySelector("[data-page-intro]")).toBeInTheDocument();
+    expect(container.querySelector("[data-closing-call]")).toBeInTheDocument();
 
     const readLinks = screen.getAllByRole("link", { name: /Read Paper/i });
     expect(readLinks).toHaveLength(researchPapers.length);

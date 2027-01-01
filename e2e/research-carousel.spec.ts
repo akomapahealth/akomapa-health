@@ -1,4 +1,5 @@
 import { expect, type Page } from '@playwright/test';
+import { academicAndResearchPartnerLogos } from '../src/data/partnerships';
 import { test } from './media/playwright';
 import { announcementCampaign } from '../src/data/announcements';
 
@@ -52,25 +53,15 @@ test.describe('Homepage partner logos', () => {
         await expect(carousel).toBeVisible();
 
         const logos = carousel.locator('img');
-        expect(await logos.count()).toBeGreaterThanOrEqual(12);
-        await expect(logos.first()).toBeVisible();
-
-        // The marquee track is wider than the (overflow-hidden) viewport...
-        const { trackWidth, viewportWidth, overflowX } = await carousel.evaluate(
-          (el) => {
-            const element = el as HTMLElement;
-            const track = element.firstElementChild as HTMLElement | null;
-            return {
-              trackWidth: track?.scrollWidth ?? 0,
-              viewportWidth: element.clientWidth,
-              overflowX: getComputedStyle(element).overflowX,
-            };
-          }
-        );
-        expect(overflowX).toBe('hidden');
-        expect(trackWidth).toBeGreaterThan(viewportWidth);
-
-        // ...but it must not cause horizontal overflow on the page.
+        await expect(logos).toHaveCount(academicAndResearchPartnerLogos.length);
+        for (const partner of academicAndResearchPartnerLogos) {
+          const logo = carousel.getByAltText(`${partner.name} logo`, { exact: true });
+          await expect(logo).toBeVisible();
+          expect(await logo.evaluate((img) => {
+            const rect = img.getBoundingClientRect();
+            return rect.left >= 0 && rect.right <= window.innerWidth;
+          })).toBe(true);
+        }
         expect(await hasHorizontalOverflow(page)).toBe(false);
       });
     }

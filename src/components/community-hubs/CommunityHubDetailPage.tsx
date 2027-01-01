@@ -1,3 +1,4 @@
+import HubSectionLinks from "./HubSectionLinks";
 import HubDetailHero from "@/components/community-hubs/HubDetailHero";
 import HubInnovation from "@/components/community-hubs/HubInnovation";
 import HubMetrics from "@/components/community-hubs/HubMetrics";
@@ -12,10 +13,25 @@ type CommunityHubDetailPageProps = {
   hub: CommunityHub;
 };
 
-export default function CommunityHubDetailPage({ hub }: CommunityHubDetailPageProps) {
+export default function CommunityHubDetailPage({
+  hub,
+}: CommunityHubDetailPageProps) {
   return (
     <>
       <HubDetailHero hub={hub} />
+      <HubSectionLinks>
+        <a href="#hub-metrics">Impact</a>
+        {hub.roster?.leadership.length ? (
+          <a href="#hub-leadership">Leadership</a>
+        ) : null}
+        {hub.roster?.volunteers.length ? (
+          <a href="#hub-volunteers">Volunteers</a>
+        ) : null}
+        <a href="#community-stories">Stories</a>
+        {hub.facultyMentorship && <a href="#faculty-mentorship">Mentorship</a>}
+        <a href="#hub-research">Research</a>
+        <a href="#hub-innovation">Innovation</a>
+      </HubSectionLinks>
       <HubMetrics hub={hub} />
       <HubPeopleSection
         hubName={hub.name}
@@ -24,6 +40,7 @@ export default function CommunityHubDetailPage({ hub }: CommunityHubDetailPagePr
       />
       <StoriesSection
         title="Community Stories"
+        outreachHub={hub.routeSlug}
         stories={hub.communityStories}
         emptyState={hubEmptyStates.communityStories}
         sectionId="community-stories"
@@ -36,8 +53,16 @@ export default function CommunityHubDetailPage({ hub }: CommunityHubDetailPagePr
         tone="teal"
       />
       <MentorshipSection mentorship={hub.facultyMentorship} />
-      <HubResearch items={hub.research} emptyState={hubEmptyStates.research} />
-      <HubInnovation items={hub.innovations} emptyState={hubEmptyStates.innovation} />
+      <div className="hub-updates">
+        <HubResearch
+          items={hub.research}
+          emptyState={hubEmptyStates.research}
+        />
+        <HubInnovation
+          items={hub.innovations}
+          emptyState={hubEmptyStates.innovation}
+        />
+      </div>
     </>
   );
 }

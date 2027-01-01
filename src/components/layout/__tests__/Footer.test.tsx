@@ -30,7 +30,7 @@ describe("Footer", () => {
     const footer = screen.getByRole("contentinfo");
 
     expect(footer).toHaveAttribute("data-site-footer");
-    expect(footer).toHaveClass("bg-[#FCFAEF]");
+    expect(footer).toHaveClass("dark", "bg-teal-midnight");
     expect(footer).toHaveTextContent(BRAND.footerMission);
     expect(footer).toHaveTextContent(BRAND.legalNotice);
     expect(
@@ -76,6 +76,34 @@ describe("Footer", () => {
     expect(
       within(footer).getByRole("link", { name: "Cookie Policy" }),
     ).toHaveAttribute("href", "/cookie-policy");
+  });
+
+  it("lists each directory destination once, including pages with no other home", () => {
+    renderFooter();
+
+    const footer = screen.getByRole("contentinfo");
+    const directory = footer.querySelector("[data-footer-grid]")!;
+    const hrefs = Array.from(directory.querySelectorAll("a"), (link) =>
+      link.getAttribute("href"),
+    );
+    expect(new Set(hrefs).size).toBe(hrefs.length);
+
+    for (const [name, href] of [
+      ["Academy", "/academy"],
+      ["Immersion Program", "/global-health-immersion-program"],
+      ["Roadmap", "/roadmap"],
+      ["Resources", "/resources"],
+    ]) {
+      expect(within(footer).getByRole("link", { name })).toHaveAttribute("href", href);
+    }
+    expect(within(footer).queryByRole("link", { name: "Programs" })).toBeNull();
+  });
+
+  it("exposes the social links as a named group", () => {
+    renderFooter();
+
+    const group = screen.getByRole("group", { name: "Follow Akomapa Health" });
+    expect(within(group).getAllByRole("link")).toHaveLength(4);
   });
 
   it("lets visitors revisit their cookie choice from every page", async () => {

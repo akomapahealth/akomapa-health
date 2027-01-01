@@ -1,62 +1,38 @@
-"use client";
+import type { ReactNode } from "react";
+import type { FadeDirection } from "@/lib/motion/tokens";
 
-import { motion, type Variants } from "framer-motion";
-import { ReactNode } from "react";
-import {
-  defaultScrollViewport,
-  defaultStaggerScrollViewport,
-  fadeUpStaggerContainerVariants,
-  fadeUpStaggerItemVariants,
-  fadeUpVariants,
-  motionDurations,
-  type FadeDirection,
-} from "@/lib/motion/tokens";
+/*
+ * Scroll reveals as plain markup. The site-wide ScrollDirector (GSAP) animates anything
+ * marked `data-motion="fade"` / `"stagger"`, so these render finished on the server, work
+ * without JavaScript, and share the homepage's easing and timing. Reduced motion: no-op.
+ *
+ * `once` and `amount` are accepted for call-site compatibility; reveals always play once.
+ */
 
-type FadeInDirection = FadeDirection;
-
-/** Matches Framer Motion whileInView viewport — tall sections need `"some"` so any visibility triggers. */
 type ViewportAmount = number | "some" | "all";
 
 type FadeInProps = {
   children: ReactNode;
   className?: string;
-  direction?: FadeInDirection;
+  direction?: FadeDirection;
   delay?: number;
   duration?: number;
   once?: boolean;
   amount?: ViewportAmount;
-  as?: keyof typeof motionElements;
+  as?: "div" | "li";
 };
 
-const motionElements = {
-  div: motion.div,
-  li: motion.li,
-};
-
-export function FadeIn({
-  children,
-  className = "",
-  direction = "up",
-  delay = 0,
-  duration = motionDurations.enter,
-  once = true,
-  amount = defaultScrollViewport.amount,
-  as = "div",
-}: FadeInProps) {
-  const variants: Variants = fadeUpVariants({ direction, duration, delay });
-
-  const MotionComponent = motionElements[as];
-
+export function FadeIn({ children, className, direction = "up", delay = 0, as: Tag = "div" }: FadeInProps) {
   return (
-    <MotionComponent
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once, amount }}
-      variants={variants}
-      className={className}
+    <Tag
+      data-reveal
+      data-motion="fade"
+      data-direction={direction}
+      data-delay={delay || undefined}
+      className={className || undefined}
     >
       {children}
-    </MotionComponent>
+    </Tag>
   );
 }
 
@@ -71,50 +47,25 @@ type FadeInStaggerProps = {
   amount?: ViewportAmount;
 };
 
-export function FadeInStagger({
-  children,
-  className = "",
-  staggerDelay = motionDurations.staggerContainer,
-  once = true,
-  amount = defaultStaggerScrollViewport.amount,
-}: FadeInStaggerProps) {
-  const containerVariants: Variants =
-    fadeUpStaggerContainerVariants(staggerDelay);
-
+export function FadeInStagger({ children, className }: FadeInStaggerProps) {
   return (
-    <motion.div
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once, amount }}
-      variants={containerVariants}
-      className={className}
-    >
+    <div data-reveal data-motion="stagger" className={className || undefined}>
       {children}
-    </motion.div>
+    </div>
   );
 }
 
 type FadeInStaggerItemProps = {
   children: ReactNode;
   className?: string;
-  direction?: FadeInDirection;
+  direction?: FadeDirection;
   duration?: number;
 };
 
-export function FadeInStaggerItem({
-  children,
-  className = "",
-  direction = "up",
-  duration = motionDurations.enter,
-}: FadeInStaggerItemProps) {
-  const itemVariants: Variants = fadeUpStaggerItemVariants({
-    direction,
-    duration,
-  });
-
+export function FadeInStaggerItem({ children, className }: FadeInStaggerItemProps) {
   return (
-    <motion.div variants={itemVariants} className={className}>
+    <div data-reveal data-motion-item className={className || undefined}>
       {children}
-    </motion.div>
+    </div>
   );
 }

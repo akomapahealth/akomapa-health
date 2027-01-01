@@ -1,47 +1,155 @@
 @import "tailwindcss";
+@import "./editorial.css";
+@import "./directories.css";
+@import "./motion.css";
 @import "tw-animate-css";
+@plugin "@tailwindcss/typography";
 
 @source "../**/*.{ts,tsx}";
 
 @custom-variant dark (&:is(.dark *));
 
+/*
+ * Akomapa design tokens — single source of truth.
+ * Layer 1: named palette primitives (theme-independent). Legacy hex classes were
+ *          codemodded onto these names, so retuning a value here re-themes every page.
+ * Layer 2: semantic roles (canvas, fg, brand…) that flip between light and dark.
+ */
+@theme {
+  /* ── Brand palette (2026-12 colour system) ──
+     Teal-deep anchors, ivory dominates, gold punctuates, coastal aqua
+     supports. teal-soft and teal-midnight are golden-ratio derivations. */
+  --color-teal-deep: #0f4c5c;     /* foundation: headings, anchor surfaces, solid buttons */
+  --color-teal: #00758c;          /* working teal: links, controls (5.08:1 on ivory) */
+  --color-teal-strong: #00657a;   /* teal hover/active */
+  --color-teal-bright: #0097b2;   /* heritage logo teal: logos, decoration, large text on dark only */
+  --color-teal-soft: #8dc1cf;     /* coastal aqua: graphics, secondary accents, text on teal-deep */
+  --color-teal-midnight: #061d23; /* darkest brand shade: dark canvas, footer, editorial night */
+  --color-gold: #eeba2b;          /* official accent: top-priority actions, deliberate emphasis */
+  --color-gold-light: #f5c94d;    /* gold on dark grounds, gold hover */
+  --color-gold-deep: #8a6408;     /* gold as text/marks on light grounds (5.1:1 on ivory) */
+  --color-gold-ink: #8a6100;
+  /* Supporting neutrals */
+  --color-ivory: #faf9f4;         /* dominant light canvas */
+  --color-sand: #f0eee7;          /* alternate editorial sections */
+  --color-aqua-mist: #e4f1f2;     /* subtle teal-tinted surfaces */
+  --color-slate-muted: #526669;   /* secondary text on light grounds (5.2:1 on sand) */
+  --color-ink: #2f3332;           /* body text (12:1 on ivory) */
+  --color-ink-soft: #3f4f52;
+  /* Status (light / on-dark pairs, all ≥4.5:1 on their ground) */
+  --color-error: #b42318;
+  --color-error-soft: #f4a39b;
+  --color-success: #1f7a4d;
+  --color-success-soft: #7fd1a4;
+  --color-warning: #8a6408;
+  --color-warning-soft: #f5c94d;
+  --color-info: #00758c;
+  --color-info-soft: #8dc1cf;
+
+  /* Established names, retuned onto the palette above so every existing
+     utility follows it. Prefer the brand names in new code. */
+  --color-paper: var(--color-ivory);
+  --color-paper-2: var(--color-sand);
+  --color-paper-line: #d9d6cb;
+  --color-paper-dim: #b8b5a8;
+  --color-ink-muted: var(--color-slate-muted);
+  --color-night: #0b252c;         /* dark-mode surface (teal-tinted, not neutral) */
+  --color-night-deep: var(--color-teal-midnight);
+  --color-night-raised: #102f37;
+  --color-mist: #e6e7e7;
+  --color-mist-dim: #c1c3c3;
+  --color-teal-night: var(--color-teal-midnight);
+  --color-teal-light: var(--color-teal-soft);
+  --color-teal-pale: #b9d9e1;
+  --color-teal-wash: var(--color-aqua-mist);
+
+  /* Legacy names from the retired v3 tailwind.config.ts (never loaded under v4,
+     so these classes rendered nothing). Aliased so old markup resolves. */
+  --color-floralwhite: var(--color-paper);
+  --color-lapis: var(--color-teal);
+  --color-skobeloff: var(--color-teal);
+  --color-amber: var(--color-gold);
+  --color-onyx: var(--color-ink);
+  --color-onyx-500: var(--color-ink-soft);
+  --color-onyx-600: var(--color-ink);
+
+  /* Fluid type scale (display steps only; UI sizes stay on Tailwind's scale) */
+  --text-display: clamp(2.5rem, 1.7rem + 2.8vw, 4.5rem);
+  --text-display--line-height: 1.02;
+  --text-headline: clamp(2rem, 1.35rem + 2.6vw, 3.75rem);
+  --text-headline--line-height: 1.06;
+  --text-title: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+  --text-title--line-height: 1.15;
+
+  /* Motion tokens (mirrored in src/lib/motion/tokens.ts) */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  /* Motion system.
+     ease-out-expo: things arriving. ease-ui: hover/press/menus (fast start,
+     soft landing). ease-move: things travelling on screen (morphs, lines). */
+  --ease-ui: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-move: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-micro: 160ms;
+  --duration-ui: 220ms;
+  --duration-morph: 450ms;
+  --duration-enter: 500ms;
+  --stagger-step: 60ms;
+
+  --radius-pill: 9999px;
+  --radius-card: 1.25rem;
+}
+
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-plus-jakarta-sans);
-  --font-heading: var(--font-chillax);
-  --font-subheading: var(--font-plus-jakarta-sans);
-  --font-accent: var(--font-chillax);
-  --font-body: var(--font-plus-jakarta-sans);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
+  /* Type families: inline because next/font defines its variables on <body>, not :root */
+  /* Akan supplements lead each stack; unicode-range limits them to ɛ ɔ Ɛ Ɔ */
+  --font-sans: var(--font-akan-sans), var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-akan-sans), var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-subheading: var(--font-akan-sans), var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-akan-sans), var(--font-bricolage), var(--font-plus-jakarta-sans), ui-sans-serif, sans-serif;
+  --font-accent: var(--font-akan-sans), var(--font-bricolage), var(--font-plus-jakarta-sans), ui-sans-serif, sans-serif;
+  --font-serif: var(--font-source-serif), Georgia, "Times New Roman", serif;
+
+  /* Semantic roles */
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-surface-inverse: var(--surface-inverse);
+  --color-surface-tint: var(--surface-tint);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-inverse: var(--fg-inverse);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-on: var(--brand-on);
+  --color-accent-on: var(--accent-on);
+  --color-hairline: var(--hairline);
+  --color-focus: var(--focus);
+
+  /* shadcn compatibility (previously space-separated RGB triples, which Tailwind v4
+     emitted as invalid colors; now real colors mapped onto the semantic roles) */
+  --color-background: var(--canvas);
+  --color-foreground: var(--fg);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--fg);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--fg);
+  --color-primary: var(--brand);
+  --color-primary-foreground: var(--brand-on);
+  --color-secondary: var(--surface-alt);
+  --color-secondary-foreground: var(--fg);
+  --color-muted: var(--surface-alt);
+  --color-muted-foreground: var(--fg-muted);
+  --color-accent: var(--color-gold);
+  --color-accent-foreground: var(--color-night);
+  --color-destructive: var(--status-error);
+  --color-status-error: var(--status-error);
+  --color-status-success: var(--status-success);
+  --color-status-warning: var(--status-warning);
+  --color-status-info: var(--status-info);
+  --color-border: var(--hairline);
+  --color-input: var(--hairline-strong);
+  --color-ring: var(--focus);
+
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -49,112 +157,154 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: 252 250 239;
-  --foreground: 47 51 50;
-  --card: 252 250 239;
-  --card-foreground: 47 51 50;
-  --popover: 252 250 239;
-  --popover-foreground: 47 51 50;
-  --primary: 0 151 178;
-  --primary-foreground: 252 250 239;
-  --secondary: 0 151 178;
-  --secondary-foreground: 252 250 239;
-  --muted: 47 51 50;
-  --muted-foreground: 47 51 50;
-  --accent: 238 186 43;
-  --accent-foreground: 252 250 239;
-  --destructive: 238 186 43;
-  --destructive-foreground: 252 250 239;
-  --border: 47 51 50;
-  --input: 47 51 50;
-  --ring: 0 151 178;
-
-  /* Chart colors */
-  --chart-1: 0 151 178;
-  --chart-2: 0 151 178;
-  --chart-3: 238 186 43;
-  --chart-4: 47 51 50;
-  --chart-5: 252 250 239;
-
-  /* Sidebar colors */
-  --sidebar: 0 151 178;
-  --sidebar-foreground: 252 250 239;
-  --sidebar-primary: 0 151 178;
-  --sidebar-primary-foreground: 252 250 239;
-  --sidebar-accent: 238 186 43;
-  --sidebar-accent-foreground: 252 250 239;
-  --sidebar-border: 252 250 239;
-  --sidebar-ring: 252 250 239;
+  --radius: 0.75rem;
+  --canvas: var(--color-paper);
+  --surface: #ffffff;
+  --surface-alt: var(--color-paper-2);
+  --surface-inverse: var(--color-teal-deep);
+  --surface-tint: var(--color-aqua-mist);
+  --fg: var(--color-ink);
+  --fg-muted: var(--color-ink-muted);
+  --fg-inverse: var(--color-paper);
+  --brand: var(--color-teal);
+  --brand-strong: var(--color-teal-deep);
+  --brand-on: var(--color-paper);
+  --accent-on: var(--color-night);
+  --hairline: rgb(6 29 35 / 0.13);
+  --hairline-strong: rgb(6 29 35 / 0.28);
+  /* Gold fails non-text contrast on ivory (1.6:1); teal-deep is 8–9.5:1 on
+     every light ground. Dark grounds switch to gold-light below. */
+  --focus: var(--color-teal-deep);
+  --status-error: var(--color-error);
+  --status-success: var(--color-success);
+  --status-warning: var(--color-warning);
+  --status-info: var(--color-info);
 }
 
 .dark {
-  --background: 47 51 50;
-  --foreground: 252 250 239;
-  --card: 0 151 178;
-  --card-foreground: 252 250 239;
-  --popover: 0 151 178;
-  --popover-foreground: 252 250 239;
-  --primary: 0 151 178;
-  --primary-foreground: 252 250 239;
-  --secondary: 0 151 178;
-  --secondary-foreground: 252 250 239;
-  --muted: 252 250 239;
-  --muted-foreground: 252 250 239;
-  --accent: 238 186 43;
-  --accent-foreground: 252 250 239;
-  --destructive: 238 186 43;
-  --destructive-foreground: 252 250 239;
-  --border: 252 250 239;
-  --input: 252 250 239;
-  --ring: 252 250 239;
+  --canvas: var(--color-night-deep);
+  --surface: var(--color-night);
+  --surface-alt: var(--color-night-raised);
+  --surface-inverse: var(--color-teal-night);
+  --surface-tint: #0c2c34;
+  --fg: var(--color-mist);
+  --fg-muted: #a9bdc1;
+  --fg-inverse: var(--color-paper);
+  --brand: var(--color-teal-light);
+  --brand-strong: var(--color-teal-pale);
+  --brand-on: var(--color-night-deep);
+  --accent-on: var(--color-night);
+  --hairline: rgb(228 241 242 / 0.14);
+  --hairline-strong: rgb(228 241 242 / 0.28);
+  --focus: var(--color-gold-light);
+  --status-error: var(--color-error-soft);
+  --status-success: var(--color-success-soft);
+  --status-warning: var(--color-warning-soft);
+  --status-info: var(--color-info-soft);
 }
 
-/* Base Font Styles */
-h1, h2, h3, h4 {
-  @apply font-heading font-bold;
+/* Base type lives in @layer base so font/leading/tracking utilities can override it. */
+@layer base {
+/* Type: Bricolage Grotesque display, Plus Jakarta Sans for everything else */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-akan-sans), var(--font-bricolage), var(--font-plus-jakarta-sans), ui-sans-serif, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.016em;
+  /* Arbitrary text-[size] utilities set no line-height; without this, headings
+     inherit the body's 1.5 and display lines drift apart. */
+  line-height: 1.12;
+  text-wrap: balance;
+  font-optical-sizing: auto;
 }
 
-h5, h6 {
-  @apply font-heading font-semibold;
+h1 { letter-spacing: -0.026em; }
+
+
 }
 
 :is(h1, h2, h3, h4)[class*="font-light"] {
-  font-weight: 600;
+  font-weight: 400;
 }
 
+
 body {
-  @apply font-body font-normal;
+  font-family: var(--font-akan-sans), var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 400;
+}
+
+p, li, dd, blockquote {
+  text-wrap: pretty;
 }
 
 .accent-text {
-  @apply font-accent;
+  font-family: var(--font-akan-sans), var(--font-bricolage), var(--font-plus-jakarta-sans), ui-sans-serif, sans-serif;
+}
+
+/* Reduced motion: scroll reveals (FadeIn & co.) are present immediately.
+   CSS rather than a JS branch so server and client markup stay identical. */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Browser surfaces carry the palette too */
+::selection {
+  background: rgb(238 186 43 / 0.45);
+  color: var(--color-teal-midnight);
+}
+
+:root {
+  accent-color: var(--color-teal);
+  caret-color: var(--color-teal);
+  scrollbar-color: rgb(6 29 35 / 0.3) transparent;
+}
+
+.dark {
+  accent-color: var(--color-teal-light);
+  caret-color: var(--color-gold-light);
+  scrollbar-color: rgb(228 241 242 / 0.28) transparent;
+}
+
+a {
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: from-font;
 }
 
 /* Button hover states */
-button:hover, 
+button:hover,
 a:hover {
-  @apply transition-colors duration-200;
+  transition-property: color, background-color, border-color, text-decoration-color;
+  transition-duration: var(--duration-micro);
 }
 
-/* Custom focus styles using standard CSS */
 :focus-visible {
-  outline: 2px solid #eeba2b;
-  outline-offset: 2px;
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* Dark grounds inside the light theme: gold-light ring (≥3.4:1 on teal,
+   6:1 on teal-deep, 11:1 on midnight). Custom properties inherit, so every
+   control inside the band picks it up. */
+:where(.bg-teal-deep, .bg-teal, .bg-teal-night, .bg-teal-midnight, .bg-night,
+  .bg-night-deep, .bg-surface-inverse, [data-ground="dark"]) {
+  --focus: var(--color-gold-light);
 }
 
 @layer base {
   * {
-    @apply border-border;
+    border-color: var(--hairline);
   }
   button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
   body {
-    @apply bg-background text-foreground font-body;
+    background-color: var(--canvas);
+    color: var(--fg);
   }
-  
+
   html {
     transition: background-color 0.3s ease;
   }
@@ -225,12 +375,12 @@ html.dark {
 
 .homepage-hover-card {
   --homepage-hover-transform: translateY(-4px);
-  --homepage-hover-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+  --homepage-hover-shadow: 0 12px 24px rgb(6 29 35 / 0.1);
 }
 
 .homepage-hover-panel {
   --homepage-hover-transform: translateY(-2px);
-  --homepage-hover-shadow: 0 28px 80px rgba(15, 76, 92, 0.22);
+  --homepage-hover-shadow: 0 20px 48px rgb(6 29 35 / 0.14);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -338,49 +488,108 @@ html.dark {
 @keyframes hero-entrance {
   from {
     opacity: 0;
-    transform: translateY(1.5rem);
+    transform: translateY(1rem);
   }
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@keyframes hero-scroll-cue-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes hero-scroll-bounce {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(4px);
   }
 }
 
 .hero-entrance {
-  animation: hero-entrance 0.7s ease-out 0.15s both;
-}
-
-.hero-scroll-cue {
-  animation: hero-scroll-cue-in 1s ease-out 1.2s both;
-}
-
-.hero-scroll-chevron {
-  animation: hero-scroll-bounce 1.5s ease-in-out infinite;
+  animation: hero-entrance 0.9s var(--ease-out-expo) 0.1s both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-entrance,
-  .hero-scroll-cue,
-  .hero-scroll-chevron {
+  .hero-entrance {
     animation: none;
   }
+}
+
+/* Shared-element morph (blog card image → article lead image). */
+::view-transition-group(.media-morph) {
+  animation-duration: var(--duration-morph);
+  animation-timing-function: var(--ease-move);
+}
+/* Named images that have no partner on the next page (the other cards)
+   would otherwise linger as fading ghosts above the new page. */
+::view-transition-old(*):only-child {
+  display: none;
+}
+::view-transition-new(*):only-child {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Hero photo parallax: the photo trails the page by ~0.12x as the hero
+   scrolls away. CSS scroll-driven, so no JS, no hydration risk; browsers
+   without view timelines and reduced-motion users get the static image.
+   scale(1.24) overscans 12% per side, exactly the travel, so no edge shows
+   (more travel would crop faces in the field photos). The clipping
+   wrapper must use overflow: clip; overflow: hidden makes it a scroll
+   container and view() would bind to it and never progress. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .parallax-hero {
+      animation: parallax-hero linear both;
+      animation-timeline: view();
+      animation-range: exit;
+      will-change: transform;
+    }
+  }
+}
+
+@keyframes parallax-hero {
+  from { transform: translate3d(0, 0, 0) scale(1.24); }
+  to { transform: translate3d(0, 12%, 0) scale(1.24); }
+}
+
+/* Long-form articles (@tailwindcss/typography). Colours bind to semantic
+   roles, so the same rules serve light and dark without prose-invert. */
+.prose {
+  --tw-prose-body: var(--fg);
+  --tw-prose-headings: var(--fg);
+  --tw-prose-lead: var(--fg-muted);
+  --tw-prose-links: var(--brand);
+  --tw-prose-bold: var(--fg);
+  --tw-prose-counters: var(--fg-muted);
+  --tw-prose-bullets: var(--color-teal-soft);
+  --tw-prose-hr: var(--hairline);
+  --tw-prose-quotes: var(--brand-strong);
+  --tw-prose-quote-borders: transparent;
+  --tw-prose-captions: var(--fg-muted);
+  --tw-prose-code: var(--fg);
+  --tw-prose-th-borders: var(--hairline-strong);
+  --tw-prose-td-borders: var(--hairline);
+  max-width: 37em; /* ~70 characters; ch is wide in Plus Jakarta Sans */
+}
+
+.prose :where(h2, h3, h4):not(:where(.not-prose *)) {
+  font-family: var(--font-akan-sans), var(--font-bricolage), var(--font-plus-jakarta-sans), ui-sans-serif, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.016em;
+}
+
+.prose :where(a):not(:where(.not-prose *)) {
+  font-weight: 500;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: from-font;
+}
+
+/* Pull line, not a side-striped box */
+.prose :where(blockquote):not(:where(.not-prose *)) {
+  margin-block: 2.5em;
+  padding-inline-start: 0;
+  font-family: var(--font-source-serif), Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: 1.4em;
+  font-weight: 400;
+  line-height: 1.4;
 }

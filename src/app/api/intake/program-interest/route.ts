@@ -4,5 +4,5 @@ import { createIntakePostHandler } from "@/lib/intake/server/handler";
 export const POST = createIntakePostHandler({
   formType: "program_interest",
   schema: programInterestSchema,
-  defaultSourcePath: "/programs",
+  defaultSourcePath: "/academy",
 });

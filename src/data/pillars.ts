@@ -71,7 +71,7 @@ export const pillars: Pillar[] = [
       alt: "Akomapa students reviewing research and health systems work together",
       position: "center",
     },
-    color: "#66C4DC",
+    color: "#8DC1CF",
     features: [
       "Nkwapa EMR",
       "Digital Health",

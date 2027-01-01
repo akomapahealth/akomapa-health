@@ -4,6 +4,6 @@
   <path d="M50 22C46 35 54 35 50 58" stroke="#E2B13C" stroke-width="2.5" stroke-linecap="round"/>
   <path d="M38 40H62" stroke="#0F4C5C" stroke-width="2.5" stroke-linecap="round"/>
   <text x="88" y="36" fill="#0F4C5C" font-size="18" font-family="Arial,Helvetica,sans-serif" font-weight="600">MoFA</text>
-  <text x="88" y="56" fill="#5A5E5D" font-size="12" font-family="Arial,Helvetica,sans-serif">Food & Agriculture</text>
+  <text x="88" y="56" fill="#5A5E5D" font-size="12" font-family="Arial,Helvetica,sans-serif">Food &amp; Agriculture</text>
 </svg>
 
